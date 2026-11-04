@@ -1,0 +1,23 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# 데이터 (원본은 구글 드라이브 공유 폴더가 기준)
+data/
+dart_data/
+*.zip
+*.parquet
+*.jsonl
+!eval/**/*.jsonl
+
+# 파이썬·노트북
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

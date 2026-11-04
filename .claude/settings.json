@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git branch *)",
+      "Bash(python src/analysis/test_event_study.py)",
+      "Bash(python src/analysis/test_risk_metrics.py)",
+      "Bash(python src/pipeline/dart_parse.py inspect *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
