@@ -1,6 +1,6 @@
 # DArt-B 학술제 공시 데이터 수집·파싱
 
-`dart_collect.py`로 공시를 모으고, `dart_parse.py`로 분석 가능한 형태로 바꿉니다. 두 스크립트 모두 중간에 멈춰도 같은 명령을 다시 실행하면 이어서 진행합니다.
+`dart_collect.py`로 공시를 모으고, `dart_parse.py`로 분석 가능한 형태로 바꾸고, `market_collect.py`로 주가·지수를 받습니다. 세 스크립트 모두 중간에 멈춰도 같은 명령을 다시 실행하면 이어서 진행합니다.
 
 ## 수집 범위 (기본값)
 
@@ -64,7 +64,28 @@ python dart_parse.py validate --data C:\dartb\data              # 파싱 수치 
 
 **validate 결과(일치율)는 발표 자료로 바로 쓸 수 있어요.** 불일치·파싱_없음 건은 `parsed/validation.csv`에서 접수번호를 찾아 inspect로 원인을 확인하세요.
 
-## 4. 구글 드라이브에 정리·공유
+## 4. 주가·지수 수집 (약 5~10분, API 키 불필요)
+
+```powershell
+python market_collect.py all --out C:\dartb\data --limit-corps 3   # 먼저 3개로 시험
+python market_collect.py all --out C:\dartb\data                   # 본 수집
+```
+
+- 공시 수집과 **같은 `--out` 폴더**를 씁니다 (`meta/universe.csv`에서 기업 목록을 읽음). 결과는 `market/` 아래에 생깁니다.
+- 기본 기간은 **2021-12-01 ~ 2026-10-31**입니다. 공시는 2023-01부터지만, 이벤트 스터디가 공시 앞 250거래일(약 13개월)로 주가 민감도(베타)를 추정하기 때문에 더 앞에서 시작해야 합니다. 2022-07부터 받으면 2023년 상반기 공시가 분석에서 전부 빠집니다.
+- 끝나면 **`market/quality_report.md`를 열어 확인란을 채우세요.** 특히 "분할비 근사 급락"이 남아 있으면 수정주가가 아닐 수 있고, 그 상태로 분석하면 수익률이 −50% 같은 값으로 들어갑니다.
+- 점검만 다시 돌리기: `python market_collect.py quality --out C:\dartb\data`
+
+| 결과 파일 | 내용 |
+|---|---|
+| `market/prices.csv` | 종목별 일봉 (date, stock_code, close, volume, open, high, low) |
+| `market/indices.csv` | 코스피·코스닥 지수 (date, index_code, close) |
+| `market/market_of.csv` | 종목 → 비교 지수 (코스피 종목은 코스피 지수와 비교) |
+| `market/calendar.csv` | 거래일 달력 (지수 날짜 기준) |
+| `market/quality_report.md` | 수정주가·결측·거래정지·추정 기간 확보 점검 결과 (**사람이 확인**) |
+| `market/price_issues.csv`, `price_coverage.csv` | 건별·종목별 상세 |
+
+## 5. 구글 드라이브에 정리·공유
 
 수집·파싱은 **로컬 폴더(C:\dartb\data)에서 한 뒤 끝나면 드라이브로 복사**하세요. 드라이브 동기화 폴더에서 바로 작업하면 큰 파일이 계속 다시 업로드돼서 느려집니다.
 
@@ -85,6 +106,7 @@ python dart_parse.py validate --data C:\dartb\data              # 파싱 수치 
 |---|---|
 | `dart_collect.py` | 기업 선정 → 공시 목록 → 원문 ZIP → 재무 API → 대량보유 |
 | `dart_parse.py` | 원문 ZIP → 섹션·표·청크, 재무 수치 검증, 단건 확인 |
+| `market_collect.py` | 주가·지수 수집 → 분석용 파일 + 품질 점검 리포트 |
 | `데이터_설명.md` | 팀원용 데이터 설명서 (결과 폴더에 자동 복사) |
 
 ## 파서가 처리하는 것

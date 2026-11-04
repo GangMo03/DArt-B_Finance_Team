@@ -19,7 +19,7 @@ description: "DArt-B 학술제 금융 1팀(공시 이벤트 반응·지속기간
 
 **Phase 1 — 데이터 확보**
 - disclosure-data-engineer: 공시 수집(시험 2개 기업 → 전체), `universe_candidates.csv` 판정 검토 요청, 파싱 + validate 일치율
-- market-event-analyst: 주가·지수 수집(2022-07~2026-10), 수정주가 점검, 거래일 달력
+- market-event-analyst: 주가·지수 수집(`market_collect.py`, 2021-12~2026-10), `quality_report.md` 확인란 채우기(수정주가·결측·추정 기간), 거래일 달력
 - finance-domain-expert: 재무위험 지표 정의서 확정, 공시 유형별 피처 정의서 초안
 - research-scout: 선행연구 8~10편 정리표 (이벤트 스터디 3편 이상, 변동성 2편 이상)
 - [사람 작업] DART API 키 발급, 구글 드라이브 공유 폴더 권한
