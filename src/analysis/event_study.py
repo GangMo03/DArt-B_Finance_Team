@@ -5,6 +5,7 @@
   - 공시 후 주가가 시장 대비 얼마나 움직였나? (AR, CAR, BHAR)
   - 그 효과가 통계적으로 유의한가, 며칠 동안 이어졌나? (AAR/CAAR 검정, settle_day)
   - 공시 후 변동성은 언제 평소 수준으로 돌아왔나? (variance ratio)
+  - 반응 크기가 공시 규모·재무위험에 따라 달랐나? (cross_section_regression)
   - 과거로 만든 예상 범위가 새 공시에서도 맞았나? (coverage)
 
 입력 형식
@@ -73,7 +74,11 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
             "market_adj"  : AR = R - Rm
             "mean_adj"    : AR = R - 추정기간 평균 R
     추정 기간은 이벤트일 기준 상대 거래일(est). 관측치가 min_obs 미만이면 그 이벤트는 제외된다
-    (제외 사유는 반환 테이블 attrs['dropped']에 남김)."""
+    (제외 사유는 반환 테이블 attrs['dropped']에 남김).
+
+    추정 기간이 주가 데이터 시작에 걸리면 **통째로 버리지 않고 데이터 시작점까지만 줄여서** 추정한다.
+    표본 초기(주가 시작 직후) 공시를 전부 날리지 않기 위한 처리이고, 줄여도 min_obs는 지켜야 한다.
+    줄인 이벤트는 est_truncated=True로 표시되므로, 베타 추정이 짧은 구간에서 나왔는지 확인할 수 있다."""
     cal = sret.index
     if isinstance(mret, pd.Series):
         mret = mret.to_frame("MKT")
@@ -88,13 +93,16 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
         mcol = (market_of or {}).get(code, mret.columns[0])
         r, m = sret[code].to_numpy(), mret[mcol].to_numpy()
         a, b = pos + est[0], pos + est[1]
-        if a < 0:
-            dropped.append((e.rcept_no, "추정 기간이 데이터 시작 이전"))
+        if b < 0:
+            dropped.append((e.rcept_no, "추정 기간 전체가 주가 데이터 시작 이전"))
             continue
+        truncated = a < 0
+        a = max(a, 0)                      # 데이터 시작에 걸린 추정 기간은 시작점까지만 줄인다
         er, em = r[a:b + 1], m[a:b + 1]
         mask = ~(np.isnan(er) | np.isnan(em))
         if mask.sum() < min_obs:
-            dropped.append((e.rcept_no, f"추정 관측치 {int(mask.sum())} < {min_obs}"))
+            why = "(추정 기간이 데이터 시작에 걸림)" if truncated else ""
+            dropped.append((e.rcept_no, f"추정 관측치 {int(mask.sum())} < {min_obs}{why}"))
             continue
         x, y = em[mask], er[mask]
         if model == "market":
@@ -117,9 +125,10 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
                 break
             ret, mk = r[p], m[p]
             exp = alpha + beta * mk if model != "mean_adj" else alpha
-            rows.append((e.rcept_no, code, k, cal[p], ret, mk, ret - exp, alpha, beta, sigma, int(mask.sum())))
+            rows.append((e.rcept_no, code, k, cal[p], ret, mk, ret - exp, alpha, beta, sigma,
+                         int(mask.sum()), truncated))
     out = pd.DataFrame(rows, columns=["rcept_no", "stock_code", "rel_day", "date", "ret", "mkt", "ar",
-                                      "alpha", "beta", "sigma", "n_est"])
+                                      "alpha", "beta", "sigma", "n_est", "est_truncated"])
     meta_cols = [c for c in events.columns if c not in ("stock_code", "event_pos")]
     out = out.merge(events[meta_cols], on="rcept_no", how="left")
     out.attrs["dropped"] = dropped
@@ -127,13 +136,22 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
 
 
 def car_table(ar: pd.DataFrame, windows=((0, 1), (0, 5), (0, 20), (0, 60)), min_coverage: float = 0.8) -> pd.DataFrame:
-    """이벤트별 CAR. 창 안의 AR이 min_coverage 비율 미만이면(거래정지 등) NaN."""
+    """이벤트별 CAR. 창 안의 AR이 min_coverage 비율 미만이면(거래정지 등) NaN.
+
+    창이 관측 범위를 벗어나면 그 창은 NaN이다. 최근 공시(예: 2026년 반기보고서)는 사후 거래일이
+    아직 없어서 60일 창을 채울 수 없는데, 그때 짧은 구간 합을 CAR_0_60으로 보고하면 반응을
+    과소평가한 값이 조용히 섞인다. `obs_max_rel_day`로 이벤트별 관측 가능 지평을 함께 돌려주므로,
+    장기 창 분석은 `cars[cars.obs_max_rel_day >= 60]`처럼 먼저 거르고 표본 수를 보고한다."""
     out = []
     for rno, g in ar.groupby("rcept_no", sort=False):
-        row = {"rcept_no": rno}
         s = g.set_index("rel_day")["ar"]
+        lo, hi = int(s.index.min()), int(s.index.max())
+        row = {"rcept_no": rno, "obs_max_rel_day": hi}
         for a, b in windows:
-            seg = s.loc[a:b]
+            if a < lo or b > hi:
+                row[f"CAR_{a}_{b}"] = np.nan
+                continue
+            seg = s.reindex(range(a, b + 1))
             need = b - a + 1
             row[f"CAR_{a}_{b}"] = seg.sum() if seg.notna().sum() >= min_coverage * need else np.nan
         out.append(row)
@@ -141,12 +159,17 @@ def car_table(ar: pd.DataFrame, windows=((0, 1), (0, 5), (0, 20), (0, 60)), min_
 
 
 def bhar_table(ar: pd.DataFrame, windows=((0, 20), (0, 60))) -> pd.DataFrame:
-    """시장조정 BHAR = Π(1+R) − Π(1+Rm). 장기 구간에서 CAR보다 해석이 정확하다."""
+    """시장조정 BHAR = Π(1+R) − Π(1+Rm). 장기 구간에서 CAR보다 해석이 정확하다.
+    car_table과 같은 이유로, 창이 관측 범위를 벗어나면 NaN으로 둔다."""
     out = []
     for rno, g in ar.groupby("rcept_no", sort=False):
         g = g.set_index("rel_day")
+        lo, hi = int(g.index.min()), int(g.index.max())
         row = {"rcept_no": rno}
         for a, b in windows:
+            if a < lo or b > hi:
+                row[f"BHAR_{a}_{b}"] = np.nan
+                continue
             seg = g.loc[a:b, ["ret", "mkt"]].dropna()
             row[f"BHAR_{a}_{b}"] = (np.prod(1 + seg["ret"]) - np.prod(1 + seg["mkt"])) if len(seg) >= 0.8 * (b - a + 1) else np.nan
         out.append(row)
@@ -272,3 +295,128 @@ def coverage(train: pd.DataFrame, test: pd.DataFrame, value: str, by: str = "cat
     summary.loc["전체"] = [len(t), t["covered"].mean() if len(t) else np.nan, np.nan, np.nan, bands["n_train"].sum()]
     summary.attrs["nominal"] = q[1] - q[0]
     return summary, t
+
+
+# ----------------------------------------------------------------------------
+# 5. 조건별 차이 (횡단면 회귀)
+# ----------------------------------------------------------------------------
+def cross_section_regression(df: pd.DataFrame, y: str, x, fe=("year",),
+                             cluster="corp_code", add_const: bool = True,
+                             min_clusters: int = 30, cov_type: str | None = None,
+                             alpha: float = 0.05) -> pd.DataFrame:
+    """이벤트 하나가 한 행인 테이블로 CAR을 설명하는 회귀. 예: CAR_0_5 ~ 공시규모 + 재무위험 + log_assets + 연도FE
+
+    계산은 statsmodels OLS가 하고, 이 함수는 (1) 고정효과 더미 생성 (2) 군집 키 변환
+    (3) 팀 규약에 맞는 결과표·경고를 맡는다. 팀원이 각자 다른 방식으로 회귀를 돌리면 계수를 합칠 수
+    없으므로 **회귀는 이 함수 하나로만** 돌린다.
+
+    df       : 이벤트 단위 테이블 (car_table 결과에 피처·재무지표를 붙인 것)
+    y        : 종속변수 컬럼 (CAR_0_5 등)
+    x        : 설명변수 컬럼 목록 (숫자형. 범주형은 fe에 넣거나 미리 더미로 만든다)
+    fe       : 고정효과로 넣을 범주 컬럼 (기본 연도). 더미로 펼쳐 넣는다.
+               "year"가 df에 없으면 event_date(없으면 rcept_dt)에서 만든다.
+    cluster  : 표준오차를 묶을 컬럼. 문자열 1개(기본: 기업) 또는 2개 목록(예: ["corp_code", "event_date"])
+               이면 이중 군집. None이면 cov_type이 HC1(불균일분산 보정)로 바뀐다.
+    cov_type : statsmodels 공분산 종류 직접 지정 ("cluster", "HC1", "HC3", "nonrobust").
+               민감도 분석에서 군집 방식을 바꿔 비교할 때 쓴다.
+
+    **왜 기업 단위 군집인가**: 같은 기업의 여러 공시는 잔차가 함께 움직인다(기업 고유 요인).
+    이를 무시하면 표준오차가 작게 나와 유의하지 않은 계수가 유의해 보인다. 발표 질의응답에서
+    "같은 기업 공시가 여러 건인데 독립으로 봤나"는 반드시 나오는 질문이다.
+    **이벤트일을 함께 묶는 이중 군집**은 실적 시즌처럼 같은 날 공시가 몰릴 때의 횡단면 상관을 잡는다
+    (`cluster=["corp_code", "event_date"]`).
+
+    반환: 항별 coef·se·t·p·ci_low·ci_high·term_type(const/x/fe) 표.
+    attrs: N, K, n_clusters(컬럼별 군집 수), dof(검정에 쓴 자유도 — 군집이면 군집 수 − 1),
+           r2, r2_adj, dropped_rows, dropped_cols, cov_type, formula,
+           joint_x(설명변수 공동 유의성 Wald 검정), fit(statsmodels 결과 객체 — `.summary()`로 발표 부록용 표),
+           warnings(사람이 반드시 읽어야 하는 경고 목록)
+    """
+    try:
+        import statsmodels.api as sm
+    except ImportError:
+        raise SystemExit("statsmodels가 필요해요. pip install -r requirements.txt 를 실행하세요.")
+
+    x, fe = list(x), list(fe or ())
+    d = df.copy()
+    if "year" in fe and "year" not in d.columns:
+        src = "event_date" if "event_date" in d.columns else ("rcept_dt" if "rcept_dt" in d.columns else None)
+        if src is None:
+            raise KeyError("year 고정효과를 쓰려면 year 또는 event_date·rcept_dt 컬럼이 필요하다")
+        d["year"] = pd.to_datetime(d[src].astype(str)).dt.year
+    clusters = [cluster] if isinstance(cluster, str) else list(cluster or ())
+    need = [y] + x + fe + clusters
+    miss = [c for c in need if c not in d.columns]
+    if miss:
+        raise KeyError(f"회귀에 필요한 컬럼이 없다: {miss}")
+
+    n0 = len(d)
+    for c in [y] + x:
+        d[c] = pd.to_numeric(d[c], errors="coerce")
+    d = d.dropna(subset=need)
+
+    X, kind = pd.DataFrame(index=d.index), {}
+    if add_const:
+        X["const"], kind["const"] = 1.0, "const"
+    for c in x:
+        X[c], kind[c] = d[c].astype(float), "x"
+    for f in fe:
+        for c, col in pd.get_dummies(d[f].astype(str), prefix=f, drop_first=True, dtype=float).items():
+            X[c], kind[c] = col, "fe"
+    # 표본을 줄이고 나면 더미가 전부 0이 되는 수준(예: 그 연도 관측치가 없음)이 생긴다 → 빼고 기록
+    const_cols = [c for c in X.columns if c != "const" and float(X[c].std(ddof=0)) == 0.0]
+    X = X.drop(columns=const_cols)
+    N, K = X.shape
+    if N <= K:
+        raise ValueError(f"관측치({N})가 설명변수 수({K})보다 적거나 같아 회귀할 수 없다")
+
+    cov_type = cov_type or ("cluster" if clusters else "HC1")
+    kwds = None
+    if cov_type == "cluster":
+        if not clusters:
+            raise ValueError("cov_type='cluster'에는 cluster 컬럼이 필요하다")
+        # 군집 키는 숫자 코드로 변환해 넘긴다. corp_code 같은 문자열을 그대로 주면 statsmodels가
+        # TypeError(Cannot change data-type for array of references)를 낸다 — 우리 키는 전부 문자열이다.
+        codes = np.column_stack([pd.factorize(d[c].astype(str))[0] for c in clusters])
+        kwds = {"groups": codes if len(clusters) > 1 else codes[:, 0]}
+    # use_t=True: 군집 추론의 유효 표본은 관측치 수가 아니라 군집 수이므로 t(군집 수 − 1)로 검정한다.
+    # statsmodels 기본값(use_t=False)은 정규분포를 써서 p값과 신뢰구간이 실제보다 좁게 나온다.
+    fit = sm.OLS(d[y].astype(float), X).fit(cov_type=cov_type, cov_kwds=kwds, use_t=True)
+
+    ci = fit.conf_int(alpha=alpha)
+    res = pd.DataFrame({"coef": fit.params, "se": fit.bse, "t": fit.tvalues, "p": fit.pvalues,
+                        "ci_low": ci.iloc[:, 0], "ci_high": ci.iloc[:, 1],
+                        "term_type": [kind[c] for c in X.columns]})
+    res.index.name = "term"
+
+    warn = []
+    n_clusters = {c: int(d[c].astype(str).nunique()) for c in clusters}
+    if n0 - N:
+        warn.append(f"결측으로 {n0 - N}행 제외 (전체 {n0}행 중)")
+    if const_cols:
+        warn.append(f"변동 없는 항 제외: {', '.join(const_cols[:8])}{' …' if len(const_cols) > 8 else ''}")
+    if np.linalg.matrix_rank(X.to_numpy(float)) < K:
+        warn.append("설계행렬 랭크 부족(다중공선성) — 유사 중복 변수를 빼고 다시 돌릴 것")
+    for c, g in n_clusters.items():
+        if g < min_clusters:
+            warn.append(f"군집 수 {c}={g} < {min_clusters} — 군집 표준오차가 과소추정될 수 있다 "
+                        f"(유의성 주장 전에 와일드 부트스트랩이나 기업 평균 회귀로 확인)")
+    if not clusters:
+        warn.append(f"군집 보정 없음(cov_type={cov_type}) — 같은 기업 공시가 여러 건이면 표준오차가 과소추정된다")
+
+    joint = None                     # 설명변수 전체가 공동으로 유의한가 (고정효과·절편은 제외)
+    xi = [i for i, c in enumerate(X.columns) if kind[c] == "x"]
+    if xi:
+        R = np.zeros((len(xi), K))
+        R[range(len(xi)), xi] = 1
+        ft = fit.f_test(R)
+        joint = {"terms": x, "stat": float(np.squeeze(ft.statistic)), "p": float(np.squeeze(ft.pvalue))}
+
+    res.attrs.update(N=N, K=K, n_clusters=n_clusters,
+                     dof=float(getattr(fit, "df_resid_inference", fit.df_resid)),
+                     r2=float(fit.rsquared), r2_adj=float(fit.rsquared_adj),
+                     dropped_rows=n0 - N, dropped_cols=const_cols,
+                     cov_type=cov_type, cluster=clusters,
+                     formula=f"{y} ~ {' + '.join(x)}" + (f" + FE({', '.join(fe)})" if fe else ""),
+                     joint_x=joint, fit=fit, warnings=warn)
+    return res
