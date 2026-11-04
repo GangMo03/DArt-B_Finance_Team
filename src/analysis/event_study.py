@@ -136,13 +136,22 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
 
 
 def car_table(ar: pd.DataFrame, windows=((0, 1), (0, 5), (0, 20), (0, 60)), min_coverage: float = 0.8) -> pd.DataFrame:
-    """이벤트별 CAR. 창 안의 AR이 min_coverage 비율 미만이면(거래정지 등) NaN."""
+    """이벤트별 CAR. 창 안의 AR이 min_coverage 비율 미만이면(거래정지 등) NaN.
+
+    창이 관측 범위를 벗어나면 그 창은 NaN이다. 최근 공시(예: 2026년 반기보고서)는 사후 거래일이
+    아직 없어서 60일 창을 채울 수 없는데, 그때 짧은 구간 합을 CAR_0_60으로 보고하면 반응을
+    과소평가한 값이 조용히 섞인다. `obs_max_rel_day`로 이벤트별 관측 가능 지평을 함께 돌려주므로,
+    장기 창 분석은 `cars[cars.obs_max_rel_day >= 60]`처럼 먼저 거르고 표본 수를 보고한다."""
     out = []
     for rno, g in ar.groupby("rcept_no", sort=False):
-        row = {"rcept_no": rno}
         s = g.set_index("rel_day")["ar"]
+        lo, hi = int(s.index.min()), int(s.index.max())
+        row = {"rcept_no": rno, "obs_max_rel_day": hi}
         for a, b in windows:
-            seg = s.loc[a:b]
+            if a < lo or b > hi:
+                row[f"CAR_{a}_{b}"] = np.nan
+                continue
+            seg = s.reindex(range(a, b + 1))
             need = b - a + 1
             row[f"CAR_{a}_{b}"] = seg.sum() if seg.notna().sum() >= min_coverage * need else np.nan
         out.append(row)
@@ -150,12 +159,17 @@ def car_table(ar: pd.DataFrame, windows=((0, 1), (0, 5), (0, 20), (0, 60)), min_
 
 
 def bhar_table(ar: pd.DataFrame, windows=((0, 20), (0, 60))) -> pd.DataFrame:
-    """시장조정 BHAR = Π(1+R) − Π(1+Rm). 장기 구간에서 CAR보다 해석이 정확하다."""
+    """시장조정 BHAR = Π(1+R) − Π(1+Rm). 장기 구간에서 CAR보다 해석이 정확하다.
+    car_table과 같은 이유로, 창이 관측 범위를 벗어나면 NaN으로 둔다."""
     out = []
     for rno, g in ar.groupby("rcept_no", sort=False):
         g = g.set_index("rel_day")
+        lo, hi = int(g.index.min()), int(g.index.max())
         row = {"rcept_no": rno}
         for a, b in windows:
+            if a < lo or b > hi:
+                row[f"BHAR_{a}_{b}"] = np.nan
+                continue
             seg = g.loc[a:b, ["ret", "mkt"]].dropna()
             row[f"BHAR_{a}_{b}"] = (np.prod(1 + seg["ret"]) - np.prod(1 + seg["mkt"])) if len(seg) >= 0.8 * (b - a + 1) else np.nan
         out.append(row)

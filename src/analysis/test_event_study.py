@@ -39,7 +39,8 @@ true_b = np.array([betas[int(c)] for c in e["stock_code"]])
 assert np.abs(b - true_b).mean() < 0.12, np.abs(b-true_b).mean()
 
 cars = car_table(ar)
-print("CAR means:", cars.drop(columns="rcept_no").mean().round(4).to_dict())
+print("CAR means:", cars.drop(columns=["rcept_no", "obs_max_rel_day"]).mean().round(4).to_dict())
+assert (cars["obs_max_rel_day"] == 60).all()       # 사후 60거래일이 모두 데이터 안에 있는 표본
 assert abs(cars["CAR_0_1"].mean() - 0.04) < 0.01 and abs(cars["CAR_0_5"].mean() - 0.06) < 0.012
 st = aar_caar(ar, 0, 60)
 assert st.loc[st.rel_day == 2, "p_AAR"].iloc[0] < 0.001 and abs(st.loc[st.rel_day == 2, "CAAR"].iloc[0] - 0.06) < 0.01
@@ -109,6 +110,21 @@ e6 = assign_event_dates(pd.DataFrame([dict(rcept_no="tooearly", stock_code="0000
 ar6 = abnormal_returns(e6, sret, mret)
 assert ar6.empty and "데이터 시작에 걸림" in ar6.attrs["dropped"][0][1], ar6.attrs["dropped"]
 print("TRUNCATED ESTIMATION TEST PASSED")
+
+# ---------------------------------------------------------------------------
+# 사후 관측이 덜 끝난 최근 공시: 짧은 창만 계산하고 긴 창은 NaN (조용한 과소평가 방지)
+# 예) 2026년 반기보고서는 공시가 8월이라 60거래일 뒤가 아직 없다
+# ---------------------------------------------------------------------------
+recent = assign_event_dates(pd.DataFrame([dict(rcept_no="recent", stock_code="000001",
+                                               rcept_dt=dates[T - 56].strftime("%Y%m%d"))]), sret.index)
+ar_r = abnormal_returns(recent, sret, mret)
+obs_max = int(ar_r["rel_day"].max())
+assert 20 <= obs_max < 60, obs_max
+cr, br = car_table(ar_r), bhar_table(ar_r)
+assert cr["obs_max_rel_day"].iloc[0] == obs_max
+assert pd.notna(cr["CAR_0_20"].iloc[0]) and pd.isna(cr["CAR_0_60"].iloc[0]), cr.to_dict("records")
+assert pd.notna(br["BHAR_0_20"].iloc[0]) and pd.isna(br["BHAR_0_60"].iloc[0]), br.to_dict("records")
+print(f"RECENT EVENT WINDOW TEST PASSED (관측 {obs_max}일 → 0~20 계산, 0~60 NaN)")
 
 # ---------------------------------------------------------------------------
 # 조건별 회귀: 계수 복원 + 기업 단위 군집 표준오차
