@@ -92,3 +92,97 @@ ard = abnormal_returns(assign_event_dates(pd.DataFrame(evd), dates), stock_retur
 sdd = settle_day(ard, end=60); print("drift settle:", sdd["settle_day"], "CAR_total", round(sdd["CAR_total"],3))
 assert 15 <= sdd["settle_day"] <= 26, sdd   # 실제 19일, 잡음 때문에 몇 일 늦게 잡히는 정도는 정상
 print("DRIFT TEST PASSED")
+
+# ---------------------------------------------------------------------------
+# 추정 기간이 데이터 시작에 걸린 이벤트: 통째로 버리지 않고 줄여서 추정 (표본 초기 공시 보존)
+# ---------------------------------------------------------------------------
+e5 = assign_event_dates(pd.DataFrame([dict(rcept_no="trunc", stock_code="000001",
+                                           rcept_dt=dates[179].strftime("%Y%m%d"))]), sret.index)
+ar5 = abnormal_returns(e5, sret, mret)
+assert not ar5.empty, ar5.attrs["dropped"]                  # 전에는 통째로 탈락했던 구간
+assert bool(ar5["est_truncated"].all())
+assert 120 <= ar5["n_est"].iloc[0] <= 160, ar5["n_est"].iloc[0]
+assert not bool(ar.iloc[:1]["est_truncated"].any())         # 기간이 충분한 이벤트는 줄이지 않는다
+# 줄여도 min_obs를 못 채우면 그대로 제외 (사유에 원인 표시)
+e6 = assign_event_dates(pd.DataFrame([dict(rcept_no="tooearly", stock_code="000001",
+                                           rcept_dt=dates[99].strftime("%Y%m%d"))]), sret.index)
+ar6 = abnormal_returns(e6, sret, mret)
+assert ar6.empty and "데이터 시작에 걸림" in ar6.attrs["dropped"][0][1], ar6.attrs["dropped"]
+print("TRUNCATED ESTIMATION TEST PASSED")
+
+# ---------------------------------------------------------------------------
+# 조건별 회귀: 계수 복원 + 기업 단위 군집 표준오차
+# ---------------------------------------------------------------------------
+n_firm, per = 30, 20
+firm_level = rng.normal(0, 1.0, n_firm)          # 기업 규모(공시 규모와 상관) — 군집 내 상관의 원천
+firm_eff = rng.normal(0, 0.03, n_firm)           # 기업 고유 잔차 → 무시하면 표준오차가 작게 나온다
+reg = []
+for f in range(n_firm):
+    for k in range(per):
+        size = firm_level[f] + rng.normal(0, 0.3)
+        risk = rng.normal(0, 1.0)
+        yr = 2023 + (k % 3)
+        y = (0.01 + 0.5 * size - 0.3 * risk + firm_eff[f]
+             + {2023: 0.0, 2024: 0.02, 2025: -0.01}[yr] + rng.normal(0, 0.02))
+        reg.append(dict(rcept_no=f"G{f}_{k}", corp_code=f"{f:08d}", event_date=f"{yr}-06-15",
+                        CAR_0_5=y, size=size, risk=risk))
+reg = pd.DataFrame(reg)
+
+r = cross_section_regression(reg, "CAR_0_5", ["size", "risk"])     # fe=("year",) 는 event_date에서 파생
+print("regression:", r.loc[["size", "risk"], ["coef", "se", "t", "p"]].round(4).to_dict("index"))
+print("  attrs:", {k: r.attrs[k] for k in ("N", "K", "n_clusters", "dof", "cov_type")},
+      "r2", round(r.attrs["r2"], 3), "joint p", f"{r.attrs['joint_x']['p']:.2e}")
+assert r.attrs["N"] == n_firm * per and r.attrs["n_clusters"] == {"corp_code": n_firm}
+assert r.attrs["dof"] == n_firm - 1, r.attrs["dof"]      # 유효 표본은 관측치 600이 아니라 기업 30
+assert abs(r.loc["size", "coef"] - 0.5) < 0.08, r.loc["size", "coef"]
+assert abs(r.loc["risk", "coef"] + 0.3) < 0.08, r.loc["risk", "coef"]
+assert r.loc["risk", "p"] < 0.01                               # 진짜 효과는 군집 보정 후에도 유의
+assert (r["term_type"] == "fe").sum() == 2, r                   # 연도 3개 → 더미 2개
+assert set(r.index) >= {"const", "size", "risk", "year_2024", "year_2025"}
+assert (r.loc["size", "ci_low"] < 0.5 < r.loc["size", "ci_high"])      # 95% 신뢰구간이 참값을 덮는다
+assert r.attrs["joint_x"]["p"] < 0.001 and r.attrs["joint_x"]["terms"] == ["size", "risk"]
+assert "OLS Regression Results" in str(r.attrs["fit"].summary())        # 발표 부록용 표
+
+
+def crve_oracle(y, X, groups):
+    """군집 표준오차를 numpy로 직접 계산 — statsmodels 결과를 독립적으로 검증하기 위한 대조군.
+    V = (X'X)^-1 (Σ_g X_g'u_g u_g'X_g) (X'X)^-1 × G/(G-1) × (N-1)/(N-K)"""
+    Xv, yv, g = X.to_numpy(float), np.asarray(y, float), np.asarray(groups)
+    N, K = Xv.shape
+    XtX_inv = np.linalg.pinv(Xv.T @ Xv)
+    beta = XtX_inv @ Xv.T @ yv
+    u = yv - Xv @ beta
+    meat = np.zeros((K, K))
+    for gr in np.unique(g):
+        s = Xv[g == gr].T @ u[g == gr]
+        meat += np.outer(s, s)
+    G = len(np.unique(g))
+    V = XtX_inv @ meat @ XtX_inv * (G / (G - 1)) * ((N - 1) / (N - K))
+    return beta, np.sqrt(np.diag(V))
+
+
+X_or = pd.get_dummies(pd.to_datetime(reg["event_date"]).dt.year.astype(str),
+                      prefix="year", drop_first=True, dtype=float)
+X_or.insert(0, "risk", reg["risk"]); X_or.insert(0, "size", reg["size"]); X_or.insert(0, "const", 1.0)
+b_or, se_or = crve_oracle(reg["CAR_0_5"], X_or, reg["corp_code"])
+assert abs(b_or[1] - r.loc["size", "coef"]) < 1e-10, (b_or[1], r.loc["size", "coef"])
+assert abs(se_or[1] - r.loc["size", "se"]) < 1e-10, (se_or[1], r.loc["size", "se"])
+print(f"  numpy 대조군 일치: se(size) {se_or[1]:.6f} vs statsmodels {r.loc['size','se']:.6f}")
+
+r_hc = cross_section_regression(reg, "CAR_0_5", ["size", "risk"], cluster=None)   # cov_type 기본 HC1
+# 같은 기업 공시가 여러 건이고 기업 고유 잔차가 있으면 군집 표준오차가 더 크다 (= 유의성을 덜 과장한다)
+print(f"  se(size): cluster {r.loc['size','se']:.4f} vs HC1 {r_hc.loc['size','se']:.4f}")
+assert r_hc.attrs["cov_type"] == "HC1" and r.loc["size", "se"] > 1.3 * r_hc.loc["size", "se"]
+assert any("군집 보정 없음" in w for w in r_hc.attrs["warnings"])
+
+# 이중 군집(기업 + 이벤트일): 같은 날 몰린 공시의 횡단면 상관까지 반영
+r2w = cross_section_regression(reg, "CAR_0_5", ["size", "risk"], cluster=["corp_code", "event_date"])
+print(f"  이중 군집 se(size): {r2w.loc['size','se']:.4f} (군집 수 {r2w.attrs['n_clusters']})")
+assert r2w.attrs["n_clusters"] == {"corp_code": n_firm, "event_date": 3}
+assert any("event_date=3" in w for w in r2w.attrs["warnings"])      # 날짜 군집이 3개뿐 → 경고
+assert r2w.loc["size", "se"] > 0
+
+small = cross_section_regression(reg[reg["corp_code"] < "00000010"], "CAR_0_5", ["size", "risk"])
+assert small.attrs["n_clusters"] == {"corp_code": 10}
+assert any("군집 수 corp_code=10" in w for w in small.attrs["warnings"]), small.attrs["warnings"]
+print("REGRESSION TEST PASSED")

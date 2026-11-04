@@ -9,17 +9,23 @@ description: "공시 이벤트 스터디 분석 방법론과 공통 계산 코�
 
 ## 1. 데이터 준비
 
-- 주가: 50개 기업 **수정주가** 일별 종가·거래량, 2022-07 ~ 2026-10 (공시가 2023-01부터라도 추정 기간 250거래일이 필요하다)
+- 주가: 50개 기업 **수정주가** 일별 종가·거래량, **2021-12 ~ 2026-10**. 공시는 2023-01부터지만 추정 기간이 [−250,−30]거래일이라 이벤트 앞에 250거래일(약 13개월)이 필요하다. 2022-07부터 받으면 2023년 상반기 공시가 추정 기간 부족으로 전량 탈락한다
 - 시장 지수: 코스피(KS11)·코스닥(KQ11). 기업별로 상장 시장의 지수를 쓴다 (`market_of`)
-- 수집 예: `FinanceDataReader.DataReader(code, "2022-07-01", "2026-10-30")` — pykrx는 최근 KRX 로그인이 필요해졌다
-- 수정주가 확인: 기간 중 액면분할·무상증자 기업에서 분할일 수익률이 −50% 같은 값이면 수정주가가 아니다. 그 상태로는 분석하지 않는다.
+- **수집은 `src/pipeline/market_collect.py`로 한다** (각자 받으면 수정주가 여부·결측 처리·거래일 달력이 달라져 CAR이 안 맞는다). pykrx는 최근 KRX 로그인이 필요해졌으므로 FinanceDataReader를 쓴다.
+  ```bash
+  python src/pipeline/market_collect.py all --out <공시데이터폴더> --limit-corps 3   # 먼저 시험
+  python src/pipeline/market_collect.py all --out <공시데이터폴더>                   # 본 수집
+  ```
+  결과: `market/prices.csv`[date, stock_code, close, volume], `indices.csv`[date, index_code, close], `market_of.csv`(종목→지수), `calendar.csv`(거래일, 지수 기준)
+- 수정주가 확인: 분할일 수익률이 −50% 같은 값이면 수정주가가 아니다. `quality` 단계가 분할비(1/2, 1/3 …) 근사 급락을 `market/price_issues.csv`에 모아 주므로, **`market/quality_report.md`의 확인란을 채우기 전에는 분석하지 않는다.**
+- 종목별 추정 기간 확보도 같은 리포트에서 본다 (신규 상장 종목은 이른 공시가 표본에서 빠진다 — 보고서에 명시).
 
 ## 2. 표준 설정 (사전에 고정 — 결과 보고 나서 바꾸지 않는다)
 
 | 항목 | 기본값 | 이유 |
 |---|---|---|
 | 이벤트일 | 공시일 **다음 거래일** (`assign_event_dates(lag=1)`) | DART는 공시 시각을 주지 않음. 장 마감 후 공시를 놓치지 않으려면 다음 날부터 |
-| 추정 기간 | [−250, −30] 거래일, 최소 120일 | 이벤트 직전 정보 유출 구간을 추정에서 빼기 위해 −30에서 끊음 |
+| 추정 기간 | [−250, −30] 거래일, 최소 120일 | 이벤트 직전 정보 유출 구간을 추정에서 빼기 위해 −30에서 끊음. 데이터 시작에 걸리면 시작점까지 축소해 추정하고 `est_truncated=True`로 표시(최소 120일은 지킨다) |
 | 모형 | 시장모형 (민감도: 시장조정모형) | 종목별 베타 차이 반영 |
 | 사건 창 | CAR(0,1), (0,5), (0,20), (0,60) + 공시 전 (−5,−1) | 단기 반응·중기 지속·사전 유출 확인 |
 | 장기 구간 | BHAR(0,20), (0,60) | 누적 수익률은 복리라 장기에서 CAR이 왜곡 |
@@ -39,12 +45,21 @@ ar = abnormal_returns(ev, sret, mret, market_of=market_of)      # ar.attrs["drop
 cars = car_table(ar).merge(bhar_table(ar), on="rcept_no")
 for cat, g in ar.groupby("category"):
     stats = aar_caar(g, 0, 60); settle = settle_day(g, end=60); vr = variance_ratio(g)
+reg = cross_section_regression(panel, "CAR_0_5", ["size_ratio", "liab_to_assets", "log_assets"])
+# panel = cars + 공시 규모 피처 + as_of 재무지표 (이벤트 1건이 1행). 기본 fe=("year",), 군집=corp_code
+# reg.attrs["warnings"]를 반드시 읽는다 (결측 제외 행 수, 군집 수 부족, 다중공선성)
+reg2 = cross_section_regression(panel, "CAR_0_5", [...], cluster=["corp_code", "event_date"])  # 이중 군집
+print(reg.attrs["fit"].summary())        # 발표 부록용 회귀표
 ```
 
 1. **유형별 기초 결과**: 유형마다 N, CAR 평균·중앙값·t, 공시 전 CAR(유출 확인), CAAR 곡선
 2. **지속기간**: `settle_day` — "d일 이후로는 의미 있는 추가 반응 없음". `effect_detected=False`면 지속기간을 말하지 않는다
 3. **변동성**: `variance_ratio` — 공시 후 변동성 최고 배율과 평소 수준 복귀일
-4. **조건별 차이**: CAR ~ 공시 규모 + 재무위험(`risk_metrics.as_of`로 이벤트 시점 기준 값) + log(자산) + 시장 상황 + 연도 고정효과. 표준오차는 기업 단위 군집(cluster)
+4. **조건별 차이**: `cross_section_regression(panel, "CAR_0_5", [...])` — CAR ~ 공시 규모 + 재무위험(`risk_metrics.as_of`로 이벤트 시점 기준 값) + log(자산) + 시장 상황 + 연도 고정효과. 계산은 statsmodels OLS가 하고 함수는 더미 생성·군집 키 변환·결과표·경고를 맡는다
+   - 표준오차는 **기업 단위 군집**이 기본값이다 (같은 기업 공시는 잔차가 함께 움직여서, 군집 없이 보면 유의하지 않은 계수가 유의해 보인다). 검정 자유도는 관측치 수가 아니라 **군집 수 − 1**을 쓴다
+   - 같은 날 몰림이 걱정되면 `cluster=["corp_code", "event_date"]`로 **이중 군집**. 군집 방식을 바꾼 비교는 민감도 분석으로 함께 보고한다 (`cov_type="HC1"` 등)
+   - `attrs["joint_x"]`는 설명변수 공동 유의성(Wald), `attrs["fit"].summary()`는 발표 부록용 회귀표
+   - 군집 수가 30 미만이면 경고가 뜬다. 그때는 유의성을 주장하지 않는다
 5. **검증(커버리지)**: 학습 = 2023-01 ~ 2025-12 공시, 검증 = 2026-01 ~ 06 공시. `coverage(train, test, "CAR_0_5", by="category")` — 80% 범위에 실제로 몇 %가 들어왔나. 명목 80%에 가까울수록 "예상 범위"를 믿을 수 있다
 6. 결과는 `research/{날짜}_event_study_{유형}.md`, 에이전트용 요약은 `event_stats` 테이블(유형·조건별 N, 평균, 10/50/90 분위, settle_day, 변동성 복귀일)
 
@@ -53,7 +68,7 @@ for cat, g in ar.groupby("category"):
 - **미래 정보 누수**: 재무 변수는 `as_of()`로 이벤트 시점에 공개된 값만. 검증 기간 공시로 범위를 만들면 커버리지가 부풀려진다
 - **겹치는 이벤트**: 같은 날 실적·배당 공시가 같이 나오면 효과를 나눌 수 없다. 겹침 포함/제외 두 버전 보고
 - **표본 수**: 유형별 N이 30 미만이면 유형을 묶거나("자금조달", "주주환원", "계약·투자") "참고용" 표시. 대형주 50개로 표본이 부족하면 분석용 표본만 시총 상위 100~200으로 넓히는 안을 팀에 회부
-- **같은 날 몰림**: 시장 전체 이벤트일(예: 실적 시즌)에 몰리면 횡단면 독립 가정이 약해진다 — 날짜 군집 확인
+- **같은 날 몰림**: 시장 전체 이벤트일(예: 실적 시즌)에 몰리면 횡단면 독립 가정이 약해진다 — 이벤트일 분포를 보고, 몰림이 있으면 `cluster=["corp_code", "event_date"]` 이중 군집 결과를 함께 보고한다
 - **p-hacking**: 결과가 안 나왔다고 창·표본·기간을 바꿔가며 유의성을 찾지 않는다. 사전에 정한 설정으로 보고하고 민감도는 별도로
 - **인과 해석**: "공시가 주가를 올렸다"가 아니라 "공시 후 비정상수익률이 관측됐다"
 
