@@ -29,7 +29,20 @@
 | literature-review | 선행연구 | 민주 |
 | disclosure-agent-dev | 에이전트 개발 | 경모 |
 | agent-eval | 평가·검증·누수 점검 | 전원 (교차 검증) |
+| team-docs | ADR·회의록·용어 사전 | 전원 |
 | academic-presentation | 발표 준비 | 전원 |
+
+## 평가 스크립트 (`eval/`)
+
+채점 코드를 매번 새로 쓰면 "직전 대비 변화"를 만들 수 없어서 고정해 뒀다.
+
+```bash
+python eval/validate_golden.py                                  # 골든셋 스키마·유형 배분 점검 (채점 전 필수)
+python eval/score.py --pred <예측.jsonl> --label "무엇을 바꿨는지"   # 정확도·근거·숫자·거절 채점
+python eval/leakage_check.py --events <이벤트테이블> --cars <car결과>  # 미래 정보 누수 점검
+```
+
+골든셋 형식은 `eval/golden_set.example.jsonl`을 복사해서 시작한다. `leakage_check.py`가 **실패(종료코드 1)를 내면 그 분석 결과는 쓰지 않는다.**
 
 ## 스킬을 고칠 때
 
