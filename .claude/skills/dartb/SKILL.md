@@ -67,7 +67,7 @@ description: "DArt-B 학술제 금융 1팀 오케스트레이터 — 공시(DART
 ## 4. 데이터 전달
 
 - 최종 산출물은 CLAUDE.md 디렉토리 컨벤션 위치에, 중간 산출물은 `_workspace/{phase}_{agent}_{artifact}.md`
-- 테이블 간 연결은 `corp_code`·`stock_code`·`rcept_no`(문자열)와 `event_date`(공시 다음 거래일)로만 한다
+- 테이블 간 연결은 `corp_code`·`stock_code`·`rcept_no`(문자열)와 `event_date`(공시일 = 0일, 거래일 아니면 다음 거래일 — ADR-004)로만 한다
 - 에이전트 간 상충 결과는 지우지 않고 출처와 함께 병기해 팀 판단에 회부한다
 
 ## 5. 에러 핸들링
