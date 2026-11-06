@@ -16,7 +16,7 @@
 사용 예
   from event_study import *
   sret = stock_returns(prices); mret = stock_returns(market, key="index_code")
-  ev = assign_event_dates(events, sret.index)            # 공시 다음 거래일
+  ev = assign_event_dates(events, sret.index)            # 공시일(거래일 아니면 다음 거래일) = 0일
   ar = abnormal_returns(ev, sret, mret, market_of={"005930": "KOSPI", ...})
   cars = car_table(ar); stats = aar_caar(ar); settle = settle_day(ar)
 """
@@ -47,10 +47,14 @@ def stock_returns(prices: pd.DataFrame, key: str = "stock_code", log: bool = Fal
     return np.log(wide).diff() if log else wide.pct_change(fill_method=None)
 
 
-def assign_event_dates(events: pd.DataFrame, calendar: pd.Index, lag: int = 1) -> pd.DataFrame:
+def assign_event_dates(events: pd.DataFrame, calendar: pd.Index, lag: int = 0) -> pd.DataFrame:
     """공시일 → 이벤트일(거래일).
-    lag=1: 공시일 '다음' 거래일 (팀 기본값. 공시 시각을 몰라 장 마감 후 공시를 가정)
-    lag=0: 공시일이 거래일이면 그날, 아니면 다음 거래일 (민감도 분석용)"""
+    lag=0: 공시일이 거래일이면 그날, 아니면 다음 거래일 (**팀 기본값**)
+    lag=1: 공시일 '다음' 거래일 (민감도 분석용)
+
+    **왜 공시일을 0일로 두나**: 공시 시각을 모르지만, 주 사건창 CAR(0,+1)이 장중 공시(당일 반응)와
+    장 마감 후 공시(다음날 반응)를 둘 다 담는다. 또 선행연구의 '공시일'과 우리 0일이 같아져서
+    결과를 변환 없이 나란히 비교할 수 있다(윤평식 2020 등). 자세한 근거는 ADR-004."""
     cal = pd.DatetimeIndex(calendar).sort_values()
     ev = events.copy()
     d = pd.to_datetime(ev["rcept_dt"].astype(str))
@@ -135,8 +139,15 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
     return out
 
 
-def car_table(ar: pd.DataFrame, windows=((0, 1), (0, 5), (0, 20), (0, 60)), min_coverage: float = 0.8) -> pd.DataFrame:
+def car_table(ar: pd.DataFrame, windows=((-5, -1), (-1, 1), (0, 1), (0, 5), (0, 20)),
+              min_coverage: float = 0.8) -> pd.DataFrame:
     """이벤트별 CAR. 창 안의 AR이 min_coverage 비율 미만이면(거래정지 등) NaN.
+
+    기본 창 (ADR-004에서 사전 확정 — 결과를 보고 바꾸지 않는다)
+      (−5,−1) 사전 유출: 공시 전 반응. **별도 결과로 보고한다**(선행연구에서 이 구간이 크다)
+      (−1,+1) 선행연구 비교용
+      ( 0,+1) **주 결과** — 장중 공시의 당일 반응과 장 마감 후 공시의 다음날 반응을 둘 다 담는다
+      ( 0,+5), (0,+20) 지속. 더 긴 구간은 복리 왜곡이 있어 bhar_table(0,60)을 쓴다
 
     창이 관측 범위를 벗어나면 그 창은 NaN이다. 최근 공시(예: 2026년 반기보고서)는 사후 거래일이
     아직 없어서 60일 창을 채울 수 없는데, 그때 짧은 구간 합을 CAR_0_60으로 보고하면 반응을

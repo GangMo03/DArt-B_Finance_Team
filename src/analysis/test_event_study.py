@@ -9,12 +9,12 @@ mkt = rng.normal(0.0003, 0.01, T)
 codes = [f"{i:06d}" for i in range(40)]
 betas = rng.uniform(0.6, 1.4, len(codes))
 R = {c: 0.0001 + b*mkt + rng.normal(0, 0.015, T) for c, b in zip(codes, betas)}
-# 이벤트 80건: 2023~2026 사이, 공시일 다음 거래일부터 0,1,2일차에 +2%씩 주입 (총 +6%)
+# 이벤트 80건: 2023~2026 사이, 공시일(=0일)부터 0,1,2일차에 +2%씩 주입 (총 +6%)
 ev = []
 for k in range(80):
     c = codes[k % 40]
     pos = int(rng.integers(300, T - 80))
-    rcept = dates[pos - 1]          # 공시일 = 이벤트일 전 거래일 → lag=1이면 pos가 이벤트일
+    rcept = dates[pos]              # 공시일이 거래일 → lag=0(기본값)이면 pos가 그대로 이벤트일
     for j in range(3):
         R[c][pos + j] += 0.02
     ev.append(dict(rcept_no=f"R{k:04d}", stock_code=c, rcept_dt=rcept.strftime("%Y%m%d"), category="A" if k % 2 else "B"))
@@ -25,12 +25,16 @@ ev = pd.DataFrame(ev)
 
 sret = stock_returns(prices); mret = stock_returns(market, key="index_code")
 e = assign_event_dates(ev, sret.index)
-assert (e["event_date"] > pd.to_datetime(e["rcept_dt"])).all()
+assert (e["event_date"] >= pd.to_datetime(e["rcept_dt"])).all()
+# 기본값(lag=0): 공시일이 거래일이면 그날이 0일
+w0 = assign_event_dates(pd.DataFrame([dict(rcept_no="W", stock_code="000000", rcept_dt="20250314")]), sret.index)  # 금요일
+assert w0["event_date"].iloc[0] == pd.Timestamp("2025-03-14"), w0
 # 주말 공시 → 다음 거래일 (월요일)
 w = assign_event_dates(pd.DataFrame([dict(rcept_no="W", stock_code="000000", rcept_dt="20250315")]), sret.index)  # 토요일
 assert w["event_date"].iloc[0] == pd.Timestamp("2025-03-17"), w
-w0 = assign_event_dates(pd.DataFrame([dict(rcept_no="W", stock_code="000000", rcept_dt="20250314")]), sret.index, lag=0)
-assert w0["event_date"].iloc[0] == pd.Timestamp("2025-03-14")
+# 민감도(lag=1): 거래일 공시도 다음 거래일로 민다
+w1 = assign_event_dates(pd.DataFrame([dict(rcept_no="W", stock_code="000000", rcept_dt="20250314")]), sret.index, lag=1)
+assert w1["event_date"].iloc[0] == pd.Timestamp("2025-03-17"), w1
 
 ar = abnormal_returns(e, sret, mret, market_of={c: "KOSPI" for c in codes})
 assert ar["rcept_no"].nunique() == 80, ar.attrs["dropped"]
@@ -41,6 +45,11 @@ assert np.abs(b - true_b).mean() < 0.12, np.abs(b-true_b).mean()
 cars = car_table(ar)
 print("CAR means:", cars.drop(columns=["rcept_no", "obs_max_rel_day"]).mean().round(4).to_dict())
 assert (cars["obs_max_rel_day"] == 60).all()       # 사후 60거래일이 모두 데이터 안에 있는 표본
+# 기본 창이 ADR-004 설정과 같은지 (결과를 보고 창을 바꾸지 않기 위해 테스트로 고정)
+assert set(cars.columns) == {"rcept_no", "obs_max_rel_day",
+                             "CAR_-5_-1", "CAR_-1_1", "CAR_0_1", "CAR_0_5", "CAR_0_20"}, cars.columns
+assert abs(cars["CAR_-5_-1"].mean()) < 0.01        # 효과를 안 넣은 사전 구간은 0 근처
+assert abs(cars["CAR_-1_1"].mean() - 0.04) < 0.012  # −1일엔 효과 없음 → CAR(0,1)과 비슷해야 한다
 assert abs(cars["CAR_0_1"].mean() - 0.04) < 0.01 and abs(cars["CAR_0_5"].mean() - 0.06) < 0.012
 st = aar_caar(ar, 0, 60)
 assert st.loc[st.rel_day == 2, "p_AAR"].iloc[0] < 0.001 and abs(st.loc[st.rel_day == 2, "CAAR"].iloc[0] - 0.06) < 0.01
@@ -87,7 +96,7 @@ evd = []
 for k in range(150):
     c = codes[k % 40]; pos = int(rng.integers(300, T - 80))
     for j in range(20): R2[c][pos + j] += 0.004
-    evd.append(dict(rcept_no=f"D{k}", stock_code=c, rcept_dt=dates[pos-1].strftime("%Y%m%d")))
+    evd.append(dict(rcept_no=f"D{k}", stock_code=c, rcept_dt=dates[pos].strftime("%Y%m%d")))
 p2 = pd.concat([pd.DataFrame({"date": dates, "stock_code": c, "close": 10000*np.cumprod(1+R2[c])}) for c in codes])
 ard = abnormal_returns(assign_event_dates(pd.DataFrame(evd), dates), stock_returns(p2), mret)
 sdd = settle_day(ard, end=60); print("drift settle:", sdd["settle_day"], "CAR_total", round(sdd["CAR_total"],3))
@@ -120,8 +129,9 @@ recent = assign_event_dates(pd.DataFrame([dict(rcept_no="recent", stock_code="00
 ar_r = abnormal_returns(recent, sret, mret)
 obs_max = int(ar_r["rel_day"].max())
 assert 20 <= obs_max < 60, obs_max
-cr, br = car_table(ar_r), bhar_table(ar_r)
-assert cr["obs_max_rel_day"].iloc[0] == obs_max
+cr = car_table(ar_r, windows=((0, 20), (0, 60)))      # 60일 창을 명시해 절단 동작을 본다
+br = bhar_table(ar_r)
+assert car_table(ar_r)["obs_max_rel_day"].iloc[0] == obs_max
 assert pd.notna(cr["CAR_0_20"].iloc[0]) and pd.isna(cr["CAR_0_60"].iloc[0]), cr.to_dict("records")
 assert pd.notna(br["BHAR_0_20"].iloc[0]) and pd.isna(br["BHAR_0_60"].iloc[0]), br.to_dict("records")
 print(f"RECENT EVENT WINDOW TEST PASSED (관측 {obs_max}일 → 0~20 계산, 0~60 NaN)")
