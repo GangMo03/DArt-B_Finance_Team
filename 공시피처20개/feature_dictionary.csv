@@ -1,0 +1,48 @@
+﻿유형,피처명,구분,형식/단위,정의·추출 규칙,예시,누락/예외,근거·계산
+공통,event_id,필수,string,경제적 사건 고유 ID,EV01,없으면 오류,수기 배정
+공통,information_id,필수,string,정보 공개 행의 고유 ID,EV01-I01,없으면 오류,사건+순번
+공통,event_type,필수,category,경제적 사건의 분류,공급계약,없으면 오류,유형별 정의
+공통,source_type,필수,category,KIND/DART/회사/IR/언론 등,KIND,UNKNOWN 허용,원문 출처
+공통,source_url,필수 시도,URL,해당 행의 직접 근거 URL,https://kind.krx.co.kr/...,NOT_FOUND,행별 원문 링크
+공통,published_date,필수,date-text,시장이 볼 수 있었던 정보 공개일,2024-01-31,UNKNOWN,계약 체결일과 다름
+공통,published_time,선택,HH:MM,공시/기사 실제 공개 시간,16:11,UNKNOWN,시각 직접 확인 필요
+공통,information_stage,필수,category,검토/보도/MOU/결의/정정/확정/실행/종료,확정,UNKNOWN,공식 확정과 보도 추정 분리
+공통,delta_codes,필수,multi-category,신규·변경 정보 코드 복수 허용,NEW_TERM|STATUS_CHANGED,NO_CHANGE,이전 정보와 비교
+공통,prior_known_value,필수 시도,text/numeric,이번 공개 전 공개된 동일 기준 값,4GWh,NOT_DISCLOSED/UNKNOWN,이전 시점 정보만
+공통,current_value,필수 시도,text/numeric,해당 행에 공개된 값,4.8GWh,NOT_DISCLOSED/UNKNOWN,추정치 별도 상태
+공통,value_status,필수,category,ESTIMATED/ANNOUNCED/CONFIRMED/REPORTED_ACTUAL,CONFIRMED,UNKNOWN,최종 값을 과거에 넣지 않음
+공통,economic_scope,필수,category,상장사/자회사/계열사/프로젝트 전체/간접,상장사 단독,UNKNOWN,연결매출 중복 방지
+공통,concurrent_event,조건부,text,동일 시점의 별도 실적/정책/공시,3분기 실적,없으면 NONE,기여도 산출 아님
+공통,verification_status,필수,category,원문확인/보도확인/기존조사/원문재확인필요,원문확인,UNKNOWN,확정 선언 기준
+공급계약,contract_amount,필수 시도,KRW+currency,상장사 귀속 계약금액·통화,1533700000000,NOT_DISCLOSED,외화·원화 기준기입
+공급계약,contract_amount_scope,필수,category,전체 프로젝트/본사/자회사/연결,본사,UNKNOWN,혼합 금지
+공급계약,revenue_ratio_pct,필수 시도,%,공시 기준 연매출 대비 계약액,16.96,UNKNOWN,분모 회계연도
+공급계약,volume,조건부,number+unit,GWh/척/설비 등 물량,4.8 GWh,NOT_DISCLOSED,단위 필수
+공급계약,counterparty,필수 시도,text,고객·자회사 관계,Vale,PARTIAL_DISCLOSURE,익명 고객 허용
+공급계약,start_end,필수 시도,date range,시작/종료 일정,2026-07-22~2033-12-31,UNKNOWN,장기 계약 총액 균등연매출 아님
+공급계약,contract_change_type,필수,category,신규/증액/정정/해지/연장,증액,UNKNOWN,다른 계약과 구분
+유상증자,issue_shares,필수 시도,shares,신규 발행 주식수,11821000,UNKNOWN,정정 이력 유지
+유상증자,issue_price,필수 시도,KRW/share,해당 공개일 예정/확정 발행가,140000,NOT_DISCLOSED,최초·중간·최종 값 나누기
+유상증자,gross_proceeds,필수 시도,KRW,조달 예정 또는 납입 금액,1654900000000,UNKNOWN,신주수×발행가 검산
+유상증자,offering_method,필수,category,주주배정/제3자배정 등,주주배정,UNKNOWN,같은 기업 복수 방식 가능
+유상증자,purpose,필수 시도,text,자금 사용목적,시설투자,UNKNOWN,구체 항목 보존
+유상증자,dilution,산출,%,신주수/증자후 발행주식수,16.67,UNKNOWN,증자비율과 구별
+주주환원,buyback_budget,필수 시도,KRW,자기주식 매입액·계획액,250000000000,NOT_APPLICABLE,계획/집행 구분
+주주환원,retirement_shares,필수 시도,shares,소각 주식수,14694388,NOT_DISCLOSED,계획·실제 구분
+주주환원,retirement_pct,산출,%,소각 주식수/공시 기준 발행주식수,20.1,UNKNOWN,분모 기록
+주주환원,buyback_vs_existing,필수,category,신규 현금매입/기존 자사주 소각/혼합,기존 보유,UNKNOWN,자금유출 여부 구분
+주주환원,purpose_split,조건부,KRW,주주환원/임직원 보상 등 목적별 금액,7000억/3000억,NOT_APPLICABLE,총금액 중복 합산 방지
+합병·M&A,merger_ratio,조건부,ratio,"합병비율, 방향과 대상",1:1.1917417,NOT_DISCLOSED,기준 법인 명시
+합병·M&A,structure,필수 시도,text,흡수합병/주식교환 등,흡수합병,UNKNOWN,대상 법인 분리
+공개매수·경영권,offer_price,필수 시도,KRW/share,공개매수가,890000,UNKNOWN,변경일 별도 행
+공개매수·경영권,offer_target_pct,필수 시도,%,자체/공동 매수 주체별 목표지분,17.5,UNKNOWN,매수 주체 범위
+공개매수·경영권,offer_period,필수 시도,date range,청약/공개매수 기간,2024-10,UNKNOWN,정정 가능
+프로젝트 선정,selection_status,필수,category,입찰/우선협상/법원제한/계약,우선협상,UNKNOWN,확실성 확률 임의 부여 금지
+프로젝트 선정,direct_contract_party,필수,text,법적 직접 계약 당사자,한수원,UNKNOWN,상장 한전과 구분
+자회사 IPO·지분매각,stake_sold_pct,필수 시도,%,구주매출 지분율,15,NOT_DISCLOSED,신주발행과 구분
+자회사 IPO·지분매각,offering_proceeds,필수 시도,KRW/INR,모회사 매각대금,NOT_DISCLOSED,UNKNOWN,추정 가치와 확정대금 구별
+자회사 IPO·지분매각,ipo_stage,필수,category,검토/DRHP/RHP/상장,DRHP,UNKNOWN,공식 제출일 추적
+설비투자·자산취득,firm_units,필수 시도,unit,확정 구매 또는 계획 수량,40대,UNKNOWN,옵션과 구분
+설비투자·자산취득,option_units,조건부,unit,미확정 옵션 구매수량,10대,NOT_APPLICABLE,총 발표수량과 다름
+설비투자·자산취득,investment_basis,필수,category,목록가격/실거래가격/추정,목록가격,UNKNOWN,금액 비교 왜곡 방지
+설비투자·자산취득,investment_period,필수 시도,date range,집행·인도 기간,2025~2033,UNKNOWN,비용 인식과 구분
