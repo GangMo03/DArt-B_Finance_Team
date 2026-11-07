@@ -6,8 +6,13 @@
     코드를 어떻게 그대로 공유하나?
   - 데이터가 없을 때 "파일 없음" 대신 **무엇을 해야 하는지**를 어떻게 알려주나?
 
-쓰는 법
-  각자 리포 루트에 `.env`를 만들고 자기 경로를 한 줄 적는다(`.env`는 커밋되지 않는다).
+쓰는 법 — Colab (수집·파싱을 돌린 환경. 설치가 필요 없다)
+      from google.colab import drive
+      drive.mount("/content/drive")
+  마운트만 하면 `/content/drive/MyDrive/DArtB_공시데이터`를 알아서 찾는다.
+
+쓰는 법 — 내 컴퓨터
+  리포 루트에 `.env`를 만들고 자기 경로를 한 줄 적는다(`.env`는 커밋되지 않는다).
 
       DARTB_DATA=G:/공유 드라이브/DArtB_공시데이터
 
@@ -21,7 +26,8 @@
 
 찾는 순서
   1) 함수 인자        2) 환경변수 DARTB_DATA     3) 리포 루트의 `.env`
-  4) ./dart_data      5) ./data
+  4) Colab이면 /content/drive/MyDrive/DArtB_공시데이터
+  5) ./dart_data      6) ./data
   앞에서 찾으면 뒤는 보지 않는다. 넷 다 없으면 **무엇을 하라는 안내와 함께** 예외를 던진다.
 
 주의
@@ -32,6 +38,7 @@
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 ENV_KEY = "DARTB_DATA"
@@ -39,6 +46,18 @@ ENV_FILE = ".env"
 # 파이프라인이 만드는 폴더 (src/pipeline/데이터_설명.md)
 SUBDIRS = ("meta", "parsed", "raw", "market")
 FALLBACKS = ("dart_data", "data")
+# 드라이브 공유 폴더 이름. 수집을 돌린 Colab 스크립트가 쓴 이름과 같아야 한다
+DRIVE_FOLDER = "DArtB_공시데이터"
+# Colab에서 drive.mount("/content/drive") 했을 때 생기는 경로
+COLAB_MOUNT = "/content/drive"
+COLAB_PATHS = (f"{COLAB_MOUNT}/MyDrive/{DRIVE_FOLDER}",
+               f"{COLAB_MOUNT}/Shareddrives/{DRIVE_FOLDER}",
+               f"{COLAB_MOUNT}/MyDrive/{DRIVE_FOLDER}_test")
+
+
+def in_colab() -> bool:
+    """Colab에서 돌고 있나. 맞으면 드라이브를 마운트해 바로 쓸 수 있다."""
+    return "google.colab" in sys.modules or os.path.isdir(COLAB_MOUNT)
 
 
 def repo_root() -> Path:
@@ -89,6 +108,9 @@ def _candidates(explicit=None):
     dotenv = load_env().get(ENV_KEY)
     if dotenv:
         cands.append((f"{ENV_FILE}의 {ENV_KEY}", Path(dotenv)))
+    if in_colab():
+        for cp in COLAB_PATHS:
+            cands.append(("Colab 드라이브", Path(cp)))
     for name in FALLBACKS:
         cands.append((f"리포 안 {name}/", root / name))
     return cands
@@ -129,7 +151,9 @@ def data_file(*parts, explicit=None, required: bool = True) -> Path:
 
 def describe(explicit=None) -> str:
     """지금 설정이 어떻게 풀리는지 사람이 읽는 형태로. 팀원 설정 확인용."""
-    lines = ["데이터 폴더 설정", f"  리포 루트: {repo_root()}"]
+    lines = ["데이터 폴더 설정",
+             f"  실행 환경: {'Colab' if in_colab() else '로컬'}",
+             f"  리포 루트: {repo_root()}"]
     found = None
     for src, p in _candidates(explicit):
         ok = p.is_dir()
