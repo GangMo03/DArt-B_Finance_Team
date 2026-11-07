@@ -66,6 +66,14 @@ CLAUDE.md                  연구 범위·규칙 (모든 작업의 기준 문서
 - 루트에 파일을 두지 않는다. 산출물은 `research/{주제}/`, 중간물은 `_workspace/`, 데이터는 `data/`
 - **API 키·데이터 파일은 커밋하지 않는다.** 데이터 원본은 구글 드라이브가 기준 (`.gitignore`가 `data/`·루트 CSV·엑셀을 막는다 — 근거: [ADR-006](docs/decisions/ADR-006-팀-산출물-저장-규칙과-정본.md))
 - 데이터를 읽을 때는 **`dtype=str`**. 티커·고유번호·접수번호의 앞자리 0이 사라지면 조인이 조용히 깨진다 ([ADR-007](docs/decisions/ADR-007-주가-패널-확정과-티커-키-복구.md))
+- **Windows PowerShell로 한글 파일을 고치지 않는다.** `Get-Content`가 UTF-8이 아니라 시스템 코드페이지(CP949)로 읽어서 한글이 깨지고, `Set-Content -Encoding utf8`은 BOM을 붙인다. 이 리포는 문서가 전부 한글이다. 편집은 VS Code로 하고, 꼭 명령으로 해야 하면 .NET을 쓴다
+
+  ```powershell
+  $p = Resolve-Path 파일명
+  [System.IO.File]::WriteAllLines($p, ([System.IO.File]::ReadAllLines($p) | ForEach-Object { $_.TrimEnd() }))
+  ```
+
+  커밋 전 확인: `git diff --check`(줄 끝 공백)와 `git diff`(한글이 깨졌는지 눈으로)
 - 공통 계산 코드(`src/analysis/`)를 고치면 테스트를 돌리고 PR에 결과를 적는다
   ```bash
   python src/analysis/test_event_study.py
