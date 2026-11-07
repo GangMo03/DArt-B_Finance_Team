@@ -219,24 +219,28 @@ def cmd_doctor(a) -> int:
         return 1
     print(f"[O] 데이터 폴더: {root}")
 
-    # 3) 하위 폴더
+    # 3) 하위 폴더 - raw/ 는 원문 ZIP이라 분석·에이전트에 필수가 아니다
     print()
+    OPTIONAL = {"raw": "공시 원문 ZIP. 직접 대조할 때만 필요 (용량 대부분을 차지)"}
     for d in SUBDIRS:
         sub = root / d
+        opt = d in OPTIONAL
         if not sub.is_dir():
-            print(f"  [x] {d}/ 없음")
-            problems.append(f"{d}/ 폴더가 없습니다")
+            print(f"  [{'-' if opt else 'x'}] {d}/ 없음" + (f"   (선택) {OPTIONAL[d]}" if opt else ""))
+            if not opt:
+                problems.append(f"{d}/ 폴더가 없습니다")
             continue
         n, size = folder_stat(sub)
-        mark = "O" if n else "!"
-        print(f"  [{mark}] {d}/  파일 {n:,}개  {human(size)}")
-        if not n:
+        mark = "O" if n else ("-" if opt else "!")
+        print(f"  [{mark}] {d}/  파일 {n:,}개  {human(size)}" + ("   (선택)" if opt else ""))
+        if not n and not opt:
             problems.append(f"{d}/ 가 비어 있습니다 (동기화 중일 수 있습니다)")
 
     # 4) 핵심 파일
     print()
     key_files = [("meta/universe.csv", "최종 50개 기업"),
                  ("meta/filings_selected.csv", "수집한 공시 목록"),
+                 ("parsed/chunks.jsonl", "에이전트 검색 색인 입력 - 필수"),
                  ("parsed/validation.csv", "파싱 정확도 대조"),
                  ("market/주가.csv", "주가·지수 패널"),
                  ("market/기업.csv", "기업 목록")]
@@ -300,6 +304,9 @@ def cmd_doctor(a) -> int:
             print(f"  - {p}")
     else:
         print("문제 없음. 분석을 시작할 수 있습니다.")
+    if (root / "parsed" / "chunks.jsonl").exists():
+        print("\n에이전트 실행 준비 완료:")
+        print('  $ python src/agent/answer.py "삼성전자 부채비율은?"')
     if todos:
         print("\n할 일")
         for t in dict.fromkeys(todos):
