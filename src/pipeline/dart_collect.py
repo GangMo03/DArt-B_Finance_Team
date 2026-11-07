@@ -4,7 +4,7 @@
 DArt-B 학술제 공시 데이터 수집기 (OpenDART)
 
 범위 (기본값)
-  - 기업: 기준일 종가 기준 코스피·코스닥 통합 시가총액 상위 50개 비금융 기업 (보통주)
+  - 기업: 기준일 종가 기준 코스피 시가총액 상위 50개 비금융 기업 (보통주)
   - 기간: 2023-01-01 ~ 2026-10-31
   - 공시: 정기공시 + 선별 수시공시 + 지분공시(대량보유·최대주주 변동)
 
@@ -126,16 +126,26 @@ def parse_rm(rm: str) -> dict:
     }
 
 
-def classify_industry(induty_code: str, corp_name: str) -> tuple[str, str]:
-    """KSIC 업종코드로 금융업(64~66) 제외. 비금융지주(64992)는 포함."""
+FIN_HOLDING_CODES = ["055550", "105560", "086790", "316140", "138040", "071050", "175330", "138930", "139130"]
+FIN_WORDS = re.compile(r"금융|은행|보험|증권|카드|캐피탈|생명|화재|손해")
+
+
+def classify_industry(induty_code: str, corp_name: str, stock_code: str = "") -> tuple[str, str]:
+    """KSIC 업종코드로 금융업(64~66) 제외. 비금융지주(64992)는 포함하되,
+    DART에 64992로 등록된 금융지주(신한·KB 등)는 종목코드 목록과 이름 규칙으로 제외 (ADR-006)."""
     c = (induty_code or "").strip()
+    name = corp_name or ""
+    if str(stock_code) in FIN_HOLDING_CODES:
+        return "exclude", f"금융지주(종목코드 목록, DART 업종 {c})"
     if c.startswith("64992"):
+        if FIN_WORDS.search(name):
+            return "exclude", f"금융지주 추정(DART 64992 등록, 이름 기준) - 확인 필요"
         return "include", "비금융지주(64992)"
     if c.startswith("64991"):
         return "exclude", "금융지주(64991)"
     if c[:2] in ("64", "65", "66"):
-        if len(c) < 5 and c.startswith("649"):   # 지주/기타금융 구분 불명확
-            if FIN_NAME_HINT.search(corp_name or ""):
+        if len(c) < 5 and c.startswith("649"):
+            if FIN_NAME_HINT.search(name):
                 return "exclude", f"금융 추정(업종 {c}, 이름 기준) - 확인 필요"
             return "include", f"비금융지주 추정(업종 {c}) - 확인 필요"
         return "exclude", f"금융·보험업({c})"
@@ -279,7 +289,7 @@ def load_corp_codes(client: DartClient, out: Path) -> pd.DataFrame:
 
 def stage_universe(client: DartClient, out: Path, a) -> pd.DataFrame:
     listing = load_listing(a.base_date, a.listing_csv)
-    listing = listing[listing["Market"].isin(["KOSPI", "KOSDAQ", "KOSDAQ GLOBAL"])]
+    listing = listing[listing["Market"].isin(a.markets)]
     listing = listing[~listing["Dept"].str.contains("SPAC")]
     listing = listing[~listing["Name"].str.contains(r"스팩|리츠$", regex=True)]
     listing = listing.sort_values("Marcap", ascending=False).head(a.pool)
@@ -310,7 +320,7 @@ def stage_universe(client: DartClient, out: Path, a) -> pd.DataFrame:
                 cpath.write_text(json.dumps(comp, ensure_ascii=False), encoding="utf-8")
             row["induty_code"] = comp.get("induty_code", "")
             row["acc_mt"] = comp.get("acc_mt", "")
-            dec, why = classify_industry(row["induty_code"], r.Name)
+            dec, why = classify_industry(row["induty_code"], r.Name, r.Code)
             if r.Code in exc:
                 dec, why = "exclude", "수동 제외(--exclude-codes)"
             if r.Code in inc:
@@ -517,25 +527,31 @@ def stage_summary(out: Path, a, client: DartClient | None = None):
     pv = sel.pivot_table(index="corp_name", columns="category", values="rcept_no", aggfunc="count", fill_value=0)
     pv["합계"] = pv.sum(axis=1)
     pv.sort_values("합계", ascending=False).to_csv(out / "meta" / "summary_counts.csv", encoding=CSV_ENC)
-    docs = list((out / "raw" / "docs").rglob("*.zip"))
+    # 표본(filings_selected) 기준으로만 센다. 표본 밖에 남은 ZIP(제외된 기업 등)은 고아로 따로 보고
+    all_zips = list((out / "raw" / "docs").rglob("*.zip"))
+    keep = set(sel["rcept_no"].astype(str))
+    docs = [p for p in all_zips if p.stem in keep]
+    orphans = len(all_zips) - len(docs)
     size_mb = sum(p.stat().st_size for p in docs) / 1e6
     fail = 0
     lp = out / "logs" / "docs_log.csv"
     if lp.exists():
         lg = pd.read_csv(lp, dtype=str, encoding=CSV_ENC).drop_duplicates("rcept_no", keep="last")
+        lg = lg[lg["rcept_no"].isin(keep)]
         fail = int((~lg["status"].isin(["ok", "no_doc"])).sum())
     manifest = {
         "created_at": datetime.now().isoformat(timespec="seconds"),
-        "base_date": a.base_date, "period": [a.start, a.end], "n_corps": a.n_corps,
+        "base_date": a.base_date, "markets": a.markets, "period": [a.start, a.end], "n_corps": a.n_corps,
         "groups": a.groups, "selected_filings": int(len(sel)),
         "downloaded_docs": len(docs), "docs_size_mb": round(size_mb, 1), "failed_docs": fail,
+        "orphan_zips_outside_sample": orphans,
         "category_rules": CATEGORY_RULES, "exclude_rules": EXCLUDE_RULES,
     }
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     guide = Path(__file__).with_name("데이터_설명.md")      # 팀원용 데이터 설명서를 결과 폴더에 같이 둠
     if guide.exists():
         (out / guide.name).write_text(guide.read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"[summary] 대상 {len(sel):,}건 / 원문 {len(docs):,}개 ({size_mb:,.0f} MB) / 실패 {fail}건")
+    print(f"[summary] 대상 {len(sel):,}건 / 원문 {len(docs):,}개 ({size_mb:,.0f} MB) / 실패 {fail}건 / 표본 밖 ZIP {orphans}개(집계 제외)")
     print("          기업×유형 건수 → meta/summary_counts.csv, 실행 기록 → manifest.json")
 
 
@@ -550,6 +566,8 @@ def main(argv=None):
     ap.add_argument("--end", default="20261031")
     ap.add_argument("--n-corps", type=int, default=50)
     ap.add_argument("--pool", type=int, default=120, help="시총 상위 몇 개 중에서 고를지")
+    ap.add_argument("--markets", nargs="+", default=["KOSPI"],
+                    help='대상 시장 (기본 KOSPI). 코스닥 포함: --markets KOSPI KOSDAQ "KOSDAQ GLOBAL"')
     ap.add_argument("--groups", nargs="+", default=["정기", "수시", "지분"], help="수집할 공시 그룹")
     ap.add_argument("--include-codes", nargs="*", help="강제 포함 종목코드")
     ap.add_argument("--exclude-codes", nargs="*", help="강제 제외 종목코드")

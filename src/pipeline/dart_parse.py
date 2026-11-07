@@ -402,40 +402,63 @@ def parse_zip(path: Path, rcept_no: str) -> dict:
     return out
 
 
+SMALL_TABLE_ROWS = 3        # 본문 행 수가 이 이하이거나
+SMALL_TABLE_CHARS = 600     # 마크다운이 이 길이 이하인 표는 본문에 합친다
+SKIP_LARGE_ATTACHMENT_TABLES = True   # 첨부서류(감사보고서 등)의 큰 표(주석)는 청크에서 제외
+CHUNK_OVERLAP = 150
+
+
+def _is_small(t: dict) -> bool:
+    return (t["n_rows"] - t["header_rows"]) <= SMALL_TABLE_ROWS or len(t["markdown"]) <= SMALL_TABLE_CHARS
+
+
+def _table_label(t: dict) -> str:
+    return (f"[표] {t['caption']}".strip() + (f" (단위: {t['unit']})" if t.get("unit") else "")).strip()
+
+
+def _split_text(text: str) -> list[str]:
+    out, buf = [], ""
+    for para in text.split("\n"):
+        while len(para) > CHUNK_CHARS:
+            if buf:
+                out.append(buf); buf = ""
+            out.append(para[:CHUNK_CHARS]); para = para[CHUNK_CHARS - CHUNK_OVERLAP:]
+        if buf and len(buf) + len(para) + 1 > CHUNK_CHARS:
+            out.append(buf); buf = buf[-CHUNK_OVERLAP:]
+        buf = (buf + "\n" + para).strip()
+    if buf:
+        out.append(buf)
+    return out
+
+
 def make_chunks(meta: dict, sections: list[dict], tables: list[dict]) -> list[dict]:
+    """검색용 청크 (정책 v2, CHUNK_POLICY_V2).
+    - 작은 표는 따로 떼지 않고 원래 위치의 본문에 합친다 (표 수백 개가 각각 청크가 되던 문제)
+    - 큰 표는 30행 단위 청크, 첨부서류의 큰 표(감사보고서 주석 등)는 제외
+    - 청크에는 최소 필드만: 기업명·공시명·공시일은 rcept_no로 docs_index/filings_selected와 조인"""
+    rno = meta["rcept_no"]
+    by_id = {t["table_id"]: t for t in tables}
     chunks = []
-    base = {k: meta.get(k, "") for k in ("rcept_no", "corp_code", "corp_name", "report_nm", "rcept_dt", "category")}
     for s in sections:
-        text = re.sub(r"\[\[TABLE [^\]]+\]\]\n?", "", s["text"]).strip()
-        if len(text) < 20:
+        def repl(m):
+            t = by_id.get(m.group(1))
+            return ("\n" + _table_label(t) + "\n" + t["markdown"] + "\n") if t is not None and _is_small(t) else ""
+        text = re.sub(r"\[\[TABLE ([^\]]+)\]\]", repl, s["text"]).strip()
+        if len(text) < 5:
             continue
-        buf = ""
-        paras = text.split("\n")
-        for para in paras:
-            while len(para) > CHUNK_CHARS:       # 아주 긴 문단은 잘라서
-                if buf:
-                    chunks.append({**base, "kind": "text", "section_path": s["path"], "text": buf})
-                    buf = ""
-                chunks.append({**base, "kind": "text", "section_path": s["path"], "text": para[:CHUNK_CHARS]})
-                para = para[CHUNK_CHARS - 150:]
-            if len(buf) + len(para) > CHUNK_CHARS and buf:
-                chunks.append({**base, "kind": "text", "section_path": s["path"], "text": buf})
-                buf = buf[-150:]                   # 약간 겹치게
-            buf = (buf + "\n" + para).strip()
-        if buf:
-            chunks.append({**base, "kind": "text", "section_path": s["path"], "text": buf})
+        for piece in _split_text(text):
+            chunks.append({"kind": "text", "section_path": s["path"], "text": piece})
     for t in tables:
+        if _is_small(t):
+            continue
+        if SKIP_LARGE_ATTACHMENT_TABLES and not t["file"].startswith(rno + "."):
+            continue
         grid, hdr = t["cells"], t["header_rows"]
-        body_rows = len(grid) - hdr
-        for start in range(0, max(body_rows, 1), TABLE_CHUNK_ROWS):
+        for start in range(0, max(len(grid) - hdr, 1), TABLE_CHUNK_ROWS):
             sub = grid[:hdr] + grid[hdr + start: hdr + start + TABLE_CHUNK_ROWS]
-            md = grid_to_markdown(sub, hdr)
-            head = f"[표] {t['caption']}".strip() + (f" (단위: {t['unit']})" if t["unit"] else "")
-            chunks.append({**base, "kind": "table", "section_path": t["section_path"], "table_id": t["table_id"],
-                           "text": head + "\n" + md})
-    for i, c in enumerate(chunks):
-        c["chunk_id"] = f"{meta['rcept_no']}_c{i:04d}"
-    return chunks
+            chunks.append({"kind": "table", "section_path": t["section_path"], "table_id": t["table_id"],
+                           "text": _table_label(t) + "\n" + grid_to_markdown(sub, hdr)})
+    return [{"chunk_id": f"{rno}_c{i:05d}", "rcept_no": rno, **c} for i, c in enumerate(chunks)]
 
 
 # --------------------------------------------------------------------------
@@ -707,6 +730,100 @@ def main(argv=None):
         stage_validate(data, a)
     if a.stage == "inspect":
         stage_inspect(data, a)
+
+
+# ===== 청크 정책 v3 (DArtB, 2026-11-07) — 표 청크 과생성 수정. 위의 make_chunks 를 대체함 =====
+CHUNK_POLICY = "v3"
+TABLE_CHUNK_CHARS_V3 = 2000      # 표 청크 목표 글자 수 (30행 대신)
+TABLE_HEADER_MAX_V3 = 300        # 반복 헤더 최대 글자 수
+TABLE_CELL_MAX_V3 = 200          # 표 칸 하나 최대 글자 수
+TABLE_LABEL_MAX_V3 = 200
+
+
+def _v3_cut(s, n):
+    s = (s or "").replace("|", "/").replace("\n", " ")
+    return s if len(s) <= n else s[: n - 1] + "…"
+
+
+def _v3_row(row):
+    line = "| " + " | ".join(_v3_cut(x, TABLE_CELL_MAX_V3) for x in row) + " |"
+    lim = TABLE_CHUNK_CHARS_V3 * 2
+    return line if len(line) <= lim else line[: lim - 1] + "…"
+
+
+def _v3_header(grid, hdr):
+    """(헤더 두 줄, 본문 시작 행). 헤더가 길면 첫 행만 쓰고 나머지 헤더 행은 본문으로 돌림."""
+    width = len(grid[0]) if grid else 0
+    sep = "|" + "---|" * min(width, 60)
+    for use in ([hdr] if hdr else []) + ([1] if hdr > 1 else []):
+        head = []
+        for ci in range(width):
+            parts = []
+            for r in range(use):
+                v = grid[r][ci]
+                if v and (not parts or parts[-1] != v):
+                    parts.append(v)
+            head.append(_v3_cut(" / ".join(parts), TABLE_CELL_MAX_V3))
+        line = "| " + " | ".join(head) + " |"
+        if len(line) <= TABLE_HEADER_MAX_V3:
+            return line + "\n" + sep, use
+    line = "| " + " | ".join(f"열{i + 1}" for i in range(width)) + " |"
+    return _v3_cut(line, TABLE_HEADER_MAX_V3) + "\n" + sep, 0
+
+
+def _v3_table_texts(t):
+    grid = t.get("cells") or []
+    if not grid:
+        return []
+    label = _v3_cut(_table_label(t), TABLE_LABEL_MAX_V3)
+    head, start = _v3_header(grid, t.get("header_rows") or 0)
+    base = len(label) + len(head) + 2
+    out, buf, size = [], [], 0
+    for row in grid[start:]:
+        if not any((x or "").strip() for x in row):
+            continue
+        line = _v3_row(row)
+        if buf and base + size + len(line) + 1 > TABLE_CHUNK_CHARS_V3:
+            out.append(label + "\n" + head + "\n" + "\n".join(buf))
+            buf, size = [], 0
+        buf.append(line)
+        size += len(line) + 1
+    if buf or not out:
+        out.append(label + "\n" + head + ("\n" + "\n".join(buf) if buf else ""))
+    return out
+
+
+def make_chunks(meta: dict, sections: list[dict], tables: list[dict]) -> list[dict]:
+    rno = meta["rcept_no"]
+    by_id = {t["table_id"]: t for t in tables}
+    chunks, seen = [], set()
+
+    def add(c):
+        if c["text"] in seen:
+            return
+        seen.add(c["text"])
+        chunks.append(c)
+
+    for s in sections:
+        def repl(m):
+            t = by_id.get(m.group(1))
+            if t is None or not _is_small(t):
+                return ""
+            return "\n" + "\n".join(_v3_table_texts(t)) + "\n"
+        text = re.sub(r"\[\[TABLE ([^\]]+)\]\]", repl, s["text"]).strip()
+        if len(text) < 5:
+            continue
+        for piece in _split_text(text):
+            add({"kind": "text", "section_path": s["path"], "text": piece})
+    for t in tables:
+        if _is_small(t):
+            continue
+        if SKIP_LARGE_ATTACHMENT_TABLES and not t["file"].startswith(rno + "."):
+            continue
+        for piece in _v3_table_texts(t):
+            add({"kind": "table", "section_path": t["section_path"], "table_id": t["table_id"], "text": piece})
+    return [{"chunk_id": f"{rno}_c{i:05d}", "rcept_no": rno, **c} for i, c in enumerate(chunks)]
+# ===== 청크 정책 v3 끝 =====
 
 
 if __name__ == "__main__":
