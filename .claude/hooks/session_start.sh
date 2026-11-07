@@ -21,6 +21,11 @@ if [ -d "$CACHE" ] && [ ! -e "$DATA" ]; then
   ln -s "$CACHE" "$DATA" 2>/dev/null
 fi
 
+# 이후 Bash 명령이 데이터 위치를 알게 한다 (src/analysis/paths.py의 DARTB_DATA 규약)
+if [ -n "$CLAUDE_ENV_FILE" ]; then
+  echo "export DARTB_DATA=\"$PWD/$DATA\"" >> "$CLAUDE_ENV_FILE"
+fi
+
 if [ "$1" = "large" ]; then
   python3 src/pipeline/fetch_data.py --from-set core --set full --quiet > data/.fetch_large.log 2>&1
   exit 0
@@ -30,7 +35,7 @@ timeout 300 python3 src/pipeline/fetch_data.py --set small --quiet > data/.fetch
 rc=$?
 
 echo "## DArtB 공시 데이터 (세션 시작 시 자동 준비)"
-echo "- 위치: \`$DATA/\` (구글 드라이브 DArtB_공시데이터의 복사본, git 추적 안 함). 다시 받기·상태: \`python3 src/pipeline/fetch_data.py --check\`"
+echo "- 위치: \`$DATA/\` (환경변수 DARTB_DATA로도 설정됨. 구글 드라이브 DArtB_공시데이터의 복사본, git 추적 안 함). 다시 받기·상태: \`python3 src/pipeline/fetch_data.py --check\`"
 case $rc in
   0) echo "- small 세트(meta 표·docs_index·validation) 준비 완료." ;;
   2) echo "- ⚠ 드라이브가 파일 대신 로그인 페이지를 돌려줌 → 폴더 공유가 '링크가 있는 모든 사용자'인지 사용자에게 확인 요청. 로그: data/.fetch_small.log" ;;

@@ -12,7 +12,7 @@
   python src/pipeline/fetch_data.py --check          # 받지 않고 상태만 출력
 
 받는 위치: <리포>/data/DArtB_공시데이터/  (data/는 .gitignore — 커밋되지 않음)
-  --dest 로 바꿀 수 있다. 환경변수 DARTB_DATA_DIR 가 있으면 그 경로가 기본값.
+  --dest 로 바꿀 수 있다. 환경변수 DARTB_DATA(src/analysis/paths.py와 같은 규약)가 있으면 그 경로가 기본값.
 
 동작
   - 파일 목록과 드라이브 ID는 src/pipeline/drive_files.json
@@ -280,7 +280,7 @@ def main(argv=None) -> int:
                     help="클라우드 환경 설정에 붙여 넣을 스크립트를 출력 (데이터는 받지 않음)")
     ap.add_argument("--budget", type=int, default=240, help="--setup-script의 다운로드 시간 상한(초)")
     ap.add_argument("--only", nargs="+", help="특정 파일만 (drive_files.json의 path)")
-    ap.add_argument("--dest", default=os.environ.get("DARTB_DATA_DIR") or str(DEFAULT_DEST))
+    ap.add_argument("--dest", default=os.environ.get("DARTB_DATA") or os.environ.get("DARTB_DATA_DIR") or str(DEFAULT_DEST))
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--check", action="store_true", help="받지 않고 로컬 상태만 출력")
     ap.add_argument("--quiet", action="store_true", help="진행률 출력 생략")
