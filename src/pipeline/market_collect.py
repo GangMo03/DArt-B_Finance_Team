@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from datetime import datetime
@@ -329,7 +330,8 @@ def stage_summary(out: Path, a) -> None:
 def main(argv=None):
     ap = argparse.ArgumentParser(description="DArt-B 주가·지수 수집기 (FinanceDataReader)")
     ap.add_argument("stage", choices=["prices", "index", "build", "quality", "summary", "all"])
-    ap.add_argument("--out", default="./dart_data", help="공시 수집기와 같은 저장 폴더 (meta/universe.csv를 읽음)")
+    ap.add_argument("--out", default=os.environ.get("DARTB_DATA", "./dart_data"),
+                    help="공시 수집기와 같은 저장 폴더 (기본: 환경변수 DARTB_DATA). meta/universe.csv를 읽음")
     ap.add_argument("--start", default="2021-12-01", help="주가 시작일. 추정 기간 250거래일 확보용 (기본값 설명은 파일 상단)")
     ap.add_argument("--end", default="2026-10-31")
     ap.add_argument("--event-start", default="2023-01-01", help="분석 대상 공시 시작일 (추정 기간 확보 점검 기준)")

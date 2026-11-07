@@ -544,7 +544,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="DArt-B 공시 데이터 수집기 (OpenDART)")
     ap.add_argument("stage", choices=["universe", "filings", "docs", "fin", "major", "summary", "all"])
     ap.add_argument("--key", default=os.environ.get("DART_API_KEY"), help="OpenDART API 키 (기본: 환경변수 DART_API_KEY)")
-    ap.add_argument("--out", default="./dart_data", help="저장 폴더 (구글 드라이브 동기화 폴더 권장)")
+    ap.add_argument("--out", default=os.environ.get("DARTB_DATA", "./dart_data"),
+                    help="저장 폴더 (기본: 환경변수 DARTB_DATA, 없으면 ./dart_data). 구글 드라이브 동기화 폴더 권장")
     ap.add_argument("--base-date", default="20261030", help="시총 기준일 YYYYMMDD (10/31은 토요일 → 10/30)")
     ap.add_argument("--start", default="20230101")
     ap.add_argument("--end", default="20261031")
