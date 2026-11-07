@@ -14,7 +14,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 기업 | 2026-10-30(금) 종가 기준 코스피·코스닥 통합 시가총액 상위 50개 **비금융** 기업 (보통주, 금융·보험업 KSIC 64~66 제외, 비금융지주 64992 포함) |
+| 기업 | 2026-10-30(금) 종가 기준 **코스피** 시가총액 상위 50개 **비금융** 기업 (보통주, 금융·보험업 KSIC 64~66 제외, 비금융지주 64992 포함). 코스닥 제외 근거: ADR-008 |
 | 공시 수집 기간 | 2023-01-01 ~ 2026-10-31 |
 | **분석 기간** | **공시는 2026년 반기보고서(공시일 2026-08 중순)까지 분석에 사용.** 2026년은 특수 장세지만 가장 최신 반기 실적까지 들어가야 연구가 현재를 설명한다. 단, 주가가 2026-10까지라 **2026-07 이후 공시는 사후 60거래일이 없어 장기 창(0,60)·BHAR 계산 불가** — `car_table`이 NaN으로 두고 `obs_max_rel_day`로 관측 지평을 표시한다. 장기 창 분석은 `obs_max_rel_day >= 60` 표본으로 하고 표본 수를 함께 보고한다 |
 | 검증(홀드아웃) | 학습 = 2023-01 ~ 2025-12 공시, 검증 = 2026-01 ~ 2026-08 공시(반기보고서 포함). 검증 기간 변동성이 학습 기간의 2.5배라 커버리지가 명목치보다 낮게 나오는 것이 정상 — 시장 변동성 비교를 리포트에 반드시 포함 |
@@ -22,6 +22,15 @@
 | 공시 유형 | 정기(사업·반기·분기) + 선별 수시(공급계약, 시설투자, 증자·CB, 자기주식, 배당, 합병·분할, 잠정실적, 소송 등) + 지분(대량보유, 최대주주 변동) |
 
 수집·파싱 코드: `src/pipeline/` (dart_collect.py, dart_parse.py). 데이터 설명서: `src/pipeline/데이터_설명.md`.
+
+### 데이터 위치 — 세션에서 바로 읽기
+
+- 원본은 구글 드라이브 `DArtB_공시데이터` 폴더(ADR-006). 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
+- **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
+- **로컬**: `python src/pipeline/fetch_data.py --set core` (small 80MB / core 1.7GB / full 3.8GB).
+- 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, 일치율 95.0%).
+- **주가·지수 패널은 이 폴더에 없다**(ADR-007). `meta/events_base.csv`·`event_counts.csv`는 코스피 교체(ADR-008) 전 산출물일 수 있으니 `universe.csv`와 대조 후 쓴다.
+- 큰 jsonl은 `pd.read_json(lines=True)`로 통째로 읽지 말고 한 줄씩 읽거나 필요한 `rcept_no`만 거른다(tables.jsonl 2.1GB).
 
 ## 팀 구성 (6인)
 

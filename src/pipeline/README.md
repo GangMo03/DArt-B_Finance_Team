@@ -6,7 +6,7 @@
 
 | 항목 | 값 |
 |---|---|
-| 기업 | 2026-10-30(금) 종가 기준 코스피·코스닥 통합 시가총액 상위 **50개 비금융 기업** (보통주) |
+| 기업 | 2026-10-30(금) 종가 기준 **코스피** 시가총액 상위 **50개 비금융 기업** (보통주). 코스닥까지 보려면 `--markets KOSPI KOSDAQ "KOSDAQ GLOBAL"` (ADR-008) |
 | 제외 | 우선주, 스팩, 리츠, 금융·보험업(KSIC 64~66). 단 비금융지주(64992: SK, LG 등)는 포함 |
 | 기간 | 2023-01-01 ~ 2026-10-31 (분석은 2026년 반기보고서(8월 중순 공시)까지. 2026-07 이후 공시는 사후 60거래일이 없어 장기 창 수치가 NaN) |
 | 정기공시 | 사업·반기·분기보고서 (정정 포함) |
@@ -98,6 +98,24 @@ python market_collect.py all --out C:\dartb\data                   # 본 수집
 
 결과 폴더에 `데이터_설명.md`가 같이 들어가니, 팀원들은 그 파일부터 보면 됩니다.
 
+## 6. 이미 수집된 데이터만 받아 쓰기 (수집·파싱을 다시 돌리지 않고)
+
+드라이브 `DArtB_공시데이터` 폴더가 "링크가 있는 모든 사용자 — 뷰어"로 공유돼 있으면, 드라이브 앱 없이 받을 수 있습니다 (ADR-009).
+
+```powershell
+python src/pipeline/fetch_data.py                # small: meta 표 + docs_index·validation (약 80MB)
+python src/pipeline/fetch_data.py --set core     # + chunks·sections (약 1.7GB)
+python src/pipeline/fetch_data.py --set full     # + tables (약 3.8GB)
+python src/pipeline/fetch_data.py --check        # 무엇이 있는지만 보기
+```
+
+- 받는 곳: `data/DArtB_공시데이터/` (git에 안 올라감). 다시 실행하면 바뀐 파일만 받고, 끊기면 이어 받습니다.
+- 파일 목록·ID: `drive_files.json`. 드라이브에서 파일을 **덮어쓰기**로 갱신하면 ID가 그대로라 고칠 필요가 없습니다. 지우고 새로 올렸다면 `id`를 바꾸세요.
+- **Claude Code 클라우드 세션**은 세션 시작 훅이 알아서 받습니다. 환경 설정에서 할 일:
+  1. 네트워크 액세스 → **사용자 지정(Custom)** → `drive.usercontent.google.com` 추가, "기본 목록 포함" 체크
+  2. (선택, 권장) **설정 스크립트**에 `cloud_setup.sh` 내용을 통째로 붙여 넣기 → 데이터가 환경 캐시에 들어가 다음 세션부터 바로 시작
+  - `cloud_setup.sh`는 `python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh`로 다시 만듭니다. `fetch_data.py`나 `drive_files.json`을 고치면 다시 만들고, 환경 설정에도 다시 붙여 넣으세요.
+
 ---
 
 ## 파일 구성
@@ -107,6 +125,9 @@ python market_collect.py all --out C:\dartb\data                   # 본 수집
 | `dart_collect.py` | 기업 선정 → 공시 목록 → 원문 ZIP → 재무 API → 대량보유 |
 | `dart_parse.py` | 원문 ZIP → 섹션·표·청크, 재무 수치 검증, 단건 확인 |
 | `market_collect.py` | 주가·지수 수집 → 분석용 파일 + 품질 점검 리포트 |
+| `fetch_data.py` | 드라이브의 수집·파싱 결과 내려받기 (표준 라이브러리만) |
+| `drive_files.json` | 드라이브 파일 ID 목록 (fetch_data.py가 읽음) |
+| `cloud_setup.sh` | 클라우드 환경 설정 스크립트 (fetch_data.py로 생성, 붙여 넣기용) |
 | `데이터_설명.md` | 팀원용 데이터 설명서 (결과 폴더에 자동 복사) |
 
 ## 파서가 처리하는 것
