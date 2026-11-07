@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import zipfile
@@ -690,7 +691,8 @@ def stage_inspect(data: Path, a):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="DArt-B 공시 원문 파서")
     ap.add_argument("stage", choices=["parse", "validate", "inspect", "all"])
-    ap.add_argument("--data", default="./dart_data", help="dart_collect.py 저장 폴더")
+    ap.add_argument("--data", default=os.environ.get("DARTB_DATA", "./dart_data"),
+                    help="dart_collect.py 저장 폴더 (기본: 환경변수 DARTB_DATA, 없으면 ./dart_data)")
     ap.add_argument("--category", nargs="*", help="특정 유형만 (예: 사업보고서 공급계약)")
     ap.add_argument("--corp", nargs="*", help="특정 기업만 (corp_code 또는 종목코드)")
     ap.add_argument("--limit", type=int, help="시험용: N건만 파싱")

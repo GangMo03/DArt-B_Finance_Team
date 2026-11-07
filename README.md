@@ -22,6 +22,7 @@
 | 내 역할과 이번 주 할 일 | [docs/팀-역할과-분담.md](docs/팀-역할과-분담.md) |
 | 연구 범위·규칙·철칙 | [CLAUDE.md](CLAUDE.md) |
 | 왜 그렇게 정했나 | [docs/decisions/](docs/decisions/) (ADR-001 ~ ADR-007) |
+| **데이터를 내 컴퓨터에 연결하기** | [docs/드라이브-연결.md](docs/드라이브-연결.md) ← 처음 합류하면 필수 |
 | 데이터가 어떻게 생겼나 | [src/pipeline/데이터_설명.md](src/pipeline/데이터_설명.md) |
 | 선행연구 | [research/literature/](research/literature/) |
 | 공시 유형·피처 정의 | [research/disclosure_features/](research/disclosure_features/) |
@@ -31,7 +32,8 @@
 
 1. 리포 클론 → `pip install -r requirements.txt`
 2. `.env.example`을 복사해 `.env`를 만들고 키를 채운다 (`.env`는 커밋하지 않음)
-3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 받아서 쓴다 — 설명서: `src/pipeline/데이터_설명.md`
+3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 로컬에 동기화하고 `.env`에 `DARTB_DATA=경로`를 적는다 (5분, 한 번만) — **[docs/드라이브-연결.md](docs/드라이브-연결.md)**
+   확인: `python src/analysis/paths.py`
 4. Claude Code로 이 폴더를 열고 `/dartb` 입력 → 현재 단계와 오늘 할 일 안내 (사용법: `.claude/README.md`)
 
 ## 폴더 구조
