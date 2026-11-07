@@ -7,11 +7,32 @@
       "Bash(git branch *)",
       "Bash(python src/analysis/test_event_study.py)",
       "Bash(python src/analysis/test_risk_metrics.py)",
-      "Bash(python src/pipeline/dart_parse.py inspect *)"
+      "Bash(python src/pipeline/dart_parse.py inspect *)",
+      "Bash(python src/pipeline/fetch_data.py *)",
+      "Bash(python3 src/pipeline/fetch_data.py *)"
     ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.sh",
+            "timeout": 360
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/session_start.sh large",
+            "async": true
+          }
+        ]
+      }
     ]
   }
 }
