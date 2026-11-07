@@ -308,6 +308,13 @@ def cmd_push_market(a) -> int:
     if not src_dir.is_dir():
         print(f"[x] 로컬 폴더가 없습니다: {src_dir}")
         return 1
+    if src_dir.resolve() == dst_dir.resolve():
+        print(f"[x] 보낼 곳과 가져올 곳이 같은 폴더입니다: {src_dir}\n"
+              f"    {ENV_KEY}가 설정되지 않아 리포 안 data/ 로 폴백한 상태입니다.\n"
+              f"    드라이브에는 아무것도 올라가지 않습니다.\n\n"
+              f'    먼저 등록하세요:  python src/pipeline/setup_data.py init --path "드라이브경로"\n'
+              f"    설정 방법: docs/드라이브-연결.md")
+        return 1
 
     plan = []
     for name in MARKET_FILES:
