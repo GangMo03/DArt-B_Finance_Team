@@ -105,7 +105,7 @@ class Index:
     def load(cls, path=None, limit: int | None = None) -> "Index":
         """`parsed/chunks.jsonl`에서 읽는다. 경로를 주지 않으면 드라이브에서 찾는다."""
         if path is None:
-            from paths import data_file          # 드라이브 경로 해석 (ADR-008)
+            from paths import data_file          # 드라이브 경로 해석 (ADR-010)
             path = data_file("parsed", "chunks.jsonl")
         rows = []
         with open(path, encoding="utf-8") as f:
