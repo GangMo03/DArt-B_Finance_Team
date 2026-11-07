@@ -118,7 +118,19 @@ def cmd_example(a) -> int:
 # init - 내 .env에 DARTB_DATA 등록
 # ---------------------------------------------------------------------------
 def cmd_init(a) -> int:
-    target = Path(os.path.expanduser(a.path)).resolve()
+    raw = a.path.strip().strip('"').strip("'")
+    if raw.lower().startswith(("http://", "https://", "www.")):
+        print(f"[x] 웹 주소를 주셨습니다: {raw}\n\n"
+              "    이건 브라우저 링크라 코드가 열 수 없습니다. 필요한 건 **내 컴퓨터의 폴더 경로**입니다.\n"
+              "    예) G:/공유 드라이브/DArtB_공시데이터\n\n"
+              "    얻는 방법 두 가지\n"
+              "      A. Google Drive 데스크톱 앱 설치 -> 공유 폴더에 '오프라인 액세스' 켜기\n"
+              "         -> 탐색기 주소창에서 경로 복사   (권장: 이후 자동 동기화)\n"
+              "      B. 드라이브 웹에서 폴더를 ZIP으로 내려받아 풀기\n"
+              "         -> 그 폴더 경로를 쓴다          (한 번만 받는 스냅샷)\n\n"
+              "    자세히: docs/드라이브-연결.md")
+        return 1
+    target = Path(os.path.expanduser(raw)).resolve()
     if not target.is_dir():
         print(f"[x] 그런 폴더가 없습니다: {target}\n"
               f"    탐색기에서 열리는 경로인지 확인하세요. 드라이브 웹 링크는 경로가 아닙니다.\n"
