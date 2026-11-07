@@ -117,6 +117,36 @@ def check_train_test(ev: pd.DataFrame | None, train_end: str | None, test_start:
            f"학습 ≤{train_end} / 검증 ≥{test_start} (사이 구간 {len(mid)}건은 어느 쪽에도 안 들어감)")
 
 
+def check_event_group_split(ev: pd.DataFrame | None, train_end: str | None, test_start: str | None) -> None:
+    """같은 경제적 사건이 학습과 검증에 쪼개져 들어갔는지.
+
+    하나의 사건은 여러 번 공개된다(결의 → 정정 → 확정). 그 행들이 날짜만으로 갈리면
+    학습에서 본 사건의 뒷부분을 검증에서 다시 맞히는 꼴이 되어 커버리지가 부풀려진다.
+    기간 분리만으로는 안 잡히는 누수라서 따로 본다 (팀 피처 정의서 '검증 그룹' 규칙).
+
+    그룹 키는 event_id(사건 단위, 피처 정의서)를 쓰고, 없으면 chain_root(정정 체인)로 대신한다."""
+    name = "사건 단위 학습/검증 분리"
+    if ev is None or not train_end or not test_start:
+        return record("SKIP", name, "--events / --train-end / --test-start 필요")
+    key = next((c for c in ("event_id", "chain_root") if c in ev.columns), None)
+    if key is None or "event_date" not in ev.columns:
+        return record("SKIP", name, "event_id·chain_root 컬럼이 없어 사건 단위를 알 수 없다 "
+                                    "(정정 체인을 붙이면 이 검사가 켜진다)")
+    d = ev[[key, "event_date"]].dropna().copy()
+    d = d[d[key].astype(str).str.strip().ne("")]
+    if d.empty:
+        return record("SKIP", name, f"{key}가 모두 비어 있음")
+    d["event_date"] = pd.to_datetime(d["event_date"])
+    g = d.groupby(d[key].astype(str))["event_date"].agg(["min", "max"])
+    straddle = g[(g["min"] <= pd.Timestamp(train_end)) & (g["max"] >= pd.Timestamp(test_start))]
+    if len(straddle):
+        ex = list(straddle.index[:5])
+        return record("FAIL", name,
+                      f"{len(straddle)}개 사건이 학습·검증에 걸쳐 있다({key} 기준). 예: {ex}. "
+                      f"사건 전체를 한쪽에만 넣거나 그 사건을 제외할 것")
+    record("PASS", name, f"{key} 기준 {len(g):,}개 사건 모두 한쪽에만 속함")
+
+
 def check_overlap(ev: pd.DataFrame | None) -> None:
     name = "이벤트 겹침 표시"
     if ev is None:
@@ -219,6 +249,7 @@ def main(argv=None):
     check_as_of(ev)
     check_fin_period_join(ev)
     check_train_test(ev, a.train_end, a.test_start)
+    check_event_group_split(ev, a.train_end, a.test_start)
     check_overlap(ev)
     check_windows(cars)
     check_sample_size(ev, a.min_n)

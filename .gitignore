@@ -5,7 +5,6 @@
 .claude/settings.local.json
 
 # 데이터 (원본은 구글 드라이브 공유 폴더가 기준)
-data/
 dart_data/
 *.zip
 *.parquet
@@ -21,3 +20,12 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# 데이터 파일은 리포에 올리지 않는다 (ADR-006). 원본은 구글 드라이브.
+# 리포 루트와 data/ 아래의 표 파일 전부 차단
+/*.csv
+/*.xlsx
+/*.xls
+data/
+# 단, research/ 아래의 참고용 소형 표는 허용 (피처 정의서·선행연구 정리)
+!research/**/*.csv
