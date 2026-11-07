@@ -33,7 +33,10 @@
 1. 리포 클론 → `pip install -r requirements.txt`
 2. `.env.example`을 복사해 `.env`를 만들고 키를 채운다 (`.env`는 커밋하지 않음)
 3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 로컬에 동기화하고 `.env`에 `DARTB_DATA=경로`를 적는다 (5분, 한 번만) — **[docs/드라이브-연결.md](docs/드라이브-연결.md)**
-   확인: `python src/analysis/paths.py`
+   ```bash
+   python src/pipeline/setup_data.py init --path "G:/공유 드라이브/DArtB_공시데이터"
+   python src/pipeline/setup_data.py doctor   # 내 설정이 맞는지 점검
+   ```
 4. Claude Code로 이 폴더를 열고 `/dartb` 입력 → 현재 단계와 오늘 할 일 안내 (사용법: `.claude/README.md`)
 
 ## 폴더 구조
