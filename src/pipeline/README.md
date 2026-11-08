@@ -85,6 +85,14 @@ python market_collect.py all --out C:\dartb\data                   # 본 수집
 | `market/quality_report.md` | 수정주가·결측·거래정지·추정 기간 확보 점검 결과 (**사람이 확인**) |
 | `market/price_issues.csv`, `price_coverage.csv` | 건별·종목별 상세 |
 
+**직접 모은 주가 CSV가 있을 때** (2026-11 이승문 수집본: `주가.csv`·`기업.csv`)
+원본을 `market/manual_raw/`에 넣고 `market_convert.py`로 위와 같은 형식으로 바꾼 뒤 품질 점검을 돌립니다. 변환할 때 티커 앞자리 0을 복구합니다.
+
+```powershell
+python market_convert.py --out C:\dartb\data --market KOSPI
+python market_collect.py quality --out C:\dartb\data
+```
+
 ## 5. 구글 드라이브에 정리·공유
 
 수집·파싱은 **로컬 폴더(C:\dartb\data)에서 한 뒤 끝나면 드라이브로 복사**하세요. 드라이브 동기화 폴더에서 바로 작업하면 큰 파일이 계속 다시 업로드돼서 느려집니다.
@@ -107,6 +115,7 @@ python market_collect.py all --out C:\dartb\data                   # 본 수집
 | `dart_collect.py` | 기업 선정 → 공시 목록 → 원문 ZIP → 재무 API → 대량보유 |
 | `dart_parse.py` | 원문 ZIP → 섹션·표·청크, 재무 수치 검증, 단건 확인 |
 | `market_collect.py` | 주가·지수 수집 → 분석용 파일 + 품질 점검 리포트 |
+| `market_convert.py` | 직접 모은 주가 CSV → `market_collect.py`와 같은 분석용 형식 |
 | `데이터_설명.md` | 팀원용 데이터 설명서 (결과 폴더에 자동 복사) |
 
 ## 파서가 처리하는 것
