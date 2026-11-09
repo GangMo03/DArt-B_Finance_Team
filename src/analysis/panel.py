@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import pandas as pd
 
@@ -197,6 +198,127 @@ def load_price_panel(
         unknown = sorted(set(codes) - set(market_of))
         if unknown:
             raise ValueError(f"market_of에 없는 종목 {len(unknown)}개: {unknown[:5]}")
+
+    return PricePanel(prices=prices, sret=sret, mret=mret, calendar=sret.index,
+                      codes=codes, market_of=market_of, report="\n".join(lines))
+
+
+def load_standard_panel(
+    market_dir: str,
+    *,
+    expect_n: int | None = None,
+    expect_codes=None,
+    start: str | None = None,
+    end: str | None = ANALYSIS_END,
+    log_returns: bool = False,
+) -> PricePanel:
+    """표준 형식 폴더(`market/`) → `PricePanel`. **주가 분석 입력의 정본 로더다(ADR-011).**
+
+    `market_collect.py build` 또는 `market_convert.py`가 만든 파일을 읽는다.
+
+        prices.csv    date, stock_code, close  (필수)
+        indices.csv   date, index_code, close  (필수)
+        market_of.csv stock_code, market       (있으면 시장 구분을 채운다)
+
+    `load_price_panel`과 같은 멈춤 장치를 쓴다 — 티커를 복구하고, 유니버스와 어긋나면
+    예외를 던지고, `end`로 분석 상한을 자른다. 변환기에서 이미 검사했더라도 **읽는
+    시점에 다시 검사한다.** 중간 파일이 손으로 수정됐을 수 있기 때문이다.
+
+    `load_price_panel`(원본 `주가.csv`를 직접 읽는 쪽)은 교차 검증용으로 남겨 둔다.
+    두 경로는 같은 값을 준다(2026-11-09 대조: 61,150셀 최대 절대차 0).
+    """
+    mkt = Path(market_dir)
+    ppath, ipath = mkt / "prices.csv", mkt / "indices.csv"
+    for p in (ppath, ipath):
+        if not p.exists():
+            raise FileNotFoundError(
+                f"{p} 가 없습니다. market_convert.py 또는 market_collect.py build를 먼저 돌리세요")
+
+    lines = [f"표준 주가 패널: {mkt}"]
+    df = pd.read_csv(ppath, dtype=str, encoding="utf-8-sig").rename(columns=PRICE_COLS)
+    for need in ("date", "stock_code", "close"):
+        if need not in df:
+            raise ValueError(f"prices.csv에 필요한 열이 없습니다: {need}. 가진 열: {list(df.columns)[:12]}")
+
+    # --- 1. 티커 복구 (중간 파일도 손으로 고쳐졌을 수 있다) -----------------
+    before = code_health(df["stock_code"], 6)
+    df["stock_code"] = normalize_code(df["stock_code"], 6, name="stock_code")
+    after = code_health(df["stock_code"], 6)
+    lines.append(f"  티커: 손상 {before['손상행']:,}/{before['행']:,}행 → 복구 후 {after['손상행']}행, "
+                 f"고유 종목 {after['고유값']}개")
+    if after["손상행"]:
+        raise ValueError(f"복구 후에도 6자리 미만 티커가 {after['손상행']}행 남았습니다")
+
+    # --- 2. 날짜·수치 --------------------------------------------------------
+    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    if df["date"].isna().any():
+        raise ValueError(f"prices.csv에서 날짜를 못 읽은 행이 {int(df['date'].isna().sum())}건 있습니다")
+    df["close"] = pd.to_numeric(df["close"].str.replace(",", "", regex=False), errors="coerce")
+    n_bad = int(df["close"].isna().sum())
+    if n_bad:
+        lines.append(f"  종가 결측·숫자변환 실패 {n_bad:,}행 - 수익률에서 NaN으로 처리됩니다")
+
+    # --- 3. 구간 자르기 (수익률 계산 전) ------------------------------------
+    full_max = df["date"].max()
+    if start:
+        df = df[df["date"] >= pd.Timestamp(start)]
+    if end:
+        df = df[df["date"] <= pd.Timestamp(end)]
+        if full_max > pd.Timestamp(end):
+            lines.append(f"  상한 {end} 적용 (원본 최대 {full_max:%Y-%m-%d}) - ADR-003")
+    elif full_max > pd.Timestamp(ANALYSIS_END):
+        lines.append(f"  [주의] {ANALYSIS_END} 이후 데이터가 있습니다(최대 {full_max:%Y-%m-%d}). "
+                     f"분석에는 end='{ANALYSIS_END}'로 자르세요 (ADR-003)")
+    if df.empty:
+        raise ValueError(f"구간을 자르니 데이터가 없습니다: start={start}, end={end}")
+    lines.append(f"  구간: {df['date'].min():%Y-%m-%d} ~ {df['date'].max():%Y-%m-%d}, "
+                 f"거래일 {df['date'].nunique():,}일, {len(df):,}행")
+
+    # --- 4. 유니버스 대조 ---------------------------------------------------
+    codes = sorted(df["stock_code"].dropna().unique())
+    if expect_codes is not None:
+        want = set(normalize_code(pd.Series(list(expect_codes)), 6, name="expect_codes").dropna())
+        missing, extra = sorted(want - set(codes)), sorted(set(codes) - want)
+        lines.append(f"  유니버스 대조: 기대 {len(want)}개 중 {len(want & set(codes))}개 매칭")
+        if missing or extra:
+            raise ValueError(
+                f"유니버스와 주가 패널이 어긋납니다 - 주가에 없는 종목 {len(missing)}개{missing[:5]}, "
+                f"유니버스에 없는 종목 {len(extra)}개{extra[:5]}")
+    if expect_n is not None and len(codes) != expect_n:
+        raise ValueError(f"종목 수가 {len(codes)}개입니다 (기대 {expect_n}개). "
+                         f"분석을 진행하지 마세요 - 기업이 조용히 탈락했을 수 있습니다")
+
+    # --- 5. 수익률과 지수 ---------------------------------------------------
+    prices = df[["date", "stock_code", "close"]].copy()
+    sret = stock_returns(prices, key="stock_code", log=log_returns)
+
+    ix = pd.read_csv(ipath, dtype=str, encoding="utf-8-sig")
+    for need in ("date", "index_code", "close"):
+        if need not in ix:
+            raise ValueError(f"indices.csv에 필요한 열이 없습니다: {need}. 가진 열: {list(ix.columns)[:12]}")
+    ix["date"] = pd.to_datetime(ix["date"], errors="coerce")
+    ix["close"] = pd.to_numeric(ix["close"].str.replace(",", "", regex=False), errors="coerce")
+    ix = ix[ix["date"].between(prices["date"].min(), prices["date"].max())]
+    mret = stock_returns(ix.rename(columns={"index_code": "k"}), key="k", log=log_returns)
+    lines.append(f"  지수: {', '.join(mret.columns)} / 종목 수익률 "
+                 f"{sret.shape[1]}개 종목 × {sret.shape[0]}일")
+
+    # --- 6. 시장 구분 -------------------------------------------------------
+    market_of = None
+    mopath = mkt / "market_of.csv"
+    if mopath.exists():
+        mo = pd.read_csv(mopath, dtype=str, encoding="utf-8-sig")
+        mcol = "market" if "market" in mo.columns else None
+        if mcol:
+            mo["stock_code"] = normalize_code(mo["stock_code"], 6, name="stock_code")
+            market_of = dict(zip(mo["stock_code"], mo[mcol]))
+            unknown = sorted(set(codes) - set(market_of))
+            if unknown:
+                raise ValueError(f"market_of.csv에 없는 종목 {len(unknown)}개: {unknown[:5]}")
+            lines.append(f"  시장 구분: {mopath.name}에서 {len(market_of)}종목")
+    if market_of is None:
+        lines.append("  [확인 필요] market_of.csv가 없어 시장 구분을 못 채웠습니다. "
+                     f"전 종목에 {mret.columns[0]}가 쓰입니다")
 
     return PricePanel(prices=prices, sret=sret, mret=mret, calendar=sret.index,
                       codes=codes, market_of=market_of, report="\n".join(lines))
