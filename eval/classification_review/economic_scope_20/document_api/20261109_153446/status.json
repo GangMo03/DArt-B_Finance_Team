@@ -1,0 +1,189 @@
+{
+  "started_at": "2026-11-09T15:34:46.287818+09:00",
+  "api_endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "api_calls": 10,
+  "status": "downloads_finished_not_scope_verified",
+  "attempts": [
+    {
+      "rcept_no": "20261020800226",
+      "company": "HD한국조선해양",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800226",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800226\\original.zip",
+      "sha256": "8c1841ae50d491711984b193869631d61045e3a4106aee004c0484b9e812c362",
+      "members": [
+        {
+          "zip_member": "20261020800226.xml",
+          "xml_sha256": "c26b7ba86b755bdc1c062c50aa8ae1337e6e859bc118a07d0a3f922bc88e8c92",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800226\\member_000.txt",
+          "characters": 1626
+        }
+      ]
+    },
+    {
+      "rcept_no": "20261020800229",
+      "company": "HD한국조선해양",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800229",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800229\\original.zip",
+      "sha256": "208a986c49dcb1dcf1c34b065c95077d89a979edee6066fdf29d1cf13ee17f66",
+      "members": [
+        {
+          "zip_member": "20261020800229.xml",
+          "xml_sha256": "21eeecb89fa2da42046aebb4a1468c54f9290172acb63eef840f55cfaccb4a9a",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800229\\member_000.txt",
+          "characters": 1510
+        }
+      ]
+    },
+    {
+      "rcept_no": "20261020800232",
+      "company": "HD현대",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800232",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800232\\original.zip",
+      "sha256": "92b81bb1dd424fa1a0589845a38a750b6b9628af793a646a91d53e7a8439e9d2",
+      "members": [
+        {
+          "zip_member": "20261020800232.xml",
+          "xml_sha256": "059f8da7adf78ecfdcc0a420e0f362a4d62c478893c65e256fac7b478025d925",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800232\\member_000.txt",
+          "characters": 1652
+        }
+      ]
+    },
+    {
+      "rcept_no": "20261015800358",
+      "company": "HD한국조선해양",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261015800358",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261015800358\\original.zip",
+      "sha256": "e5c204899c7122d770a57038508a871f8d3467e3f714b68257cf28d29ce18c48",
+      "members": [
+        {
+          "zip_member": "20261015800358.xml",
+          "xml_sha256": "cb787b5867cafafab72139e9c30999807b0021325968fa4d7a3c73b312bcbc0e",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261015800358\\member_000.txt",
+          "characters": 1513
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260928800431",
+      "company": "SK",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928800431",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260928800431\\original.zip",
+      "sha256": "98ddce146b6b02683d877b8cd0c4d08f1279529614bdaa9923dd646f1c969531",
+      "members": [
+        {
+          "zip_member": "20260928800431.xml",
+          "xml_sha256": "0e92c43d7fda2e1c504ce6b7839070cc7d22a86ef23b8311f95be7997f03af1b",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260928800431\\member_000.txt",
+          "characters": 1854
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260910800164",
+      "company": "HD한국조선해양",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800164",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260910800164\\original.zip",
+      "sha256": "00fed3862aca0812c3563847187c93083ec84c09780093f20ca7b51002083599",
+      "members": [
+        {
+          "zip_member": "20260910800164.xml",
+          "xml_sha256": "e6cd78af116d5a6b08f8d3f9a63eaa247fa13656f884879731f988e077736516",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260910800164\\member_000.txt",
+          "characters": 1795
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260807800694",
+      "company": "SK스퀘어",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260807800694",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260807800694\\original.zip",
+      "sha256": "6dc38c1c03ab5f27689ccda011dcf91db47f5d48e9e942fc9ccbbe63ce774f0d",
+      "members": [
+        {
+          "zip_member": "20260807800694.xml",
+          "xml_sha256": "897a19cfb764f3288064c3d29d4a4b908f0cc10453bdc4adb337a83951817980",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260807800694\\member_000.txt",
+          "characters": 1529
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260807800697",
+      "company": "SK스퀘어",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260807800697",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260807800697\\original.zip",
+      "sha256": "786174fdef44b3baa728e748ddffc26d07b49579565acb783df112026a2c13b4",
+      "members": [
+        {
+          "zip_member": "20260807800697.xml",
+          "xml_sha256": "002edfaa324f9efca8a4a657b4576ae5c8831e9fdabe2158a4a946e93ab014fb",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260807800697\\member_000.txt",
+          "characters": 1608
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260729801014",
+      "company": "LG",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729801014",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260729801014\\original.zip",
+      "sha256": "32962318770396ac0a9791ec06e8f667ad1a5e93f1f86852467f40c02e01e438",
+      "members": [
+        {
+          "zip_member": "20260729801014.xml",
+          "xml_sha256": "1feec375f542d6ba716cd6eb472ab119e231fba416dba7326de0b45deb012b98",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260729801014\\member_000.txt",
+          "characters": 1595
+        }
+      ]
+    },
+    {
+      "rcept_no": "20260722800836",
+      "company": "SK스퀘어",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260722800836",
+      "http_status": 200,
+      "status": "zip_saved_pending_scope_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260722800836\\original.zip",
+      "sha256": "ef5f092d105122193f7038ba313b3c64f98a68db8b44ff829994b8e3c2c50b92",
+      "members": [
+        {
+          "zip_member": "20260722800836.xml",
+          "xml_sha256": "ddb666ec2bb589cbf40dad5a436c5aead12cc6779d85f7b42c9f34f16ac46a4b",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260722800836\\member_000.txt",
+          "characters": 1666
+        }
+      ]
+    }
+  ],
+  "key_saved": false
+}

@@ -1,0 +1,18 @@
+{
+  "rcept_no": "20260722800836",
+  "company": "SK스퀘어",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260722800836",
+  "http_status": 200,
+  "status": "zip_saved_pending_scope_review",
+  "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260722800836\\original.zip",
+  "sha256": "ef5f092d105122193f7038ba313b3c64f98a68db8b44ff829994b8e3c2c50b92",
+  "members": [
+    {
+      "zip_member": "20260722800836.xml",
+      "xml_sha256": "ddb666ec2bb589cbf40dad5a436c5aead12cc6779d85f7b42c9f34f16ac46a4b",
+      "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260722800836\\member_000.txt",
+      "characters": 1666
+    }
+  ]
+}

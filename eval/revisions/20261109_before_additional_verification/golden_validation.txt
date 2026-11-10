@@ -1,0 +1,27 @@
+Validation date: 2026-11-09 (Asia/Seoul)
+Python: 3.14.6
+Command: python eval/validate_golden.py --file eval/golden_set.jsonl --min-verified 15
+Exit code: 0
+
+[골든셋] eval\golden_set.jsonl — 전체 50문항 / 검증됨 15문항
+
+유형 배분 (검증된 문항 기준, 목표 대비)
+  사실조회        5문항  33.3%  (목표 20%) 조정 필요
+  수치비교        6문항  40.0%  (목표 25%) 조정 필요
+  이벤트목록       3문항  20.0%  (목표 10%) 조정 필요
+  변경이력        1문항   6.7%  (목표 10%) ✔
+  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요
+  거절          0문항   0.0%  (목표 20%) 조정 필요
+
+⚠ 미검증 35문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요
+
+✅ 스키마 통과
+
+PASS: 50 unique IDs/questions; target mix 10/13/5/5/7/10; all 20 events covered.
+PASS: original 7 CSVs, example JSONL and 3 evaluation scripts unchanged (SHA-256).
+PASS: all 15 verified items have directly checked KIND evidence.
+PASS: 15 expected answers accepted by score_item; removing citations/answer causes failure; missing numeric answers cause failure.
+NOTE: synthetic expected-answer checks do not measure agent accuracy.
+PASS: all 7 response items unverified, dependencies recorded, numbers empty; no CAR/BHAR/returns or placeholder zeros produced.
+PASS: reproducible build leaves existing artifacts identical.
+생성/동일 확인: 50문항, verified=15, unverified=35; CSV 7개·사건 20개 재사용

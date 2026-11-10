@@ -1,0 +1,733 @@
+{
+  "checked_at": "2026-11-09T15:26:30.455665+09:00",
+  "total_rows": 100,
+  "evidence_eligible_rows": 100,
+  "pending_rows": 0,
+  "mismatches_reviewed": 0,
+  "mismatch_rate_reviewed": 0.0,
+  "over_10_percent": false,
+  "final_100_metrics_confirmed": true,
+  "classification_function_called_by_results_writer": false,
+  "independence_limit": "Explicit per-document AI notes and saved excerpts exist. This is not proof of cognitive independence, a blinded review, or human approval. Export replay was a separate consistency check.",
+  "previous_result_hashes_match": {
+    "classification_review.csv": true,
+    "classification_review.json": true,
+    "confusion_matrix.csv": true,
+    "metrics_by_type.csv": true,
+    "validation.json": true,
+    "body_review_notes.json": true
+  },
+  "previous_results_unchanged": true,
+  "document_api_status": "independent_review_completed",
+  "document_api_calls": 1,
+  "rows": [
+    {
+      "review_id": "CR001",
+      "rcept_no": "20230321001209",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR002",
+      "rcept_no": "20240306000718",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR003",
+      "rcept_no": "20260318001394",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR004",
+      "rcept_no": "20230320000692",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR005",
+      "rcept_no": "20240320001748",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR006",
+      "rcept_no": "20250814003738",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR007",
+      "rcept_no": "20260814001294",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR008",
+      "rcept_no": "20230814002063",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR009",
+      "rcept_no": "20250814003383",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR010",
+      "rcept_no": "20260814002185",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR011",
+      "rcept_no": "20260813001715",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR012",
+      "rcept_no": "20251114001436",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR013",
+      "rcept_no": "20260515001456",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR014",
+      "rcept_no": "20251114002262",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR015",
+      "rcept_no": "20250515002681",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR016",
+      "rcept_no": "20241126800044",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR017",
+      "rcept_no": "20241129800455",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR018",
+      "rcept_no": "20260702800158",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR019",
+      "rcept_no": "20231103800460",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR020",
+      "rcept_no": "20230725800160",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR021",
+      "rcept_no": "20240726800664",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR022",
+      "rcept_no": "20230626800094",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR023",
+      "rcept_no": "20250326801703",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR024",
+      "rcept_no": "20261015800543",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR025",
+      "rcept_no": "20250120800389",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR026",
+      "rcept_no": "20230221800537",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR027",
+      "rcept_no": "20260630901022",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR028",
+      "rcept_no": "20240829800497",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR029",
+      "rcept_no": "20240723800206",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR030",
+      "rcept_no": "20261006000321",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR031",
+      "rcept_no": "20230712800129",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR032",
+      "rcept_no": "20260401002847",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR033",
+      "rcept_no": "20241011000438",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR034",
+      "rcept_no": "20230711000392",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR035",
+      "rcept_no": "20241226000355",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR036",
+      "rcept_no": "20251105000282",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR037",
+      "rcept_no": "20231023000067",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR038",
+      "rcept_no": "20250612000318",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR039",
+      "rcept_no": "20260325800742",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR040",
+      "rcept_no": "20230126000495",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR041",
+      "rcept_no": "20230222800377",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR042",
+      "rcept_no": "20250219800434",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR043",
+      "rcept_no": "20261029800803",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR044",
+      "rcept_no": "20240207800467",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR045",
+      "rcept_no": "20230209800670",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR046",
+      "rcept_no": "20251120800583",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR047",
+      "rcept_no": "20231208800384",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR048",
+      "rcept_no": "20250124800581",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR049",
+      "rcept_no": "20230523900368",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR050",
+      "rcept_no": "20240625800518",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR051",
+      "rcept_no": "20250923800331",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR052",
+      "rcept_no": "20251217800369",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR053",
+      "rcept_no": "20250508800159",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR054",
+      "rcept_no": "20250508800062",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR055",
+      "rcept_no": "20260818800167",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR056",
+      "rcept_no": "20261028000291",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR057",
+      "rcept_no": "20240924000214",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR058",
+      "rcept_no": "20260909000045",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR059",
+      "rcept_no": "20260128800964",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR060",
+      "rcept_no": "20230927800537",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR061",
+      "rcept_no": "20231101800291",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR062",
+      "rcept_no": "20261028800206",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR063",
+      "rcept_no": "20250203801154",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR064",
+      "rcept_no": "20240222800499",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR065",
+      "rcept_no": "20250812800202",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR066",
+      "rcept_no": "20250307801313",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR067",
+      "rcept_no": "20260522800906",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR068",
+      "rcept_no": "20230814801923",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR069",
+      "rcept_no": "20260223801173",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR070",
+      "rcept_no": "20240320802386",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR071",
+      "rcept_no": "20231011000256",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR072",
+      "rcept_no": "20250811000239",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR073",
+      "rcept_no": "20250704000476",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR074",
+      "rcept_no": "20250801000213",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR075",
+      "rcept_no": "20250613000470",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR076",
+      "rcept_no": "20230206800471",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR077",
+      "rcept_no": "20250425800612",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR078",
+      "rcept_no": "20250228800827",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR079",
+      "rcept_no": "20250707800126",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR080",
+      "rcept_no": "20231121800450",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR081",
+      "rcept_no": "20231025000367",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": true
+    },
+    {
+      "review_id": "CR082",
+      "rcept_no": "20250529000611",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR083",
+      "rcept_no": "20241218000203",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": true
+    },
+    {
+      "review_id": "CR084",
+      "rcept_no": "20250326801078",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR085",
+      "rcept_no": "20260529002167",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR086",
+      "rcept_no": "20260224003471",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR087",
+      "rcept_no": "20260616000343",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR088",
+      "rcept_no": "20251031800886",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": true
+    },
+    {
+      "review_id": "CR089",
+      "rcept_no": "20260410800004",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR090",
+      "rcept_no": "20240312801462",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR091",
+      "rcept_no": "20260206001795",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR092",
+      "rcept_no": "20250115000388",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR093",
+      "rcept_no": "20230920800147",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR094",
+      "rcept_no": "20250402900619",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR095",
+      "rcept_no": "20230913000009",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR096",
+      "rcept_no": "20260828100005",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": true
+    },
+    {
+      "review_id": "CR097",
+      "rcept_no": "20230802000026",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR098",
+      "rcept_no": "20230901000078",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    },
+    {
+      "review_id": "CR099",
+      "rcept_no": "20261028100055",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": true
+    },
+    {
+      "review_id": "CR100",
+      "rcept_no": "20240718000405",
+      "evidence_and_note_present": true,
+      "problems": [],
+      "scope_boundary_flag": false
+    }
+  ],
+  "previous_result_hashes": {
+    "eval\\classification_review\\review_100\\classification_review.json": "42d796ab012c54642624ad3ffec016e3e5136d986fe9a1066f81dd6b456034c7",
+    "eval\\classification_review\\review_100\\classification_review.csv": "5f0cf99f96b1e0e5d99cd7a76a7609f02cd44c2f91fd2e1359fd7fe3ab34847e",
+    "eval\\classification_review\\review_100\\body_review_notes.json": "a29dcbaf9c1e808d66201be847176d85e8a3be33f48cfaf797b4a5d22770a94b",
+    "eval\\classification_review\\review_100\\metrics_by_type.csv": "278ae73d1a18c1aff4949c60dd488b5d42b8cccaa78614eff22a9169d8ea3196",
+    "eval\\classification_review\\review_100\\confusion_matrix.csv": "022b049a74ef28c83e9b082a75ca25b40fbae52d6cefeaf6e263bcb8e3c38d6e",
+    "eval\\classification_review\\review_100\\validation.json": "bd9c70a75597845fdea3504e72a2595327949615f35fb65d36c1122f7af9d7c5"
+  }
+}

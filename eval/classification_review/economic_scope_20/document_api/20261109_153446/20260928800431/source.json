@@ -1,0 +1,18 @@
+{
+  "rcept_no": "20260928800431",
+  "company": "SK",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928800431",
+  "http_status": 200,
+  "status": "zip_saved_pending_scope_review",
+  "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260928800431\\original.zip",
+  "sha256": "98ddce146b6b02683d877b8cd0c4d08f1279529614bdaa9923dd646f1c969531",
+  "members": [
+    {
+      "zip_member": "20260928800431.xml",
+      "xml_sha256": "0e92c43d7fda2e1c504ce6b7839070cc7d22a86ef23b8311f95be7997f03af1b",
+      "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260928800431\\member_000.txt",
+      "characters": 1854
+    }
+  ]
+}

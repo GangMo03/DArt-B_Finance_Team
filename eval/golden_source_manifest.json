@@ -1,0 +1,57 @@
+[
+  {
+    "path": "공시피처20개/event_master.csv",
+    "sha256": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "rows": 20
+  },
+  {
+    "path": "공시피처20개/feature_dictionary.csv",
+    "sha256": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "rows": 47
+  },
+  {
+    "path": "공시피처20개/golden_events_20.csv",
+    "sha256": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "rows": 20
+  },
+  {
+    "path": "공시피처20개/golden_samples.csv",
+    "sha256": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "rows": 92
+  },
+  {
+    "path": "공시피처20개/information_history.csv",
+    "sha256": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "rows": 72
+  },
+  {
+    "path": "공시피처20개/validation_issues.csv",
+    "sha256": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "rows": 15
+  },
+  {
+    "path": "공시피처20개/validation_rules.csv",
+    "sha256": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+    "rows": 15
+  },
+  {
+    "path": "eval/golden_set.example.jsonl",
+    "sha256": "3b0b2791bd50d93ea73f69430bb60b05f31a009e8d316ccc15bcabbdbf98e0ee",
+    "rows": null
+  },
+  {
+    "path": "eval/validate_golden.py",
+    "sha256": "9b210862213abdf3285adfc93a09bf0d06a9383e2dc2b2915d1d35597ab6d4a9",
+    "rows": null
+  },
+  {
+    "path": "eval/score.py",
+    "sha256": "c590a27940611cf18fa29f8cdfe812d1828cab28cd7350f2185a6da17ab21868",
+    "rows": null
+  },
+  {
+    "path": "eval/leakage_check.py",
+    "sha256": "1de57d1b782455757bcfe4a7157e6b00a4b5b9662b77fdf783a0945550b723f0",
+    "rows": null
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "rcept_no": "20260729801014",
+  "company": "LG",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260729801014",
+  "http_status": 200,
+  "status": "zip_saved_pending_scope_review",
+  "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260729801014\\original.zip",
+  "sha256": "32962318770396ac0a9791ec06e8f667ad1a5e93f1f86852467f40c02e01e438",
+  "members": [
+    {
+      "zip_member": "20260729801014.xml",
+      "xml_sha256": "1feec375f542d6ba716cd6eb472ab119e231fba416dba7326de0b45deb012b98",
+      "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20260729801014\\member_000.txt",
+      "characters": 1595
+    }
+  ]
+}

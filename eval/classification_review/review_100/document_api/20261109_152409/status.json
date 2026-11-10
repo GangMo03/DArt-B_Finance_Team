@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-11-09T15:24:09.372700+09:00",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "status": "independent_review_completed",
+  "api_calls": 1,
+  "attempts": [
+    {
+      "rcept_no": "20240718000405",
+      "company": "한화에어로스페이스",
+      "report_name": "[기재정정]증권신고서(분할)",
+      "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+      "original_viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240718000405",
+      "is_reserve": false,
+      "http_status": 200,
+      "status": "zip_saved_pending_review",
+      "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\review_100\\document_api\\20261109_152409\\20240718000405\\original.zip",
+      "sha256": "5a62d2fb1fe802ea5d618a066ca45a45ad5cd794446ddf2ddfd2687f4f51e485",
+      "members": [
+        {
+          "zip_member": "20240718000405.xml",
+          "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\review_100\\document_api\\20261109_152409\\20240718000405\\member_000.txt",
+          "characters": 882704,
+          "xml_sha256": "7b83401ff26786715722aa9259d3207d52623a9a2d8c676a4e10c01cecebc15a"
+        }
+      ]
+    }
+  ],
+  "key_saved": false,
+  "review_complete": true,
+  "replacement_receipt_candidate": null,
+  "replacement_reason": null,
+  "decision_file": "last_item_decision.json"
+}
