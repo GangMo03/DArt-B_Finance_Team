@@ -40,11 +40,33 @@ except Exception:  # scipy가 없으면 정규근사
 # ----------------------------------------------------------------------------
 # 1. 수익률과 이벤트 날짜
 # ----------------------------------------------------------------------------
-def stock_returns(prices: pd.DataFrame, key: str = "stock_code", log: bool = False) -> pd.DataFrame:
-    """[date, key, close] → 날짜 × 종목 일간 수익률 표 (첫날 NaN)"""
-    wide = prices.assign(date=pd.to_datetime(prices["date"])).pivot_table(
-        index="date", columns=key, values="close", aggfunc="last").sort_index()
-    return np.log(wide).diff() if log else wide.pct_change(fill_method=None)
+def stock_returns(prices: pd.DataFrame, key: str = "stock_code", log: bool = False,
+                  halt_col: str | None = "volume", drop_resume: bool = True) -> pd.DataFrame:
+    """[date, key, close(, volume)] → 날짜 × 종목 일간 수익률 표 (첫날 NaN)
+
+    **거래정지 처리**: `halt_col`(기본 `volume`)이 있으면 거래량 0인 날의 수익률을 NaN으로 둔다.
+    정지일은 종가가 전일과 같게 고정되는데 이를 수익률 0으로 두면, 시장이 움직인 만큼
+    **−β·Rm의 가짜 비정상수익률이 매일 쌓인다.** 정지일은 "움직이지 않은 날"이 아니라
+    "관측되지 않은 날"이다. NaN으로 두면 추정 기간에서는 `min_obs`가, 사건 창에서는
+    `car_table`의 `min_coverage`가 알아서 걸러낸다.
+
+    `drop_resume=True`면 정지 직후 첫 거래일도 NaN으로 한다. 그날 수익률은 하루치가 아니라
+    정지 기간 전체의 누적이라 일별 AR로 쓸 수 없다.
+
+    `halt_col`이 없거나 None이면 종가만으로 계산한다(기존 동작). 근거: ADR-012.
+    """
+    p = prices.assign(date=pd.to_datetime(prices["date"]))
+    wide = p.pivot_table(index="date", columns=key, values="close", aggfunc="last").sort_index()
+    ret = np.log(wide).diff() if log else wide.pct_change(fill_method=None)
+    if halt_col and halt_col in p.columns:
+        vol = p.pivot_table(index="date", columns=key, values=halt_col, aggfunc="last") \
+               .reindex(index=wide.index, columns=wide.columns)
+        halt = vol.fillna(0) == 0
+        if drop_resume:
+            halt = halt | halt.shift(1, fill_value=False)
+        ret = ret.mask(halt & wide.notna())        # 상장 전 구간은 이미 NaN이라 세지 않는다
+        ret.attrs["halt_days"] = int((halt & wide.notna()).to_numpy().sum())
+    return ret
 
 
 def assign_event_dates(events: pd.DataFrame, calendar: pd.Index, lag: int = 0) -> pd.DataFrame:
