@@ -14,32 +14,71 @@
 | 김민주 | 선행연구 |
 | 이승문 | 주가·지수 데이터 수집·EDA |
 
+## 문서 지도 — 뭘 먼저 읽나
+
+| 알고 싶은 것 | 문서 |
+|---|---|
+| **지금 뭐가 있고 뭐가 막혔나** | [docs/현황.md](docs/현황.md) ← **여기서 시작** |
+| 내 역할과 이번 주 할 일 | [docs/팀-역할과-분담.md](docs/팀-역할과-분담.md) |
+| 연구 범위·규칙·철칙 | [CLAUDE.md](CLAUDE.md) |
+| 왜 그렇게 정했나 | [docs/decisions/](docs/decisions/) (ADR-001 ~ ADR-007) |
+| **데이터를 내 컴퓨터에 연결하기** | [docs/드라이브-연결.md](docs/드라이브-연결.md) ← 처음 합류하면 필수 |
+| 데이터가 어떻게 생겼나 | [src/pipeline/데이터_설명.md](src/pipeline/데이터_설명.md) |
+| 선행연구 | [research/literature/](research/literature/) |
+| 공시 유형·피처 정의 | [research/disclosure_features/](research/disclosure_features/) |
+| 재무비율·위험점수 | [research/financial_risk/README.md](research/financial_risk/README.md) |
+
 ## 처음 시작하기
 
 1. 리포 클론 → `pip install -r requirements.txt`
 2. `.env.example`을 복사해 `.env`를 만들고 키를 채운다 (`.env`는 커밋하지 않음)
-3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 받아서 쓴다 — 설명서: `src/pipeline/데이터_설명.md`
+3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 로컬에 동기화하고 `.env`에 `DARTB_DATA=경로`를 적는다 (5분, 한 번만) — **[docs/드라이브-연결.md](docs/드라이브-연결.md)**
+   ```bash
+   python src/pipeline/setup_data.py init --path "G:/공유 드라이브/DArtB_공시데이터"
+   python src/pipeline/setup_data.py doctor   # 내 설정이 맞는지 점검
+   ```
 4. Claude Code로 이 폴더를 열고 `/dartb` 입력 → 현재 단계와 오늘 할 일 안내 (사용법: `.claude/README.md`)
 
 ## 폴더 구조
 
-```
-src/pipeline/    공시 수집(dart_collect.py)·파싱(dart_parse.py)
-src/analysis/    이벤트 스터디(event_study.py)·재무위험(risk_metrics.py) 공통 계산 모듈 + 테스트
-src/agent/       공시 에이전트
-eval/            골든셋·평가 결과
-research/        선행연구·EDA·분석 보고서
-docs/            의사결정(ADR)·용어사전·회의록
-presentation/    발표 자료
-.claude/         팀 하네스 (에이전트·스킬)
-CLAUDE.md        연구 범위·규칙 (모든 작업의 기준 문서)
+```text
+src/pipeline/              공시 수집(dart_collect.py)·파싱(dart_parse.py)·주가 수집(market_collect.py)
+src/analysis/              이벤트 스터디(event_study.py)·재무위험(risk_metrics.py) 공통 계산 모듈 + 테스트
+src/agent/                 공시 에이전트 (검색·도구·답변 조립)
+eval/                      골든셋·평가 스크립트·평가 결과
+research/
+  literature/              선행연구 정리·비교표
+  disclosure_features/     공시 유형·피처 정의서, 정답 샘플 (서혁진)
+  financial_risk/          재무비율·위험점수 (김기열)
+  references/              외부 자료·팀 산출물 반영 내역
+docs/
+  현황.md                   지금 뭐가 있고 뭐가 막혔나
+  팀-역할과-분담.md          역할·소유권·이번 주 할 일
+  decisions/               의사결정 기록 (ADR-NNN)
+  dictionary/              팀 용어 사전
+  meetings/                회의록 (YYYY-MM-DD.md)
+presentation/              발표 자료·시연 시나리오
+_workspace/                에이전트·팀 중간 산출물 ({phase}_{담당}_{산출물}.md)
+data/                      로컬 데이터 — git에 올리지 않음. 원본은 구글 드라이브
+.claude/                   팀 하네스 (에이전트·스킬)
+CLAUDE.md                  연구 범위·규칙 (모든 작업의 기준 문서)
 ```
 
 ## 협업 규칙
 
-- 개인 브랜치에서 작업 → PR → main 합치기
+- 개인 브랜치에서 작업 → PR → main 합치기. **`main`에 직접 올리지 않는다**
 - 커밋 메시지는 한국어, 산출물 단위로
-- API 키·데이터 파일은 커밋하지 않는다 (`.gitignore`에 설정됨)
+- 루트에 파일을 두지 않는다. 산출물은 `research/{주제}/`, 중간물은 `_workspace/`, 데이터는 `data/`
+- **API 키·데이터 파일은 커밋하지 않는다.** 데이터 원본은 구글 드라이브가 기준 (`.gitignore`가 `data/`·루트 CSV·엑셀을 막는다 — 근거: [ADR-006](docs/decisions/ADR-006-팀-산출물-저장-규칙과-정본.md))
+- 데이터를 읽을 때는 **`dtype=str`**. 티커·고유번호·접수번호의 앞자리 0이 사라지면 조인이 조용히 깨진다 ([ADR-007](docs/decisions/ADR-007-주가-패널-확정과-티커-키-복구.md))
+- **Windows PowerShell로 한글 파일을 고치지 않는다.** `Get-Content`가 UTF-8이 아니라 시스템 코드페이지(CP949)로 읽어서 한글이 깨지고, `Set-Content -Encoding utf8`은 BOM을 붙인다. 이 리포는 문서가 전부 한글이다. 편집은 VS Code로 하고, 꼭 명령으로 해야 하면 .NET을 쓴다
+
+  ```powershell
+  $p = Resolve-Path 파일명
+  [System.IO.File]::WriteAllLines($p, ([System.IO.File]::ReadAllLines($p) | ForEach-Object { $_.TrimEnd() }))
+  ```
+
+  커밋 전 확인: `git diff --check`(줄 끝 공백)와 `git diff`(한글이 깨졌는지 눈으로)
 - 공통 계산 코드(`src/analysis/`)를 고치면 테스트를 돌리고 PR에 결과를 적는다
   ```bash
   python src/analysis/test_event_study.py
