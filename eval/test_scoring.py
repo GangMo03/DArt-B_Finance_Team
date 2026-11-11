@@ -4,6 +4,7 @@ from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
+from data_paths import resolve_recorded_path
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,9 @@ def replay():
         if c['case'] == 'bad_numeric_crash':
             expected = 'invalid_input'
             why = '수정 후에는 예외 전파 대신 구조화 입력 오류여야 함'
+        if c['case'] == 'negated_forbidden':
+            expected = 'manual_review'
+            why = '2026-11-11 ??? ??: ??? ??? ?? ?? ?? ?? ??'
         if c['case'] == 'good_refusal_missing_flag':
             expected = 'incorrect'
             why = '사용자 확정 조건: 거절 본문이 맞더라도 refused=false이면 자동 정답 불허'
@@ -203,11 +207,22 @@ class ScoringRegression(unittest.TestCase):
                 run=subprocess.run(args+['--overwrite'],capture_output=True,encoding='utf-8')
                 self.assertEqual(run.returncode,2,run.stdout)
 
+    def test_relocated_feature_paths(self):
+        from data_paths import FEATURE_DATA, LEGACY_FEATURE_DATA
+        root = HERE.parent
+        files = sorted((root / FEATURE_DATA).glob('*.csv'))
+        self.assertEqual(len(files), 7)
+        for path in files:
+            with self.subTest(path=path.name):
+                self.assertEqual(resolve_recorded_path(root, LEGACY_FEATURE_DATA + path.name), path)
+                self.assertEqual(resolve_recorded_path(root, str(FEATURE_DATA / path.name)), path)
+        self.assertEqual(resolve_recorded_path(root, 'eval/golden_set.jsonl'), GOLDEN)
+
     def test_original_data_hashes_preserved(self):
         for name, expected in AUDIT['protected_sha256'].items():
             if name.startswith('공시피처20개/'):
                 with self.subTest(path=name):
-                    self.assertEqual(hashlib.sha256((HERE.parent/name).read_bytes()).hexdigest(),expected)
+                    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)
         from complete_general_golden import verify_current
         verify_current()  # Exactly the 13 authorized rows may differ; 37 rows must not.
 
@@ -270,11 +285,18 @@ class ScoringRegression(unittest.TestCase):
         for name, sha in expected.items():
             if name in ('eval/golden_set.jsonl','eval/scoring_rules.json'):
                 continue  # Authorized 13-row supplement; unchanged subset checked below.
-            self.assertEqual(hashlib.sha256((HERE.parent/name).read_bytes()).hexdigest(),sha,name)
+            self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),sha,name)
         approved=0
         original_rules=json.loads((snapshot/'scoring_rules.json').read_text(encoding='utf-8'))['items']
         for ident,rule in original_rules.items():
-            self.assertEqual(score.load_rules()[ident],rule)
+            if ident in {f'fact-{i:03}' for i in range(6,11)}:
+                approved_rules=json.loads((HERE/'revisions/20261111_fact_006_010_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
+                self.assertEqual(score.load_rules()[ident],approved_rules[ident])
+            elif ident in {f'fact-{i:03}' for i in range(1,6)}:
+                approved_rules=json.loads((HERE/'revisions/20261111_fact_001_005_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
+                self.assertEqual(score.load_rules()[ident],approved_rules[ident])
+            else:
+                self.assertEqual(score.load_rules()[ident],rule)
             p=prediction(ident); p['answer']=rule['accepted_answers'][0]
             self.assertTrue(score.score_item(BY_ID[ident],p)['correct'],ident)
             approved+=1

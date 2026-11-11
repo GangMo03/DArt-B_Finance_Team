@@ -36,14 +36,14 @@ def main():
     submission = PROJECT/'_workspace/p2_혁진_유형라벨검수.md'
     protected[str(submission.relative_to(PROJECT))]=sha(submission)
     assert all(sha(PROJECT/p)==value for p,value in protected.items())
-    with (PROJECT/'공시피처20개/feature_dictionary.csv').open(encoding='utf-8-sig',newline='') as stream:
+    with (PROJECT/'research/disclosure_features/feature_dictionary.csv').open(encoding='utf-8-sig',newline='') as stream:
         dictionary=list(csv.DictReader(stream))
     scope_def=next(r for r in dictionary if r['피처명']=='economic_scope')
     existing_values=scope_def['정의·추출 규칙'].split('/')
     allowed=existing_values+[scope_def['누락/예외']]
     assert allowed==['상장사','자회사','계열사','프로젝트 전체','간접','UNKNOWN']
     dump(OUT/'scope_definition.json',{
-        'source':'공시피처20개/feature_dictionary.csv','source_sha256':sha(PROJECT/'공시피처20개/feature_dictionary.csv'),
+        'source':'research/disclosure_features/feature_dictionary.csv','source_sha256':sha(PROJECT/'research/disclosure_features/feature_dictionary.csv'),
         'source_row':scope_def,'allowed_values':allowed,
         'contract_amount_scope_source':next(r for r in dictionary if r['피처명']=='contract_amount_scope'),
         'operational_interpretation_status':'이번 원문 판정의 운용 해석이다. 기존에 승인된 상세 규칙이라고 주장하지 않는다.',
@@ -156,7 +156,7 @@ def main():
 
 ## 기존 정의와 선정
 
-기존 `공시피처20개/feature_dictionary.csv`의 economic_scope 값(상장사/자회사/계열사/프로젝트 전체/간접, 누락·예외 UNKNOWN) 및 contract_amount_scope(전체 프로젝트/본사/자회사/연결)를 그대로 사용했다. 상세 운용 해석은 이번 작업에서 명확히 한 것으로, 기존 팀 승인 문서인 것처럼 주장하지 않는다. [scope_definition.json](scope_definition.json)에 원래 행·해시·운용 해석을 구분했다.
+기존 `research/disclosure_features/feature_dictionary.csv`의 economic_scope 값(상장사/자회사/계열사/프로젝트 전체/간접, 누락·예외 UNKNOWN) 및 contract_amount_scope(전체 프로젝트/본사/자회사/연결)를 그대로 사용했다. 상세 운용 해석은 이번 작업에서 명확히 한 것으로, 기존 팀 승인 문서인 것처럼 주장하지 않는다. [scope_definition.json](scope_definition.json)에 원래 행·해시·운용 해석을 구분했다.
 
 범위의 기준점은 **각 행의 신고 상장사**다. 실제 계약자가 상장된 자회사여도 신고 모회사 직접 귀속으로 바꾸지 않는다. 자회사 값은 원문의 주요경영사항신고 용어이며 회계상 연결 종속회사로 단정하는 값이 아니다. 보유지분을 곱한 금액이나 연결매출 기여도는 계산하지 않았다.
 

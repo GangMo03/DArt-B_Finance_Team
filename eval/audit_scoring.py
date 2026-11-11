@@ -9,6 +9,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+from data_paths import resolve_recorded_path
 import subprocess
 import sys
 
@@ -37,7 +38,7 @@ def main():
         return
     protected = {name:sha for name,sha in AUDIT['protected_sha256'].items() if name != 'eval/score.py'}
     for name, sha in protected.items():
-        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest() != sha:
+        if hashlib.sha256(resolve_recorded_path(ROOT, name).read_bytes()).hexdigest() != sha:
             raise RuntimeError('Original input changed: '+name)
     old_path = HERE/'revisions/20261109_before_scoring_fix/score.py'
     spec = importlib.util.spec_from_file_location('scoring_v1_snapshot',old_path)
@@ -79,7 +80,7 @@ def main():
     assert cli['policy']['correct']==10,cli
     assert cli['all']['correct']==20 and cli['all']['manual_review']==30,cli
     for name, sha in protected.items():
-        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==sha,name
+        assert hashlib.sha256(resolve_recorded_path(ROOT, name).read_bytes()).hexdigest()==sha,name
     payload = dict(scorer_version=score.VERSION,regression_cases=len(comparisons),
                    regression_passed=len(comparisons)-len(failed),regression_failed=len(failed),
                    after_status_counts=dict(Counter(c['after']['status'] for c in comparisons)),

@@ -1,5 +1,5 @@
 {
-  "source": "공시피처20개/feature_dictionary.csv",
+  "source": "research/disclosure_features/feature_dictionary.csv",
   "source_sha256": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
   "source_row": {
     "유형": "공통",

@@ -45,7 +45,7 @@ def main():
                  PROJECT / 'eval/golden_set.jsonl', PROJECT / 'eval/score.py', PROJECT / 'eval/scoring_rules.json',
                  HERE / 'review_100/classification_review.json', HERE / 'review_100/classification_review.csv',
                  HERE / 'review_100/body_review_notes.json', HERE / 'review_100/confusion_matrix.csv']
-    protected.extend((PROJECT / '공시피처20개').glob('*.csv'))
+    protected.extend((PROJECT / 'research/disclosure_features').glob('*.csv'))
     manifest = {'created_at': datetime.now().astimezone().isoformat(), 'candidate_count': len(candidates),
                 'candidate_counts': {c: sum(r['category']==c for r in candidates) for c in ('공급계약','시설투자')},
                 'selected': 20, 'existing_sort': 'corp_code, rcept_dt, rcept_no ascending (storage order; not economic priority)',

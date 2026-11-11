@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import hashlib
 import json
 from pathlib import Path
+from data_paths import resolve_recorded_path
 import re
 import sys
 from urllib.parse import urlsplit, parse_qs
@@ -246,11 +247,19 @@ def verify_current():
         ident=json.loads(line)['id']
         if ident not in TARGETS: assert line==baseline_lines[ident],ident
     for name,sha in json.loads((REV/'protected_sha256.json').read_text(encoding='utf-8')).items():
-        assert hashlib.sha256((HERE.parent/name).read_bytes()).hexdigest()==sha,name
+        assert hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest()==sha,name
     from score import load_rules,rubric_fingerprint
     old_rules=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))['items']
     load_rules.cache_clear();rules=load_rules()
-    for ident,r in old_rules.items(): assert rules[ident]==r,ident
+    approved_path=HERE/'revisions/20261111_fact_001_005_rules/approved_scoring_rules.json'
+    approved=json.loads(approved_path.read_text(encoding='utf-8'))['items'] if approved_path.exists() else {}
+    revised={f'fact-{i:03}' for i in range(1,6)}
+    latest_path=HERE/'revisions/20261111_fact_006_010_rules/approved_scoring_rules.json'
+    latest=json.loads(latest_path.read_text(encoding='utf-8'))['items'] if latest_path.exists() else {}
+    for ident in {f'fact-{i:03}' for i in range(6,11)}:
+        if ident in latest: approved[ident]=latest[ident];revised.add(ident)
+    for ident,r in old_rules.items():
+        assert rules[ident]==(approved[ident] if ident in revised and approved else r),ident
     for ident in TARGETS: assert rules[ident]['fingerprint']==rubric_fingerprint(current[ident])
     return current
 

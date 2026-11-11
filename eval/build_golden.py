@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'eval'
-DATA = ROOT / '공시피처20개'
+DATA = ROOT / 'research/disclosure_features'
 DATE = '2026-11-09'
 TABLES = {p.stem: list(csv.DictReader(p.open(encoding='utf-8-sig', newline='')))
           for p in sorted(DATA.glob('*.csv'))}

@@ -58,7 +58,7 @@ def workbook_info(path):
 
 def main():
     classifier=ROOT/'src/pipeline/dart_collect.py'
-    protected=list((ROOT/'공시피처20개').glob('*.csv'))+list(ROOT.glob('*.xlsx'))
+    protected=list((ROOT/'research/disclosure_features').glob('*.csv'))+list(ROOT.glob('*.xlsx'))
     protected += [classifier,ROOT/'eval/golden_set.jsonl',ROOT/'eval/scoring_rules.json',ROOT/'eval/score.py']
     before={relative(path):sha(path) for path in protected}
     files=[path for path in ROOT.rglob('*') if path.is_file() and not (set(path.relative_to(ROOT).parts)&IGNORED)
@@ -69,7 +69,7 @@ def main():
         target=node.target if isinstance(node,ast.AnnAssign) else node.targets[0] if isinstance(node,ast.Assign) else None
         if isinstance(target,ast.Name) and target.id in ('CATEGORY_RULES','EXCLUDE_RULES'):
             definitions[target.id]=ast.literal_eval(node.value)
-    tables=[csv_info(path) for path in sorted((ROOT/'공시피처20개').glob('*.csv'))]
+    tables=[csv_info(path) for path in sorted((ROOT/'research/disclosure_features').glob('*.csv'))]
     parent_tables=[csv_info(path) for path in sorted(ROOT.parent.glob('*.csv'))]
     books=[workbook_info(path) for path in ROOT.glob('*.xlsx')]
     required={'rcept_no','report_nm','group','category'}

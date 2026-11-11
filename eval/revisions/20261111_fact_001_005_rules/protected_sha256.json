@@ -1,0 +1,13 @@
+{
+  "eval\\golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+  "eval\\score.py": "1f593e17a3c02dbedeee5d9ba1af05f98c2a9efcc1829af12154dd2eeb94b3a0",
+  "research\\disclosure_features\\event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+  "research\\disclosure_features\\feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+  "research\\disclosure_features\\golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+  "research\\disclosure_features\\golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+  "research\\disclosure_features\\information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+  "research\\disclosure_features\\README.txt": "85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389",
+  "research\\disclosure_features\\validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+  "research\\disclosure_features\\validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+  "research\\disclosure_features\\공시유형별_피처정의서_정답샘플20건.xlsx": "d378fa772d5d394c4234216c104a5fbcc76267aab7a5fe9d142f8d1cef4d0f6c"
+}
