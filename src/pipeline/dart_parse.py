@@ -50,12 +50,16 @@ XML5 = {"amp", "lt", "gt", "quot", "apos"}
 SECTION_RE = re.compile(r"^SECTION-(\d+)$")
 WS = re.compile(r"[ \t\r\f\v\u00a0\u3000]+")
 UNIT_RE = re.compile(r"단\s*위\s*[:：]?\s*([^)\]\n,]+)")
-UNIT_MULT = [  # 긴 이름부터 확인
-    ("십억원", 1e9), ("백만원", 1e6), ("천만원", 1e7), ("억원", 1e8), ("조원", 1e12),
-    ("천원", 1e3), ("만원", 1e4), ("원", 1.0),
+# 부분문자열로 찾으므로 반드시 '긴 이름부터' 확인해야 한다.
+# 예전에는 목록이 길이순이 아니어서 '천억원'이 '억원'에 먼저 걸려 1000배 작게 읽혔다.
+# 아래 _UNIT_SPEC은 사람이 읽기 좋은 순서로 두고, UNIT_MULT에서 길이 내림차순으로 정렬한다.
+_UNIT_SPEC = [
+    ("조원", 1e12), ("천억원", 1e11), ("백억원", 1e10), ("십억원", 1e9), ("억원", 1e8),
+    ("천만원", 1e7), ("백만원", 1e6), ("십만원", 1e5), ("만원", 1e4), ("천원", 1e3), ("원", 1.0),
     ("백만달러", 1e6), ("천달러", 1e3), ("USD", 1.0), ("달러", 1.0),
     ("%", None), ("주", None), ("명", None), ("배", None),
 ]
+UNIT_MULT = sorted(_UNIT_SPEC, key=lambda x: -len(x[0]))
 SKIP_TAGS = {"TOC", "COLGROUP", "COL", "IMG", "IMAGE", "PGBRK", "SCRIPT", "STYLE", "HEAD", "META"}
 TEXT_TAGS = {"P", "PARAGRAPH", "PRE", "LI", "H1", "H2", "H3", "H4", "H5", "H6", "COVER-TITLE"}
 CHUNK_CHARS = 1200
@@ -77,8 +81,13 @@ def to_number(s) -> float | None:
     """'1,234' '(1,234)' '△1,234' '-1,234.5' → 숫자. 숫자가 아니면 None."""
     if s is None:
         return None
-    t = str(s).strip().replace(",", "").replace(" ", "")
-    if t in ("", "-", "−", "–", "0-", "N/A"):
+    t = str(s).strip()
+    # 셀에 붙어 오는 주석·강조 표시와 단위 꼬리를 떼낸다. 예: '1,234 (주1)', '＊1,234', '1,234원'
+    t = re.sub(r"\((?:주|주석)\s*\d*\)|\(단위[^)]*\)", "", t)
+    t = re.sub(r"[*＊※†‡]", "", t)
+    t = re.sub(r"(?<=\d)\s*(?:원|주|명|배|백만원|천원|억원)\s*$", "", t)
+    t = t.replace(",", "").replace(" ", "").replace(" ", "")
+    if t in ("", "-", "−", "–", "0-", "N/A", "해당사항없음"):
         return None
     neg = False
     if t.startswith("(") and t.endswith(")"):
@@ -552,14 +561,25 @@ def stage_parse(data: Path, a):
 # 단계: validate  (표에서 뽑은 재무 수치 vs 재무제표 API)
 # --------------------------------------------------------------------------
 ACCOUNTS = {
-    "자산총계": [r"^자산총계$"],
-    "부채총계": [r"^부채총계$"],
-    "자본총계": [r"^자본총계$"],
-    "매출액": [r"^매출액$", r"^수익\(?매출액\)?$", r"^영업수익$", r"^매출$"],
-    "영업이익": [r"^영업이익(\(손실\))?$", r"^영업손익$"],
-    "당기순이익": [r"^(당기|분기|반기)?순이익(\(손실\))?$", r"^(당기|분기|반기)순손익$"],
+    "자산총계": [r"^(연결)?자산총계$"],
+    "부채총계": [r"^(연결)?부채총계$"],
+    "자본총계": [r"^(연결)?자본총계$"],
+    "매출액": [r"^(연결)?매출액$", r"^(연결)?수익\(?매출액\)?$", r"^(연결)?영업수익$", r"^(연결)?매출$"],
+    "영업이익": [r"^(연결)?영업이익(\(손실\))?$", r"^(연결)?영업손익$"],
+    # 요약 '연결'재무정보는 행 이름을 '연결당기순이익'·'연결총당기순이익'으로 쓴다.
+    # 접두어를 허용하지 않으면 연결 표에서 순이익을 못 찾고 별도 표 값이 들어온다(2026-11-12 확인).
+    # 단, '지배기업소유주지분순이익'·'비지배지분순이익'·'법인세비용차감전순이익'·'주당순이익'은
+    # 총 당기순이익이 아니므로 fullmatch로 걸러져야 한다.
+    "당기순이익": [r"^(연결)?(총)?(당기|분기|반기)?순이익(\(손실\))?$", r"^(연결)?(당기|분기|반기)순손익$"],
 }
-STATEMENT_HINT = re.compile(r"연결\s*재무\s*제표|요약\s*재무\s*정보|연결\s*재무상태표|연결\s*(포괄)?손익계산서")
+STATEMENT_HINT = re.compile(
+    r"연결\s*재무\s*제표|요약\s*재무\s*정보|요약\s*연결\s*재무\s*정보"
+    r"|연결\s*재무상태표|연결\s*(포괄)?손익계산서"
+)
+# 재무제표가 아닌 섹션. 캡션에 '연결재무제표' 같은 말이 섞여 들어오는 표를 막는다.
+NON_FINANCIAL_SECTION = re.compile(
+    r"주주에\s*관한|주식의\s*총수|임원|직원|계열회사|감사(인|위원)|이해관계자|대주주|배당에\s*관한"
+)
 
 
 def norm_label(s: str) -> str:
@@ -577,17 +597,66 @@ def match_account(label: str) -> str | None:
     return None
 
 
+def statement_basis(section_path: str, caption: str) -> str:
+    """표가 연결 기준인지 별도 기준인지 판정한다.
+
+    표 바로 위 제목(caption)이 섹션 경로보다 그 표에 가깝다. 그래서 caption을 먼저 본다.
+    """
+    cap = (caption or "").replace(" ", "")
+    # 사업보고서 'III. 재무에 관한 사항 > 1. 요약재무정보'는 양식이 정해져 있다.
+    #   가. 요약 연결재무정보  → 연결
+    #   나. 요약 재무정보      → 별도 ('별도'라는 말을 쓰지 않는다)
+    # 이 규칙이 없으면 '나.' 표를 연결로 오인해 별도 값이 들어온다(삼성물산·카카오 사례).
+    if re.search(r"요약재무정보", cap) and "연결" not in cap:
+        return "별도"
+    for text in (caption, section_path):
+        if not text:
+            continue
+        sep = ("별도" in text) or ("개별" in text)
+        con = "연결" in text
+        if sep and not con:
+            return "별도"
+        if con and not sep:
+            return "연결"
+        if sep and con:
+            return "혼재"
+    return "불명"
+
+
 def extract_key_figures(tables: list[dict]) -> dict:
-    """연결재무제표·요약재무정보 표에서 주요 계정의 첫 번째 숫자(당기)를 찾는다."""
-    found: dict[str, tuple[float, str]] = {}
+    """연결재무제표·요약재무정보 표에서 주요 계정의 첫 번째 숫자(당기)를 찾는다.
+
+    연결 기준 표를 먼저 고르고, **고른 기준의 표에서만** 값을 뽑는다.
+    예전에는 표를 순서대로 훑으며 비어 있는 계정을 다음 표에서 채웠다. 그래서
+    '가. 요약 연결재무정보'의 순이익 행 이름('연결당기순이익')이 매칭에 실패하면
+    바로 뒤 '나. 요약 재무정보'(별도, 제목에 '별도'라는 말이 없다)의 값이 들어갔다.
+    당기순이익 불일치 89건 중 46건이 이 경로였다(2026-11-12 확인).
+    """
+    kept: list[tuple[str, dict]] = []
     for t in tables:
-        where = f"{t['section_path']} {t['caption']}"
-        if not STATEMENT_HINT.search(where) or "주석" in where:
+        sp, cap = t.get("section_path", ""), t.get("caption", "")
+        if "주석" in f"{sp} {cap}" or NON_FINANCIAL_SECTION.search(sp):
             continue
-        if "별도" in where and "연결" not in where:
+        # 재무제표 표인지는 섹션 경로로 판단한다. 캡션만 걸릴 때는 섹션이
+        # '재무에 관한 사항'일 때만 인정한다 — 주주 섹션의 표가 통과하던 문제를 막는다.
+        in_fin_section = "재무에관한사항" in sp.replace(" ", "")
+        if not (STATEMENT_HINT.search(sp) or (STATEMENT_HINT.search(cap) and in_fin_section)):
             continue
+        basis = statement_basis(sp, cap)
+        if basis == "별도":
+            continue
+        kept.append((basis, t))
+    # 같은 섹션에 '연결' 표가 있으면, 그 섹션의 '불명' 표는 짝이 되는 별도 표로 본다.
+    # DART 양식이 '가. 요약 연결재무정보' / '나. 요약 재무정보(=별도)'로 나란히 쓰기 때문이다.
+    # 연결 짝이 없는 '불명' 표는 그 자체가 연결 기준인 경우가 많아 살려 둔다.
+    sections_with_con = {t.get("section_path", "") for b, t in kept if b == "연결"}
+    chosen = [t for b, t in kept
+              if b != "불명" or t.get("section_path", "") not in sections_with_con]
+    chosen.sort(key=lambda x: 0 if statement_basis(x.get("section_path", ""), x.get("caption", "")) == "연결" else 1)
+    found: dict[str, tuple[float, str]] = {}
+    for t in chosen:
         mult = t.get("unit_mult")
-        if not mult:
+        if not mult:        # 단위를 못 읽은 표는 값을 쓰지 않는다 (배수를 모르면 자릿수가 틀린다)
             continue
         for row in t["cells"][t["header_rows"]:]:
             if not row:

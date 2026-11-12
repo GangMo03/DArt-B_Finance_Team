@@ -130,6 +130,55 @@ python src/pipeline/fetch_data.py --check        # 무엇이 있는지만 보기
 
 ---
 
+## 7. 재파싱 — 파서를 고친 뒤 (2026-11-12 기준)
+
+파서 버그 6종을 고쳤다(`research/parsing/파싱수치-불일치-원인분석-20261112.md`). **코드만 고쳤고 `parsed/` 산출물은 아직 수정 전 것이다.** 재파싱이 필요하다.
+
+### 누가 하나
+
+**원문 ZIP(`raw/docs`)을 가진 사람이 한다** — 지금은 김경모다. 팀원 전체가 raw를 받을 필요는 없다.
+
+ZIP이 공시 1건당 1개씩 **7,679개**라서(`raw/docs/{corp_code}/{rcept_no}.zip`) `drive_files.json`에 등록하면 목록이 1MB가 된다. 그 파일은 클라우드 설정 스크립트에 **본문째로 삽입**되는 구조여서(`fetch_data.py --setup-script`) 등록이 오히려 팀 환경을 망친다. 그래서 **raw는 배포하지 않고, 재파싱 결과를 검증 가능하게 만드는 쪽**으로 정했다.
+
+### 절차
+
+```bash
+# 1. 재파싱 (약 30분~1시간). --redo 는 parsed/ 를 지우고 새로 만든다
+python src/pipeline/dart_parse.py parse --data "G:/내 드라이브/DArtB_공시데이터" --redo
+
+# 2. 재무 수치 대조
+python src/pipeline/dart_parse.py validate --data "G:/내 드라이브/DArtB_공시데이터"
+
+# 3. 품질 점검 — 수정 전 기준선과 비교한다. 나빠지면 종료코드 1
+python src/pipeline/check_parse_quality.py --data "G:/내 드라이브/DArtB_공시데이터"
+```
+
+3번이 통과해야 끝이다. 기대하는 변화는 이렇다.
+
+| 항목 | 수정 전 (기준선) | 기대 |
+|---|---|---|
+| 당기순이익 일치율 | 82.0% | 올라간다 |
+| 당기순이익 불일치 중 **별도값을 집은 건** | **46건** | **크게 줄어든다** |
+| 전체 일치율 | 95.0% | 올라가거나 유지 |
+| 단위 자릿수 의심 | 7건 | 유지하거나 줄어든다 |
+
+기준선은 `src/pipeline/parse_quality_baseline.json`에 박아 뒀다. 결과를 확인하고 받아들이기로 했으면 `--save-baseline`으로 갱신한다.
+
+### 재파싱 후 할 일
+
+1. `parsed/` 5개 파일을 드라이브에 올린다 (`sections.jsonl`·`tables.jsonl`·`chunks.jsonl`·`docs_index.csv`·`validation.csv`)
+2. **`drive_files.json`의 `size`를 갱신한다.** 파일을 덮어쓰면 드라이브 ID는 유지되지만 크기가 바뀐다. `fetch_data.py`가 크기로 최신 여부를 판단하므로 갱신하지 않으면 팀원이 옛 파일을 계속 쓴다
+3. `데이터_설명.md`의 일치율 줄과 `manifest.json`을 갱신한다
+4. 팀에 공지한다 — **팀원은 `python src/pipeline/fetch_data.py --set core`(또는 `full`)를 다시 돌리면 된다**
+
+### 주의 — 함께 확인할 것
+
+재파싱하면 `section_id`·`table_id`가 **다시 매겨진다.** 다음을 같이 확인한다.
+
+- **골든셋 근거**: `eval/golden_set.jsonl`이 섹션·표 ID를 인용하면 깨진다. `python eval/validate_golden.py`와 `python eval/test_scoring.py`를 돌려 본다
+- **공시 피처**: `research/disclosure_features/`가 표 ID를 참조하면 함께 본다
+- 분석 코드(`src/analysis/`)는 재무 수치를 `meta/financials_api.csv`에서 가져오므로 **영향 없다**
+
 ## 파일 구성
 
 | 파일 | 역할 |
