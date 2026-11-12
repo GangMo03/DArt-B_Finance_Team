@@ -83,7 +83,8 @@ _workspace/         에이전트 중간 산출물 ({phase}_{agent}_{artifact}.md
 
 ## 공통 키와 날짜 규칙
 
-- 모든 테이블은 `corp_code`(8자리), `stock_code`(6자리), `rcept_no`(14자리)로 붙인다. **문자열로 읽는다**(`dtype=str`) — 앞자리 0이 사라지면 조인이 조용히 깨진다.
+- 키는 `corp_code`(8자리), `stock_code`(6자리), `rcept_no`(14자리)다. **문자열로 읽는다**(`dtype=str`) — 앞자리 0이 사라지면 조인이 조용히 깨진다.
+- **기업 조인은 `corp_code` 하나로 한다. `stock_code`는 주가를 붙일 때만**, `market/market_of.csv` 매핑으로 변환해서 쓴다(ADR-013). `src/analysis/keys.py`의 `read_table`(읽기·키 복구, 중복 `stock_code` 제거) → `add_stock_code`/`add_corp_code`(변환). `corp_name`으로는 조인하지 않는다.
 - `event_date` = **공시일(거래일이 아니면 다음 거래일) = 0일.** DART는 공시 시각을 주지 않지만, 주 사건창 CAR(0,+1)이 장중 공시의 당일 반응과 장 마감 후 공시의 다음날 반응을 둘 다 담는다. 선행연구의 "공시일"과 0일이 같아져 결과를 변환 없이 비교할 수 있다. 다음 거래일 기준(lag=1)은 민감도 분석으로 따로 본다. 근거: ADR-004.
 - 표준 사건창: **CAR(−5,−1) 사전 유출(별도 결과) / CAR(0,+1) 주 결과 / CAR(−1,+1) 선행연구 비교 / CAR(0,+5)·(0,+20)·BHAR(0,+60) 지속.** 결과를 보고 나서 바꾸지 않는다.
 
