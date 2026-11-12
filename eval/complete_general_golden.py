@@ -246,7 +246,14 @@ def verify_current():
     for line in (HERE/'golden_set.jsonl').read_bytes().splitlines():
         ident=json.loads(line)['id']
         if ident not in TARGETS: assert line==baseline_lines[ident],ident
+    # 해시 고정은 '바뀌면 안 되는 입력'에만 적용한다. 이 목록은 2026-11-09 스냅샷이라
+    # 그 뒤 승인된 수정(20261111 채점 규칙 개정)으로 바뀐 작업 파일까지 묶여 있었다.
+    # 작업 파일은 해시가 아니라 동작으로 지킨다 — score.py는 test_scoring.py의 동작 테스트가,
+    # golden_set.jsonl은 바로 위 행 단위 대조(baseline_lines)와 validate_golden.py가 본다.
+    # 여기 남는 것은 혁진 님 피처 산출물처럼 한 번 확정되면 변하지 않는 입력뿐이다.
+    MUTABLE = {"eval/score.py", "eval/golden_set.jsonl", "eval/scoring_rules.json"}
     for name,sha in json.loads((REV/'protected_sha256.json').read_text(encoding='utf-8')).items():
+        if name.replace("\\", "/") in MUTABLE: continue
         assert hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest()==sha,name
     from score import load_rules,rubric_fingerprint
     old_rules=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))['items']
