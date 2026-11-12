@@ -729,11 +729,19 @@ def stage_validate(data: Path, a):
     for rno in sorted(targets):
         figs = extract_key_figures(by_doc.get(rno, []))
         api = fin[fin["rcept_no"] == rno]
+        basis, api_rno = "같은공시", rno
         if api.empty:        # 정정 등으로 접수번호가 다르면 사업연도·보고서코드로 찾기
             m = meta.get(rno, {})
             y, code = reprt_code_for(m.get("report_nm", ""))
             if y:
                 api = fin[(fin["corp_code"] == m.get("corp_code")) & (fin["bsns_year"] == str(y)) & (fin["reprt_code"] == code)]
+            # 대체 조회로 찾았다면 **다른 공시의 수치**와 비교하는 것이다.
+            # API는 한 사업연도·보고서에 대해 마지막 정정 수치만 주므로, 원문 표(공시 시점)와
+            # 재작성본(정정 시점)을 비교하게 된다. 값이 달라도 파서 잘못이 아니다.
+            # 예: 고려아연 20230309000731(2023-03 공시)의 API 상대는 20260813001663(2026-08 정정).
+            #     양쪽 모두 자산=부채+자본이 성립했다 — 시점이 다른 두 재무상태표다.
+            basis = "정정비교" if not api.empty else "api없음"
+            api_rno = "|".join(sorted(api["rcept_no"].unique())) if not api.empty else ""
         for acc, names in API_NAMES.items():
             cand = api[api["acc_nm"].isin(names)]
             api_vals = []
@@ -750,7 +758,8 @@ def stage_validate(data: Path, a):
                     status = "일치"
             rows.append({"rcept_no": rno, "account": acc, "parsed_value": parsed[0] if parsed else None,
                          "api_values": "|".join(f"{v:.0f}" for v in api_vals), "status": status,
-                         "table_id": parsed[1] if parsed else ""})
+                         "table_id": parsed[1] if parsed else "",
+                         "대조기준": basis, "api_rcept_no": api_rno})
     res = pd.DataFrame(rows)
     if res.empty:
         print("[validate] 대조할 데이터가 없어요.")
@@ -761,6 +770,16 @@ def stage_validate(data: Path, a):
     rate = (both["status"] == "일치").mean() if len(both) else float("nan")
     print(f"[validate] 대조 {len(res):,}건 → 일치율 {rate:.1%} (양쪽 값이 다 있는 {len(both):,}건 기준)")
     print(res.pivot_table(index="account", columns="status", values="rcept_no", aggfunc="count", fill_value=0).to_string())
+    # 같은 공시끼리 비교한 것과 정정 재작성본과 비교한 것을 나눠서 본다.
+    # 둘을 섞으면 파서 정확도와 재작성 효과가 한 숫자에 뒤섞인다.
+    # **한쪽만 분모에서 빼면 안 된다** — 정정비교 중에도 값이 맞는 건이 훨씬 많다.
+    if "대조기준" in both:
+        print()
+        for b, grp in both.groupby("대조기준"):
+            r = (grp["status"] == "일치").mean()
+            lab = {"같은공시": "같은 공시끼리 비교 (= 파서 정확도)",
+                   "정정비교": "정정 재작성본과 비교 (값이 달라도 파서 잘못 아님)"}.get(b, b)
+            print(f"  {lab}: {len(grp):,}건 중 {int((grp['status']=='일치').sum()):,}건 일치 → {r:.1%}")
     print("           상세: parsed/validation.csv  (불일치·파싱_없음 건부터 inspect로 확인)")
 
 
