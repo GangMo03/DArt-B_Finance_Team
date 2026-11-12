@@ -78,6 +78,8 @@ src/pipeline/       공시 수집·파싱 + 데이터 받기·품질점검
 src/analysis/       결정적 계산 모듈 (+ 테스트 4개)
                       event_study.py  risk_metrics.py  panel.py  keys.py  paths.py
 src/agent/          공시 에이전트 — retrieve(검색) / tools(도구) / answer(조립) + 테스트
+src/apps/           띄워서 쓰는 앱 (병익) — car_dashboard(CAR 진단·시연) / dart_eda(공시 EDA)
+                      계산은 src/analysis/가 정본. 앱은 그 산출물을 읽어 보여 준다. src/apps/README.md
 data/               로컬 데이터 — git에 올리지 않음. 원본은 구글 드라이브가 기준 (ADR-006)
 eval/               평가 — 자세히는 eval/README.md
   golden_set.jsonl    골든셋 50문항 (정본)
@@ -87,7 +89,7 @@ eval/               평가 — 자세히는 eval/README.md
   audit/ results/     감사 기록·평가 결과
 research/           사람이 읽는 산출물 — 색인은 research/README.md
                       literature/ universe/ disclosure_features/
-                      financial_risk/ market/ parsing/ references/
+                      financial_risk/ market/ parsing/ references/ eda/
 docs/               현황.md(온보딩) · 팀-역할과-분담.md · 데이터-구조.md · 구조-점검-*.md
 docs/decisions/     의사결정 기록 (ADR-NNN-제목.md) — 현재 14건
 docs/dictionary/    팀 용어 사전 (금융·회계·통계·AI)
@@ -98,6 +100,7 @@ _workspace/         중간 산출물·판단 요청 ({단계}_{담당}_{산출�
 
 - **`eval/`과 `research/disclosure_features/`의 일부 파일은 SHA256으로 고정돼 있다.** 옮기거나 고치면 `eval/test_scoring.py`가 깨진다. 옮길 때는 `eval/README.md` 5절을 먼저 읽는다.
 - **PR을 병합하면 `docs/현황.md`를 같이 본다.** 온보딩 문서가 낡으면 새로 합류한 사람이 해결된 문제를 다시 파헤친다.
+- **코드와 문서는 리포에 올린다. 드라이브에는 데이터만 둔다.** 드라이브에서 개발하는 건 괜찮고, 완성되면 PR로 들여온다. 2026-11-13에 드라이브에만 있던 앱 2개를 발견해 옮겼다 — 그때까지 구조 점검이 "커밋 0건"만 보고 틀린 결론을 냈다.
 
 ## 공통 키와 날짜 규칙
 

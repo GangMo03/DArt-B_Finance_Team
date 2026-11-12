@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAR Lab · 시장 반응 분석</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="분석 설정">
+    <a class="brand" href="/" aria-label="CAR Lab 홈"><span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 8 11l4 3 8-9M16 5h4v4"/></svg></span><span>CAR<span class="brand-light">Lab</span><small>EVENT STUDY WORKSPACE</small></span></a>
+    <details id="settings-details" open>
+      <summary>분석 설정 <span>PARAMETERS</span></summary>
+      <form id="analysis-form">
+        <div class="form-body">
+          <section class="form-section"><div class="section-title"><span>01</span> 분석 대상</div>
+            <label for="stock">종목</label><select id="stock" name="stock" required aria-label="종목"></select>
+            <label for="market">기준 시장지수</label><select id="market" name="market" required></select>
+            <p class="field-help">종목의 시장을 확인해 지수를 선택하세요.</p>
+            <label for="reference-date">기준일</label><input id="reference-date" type="date" required>
+            <label class="check-row"><input id="actual-event" type="checkbox"><span>실제 사건의 반응 기준일로 사용</span></label>
+          </section>
+          <section class="form-section"><div class="section-title"><span>02</span> 거래일 구간</div>
+            <fieldset><legend>α·β 추정 구간 <small id="est-count">130거래일</small></legend><div class="number-pair"><label><span>시작</span><input id="est-start" type="number" value="-150" step="1" required></label><span class="pair-dash">~</span><label><span>끝</span><input id="est-end" type="number" value="-21" step="1" required></label></div></fieldset>
+            <fieldset><legend>CAR 반응 구간 <small id="event-count">3거래일</small></legend><div class="number-pair"><label><span>시작</span><input id="event-start" type="number" value="-1" step="1" required></label><span class="pair-dash">~</span><label><span>끝</span><input id="event-end" type="number" value="1" step="1" required></label></div></fieldset>
+            <p class="field-help">기준일은 0, 이전은 음수, 이후는 양수입니다.</p>
+          </section>
+          <section class="form-section"><div class="section-title"><span>03</span> 비교할 후보</div>
+            <label for="candidates">추정 구간 목록 <button id="preset" type="button" class="text-button">기본 후보</button></label>
+            <textarea id="candidates" rows="5" spellcheck="false" aria-describedby="candidate-help">-80,-21
+-140,-21
+-150,-21
+-200,-21
+-260,-21</textarea>
+            <p id="candidate-help" class="field-help">한 줄에 시작,끝을 입력하세요. 최대 30개.</p>
+            <label class="check-row"><input id="use-cv" type="checkbox"><span>과거 검증 오차로 추정 구간 선택</span></label>
+            <details class="advanced"><summary>과거 검증 설정</summary><div class="advanced-fields"><label for="folds">검증 구간 수</label><input id="folds" type="number" min="2" max="10" value="4" required><label for="validation-size">구간당 거래일</label><input id="validation-size" type="number" min="1" max="60" value="20" required><label for="validation-end">검증 종료일 <span>(기준일 대비)</span></label><input id="validation-end" type="number" max="-1" value="-31" required></div></details>
+          </section>
+        </div>
+        <div class="form-actions"><button id="run-button" class="primary-button" type="submit"><span class="play-icon">▶</span><span id="run-label">분석 실행</span></button><button id="reset-button" type="button" class="reset-button">설정 초기화</button></div>
+      </form>
+    </details>
+    <div class="data-source"><span class="status-dot"></span><div><strong id="source-count">데이터 불러오는 중</strong><small id="source-range">로컬 CSV 데이터</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="page-header"><div><div class="eyebrow">RESEARCH / MARKET RESPONSE</div><h1>시장 반응 분석</h1><p>평소의 시장 관계를 기준으로, 사건 주변의 움직임을 살펴봅니다.</p></div><div class="header-tools"><span class="local-badge"><span class="status-dot"></span>로컬 실행</span><button id="download-json" class="icon-button" type="button" disabled>설정 저장 <span>↗</span></button></div></header>
+    <div id="error-message" class="error-message" role="alert" hidden></div>
+    <div id="dirty-note" class="dirty-note" role="status" hidden>설정이 변경되었습니다. 현재 결과는 이전 실행 기준입니다. <strong>분석 실행</strong>을 눌러 갱신하세요.</div>
+    <section class="context-bar" aria-label="현재 분석 기준"><div class="context-left"><span id="kind-badge" class="practice-badge">연습 기준일</span><strong id="context-stock">삼성전자</strong><span class="context-divider"></span><span id="context-date">2025.06.10</span><span id="context-market" class="context-market">코스피지수</span></div><span id="run-status" class="run-status" role="status">데이터를 불러오고 있습니다</span></section>
+    <p id="practice-note" class="context-note">실제 공시 사례가 없는 연습 결과입니다. 가격 보정 기준은 확인 전입니다.</p>
+
+    <section class="metrics-grid" aria-label="핵심 분석 지표">
+      <article class="metric-card main-metric"><div class="metric-label">누적 비정상수익률 <span id="car-window" class="mini-tag">CAR [-1, +1]</span></div><div id="metric-car" class="metric-value">—</div><div class="metric-foot">시장모형 예상 대비 누적 반응</div></article>
+      <article class="metric-card"><div class="metric-label">시장 민감도 <span class="symbol">β</span></div><div id="metric-beta" class="metric-value">—</div><div id="beta-ci" class="metric-foot">95% 계수 구간</div></article>
+      <article class="metric-card"><div class="metric-label">일별 절편 <span class="symbol">α</span></div><div id="metric-alpha" class="metric-value">—</div><div class="metric-foot">시장 수익률이 0일 때 모형 예상</div></article>
+      <article class="metric-card"><div class="metric-label">학습 구간 설명력 <span class="symbol">R²</span></div><div id="metric-r2" class="metric-value">—</div><div id="training-foot" class="metric-foot">회귀 추정에 사용한 관측치</div></article>
+    </section>
+
+    <div class="result-toolbar"><div class="tabs" role="tablist" aria-label="결과 보기"><button role="tab" id="tab-analysis" aria-selected="true" aria-controls="panel-analysis" data-tab="analysis">반응 분석</button><button role="tab" id="tab-comparison" aria-selected="false" aria-controls="panel-comparison" data-tab="comparison">구간 비교</button><button role="tab" id="tab-diagnostics" aria-selected="false" aria-controls="panel-diagnostics" data-tab="diagnostics">회귀 진단</button><button role="tab" id="tab-data" aria-selected="false" aria-controls="panel-data" data-tab="data">데이터</button></div><div class="export-control"><select id="download-kind" aria-label="다운로드할 표"><option value="event">일별 AR·CAR</option><option value="validation">기간 검증 결과</option><option value="sensitivity">CAR 민감도</option><option value="coefficients">추정 계수</option><option value="training">회귀 학습자료</option><option value="rolling">롤링 계수</option></select><button id="download-csv" class="outline-button" disabled>CSV ↓</button></div></div>
+
+    <div id="results" class="results" aria-busy="true">
+      <section id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis">
+        <div class="analysis-grid"><article class="panel chart-panel"><div class="panel-header"><div><h2>사건 주변의 누적 반응</h2><p>각 거래일의 AR을 반응 구간 첫날부터 더합니다.</p></div><span class="panel-unit">단위: %</span></div><div id="car-chart" class="chart chart-large"></div><div class="chart-footer"><span class="legend"><i></i> 누적 비정상수익률</span><span>0 = 기준일 · 시장 거래일 기준</span></div></article><article class="panel model-panel"><div class="panel-header"><div><h2>정상수익률 모형</h2><p>공시 이전의 시장 관계로 추정합니다.</p></div></div><div class="equation">R̂ = <span id="formula-alpha">α</span><br><span class="equation-indent">+ <span id="formula-beta">β</span> × R<sub>시장</sub></span></div><dl class="model-details"><div><dt>추정 구간</dt><dd id="detail-window">—</dd></div><div><dt>학습 날짜</dt><dd id="detail-dates">—</dd></div><div><dt>잔차 표준오차</dt><dd id="detail-residual">—</dd></div><div><dt>기간 선택 방식</dt><dd id="detail-selection">직접 지정</dd></div></dl><div class="model-note">실제 수익률 − 모형 예상 = AR<br>반응 구간의 AR 합 = CAR</div></article></div>
+        <article class="panel"><div class="panel-header"><div><h2>일별 계산 과정</h2><p>수익률은 %로 표시합니다. CSV에는 소수 단위로 저장됩니다.</p></div></div><div id="event-table" class="table-wrap"></div></article>
+      </section>
+      <section id="panel-comparison" role="tabpanel" aria-labelledby="tab-comparison" hidden>
+        <div id="comparison-notice" class="info-note"></div><div class="comparison-grid"><article class="panel"><div class="panel-header"><div><h2>과거 검증 오차</h2><p>모든 후보를 같은 검증 거래일에서 비교합니다.</p></div><span class="panel-unit">RMSE · %p</span></div><div id="cv-chart" class="chart"></div></article><article class="panel insight-panel"><div class="eyebrow">WINDOW COMPARISON</div><h2>오차와 안정성을<br>함께 살펴보세요.</h2><p>짧은 구간은 최근 관계를 반영하고, 긴 구간은 계수 변동을 줄일 수 있습니다.</p><div id="suggestion" class="suggestion"></div><p class="small-note">CAR 크기는 기간 선택 기준이 아닙니다. 검증 오차가 작다는 것만으로 공시 효과가 확인되지는 않습니다.</p></article></div>
+        <article class="panel"><div class="panel-header"><div><h2>후보별 검증 결과</h2><p>시장차감은 α=0, β=1로 고정한 비교 기준입니다.</p></div></div><div id="validation-table" class="table-wrap"></div></article>
+        <article class="panel"><div class="panel-header"><div><h2>CAR 민감도</h2><p>추정 구간과 반응 구간을 바꿨을 때 결과가 얼마나 달라지는지 확인합니다.</p></div><span class="panel-unit">단위: %</span></div><div id="sensitivity-table" class="table-wrap"></div></article>
+      </section>
+      <section id="panel-diagnostics" role="tabpanel" aria-labelledby="tab-diagnostics" hidden>
+        <div class="two-column"><article class="panel"><div class="panel-header"><div><h2>시장 수익률과 종목 수익률</h2><p>선택한 추정 구간의 관측값과 OLS 회귀선입니다.</p></div></div><div id="scatter-chart" class="chart"></div></article><article class="panel"><div class="panel-header"><div><h2>학습 구간 잔차</h2><p>실제 수익률에서 모형 예상을 뺀 값입니다.</p></div></div><div id="residual-chart" class="chart"></div></article></div>
+        <article class="panel"><div class="panel-header"><div><h2>과거 β의 변화</h2><p>기준일 이전 자료로 60거래일씩 창을 이동해 계산합니다.</p></div></div><div id="rolling-chart" class="chart chart-wide"></div></article>
+        <article class="panel"><div class="panel-header"><div><h2>계수의 불확실성</h2><p>HC3는 이분산에 강건한 계수 구간이며, CAR의 신뢰구간은 아닙니다.</p></div><span id="dw-value" class="mini-tag"></span></div><div id="coefficient-table" class="table-wrap"></div><p class="panel-bottom-note">HC3는 자기상관이나 기간 선택의 불확실성까지 보정하지 않습니다. 진단값은 모형 검토에 사용하세요.</p></article>
+      </section>
+      <section id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden><article class="panel"><div class="panel-header"><div><h2>회귀 학습자료</h2><p>표에는 처음 30개 행을 표시합니다. 전체 자료는 CSV로 내려받을 수 있습니다.</p></div><span id="training-rows" class="mini-tag"></span></div><div id="training-table" class="table-wrap"></div></article><article class="panel"><div class="panel-header"><div><h2>검증 구간 확인</h2><p>학습 종료일이 검증 시작일보다 앞서는지 직접 확인할 수 있습니다.</p></div></div><div id="fold-table" class="table-wrap"></div></article></section>
+    </div>
+    <footer class="page-footer"><span>CAR Lab · OLS 시장모형</span><span>계산은 로컬 Python에서 실행됩니다.</span></footer>
+  </main>
+</div>
+<div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+</body></html>
