@@ -212,3 +212,24 @@ small = cross_section_regression(reg[reg["corp_code"] < "00000010"], "CAR_0_5", 
 assert small.attrs["n_clusters"] == {"corp_code": 10}
 assert any("군집 수 corp_code=10" in w for w in small.attrs["warnings"]), small.attrs["warnings"]
 print("REGRESSION TEST PASSED")
+
+# ---------------------------------------------------------------------------
+# 거래정지: 종가가 고정된 날은 수익률 0이 아니라 결측이다
+# (0으로 두면 시장모형에서 -beta*Rm 만큼 가짜 비정상수익률이 매일 쌓인다)
+# ---------------------------------------------------------------------------
+hp = prices[prices["stock_code"] == "000001"].copy().sort_values("date").reset_index(drop=True)
+hp["volume"] = 1_000_000
+halt_i = list(range(500, 515))                       # 15거래일 정지
+hp.loc[halt_i, "volume"] = 0
+hp.loc[halt_i, "close"] = hp.loc[halt_i[0] - 1, "close"]      # 정지 구간 종가 고정
+r_halt = stock_returns(hp)                                     # volume 있음 → 정지 처리
+r_plain = stock_returns(hp.drop(columns="volume"))             # 기존 동작(종가만)
+h = r_halt["000001"]; q = r_plain["000001"]
+assert h.iloc[halt_i].isna().all(), "정지일 수익률이 NaN이 아니다"
+assert h.iloc[halt_i[-1] + 1] != h.iloc[halt_i[-1] + 1] , "정지 해제 첫날도 NaN이어야 한다"
+assert (q.iloc[halt_i] == 0).all(), "기존 동작에서는 정지일이 수익률 0으로 들어간다(이것이 문제)"
+assert r_halt.attrs["halt_days"] == len(halt_i) + 1, r_halt.attrs["halt_days"]
+# 정지 구간 밖은 두 방식이 같아야 한다
+ok = ~h.index.isin(h.index[halt_i + [halt_i[-1] + 1]])
+assert (h[ok].fillna(-9) == q[ok].fillna(-9)).all(), "정지 구간 밖 수익률이 달라졌다"
+print(f"HALT TEST PASSED (정지 {len(halt_i)}일 + 해제일 1일 = {r_halt.attrs['halt_days']}일 결측 처리)")

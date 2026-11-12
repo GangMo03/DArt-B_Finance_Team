@@ -6,7 +6,8 @@ try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 import numpy as np, pandas as pd
 from panel import (ANALYSIS_END, PricePanel, check_join, code_health,
-                   load_price_panel, load_universe, normalize_code)
+                   load_price_panel, load_standard_panel, load_universe,
+                   normalize_code)
 
 # --- 1. normalize_code: 깨진 티커 복구 --------------------------------------
 s = pd.Series(["150", "270", "5930", "005930", "00088K", "88K", "150.0", "150.00", None, ""])
@@ -129,5 +130,73 @@ assert not ar.empty, "복구한 패널로 AR이 계산되어야 한다"
 cars = car_table(ar, windows=((0, 1),))
 assert len(cars) == 1 and "obs_max_rel_day" in cars.columns
 print("event_study 연결: 통과")
+
+# --- 10. load_standard_panel: 표준 형식 정본 로더 (ADR-011) -------------------
+# market_convert.py / market_collect.py build 가 만드는 형태를 합성한다
+MKT = os.path.join(tmp, "market")
+os.makedirs(MKT, exist_ok=True)
+std = PANEL.rename(columns={"날짜": "date", "티커": "stock_code", "종가": "close"})
+std["stock_code"] = std["stock_code"].str.zfill(6)
+std[["date", "stock_code", "close"]].to_csv(
+    os.path.join(MKT, "prices.csv"), index=False, encoding="utf-8-sig")
+
+ix = []
+for code, col in (("KOSPI", "코스피_종가"), ("KOSDAQ", "코스닥_종가")):
+    s = PANEL[["날짜", col]].drop_duplicates("날짜").rename(columns={"날짜": "date", col: "close"})
+    s.insert(1, "index_code", code)
+    ix.append(s)
+pd.concat(ix, ignore_index=True).to_csv(
+    os.path.join(MKT, "indices.csv"), index=False, encoding="utf-8-sig")
+
+pd.DataFrame([{"stock_code": c, "name": f"회사{c}", "market": "KOSPI",
+               "index_code": "KOSPI", "corp_code": f"{i + 1:08d}"}
+              for i, c in enumerate(TRUE)]).to_csv(
+    os.path.join(MKT, "market_of.csv"), index=False, encoding="utf-8-sig")
+
+sp = load_standard_panel(MKT, expect_n=3, expect_codes=TRUE)
+assert list(sp.sret.columns) == TRUE, "종목이 복구된 6자리로 들어와야 한다"
+assert sp.market_of == {c: "KOSPI" for c in TRUE}, "market_of.csv에서 시장 구분을 읽어야 한다"
+assert list(sp.mret.columns) == ["KOSDAQ", "KOSPI"], f"지수 2종: {list(sp.mret.columns)}"
+print("load_standard_panel 기본: 통과")
+print("  " + sp.report.replace("\n", "\n  "))
+
+# 같은 원본에서 나온 두 경로가 같은 값을 줘야 한다 (경로 A vs 경로 B)
+base = load_price_panel(PRICE, expect_n=3, expect_codes=TRUE, end=None)
+assert list(sp.sret.index) == list(base.sret.index), "거래일이 같아야 한다"
+diff = (sp.sret - base.sret).abs().max().max()
+assert diff == 0 or diff < 1e-15, f"두 경로의 수익률이 다릅니다: 최대 {diff:.3e}"
+assert np.nanmax((sp.mret[["KOSPI", "KOSDAQ"]] - base.mret[["KOSPI", "KOSDAQ"]]).abs().values) < 1e-15
+print("두 경로 일치: 통과")
+
+# 멈춤 장치가 정본 로더에도 있어야 한다
+for kw, why in [(dict(expect_n=2), "종목 수가 다르면 멈춘다"),
+                (dict(expect_codes=TRUE + ["999999"]), "유니버스와 어긋나면 멈춘다")]:
+    try:
+        load_standard_panel(MKT, **kw)
+        raise AssertionError(f"예외가 나와야 한다: {why}")
+    except ValueError:
+        pass
+
+# 분석 상한이 기본으로 걸린다 (ADR-003)
+import shutil
+LATE = os.path.join(tmp, "market_late")
+shutil.copytree(MKT, LATE)
+late = std[["date", "stock_code", "close"]].copy()
+late["date"] = "2026-11-05"          # 상한 밖 날짜를 섞는다
+pd.concat([std[["date", "stock_code", "close"]], late]).to_csv(
+    os.path.join(LATE, "prices.csv"), index=False, encoding="utf-8-sig")
+lp = load_standard_panel(LATE, expect_n=3)
+assert str(lp.calendar.max().date()) <= ANALYSIS_END, \
+    f"기본 end가 ANALYSIS_END여야 한다: {lp.calendar.max().date()}"
+assert "2026-11-05" not in [str(d.date()) for d in lp.calendar], "상한 밖 날짜가 남았다"
+print(f"분석 상한 기본 적용: 통과 (상한 밖 날짜 제거, 최대 {lp.calendar.max().date()})")
+
+# 파일이 없으면 분명하게 알려준다
+try:
+    load_standard_panel(os.path.join(tmp, "없는폴더"))
+    raise AssertionError("FileNotFoundError가 나와야 한다")
+except FileNotFoundError as e:
+    assert "prices.csv" in str(e)
+print("누락 파일 안내: 통과")
 
 print("ALL PANEL TESTS PASSED")

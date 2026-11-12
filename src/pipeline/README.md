@@ -85,6 +85,18 @@ python market_collect.py all --out C:\dartb\data                   # 본 수집
 | `market/quality_report.md` | 수정주가·결측·거래정지·추정 기간 확보 점검 결과 (**사람이 확인**) |
 | `market/price_issues.csv`, `price_coverage.csv` | 건별·종목별 상세 |
 
+**직접 모은 주가 CSV가 있을 때** (2026-11 이승문 수집본: `주가.csv`·`기업.csv`)
+
+원본을 `market/manual_raw/`에 넣고 `market_convert.py`로 위와 같은 표준 형식으로 바꾼 뒤 품질 점검을 돌립니다. 변환할 때 티커 앞자리 0을 복구하고 분석 상한(2026-10-31)으로 자릅니다.
+
+```powershell
+python market_convert.py --out C:\dartb\data --market KOSPI --universe C:\dartb\data\DArtB_공시데이터\meta\universe.csv
+python market_collect.py quality --out C:\dartb\data
+```
+
+- 종목 수가 50이 아니거나 유니버스와 어긋나면 **파일을 쓰지 않고 종료코드 1로 멈춥니다** (ADR-007).
+- **이 출력이 주가 분석 입력의 정본입니다** (ADR-011). 분석에서는 `주가.csv`를 직접 읽지 말고 `src/analysis/panel.py`의 `load_standard_panel("<data>/market")`을 쓰세요 — 로더가 유니버스 매칭과 분석 상한을 다시 검사합니다.
+
 ## 5. 구글 드라이브에 정리·공유
 
 수집·파싱은 **로컬 폴더(C:\dartb\data)에서 한 뒤 끝나면 드라이브로 복사**하세요. 드라이브 동기화 폴더에서 바로 작업하면 큰 파일이 계속 다시 업로드돼서 느려집니다.
@@ -125,6 +137,7 @@ python src/pipeline/fetch_data.py --check        # 무엇이 있는지만 보기
 | `dart_collect.py` | 기업 선정 → 공시 목록 → 원문 ZIP → 재무 API → 대량보유 |
 | `dart_parse.py` | 원문 ZIP → 섹션·표·청크, 재무 수치 검증, 단건 확인 |
 | `market_collect.py` | 주가·지수 수집 → 분석용 파일 + 품질 점검 리포트 |
+| `market_convert.py` | 직접 모은 주가 CSV → 표준 분석 입력 형식 (정본, ADR-011) |
 | `fetch_data.py` | 드라이브의 수집·파싱 결과 내려받기 (표준 라이브러리만) |
 | `drive_files.json` | 드라이브 파일 ID 목록 (fetch_data.py가 읽음) |
 | `cloud_setup.sh` | 클라우드 환경 설정 스크립트 (fetch_data.py로 생성, 붙여 넣기용) |
