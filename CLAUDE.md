@@ -25,6 +25,8 @@
 
 ### 데이터 위치 — 세션에서 바로 읽기
 
+- **어떤 파일에 무엇이 들었는지는 `docs/데이터-구조.md`를 먼저 본다.** 파일별 열 설명·실제 예시값·조인 방법·자주 하는 실수가 한 곳에 있다.
+
 - 원본은 구글 드라이브 `DArtB_공시데이터` 폴더(ADR-006). 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
 - **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
 - **로컬**: `python src/pipeline/fetch_data.py --set core` (small 80MB / core 1.7GB / full 3.8GB).
