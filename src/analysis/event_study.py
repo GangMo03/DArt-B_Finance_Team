@@ -145,6 +145,15 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
         else:
             raise ValueError(model)
         sigma = float(np.sqrt((resid ** 2).sum() / dof))
+        # 추정 구간의 모형 진단 두 개. 강병익님 car_lab.py(src/apps/car_dashboard)에서 가져왔다.
+        #   r2 : 시장모형 설명력. 낮으면 그 종목의 베타 추정이 약하다는 뜻이다.
+        #   dw : Durbin-Watson. 잔차 자기상관 지표로 2 근처면 정상이다. 2에서 멀면
+        #        잔차가 독립이 아니라서 **CAR의 t-검정이 분산을 과소평가**한다.
+        # 둘 다 이벤트별로 남겨, 진단이 나쁜 이벤트를 걸러 보거나 따로 보고할 수 있게 한다.
+        ssr = float((resid ** 2).sum())
+        tss = float(((y - y.mean()) ** 2).sum())
+        r2 = 1.0 - ssr / tss if tss > 1e-25 else np.nan
+        dw = float(np.diff(resid) @ np.diff(resid) / ssr) if ssr > 1e-25 else np.nan
         for k in range(win[0], win[1] + 1):
             p = pos + k
             if p >= len(cal):
@@ -152,9 +161,9 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
             ret, mk = r[p], m[p]
             exp = alpha + beta * mk if model != "mean_adj" else alpha
             rows.append((e.rcept_no, code, k, cal[p], ret, mk, ret - exp, alpha, beta, sigma,
-                         int(mask.sum()), truncated))
+                         int(mask.sum()), truncated, r2, dw))
     out = pd.DataFrame(rows, columns=["rcept_no", "stock_code", "rel_day", "date", "ret", "mkt", "ar",
-                                      "alpha", "beta", "sigma", "n_est", "est_truncated"])
+                                      "alpha", "beta", "sigma", "n_est", "est_truncated", "r2", "dw"])
     meta_cols = [c for c in events.columns if c not in ("stock_code", "event_pos")]
     out = out.merge(events[meta_cols], on="rcept_no", how="left")
     out.attrs["dropped"] = dropped
