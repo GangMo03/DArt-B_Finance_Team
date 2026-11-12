@@ -1,0 +1,33 @@
+Additional verification: 2026-11-09 (Asia/Seoul)
+Python 3.14.6
+Command: python eval/validate_golden.py --file eval/golden_set.jsonl --min-verified 20
+Exit code: 0
+
+[골든셋] eval\golden_set.jsonl — 전체 50문항 / 검증됨 20문항
+
+유형 배분 (검증된 문항 기준, 목표 대비)
+  사실조회        6문항  30.0%  (목표 20%) 조정 필요
+  수치비교        8문항  40.0%  (목표 25%) 조정 필요
+  이벤트목록       3문항  15.0%  (목표 10%) ✔
+  변경이력        3문항  15.0%  (목표 10%) ✔
+  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요
+  거절          0문항   0.0%  (목표 20%) 조정 필요
+
+⚠ 미검증 30문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요
+
+✅ 스키마 통과
+
+PASS: schema, 50 unique IDs/questions, target mix, all 20 events.
+PASS: 18 general items reviewed; 5 promoted; 13 remain unverified with item-specific reasons.
+PASS: existing 15 verified answers/numbers unchanged; official KIND document IDs and evidence rechecked. DART mapping remains unresolved.
+PASS: 20 verified expected answers score_item-compatible; missing citations/numbers fail as expected. Synthetic compatibility only, not agent performance.
+CORRECTED: num-003 answer_key aligned to official purpose wording after synthetic compatibility check found a missing old label.
+PASS: 7 response + 10 refusal objects identical to pre-revision snapshot; no CAR/price-response analysis performed.
+PASS: all 7 original CSVs and original evaluation files unchanged by SHA-256.
+PASS: build_golden.py idempotent.
+생성/동일 확인: 50문항, verified=20, unverified=30; CSV 7개·사건 20개 재사용
+
+Verified IDs: fact-001, fact-002, fact-005, fact-006, fact-008, fact-010, num-002, num-003, num-004, num-005, num-009, num-010, num-011, num-012, list-001, list-002, list-005, chg-001, chg-002, chg-004
+Unverified general IDs: fact-003, fact-004, fact-007, fact-009, num-001, num-006, num-007, num-008, num-013, list-003, list-004, chg-003, chg-005
+Other unverified IDs: resp-001, resp-002, resp-003, resp-004, resp-005, resp-006, resp-007, rej-001, rej-002, rej-003, rej-004, rej-005, rej-006, rej-007, rej-008, rej-009, rej-010
+Prior validation retained: eval/revisions/20261109_before_additional_verification/golden_validation.txt

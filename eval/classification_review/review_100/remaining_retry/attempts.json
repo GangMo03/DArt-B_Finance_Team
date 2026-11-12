@@ -1,0 +1,94 @@
+{
+  "checked_at": "2026-11-09T15:07:23.557329+09:00",
+  "attempts": [
+    {
+      "rcept_no": "20250714000408",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250714000408",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20240207801419",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240207801419",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20240902000428",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240902000428",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20250113800369",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250113800369",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20250611000329",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250611000329",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20250404001043",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250404001043",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20230310000584",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230310000584",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20230207000118",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230207000118",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20230413001163",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230413001163",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    },
+    {
+      "rcept_no": "20250801000603",
+      "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250801000603",
+      "status": "unavailable",
+      "bodies": [],
+      "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ],
+  "original_target": {
+    "rcept_no": "20240718000405",
+    "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240718000405",
+    "status": "unavailable",
+    "bodies": [],
+    "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+  },
+  "completed_total": 99,
+  "original_completed_99_modified": false,
+  "replacement": null,
+  "final_metrics_confirmed": false,
+  "existing_result_hashes": {
+    "classification_review.csv": "5f0cf99f96b1e0e5d99cd7a76a7609f02cd44c2f91fd2e1359fd7fe3ab34847e",
+    "classification_review.json": "42d796ab012c54642624ad3ffec016e3e5136d986fe9a1066f81dd6b456034c7",
+    "confusion_matrix.csv": "022b049a74ef28c83e9b082a75ca25b40fbae52d6cefeaf6e263bcb8e3c38d6e",
+    "metrics_by_type.csv": "278ae73d1a18c1aff4949c60dd488b5d42b8cccaa78614eff22a9169d8ea3196",
+    "validation.json": "bd9c70a75597845fdea3504e72a2595327949615f35fb65d36c1122f7af9d7c5",
+    "body_review_notes.json": "a29dcbaf9c1e808d66201be847176d85e8a3be33f48cfaf797b4a5d22770a94b"
+  }
+}

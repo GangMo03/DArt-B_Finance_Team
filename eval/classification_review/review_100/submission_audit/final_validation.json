@@ -1,0 +1,12 @@
+{
+  "100_unique_receipts": true,
+  "first_99_unchanged": true,
+  "100_source_evidence_checks": true,
+  "submission_rows": 100,
+  "matrix_total": 100,
+  "original_file_hashes_match": true,
+  "protected_file_count": 16,
+  "api_calls": 1,
+  "replacement": null,
+  "mismatch_rate": 0.0
+}

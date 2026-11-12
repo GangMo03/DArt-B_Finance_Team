@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-11-09T15:20:56.564051+09:00",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "status": "invalid_key_format_no_request",
+  "api_calls": 0,
+  "attempts": [],
+  "key_saved": false,
+  "review_complete": false
+}

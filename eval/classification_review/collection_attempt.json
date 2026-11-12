@@ -1,0 +1,125 @@
+{
+  "checked_at": "2026-11-09T14:40:40.461404+09:00",
+  "status": "blocked_before_collection",
+  "python": "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "configured_path_checks": [
+    {
+      "path": "C:\\dartb",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "C:\\dartb\\test",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "C:\\dartb\\data",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "G:\\내 드라이브\\DArtB_공시데이터",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\dart_data",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\data",
+      "exists": false,
+      "found": []
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\dart_data",
+      "exists": false,
+      "found": []
+    }
+  ],
+  "credential_presence_only": {
+    "Process": false,
+    "User": false,
+    "Machine": false
+  },
+  "dependencies": {
+    "pandas": false,
+    "requests": false
+  },
+  "rules_source": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\src\\pipeline\\dart_collect.py",
+  "rules_sha256": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+  "rules_changed": false,
+  "applied_rules_version": null,
+  "applied_rules_note": "No existing manifest found; collector did not reach classification. Hash identifies intended existing code only.",
+  "intended_period": [
+    "20230101",
+    "20261031"
+  ],
+  "actual_collected_period": null,
+  "company_list": {
+    "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\기업.csv",
+    "rows": 51,
+    "sha256": "7ce99dff6652fe511cdcd40867709d50d51ee1fb78e135403a19136b2c844645",
+    "note": "Existing company list located; no new universe or company selection generated."
+  },
+  "command": [
+    "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\src\\pipeline\\dart_collect.py",
+    "filings",
+    "--out",
+    "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\collection_attempt",
+    "--start",
+    "20230101",
+    "--end",
+    "20261031"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\src\\pipeline\\dart_collect.py\", line 39, in <module>\n    import pandas as pd\nModuleNotFoundError: No module named 'pandas'\n",
+  "collected": 0,
+  "classified": 0,
+  "unique_receipts_selected": 0,
+  "originals_reviewed": 0,
+  "completed_reviews": 0,
+  "accuracy": null,
+  "error_counts": null,
+  "confusion_matrix": null,
+  "blockers": [
+    "Existing configured data paths absent/unmounted; no existing classification export found.",
+    "Active Python lacks pandas and requests; actual collector exits on pandas import.",
+    "DART_API_KEY absent from process, user and machine environments; no actual .env configuration found.",
+    "No meta/universe.csv cache found. Existing filings stage requires this input after authentication."
+  ],
+  "protected_sha256_before": {
+    "공시피처20개/event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "공시피처20개/feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "공시피처20개/golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "공시피처20개/golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "공시피처20개/information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "공시피처20개/validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "공시피처20개/validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+    "공시유형별_피처정의서_정답샘플20건.xlsx": "d378fa772d5d394c4234216c104a5fbcc76267aab7a5fe9d142f8d1cef4d0f6c",
+    "src/pipeline/dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "eval/golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval/scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval/score.py": "1f593e17a3c02dbedeee5d9ba1af05f98c2a9efcc1829af12154dd2eeb94b3a0"
+  },
+  "protected_sha256_after": {
+    "공시피처20개/event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "공시피처20개/feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "공시피처20개/golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "공시피처20개/golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "공시피처20개/information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "공시피처20개/validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "공시피처20개/validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+    "공시유형별_피처정의서_정답샘플20건.xlsx": "d378fa772d5d394c4234216c104a5fbcc76267aab7a5fe9d142f8d1cef4d0f6c",
+    "src/pipeline/dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "eval/golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval/scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval/score.py": "1f593e17a3c02dbedeee5d9ba1af05f98c2a9efcc1829af12154dd2eeb94b3a0"
+  },
+  "protected_files_unchanged": true,
+  "prior_inventory_hashes_match": true
+}

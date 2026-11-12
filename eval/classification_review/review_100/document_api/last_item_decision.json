@@ -1,0 +1,21 @@
+{
+  "rcept_no": "20240718000405",
+  "review_id": "CR100",
+  "correct_group": "제외",
+  "correct_category": "",
+  "reviewer": "Codex (AI; 사람 최종 승인과 별개)",
+  "reviewed_at": "2026-11-09T15:25:31.760768+09:00",
+  "judgment_basis": "ZIP 내 20240718000405.xml의 문서명이 증권신고서(분할)이고 회사는 한화에어로스페이스이다. 2024-07-18 정정신고의 정정대상은 증권신고서, 최초제출일은 2024-06-28이며 분할 일정·신설회사 정관 등의 기재정정을 담고 있다. 회사분할결정 주요사항보고서가 아닌 증권신고서 정정이므로 기존 증권신고서 제외 범위에 해당한다.",
+  "locator": "XML 문서명 및 회사명; 정정신고 표지 1~3항·제출이력·정정사항",
+  "evidence_excerpt": "증권신고서(분할) 2.4 한화에어로스페이스 정 정 신 고 (보고) 2024년 07월 18일 1. 정정대상 공시서류 : 증권신고서 2. 정정대상 공시서류의 최초제출일 : 2024년 06월 28일 제출일자 문서명 비고 2024년 06월 28일 증권신고서(분할) 최초 제출일 2024년 07월 09일 [기재정정]증권신고서(분할) 자진정정( 굵은 파란색 ) 2024년 07월 18일 [기재정정]증권신고서(분할) 자진정정( 굵은 초록색 ) 3. 정정사항 항 목 정정요구ㆍ명령관련 여부 정정사유 정 정 전 정 정 후 - 금번 정정신고는 일부 내용 정정에 따른 것으로, 정정사항은 편의를 위해 ' 굵은 초록색 ' 으로 기재하였습니다. 제1부 분할의 개요 I. 분할에 관한 기본사항 3. 분할의 주요일정 아니오 기재내용 정정 (주1) 정정 전 (주1) 정정 후 제1부 분할의 개요 V. 신주의 주요 권리내용에 관한 사항[ 분할신설회사 한화인더스트리얼솔루션즈 주식회사(가칭) 증권의 주요 권리내용] 아니오 기재내용 정정 (주2) 정정 전 (주2) 정정 후 제1부 분할의 개요 IX. 기타 투자자보호에 필요한 사항[첨부3] 분할신설회사 정관 아니오 기재내용 정정 (주3) 정정 전 (주3) ",
+  "zip_sha256": "5a62d2fb1fe802ea5d618a066ca45a45ad5cd794446ddf2ddfd2687f4f51e485",
+  "xml_sha256": "7b83401ff26786715722aa9259d3207d52623a9a2d8c676a4e10c01cecebc15a",
+  "zip_member": "20240718000405.xml",
+  "zip_file": "document_api\\20261109_152409\\20240718000405\\original.zip",
+  "text_file": "document_api\\20261109_152409\\20240718000405\\member_000.txt",
+  "official_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240718000405",
+  "api_endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "api_calls": 1,
+  "replacement": null,
+  "independent_method": "Official XML body read directly; no classify_filing call; exclusion document family distinguished from corporate split decision."
+}

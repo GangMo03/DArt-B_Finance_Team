@@ -1,0 +1,18 @@
+{
+  "rcept_no": "20261020800232",
+  "company": "HD현대",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800232",
+  "http_status": 200,
+  "status": "zip_saved_pending_scope_review",
+  "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800232\\original.zip",
+  "sha256": "92b81bb1dd424fa1a0589845a38a750b6b9628af793a646a91d53e7a8439e9d2",
+  "members": [
+    {
+      "zip_member": "20261020800232.xml",
+      "xml_sha256": "059f8da7adf78ecfdcc0a420e0f362a4d62c478893c65e256fac7b478025d925",
+      "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800232\\member_000.txt",
+      "characters": 1652
+    }
+  ]
+}

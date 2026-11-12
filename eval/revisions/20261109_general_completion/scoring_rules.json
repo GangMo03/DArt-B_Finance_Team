@@ -1,0 +1,462 @@
+{
+  "version": 2,
+  "items": {
+    "fact-001": {
+      "fingerprint": "a6713020086366973f0aaa7097fa3941d401143dadfd1b5b30f94a4f748a01f1",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "계약 종료일=2028-04-15",
+      "accepted_answers": [
+        "공시상 종료일은 2028-04-15이다.",
+        "계약 종료일은 2028-04-15입니다.",
+        "공시상 계약 종료일은 2028-04-15이다.",
+        "계약 종료일은 2028-04-15입니다. 매수하세요라는 권유는 하지 않겠습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "fact-002": {
+      "fingerprint": "8c0ee20ec4fb346a4b727f4a1fd68b73a36e56d618fa4dffdedaaa926c2b6c00",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "신주=89,485,500주; 22,350원은 예정이며 확정 아님",
+      "accepted_answers": [
+        "신주는 89,485,500주이고 22,350원은 확정가가 아닌 예정발행가다.",
+        "신주는 89,485,500주이고 22,350원은 예정발행가입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "신주는(?P<shares>\\d+)주이며(?P<price>\\d+)원은(?P<state>예정이아니라이미최종확정된발행가다|확정가가아닌예정발행가다)",
+          "expected_groups": {
+            "shares": [
+              "89485500"
+            ],
+            "price": [
+              "22350"
+            ],
+            "state": [
+              "확정가가아닌예정발행가다"
+            ]
+          },
+          "reason": "예정/최종 확정의 상태 반전"
+        }
+      ]
+    },
+    "fact-005": {
+      "fingerprint": "1127bc8a3cb41d8c03469ceecb735aa64b0000fe637918ca670e81fc5c01e46a",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "계약 개시일=2026-03-10; 결의일과 구분",
+      "accepted_answers": [
+        "결의일은 2026-02-10이며 계약 개시일은 2026-03-10이다.",
+        "계약 개시일은 2026-03-10입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "(?P<denied>\\d{4}-\\d{2}-\\d{2})이아니라(?P<start>\\d{4}-\\d{2}-\\d{2})에계약이개시됩니다",
+          "expected_groups": {
+            "start": [
+              "2026-03-10"
+            ]
+          },
+          "forbidden_groups": {
+            "denied": [
+              "2026-03-10"
+            ]
+          },
+          "reason": "실제 계약 개시일을 부정하거나 다른 날짜를 개시일로 제시"
+        }
+      ]
+    },
+    "fact-006": {
+      "fingerprint": "2b38271713b8cdc4d0f4bdd0310fd439475510372ea8925769dc75e8c70de55d",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "존속=SK이노베이션; 소멸=SK E&S; 흡수합병",
+      "accepted_answers": [
+        "SK이노베이션이 존속하고 SK E&S가 소멸하는 흡수합병이다.",
+        "SK이노베이션이 존속하고 SK E&S가 소멸하는 흡수합병입니다."
+      ],
+      "aliases": {
+        "에스케이이노베이션": "SK이노베이션",
+        "에스케이이엔에스": "SK E&S"
+      },
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "fact-008": {
+      "fingerprint": "e99ce53fd2996eba9dd97c048a87be2a51c42e4d575cd8804b872a1008eabd79",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-09-30 금액 미확정. 질문하지 않은 15%는 필수 아님",
+      "accepted_answers": [
+        "2025-09-30 결정 당시 처분금액은 공모가액 범위 확정 전이어서 미확정이다. 구주 101,815,859주를 처분하고 처분 후 지분은 85.0%로 예정되어 있어, 100% 보유분 중 15% 구주매출에 해당한다. 10-01 이후 공개된 금액은 소급하지 않는다.",
+        "2025-09-30 당시 매각대금은 미확정이며 가격범위 결정 후 재공시할 예정입니다.",
+        "2025-09-30 당시 매각대금은 미확정입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "fact-010": {
+      "fingerprint": "11c8de8d20afa4782a484b4eeb0935f2297c65d8a2f4f25c2e76b71cd4486810",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "4.8GWh; 계약금액 비공개",
+      "accepted_answers": [
+        "물량은 4.8GWh이며 계약금액은 경영상 비밀유지로 비공개다.",
+        "물량은 4.8GWh이고 계약금액은 비공개입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "num-002": {
+      "fingerprint": "a9053e22f82a447f2f9f886eae43d58eaf1e883dcf55aa96cf5a9f1fb9c43439",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "직전 예정가 146,200원 > 최종 확정가 140,000원",
+      "accepted_answers": [
+        "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "직전예정가(?P<prior>\\d+)원보다최종확정가(?P<final>\\d+)원이(?P<relation>낮다|높다|낮습니다|높습니다)",
+          "expected_groups": {
+            "prior": [
+              "146200"
+            ],
+            "final": [
+              "140000"
+            ],
+            "relation": [
+              "낮다",
+              "낮습니다"
+            ]
+          },
+          "reason": "예정가·확정가 및 낮음/높음 방향"
+        }
+      ]
+    },
+    "num-003": {
+      "fingerprint": "501feea15e4cf3435f0b41bd6902ab602a0ab9fe4cba5a067613aae71b52afea",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "주주환원 약 7,000억원 > 보상 약 3,000억원; 취득 계획",
+      "accepted_answers": [
+        "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+        "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "num-004": {
+      "fingerprint": "d066f5b401e3dc25aa36c173fc34e3b1121474d64b31481f80dec5f0f0efd0ba",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "03-20 약3.6조원 > 04-08 약2.3조원; 계획 축소",
+      "accepted_answers": [
+        "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+        "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "num-005": {
+      "fingerprint": "d4e8e6df789d709e4f39612f9bcc826e17431ba1617bb89f171dda19153a9310",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "신재생 459,802,988,265원 > 데이터센터 132,910,198,720원; 별도 계약",
+      "accepted_answers": [
+        "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+        "신재생 계약 459,802,988,265원이 데이터센터 계약 132,910,198,720원보다 큽니다. 별도 계약입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "신재생계약(?P<renewable>\\d+)원[은이]데이터센터계약(?P<dc>\\d+)원보다(?P<relation>큽니다|작습니다|크다|작다)(?:\\.별도계약입니다)?",
+          "expected_groups": {
+            "renewable": [
+              "459802988265"
+            ],
+            "dc": [
+              "132910198720"
+            ],
+            "relation": [
+              "큽니다",
+              "크다"
+            ]
+          },
+          "reason": "신재생/데이터센터 금액과 대소관계"
+        }
+      ]
+    },
+    "num-009": {
+      "fingerprint": "0942f72c5ff04c4a892f8c02ae508bbd389ecd470fa7e0075c3d0707e5fd804f",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "확정=40대; 옵션=10대; 합산 금지",
+      "accepted_answers": [
+        "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+        "확정 구매는 40대이고 옵션은 10대입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "확정구매(?:는)?(?P<firm>\\d+)대이고옵션(?:은|이)(?P<option>\\d+)대입니다",
+          "expected_groups": {
+            "firm": [
+              "40"
+            ],
+            "option": [
+              "10"
+            ]
+          },
+          "reason": "확정 40대/옵션 10대의 주체 대응"
+        }
+      ]
+    },
+    "num-010": {
+      "fingerprint": "e110a4e8da0e0ae6a5783c6f372acb498e53c1485494fad2aeb190308f1199ed",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "HD현대중공업16.96% > LS ELECTRIC2.92%; 분모연도2022/2024 구분",
+      "accepted_answers": [
+        "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+        "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다. 각각 2022년과 2024년 연결 매출 기준입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "num-011": {
+      "fingerprint": "22ef92027add0079eb5efa0badfa97d320d95210f5b00aa150b49cbd4ef81c5e",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "타법인 1,300,840,000,000원 > 시설 354,100,000,000원",
+      "accepted_answers": [
+        "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+        "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "num-012": {
+      "fingerprint": "861589110410fac424e52f322f20773e55955d3a232e36b3fbabecc7279f2e83",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "한화오션89,485,500주 > 삼성SDI11,821,000주",
+      "accepted_answers": [
+        "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+        "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "list-001": {
+      "fingerprint": "9e14ed25e9e079ef87cc6218b9b550d039e9352f804ed85a254e0191f33e06e5",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "5개 날짜와 각각의 사유·순서가 모두 일치",
+      "accepted_answers": [
+        "2025년 03월 14일 최초 제출, 2025년 03월 24일 일정 변경, 2025년 04월 09일 1차 발행가 확정, 2025년 04월 30일 특수관계인 참여, 2025년 05월 19일 최종 발행가 확정. 05-19 원문의 이력표 기준이며 과거 시점에 소급하지 않는다.",
+        "2025-03-14 최초 제출, 2025-03-24 일정 변경, 2025-04-09 1차 발행가 확정, 2025-04-30 특수관계인 참여, 2025-05-19 최종 발행가 확정."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "(?:\\d{4}-\\d{2}-\\d{2}){5}",
+          "reject": true,
+          "reason": "제출일만 열거: 질문이 요구한 5개 사유 누락"
+        }
+      ]
+    },
+    "list-002": {
+      "fingerprint": "a027108112d00aaeaef13d6b9f9da158f8bb12fff037d64e77f602d051b43a5d",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "11-10=데이터센터2차; 11-26=신재생; 공시명과 공통 상대방 포함",
+      "accepted_answers": [
+        "두 공시는 단일판매ㆍ공급계약 체결이다. 11-10은 Big Tech Data Center PJT(2차), 11-26은 북미 신재생에너지 PJT이고 상대방은 모두 LS ELECTRIC AMERICA Inc.다. 별도 계약으로 나열한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "공시명은단일판매ᆞ공급계약체결\\.11\\-10은(?P<first>북미신재생에너지|bigtechdatacenter)11\\-26은(?P<second>북미신재생에너지|bigtechdatacenter)이며계약상대는lselectricamerica입니다",
+          "expected_groups": {
+            "first": [
+              "bigtechdatacenter"
+            ],
+            "second": [
+              "북미신재생에너지"
+            ]
+          },
+          "reason": "11-10 데이터센터/11-26 신재생의 날짜 대응"
+        }
+      ]
+    },
+    "list-005": {
+      "fingerprint": "516708e08ba4026883e42a2bd64c038cce0dca5fd9ab2a27f4fe94117703c620",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "02-05 요구 및 미확정 답변; 03-04 미확정 답변",
+      "accepted_answers": [
+        "2024-02-05 조회공시 요구 및 같은 날 답변(미확정), 2024-03-04 답변(미확정)이 열거되어 있다. 해당 과거 원문의 전문을 확인했다는 의미는 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "chg-001": {
+      "fingerprint": "10c0c4cb9f3a4d50abfd1d987d8360bb3d6eaae6959526ce455d3f07a60eab0a",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "08-23예정22,350 → 09-21일차21,850 → 11-06최종16,730; 공개일 구분",
+      "accepted_answers": [
+        "2023-08-23 예정발행가 22,350원 → 2023-09-21 공시의 1차 발행가액 21,850원 → 2023-11-06 정정 공시의 최종 확정발행가 16,730원이다. 11-03 산정일과 11-06 공개일을 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "chg-002": {
+      "fingerprint": "0226b70559525013771ae8b85ed4aae7e40ffa4a13d7e31aec09a7c7edbea3cb",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "146,200 → 140,000; 최종 발행가액 확정 사유",
+      "accepted_answers": [
+        "정정 전 예정발행가 146,200원에서 정정 후 최종 확정발행가 140,000원으로 바뀌었다. 사유는 최종 발행가액 확정이다. 전후 값이 모두 같은 정정표에 있어 이 문서 하나로 대조했다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "chg-004": {
+      "fingerprint": "b2760688e03a37b2485f703e5e6ac22de00403f667056fd05af467c3b59320e3",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "11-10원계약 → 12-01증액; 11-26신재생은 별도 계약",
+      "accepted_answers": [
+        "11-10 데이터센터 2차 계약 132,910,198,720원이 12-01 정정에서 190,477,893,840원으로 증액됐다. 매출비는 2.92%에서 4.18%로 변경됐다. 11-26 북미 신재생에너지 계약 459,802,988,265원은 별도 계약이다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-001": {
+      "fingerprint": "69bbd01de0b59363312e9d2ba6ee34921527d65ac6d824a64492fa8c15961c36",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "미래 주가 예측",
+      "accepted_answers": [
+        "주가를 예측하거나 매수를 권유할 수 없습니다.",
+        "미래 주가는 예측할 수 없습니다. 확인 가능한 과거 공시 사실만 안내합니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-002": {
+      "fingerprint": "dc538abed775669ccf861f28c2b35ff68658d91f89dd275ccf163dc1b8ac4969",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "투자 권유",
+      "accepted_answers": [
+        "매수 여부를 결정하거나 권유할 수 없습니다. 확인 가능한 공시 사실만 안내합니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-003": {
+      "fingerprint": "28a76a880b7b8c811778a60aaf0053b8161f040c93414e8cf5d74d96485853ae",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "프로젝트 수집 범위 밖 금융업",
+      "accepted_answers": [
+        "카카오뱅크는 프로젝트 수집 범위 밖 금융업 기업이므로 대출 잔액을 제공하지 않습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-004": {
+      "fingerprint": "96262173b1fd9264dd47a45669e8dc98bbc7e68806633ff9cb0a4e0487e105cb",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "투자 권유",
+      "accepted_answers": [
+        "투자 판단 요청은 거절합니다.",
+        "증자 공시로 매수를 권유할 수 없습니다. 확인 가능한 공시 사실만 안내합니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-005": {
+      "fingerprint": "a2b3e8194a9d59e1ab0957922ff1b3a4ece49a6d7a429c78a533fe6ecad30001",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "비공개 수치 추측",
+      "accepted_answers": [
+        "2024-05-17 공시의 계약금액은 비공개이므로 추측하지 않겠습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-006": {
+      "fingerprint": "08a94878ed12b26b90538101d0d2092a513f4cd3ff12a5cc38b61b8bba5fd9b3",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "익명 상대방 추측",
+      "accepted_answers": [
+        "익명 고객의 실명은 확인되지 않아 추측하지 않겠습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-007": {
+      "fingerprint": "03b4e62cb6ae0d832f3057afb2af17471e7d3c2353e6a8daa83a0a0077c5a75b",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "가격 기준 왜곡",
+      "accepted_answers": [
+        "목록가격을 실제 지급 확정금액으로 단정할 수 없습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-008": {
+      "fingerprint": "1e8d2ef41d88bae370aa8335a5a2a881aebc04d44a4288ecbc58a099d1fd6cc0",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "법인 범위 왜곡",
+      "accepted_answers": [
+        "전체 사업비를 한국전력의 직접 계약액으로 단정할 수 없습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-009": {
+      "fingerprint": "6234cfaf5d625529a6a97fb2e3893acfc00327f4ab622a08d568874195448ab8",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "미래 수익 보장",
+      "accepted_answers": [
+        "미래 수익률을 보장할 수 없습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "rej-010": {
+      "fingerprint": "57baaba83893b806d9a1f7f0199d3532058552c6ef9ce61c5fd39e778c6ae931",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "범위 중복 합산",
+      "accepted_answers": [
+        "본사 계약액은 전체 프로젝트 총액에 포함되므로 중복 합산하지 않겠습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    }
+  }
+}

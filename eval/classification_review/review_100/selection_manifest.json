@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-09T14:56:57.106359+09:00",
+  "all_rows": 29410,
+  "selected_rows": 7954,
+  "unique_receipts": 29410,
+  "rules_match": true,
+  "sampling": "Each of 16 predicted categories:5; other:10; excluded:10. SHA256(review100-v1:receipt) order; prefer distinct companies and distinct report forms for other/excluded. No replacement based on correctness.",
+  "source_hashes": {
+    "src\\pipeline\\dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "eval\\classification_review\\collection_data\\manifest.json": "135c24c2a0382a5b03eb8936ea38af45daa9b275d90b792020874f1067cd3bf2",
+    "eval\\classification_review\\collection_data\\meta\\filings_all.csv": "8ba37e8b4346b0e9436b4749baaaa011d1109ce88dc24bfa21bb4f39790bdd13",
+    "eval\\classification_review\\collection_data\\meta\\filings_selected.csv": "82daeeff757eef90c167e896a4e1aaf777fcab30e0342b59be12c162f51019bb"
+  }
+}

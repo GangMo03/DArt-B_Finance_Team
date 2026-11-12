@@ -1,0 +1,14 @@
+{
+  "rcept_no": "20230920800147",
+  "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230920800147",
+  "status": "fetched_not_yet_reviewed",
+  "bodies": [
+    {
+      "url": "https://dart.fss.or.kr/report/viewer.do?dcmNo=9436362&eleId=0&offset=0&length=0&dtd=HTML&rcpNo=20230920800147",
+      "file": "originals\\20230920800147\\body_0.html",
+      "sha256": "866ab6437cad0680a76e14636f6db84a27d2c12bffa09b955bd306c53849b7fc",
+      "characters": 616
+    }
+  ],
+  "fetched_at": "2026-11-09T14:56:13.398078+09:00"
+}

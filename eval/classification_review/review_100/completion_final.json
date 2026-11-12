@@ -1,0 +1,16 @@
+{
+  "total": 100,
+  "completed": 100,
+  "pending": 0,
+  "correct": 100,
+  "mismatches": 0,
+  "accuracy": 1.0,
+  "mismatch_rate": 0.0,
+  "over_10_percent": false,
+  "rule_change_required_by_threshold": false,
+  "first_99_decisions_unchanged": true,
+  "replacement": null,
+  "final_100_metrics_confirmed": true,
+  "api_calls_this_completion": 1,
+  "note": "Stratified AI-reviewed diagnostic sample; not population accuracy or human approval."
+}

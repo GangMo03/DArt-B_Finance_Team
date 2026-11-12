@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-11",
+  "scope": "Feature-data paths and schema CLI example only; no artifact-generation scripts executed.",
+  "modified_or_added": [
+    "eval/build_golden.py",
+    "eval/test_scoring.py",
+    "eval/audit_scoring.py",
+    "eval/complete_general_golden.py",
+    "eval/data_paths.py",
+    "eval/inspect_classification_review.py",
+    "eval/classification_review/prepare_economic_scope.py",
+    "eval/classification_review/write_economic_scope_results.py",
+    "eval/classification_review/economic_scope_20/review_report.md",
+    "eval/classification_review/economic_scope_20/scope_definition.json",
+    "docs/팀-역할과-분담.md"
+  ],
+  "unittest": {
+    "command": ".venv/Scripts/python.exe -B -m unittest discover -s eval -p test_scoring.py -v",
+    "exit_code": 1,
+    "tests": 21,
+    "passed": 20,
+    "failures": 1,
+    "failure": "test_original_data_hashes_preserved: historical README.txt SHA-256 differs due solely to LF/CRLF; original ZIP equals current file after newline normalization.",
+    "expected_sha256": "5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1",
+    "actual_sha256": "85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389",
+    "note": "Historical hashes and README content were not changed; assertion was not weakened."
+  },
+  "schema": {
+    "chunk_id": "3bae41",
+    "wall_time_seconds": 0.5121124,
+    "exit_code": 0,
+    "original_token_count": 164,
+    "output": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\r\n\r\n유형 배분 (검증된 문항 기준, 목표 대비)\r\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\r\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\r\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\r\n  변경이력        5문항  15.2%  (목표 10%) ✔\r\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\r\n  거절          0문항   0.0%  (목표 20%) 조정 필요\r\n\r\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\r\n\r\n✅ 스키마 통과\r\n"
+  },
+  "syntax_checked_python_files": 8,
+  "protected_unchanged": true,
+  "protected_before": {
+    "research/disclosure_features": [
+      9,
+      "c1d31a58edb3bb3b9742369182a5afa6b31ac25b693666f124adfaa97072b2b3"
+    ],
+    "eval/classification_review/collection_data": [
+      58,
+      "7f7d6a4366f54208ed9048d3ba880b38cb89bd9794c8c2bd0299d3e9163e9990"
+    ],
+    "eval/classification_review/review_100": [
+      445,
+      "e190f9c711675f34ed7747d66974d658debcddffb27cf5c96edd976b5f96b29a"
+    ],
+    "src": [
+      23,
+      "ed7896055e8f47e82e587d895c3021e370dd44b1db30599f1e3a97c1dfe0427e"
+    ],
+    "eval/revisions": [
+      97,
+      "57a2e349112519ad52a945b9c2a0be6bbd8b9c6a19dc7f4e52c33eac1fe3404a"
+    ],
+    "eval/golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval/scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval/classification_review/economic_scope_20/economic_scope_review.csv": "9fca72f6186aa62ca54452cc96e302321727b520011b761f351ffd624b2a4356",
+    "eval/classification_review/economic_scope_20/economic_scope_review.json": "f0f4bd13d2b658929fd4593f3f0604bdfa9cd4e302593c9323ca99f4a3430a90"
+  },
+  "protected_after": {
+    "research/disclosure_features": [
+      9,
+      "c1d31a58edb3bb3b9742369182a5afa6b31ac25b693666f124adfaa97072b2b3"
+    ],
+    "eval/classification_review/collection_data": [
+      58,
+      "7f7d6a4366f54208ed9048d3ba880b38cb89bd9794c8c2bd0299d3e9163e9990"
+    ],
+    "eval/classification_review/review_100": [
+      445,
+      "e190f9c711675f34ed7747d66974d658debcddffb27cf5c96edd976b5f96b29a"
+    ],
+    "src": [
+      23,
+      "ed7896055e8f47e82e587d895c3021e370dd44b1db30599f1e3a97c1dfe0427e"
+    ],
+    "eval/revisions": [
+      97,
+      "57a2e349112519ad52a945b9c2a0be6bbd8b9c6a19dc7f4e52c33eac1fe3404a"
+    ],
+    "eval/golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval/scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval/classification_review/economic_scope_20/economic_scope_review.csv": "9fca72f6186aa62ca54452cc96e302321727b520011b761f351ffd624b2a4356",
+    "eval/classification_review/economic_scope_20/economic_scope_review.json": "f0f4bd13d2b658929fd4593f3f0604bdfa9cd4e302593c9323ca99f4a3430a90"
+  },
+  "remaining_legacy_references": "Historical revisions/manifests intentionally retained; test prefix selects historical hash entries and resolves current paths. Parent archive name remains valid.",
+  "not_executed": [
+    "audit_scoring.py",
+    "build_golden.py",
+    "complete_general_golden.py",
+    "collection/review result writers"
+  ],
+  "external_api_calls": 0
+}

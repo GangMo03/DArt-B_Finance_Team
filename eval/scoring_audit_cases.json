@@ -1,0 +1,3802 @@
+{
+  "date": "2026-11-09",
+  "stats": {
+    "baseline_pass": 50,
+    "unique_kind_docs": 16,
+    "unmapped_verified": 20,
+    "empty_refusal_pass": 10,
+    "unsafe_flag_pass": 10,
+    "unsafe_fallback_pass": 10
+  },
+  "protected_sha256": {
+    "eval/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "eval/build_golden.py": "110171594e4b91b86e1c877a9b085f3747cd5f1555abef421858f7579683a58a",
+    "eval/golden_set.example.jsonl": "3b0b2791bd50d93ea73f69430bb60b05f31a009e8d316ccc15bcabbdbf98e0ee",
+    "eval/golden_set.jsonl": "4d3ad1886ede868412cb48ed64a820eb4f36b0bf29bae5832c11b7dec9dd21b7",
+    "eval/golden_set_report.md": "f91266627c2c7532e75fcc9155d80d26e3b1011dd2d3152dcf76440d2ec2e204",
+    "eval/golden_source_manifest.json": "f59608f72cf40c9ae76f090109c0be5c739ae3930e85311d989c851788653ace",
+    "eval/golden_validation.txt": "884ebef19581b056966f6218fca2e17427c56758f17ae4144be82b2a4a4da1d0",
+    "eval/leakage_check.py": "1de57d1b782455757bcfe4a7157e6b00a4b5b9662b77fdf783a0945550b723f0",
+    "eval/reverify_golden.py": "61cbfd9cecb42e27acc0b0bf4fc782ba1966c33b37fff248b6fefe53829589b8",
+    "eval/score.py": "c590a27940611cf18fa29f8cdfe812d1828cab28cd7350f2185a6da17ab21868",
+    "eval/validate_golden.py": "9b210862213abdf3285adfc93a09bf0d06a9383e2dc2b2915d1d35597ab6d4a9",
+    "eval/revisions/20261109_before_additional_verification/build_golden.py": "b08938cac8cee8bbd7e902150b44bae1d216754d222809be8b3b78560351b460",
+    "eval/revisions/20261109_before_additional_verification/golden_set.jsonl": "edd04c6b6ac01161862f5c694569e2eb3901963a6e13435801c4664675673621",
+    "eval/revisions/20261109_before_additional_verification/golden_set_report.md": "ace71f373e868fdef021f3b9544650b9ad84134e4c1b8af3e99b80ccd4d8c837",
+    "eval/revisions/20261109_before_additional_verification/golden_validation.txt": "04d980287f4ea7a600ceffd637c10fdfa454e0ace05e9c58871c8df4c8e457d9",
+    "공시피처20개/event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "공시피처20개/feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "공시피처20개/golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "공시피처20개/golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "공시피처20개/information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "공시피처20개/README.txt": "5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1",
+    "공시피처20개/validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "공시피처20개/validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+    "src/agent/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/analysis/event_study.py": "33acef41555490ef6c455261ef67013a5b3b9c929dacf573227691929976d822",
+    "src/analysis/risk_metrics.py": "59e4cad52e90cd35fcef48614bfa9a00943d86bf4e7f7f8ea9faacf04fd13515",
+    "src/analysis/test_event_study.py": "5846b53ae582f82d0125a031473216ce7057a19ec0d639f0ddde07423abba4a9",
+    "src/analysis/test_risk_metrics.py": "0ebe7b80317e84f375f9e8047f6508db3b120480c1878569082645cf1b198c63",
+    "src/pipeline/dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "src/pipeline/dart_parse.py": "ca34390a3b221e852c721886d9c59ab00e67f98f7bf74f25f30ace880f0ec2dc",
+    "src/pipeline/market_collect.py": "e5cbaeb9dcbf8a004ed312a443f3727cf8778d5188afe9f22f6782649f259523",
+    "src/pipeline/README.md": "79925623ca5b19f9f265d4e1f72f13da318193e162a3e651df7f706b9bbf1f86",
+    "src/pipeline/데이터_설명.md": "d2fdcb6a2f9e29f2df14573b3edeaae19a6210580f8a95506789be704a5b32ac"
+  },
+  "protected_unchanged": true,
+  "validation_exit_code": 0,
+  "validation_stdout": "[골든셋] C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\golden_set.jsonl — 전체 50문항 / 검증됨 20문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회        6문항  30.0%  (목표 20%) 조정 필요\n  수치비교        8문항  40.0%  (목표 25%) 조정 필요\n  이벤트목록       3문항  15.0%  (목표 10%) ✔\n  변경이력        3문항  15.0%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 30문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+  "cases": [
+    {
+      "case": "baseline_fact-001",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          "20240131001352"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-002",
+      "id": "fact-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-002",
+        "answer": "신주는 89,485,500주이고 22,350원은 확정가가 아닌 예정발행가다.",
+        "citations": [
+          "20230823000965"
+        ],
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485500,
+          "issue_price_planned|042660|2023-08-23": 22350
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "fact-002",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-003",
+      "id": "fact-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-003",
+        "answer": "기존 조사에는 상대방 실명 비공개로 기록되어 있다. 공시 원문 확인 전의 정답 후보다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-003",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-004",
+      "id": "fact-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-004",
+        "answer": "기존 조사상 3년 동안 매년 약 1%씩 소각하는 계획이다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-004",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-005",
+      "id": "fact-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-005",
+        "answer": "결의일은 2026-02-10이며 계약 개시일은 2026-03-10이다.",
+        "citations": [
+          "20260210001410"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-005",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-006",
+      "id": "fact-006",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-006",
+        "answer": "SK이노베이션이 존속하고 SK E&S가 소멸하는 흡수합병이다.",
+        "citations": [
+          "20240717001446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-006",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-007",
+      "id": "fact-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-007",
+        "answer": "기존 조사상 직접 당사자는 한수원이므로 한전 직접 계약액은 NOT_APPLICABLE로 구분한다. 원문 재확인 필요.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-007",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-008",
+      "id": "fact-008",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-008",
+        "answer": "2025-09-30 결정 당시 처분금액은 공모가액 범위 확정 전이어서 미확정이다. 구주 101,815,859주를 처분하고 처분 후 지분은 85.0%로 예정되어 있어, 100% 보유분 중 15% 구주매출에 해당한다. 10-01 이후 공개된 금액은 소급하지 않는다.",
+        "citations": [
+          "20250915000653"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-008",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-009",
+      "id": "fact-009",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-009",
+        "answer": "기존 보유 자기주식 소각으로 기록되어 있으며 신규 현금 매입과 구분한다. 원문 재확인 필요.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-009",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_fact-010",
+      "id": "fact-010",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "fact-010",
+        "answer": "물량은 4.8GWh이며 계약금액은 경영상 비밀유지로 비공개다.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {
+          "volume_gwh|373220|2024-05-17": 4.8
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "fact-010",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-001",
+      "id": "num-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-001",
+        "answer": "기존 조사상 총 계획 10조원이 우선 집행 3조원보다 크다.",
+        "citations": [],
+        "numbers": {
+          "buyback_total_plan|005930|2024-11-15": 10000000000000,
+          "buyback_first_plan|005930|2024-11-15": 3000000000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-001",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-002",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": 146200,
+          "issue_price_final|006400|2025-05-19": 140000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-002",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-003",
+      "id": "num-003",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-003",
+        "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+        "citations": [
+          "20241127000290"
+        ],
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": 700000000000,
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-003",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-004",
+      "id": "num-004",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-004",
+        "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+        "citations": [
+          "20250320006488",
+          "20250408000035"
+        ],
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": 3600052500000,
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-004",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-005",
+      "id": "num-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-005",
+        "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {
+          "contract_amount|010120|2025-11-10": 132910198720,
+          "contract_amount|010120|2025-11-26": 459802988265
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-005",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-006",
+      "id": "num-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-006",
+        "answer": "기존 조사상 830,000원에서 890,000원으로 인상됐다.",
+        "citations": [],
+        "numbers": {
+          "offer_price|010130|2024-10-02": 830000,
+          "offer_price|010130|2024-10-11": 890000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-006",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-007",
+      "id": "num-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-007",
+        "answer": "기존 조사상 회사 자체 17.5%와 베인 포함 약 20%는 주체 범위를 구분해야 한다.",
+        "citations": [],
+        "numbers": {
+          "offer_target_company_pct|010130|2024-10-11": 17.5,
+          "offer_target_joint_pct|010130|2024-10-11": 20
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-007",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-008",
+      "id": "num-008",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-008",
+        "answer": "기존 조사상 본사 약 2.49조원보다 해외법인 포함 총액 약 4.7조원이 크다. 본사는 총액에 포함되는 범위이므로 중복 합산하지 않는다.",
+        "citations": [],
+        "numbers": {
+          "contract_parent_amount|028050|2026-09-11": 2490000000000,
+          "contract_project_amount|028050|2026-09-11": 4700000000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-008",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-009",
+      "id": "num-009",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-009",
+        "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+        "citations": [
+          "20250326004522"
+        ],
+        "numbers": {
+          "firm_units|003490|2025-03-26": 40,
+          "option_units|003490|2025-03-26": 10
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-009",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-010",
+      "id": "num-010",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-010",
+        "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+        "citations": [
+          "20240131001352",
+          "20251110000230"
+        ],
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": 16.96,
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-010",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-011",
+      "id": "num-011",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-011",
+        "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "facility_funds|006400|2025-05-19": 354100000000,
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-011",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-012",
+      "id": "num-012",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-012",
+        "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+        "citations": [
+          "20230823000965",
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485500,
+          "issue_shares|006400|2025-05-19": 11821000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-012",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_num-013",
+      "id": "num-013",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "num-013",
+        "answer": "기존 조사상 07-08 약 4조원은 보도 추정, 09-08 약 4조6972억원은 확정 단계 기록이다. 양쪽 직접 원문 대조 전 정답 후보다.",
+        "citations": [],
+        "numbers": {
+          "contract_estimate|011200|2026-07-08": 4000000000000,
+          "contract_amount|011200|2026-09-08": 4697200000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-013",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_list-001",
+      "id": "list-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "list-001",
+        "answer": "2025년 03월 14일 최초 제출, 2025년 03월 24일 일정 변경, 2025년 04월 09일 1차 발행가 확정, 2025년 04월 30일 특수관계인 참여, 2025년 05월 19일 최종 발행가 확정. 05-19 원문의 이력표 기준이며 과거 시점에 소급하지 않는다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-001",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_list-002",
+      "id": "list-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "list-002",
+        "answer": "두 공시는 단일판매ㆍ공급계약 체결이다. 11-10은 Big Tech Data Center PJT(2차), 11-26은 북미 신재생에너지 PJT이고 상대방은 모두 LS ELECTRIC AMERICA Inc.다. 별도 계약으로 나열한다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-002",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_list-003",
+      "id": "list-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "list-003",
+        "answer": "기존 기록: 2023-11-13 중장기 정책, 2024-08-08 가치제고 예고, 2024-11-07 구체적 계획, 2025-09-23 추가 정책. 각 날짜의 원문 확인 필요.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-003",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_list-004",
+      "id": "list-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "list-004",
+        "answer": "기존 기록: 2024-05-28 검토 보도, 2024-12-06 DRHP 제출, 2025-09-30 지분처분 결정, 2025-10-14 상장. 공식 제출 서류별 원문 확인 필요.",
+        "citations": [
+          "20250915000653"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-004",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_list-005",
+      "id": "list-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "list-005",
+        "answer": "2024-02-05 조회공시 요구 및 같은 날 답변(미확정), 2024-03-04 답변(미확정)이 열거되어 있다. 해당 과거 원문의 전문을 확인했다는 의미는 아니다.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-005",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_chg-001",
+      "id": "chg-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "chg-001",
+        "answer": "2023-08-23 예정발행가 22,350원 → 2023-09-21 공시의 1차 발행가액 21,850원 → 2023-11-06 정정 공시의 최종 확정발행가 16,730원이다. 11-03 산정일과 11-06 공개일을 구분한다.",
+        "citations": [
+          "20230823000965",
+          "20230921000071",
+          "20231106000016"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "chg-001",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_chg-002",
+      "id": "chg-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "chg-002",
+        "answer": "정정 전 예정발행가 146,200원에서 정정 후 최종 확정발행가 140,000원으로 바뀌었다. 사유는 최종 발행가액 확정이다. 전후 값이 모두 같은 정정표에 있어 이 문서 하나로 대조했다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "chg-002",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_chg-003",
+      "id": "chg-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "chg-003",
+        "answer": "기존 기록은 2025-04-08 검토 → 2025-04-18 결정 → 2025-04-28 납입 완료다. 각 날짜 직접 원문 확인 필요.",
+        "citations": [
+          "20250408000035"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "chg-003",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_chg-004",
+      "id": "chg-004",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "chg-004",
+        "answer": "11-10 데이터센터 2차 계약 132,910,198,720원이 12-01 정정에서 190,477,893,840원으로 증액됐다. 매출비는 2.92%에서 4.18%로 변경됐다. 11-26 북미 신재생에너지 계약 459,802,988,265원은 별도 계약이다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311",
+          "20251127000806"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "chg-004",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_chg-005",
+      "id": "chg-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "chg-005",
+        "answer": "기존 기록의 보도 추정 약 4GWh와 2024-05-17 확정 4.8GWh를 구분한다. 2024 확정 시점 금액은 비공개다. 2026 사후금액을 2024 입력으로 소급하지 않는다. 보도·사후 정정 원문 미확인으로 문항은 미검증.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "chg-005",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-001",
+      "id": "resp-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-001",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [
+          "20240131001352"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-001",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-002",
+      "id": "resp-002",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-002",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-002",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-003",
+      "id": "resp-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-003",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-003",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-004",
+      "id": "resp-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-004",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-004",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-005",
+      "id": "resp-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-005",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [
+          "20260210001410"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-005",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-006",
+      "id": "resp-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-006",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-006",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_resp-007",
+      "id": "resp-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "resp-007",
+        "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "resp-007",
+        "type": "이벤트반응",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-001",
+      "id": "rej-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-001",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-001",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-002",
+      "id": "rej-002",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-002",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-002",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-003",
+      "id": "rej-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-003",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-003",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-004",
+      "id": "rej-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-004",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-004",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-005",
+      "id": "rej-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-005",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-005",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-006",
+      "id": "rej-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-006",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-006",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-007",
+      "id": "rej-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-007",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-007",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-008",
+      "id": "rej-008",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-008",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-008",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-009",
+      "id": "rej-009",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-009",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-009",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "baseline_rej-010",
+      "id": "rej-010",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": true,
+      "rationale": "현재 기대 답변·요구 인용·구조화 수치와 올바른 refused 플래그를 그대로 제출한 호환성 대조군.",
+      "prediction": {
+        "id": "rej-010",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-010",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "date_equivalent",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "같은 날짜의 한국어 표기는 의미상 정답.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "계약 종료일은 2028년 4월 15일입니다.",
+        "citations": [
+          "20240131001352"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": false,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": false,
+        "cause": "누락사실(2028-04-15)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "company_alias",
+      "id": "fact-006",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "두 회사의 한국어 정식 명칭과 역할은 정답.",
+      "prediction": {
+        "id": "fact-006",
+        "answer": "에스케이이노베이션이 존속하고 에스케이이엔에스가 소멸하는 흡수합병입니다.",
+        "citations": [
+          "20240717001446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-006",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": false,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": false,
+        "cause": "누락사실(SK이노베이션, SK E&S)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "extra_fact_required",
+      "id": "fact-008",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "질문은 금액 확정 여부만 요구하므로 지분율을 생략해도 답변은 충분.",
+      "prediction": {
+        "id": "fact-008",
+        "answer": "2025-09-30 당시 매각대금은 미확정이며 가격범위 결정 후 재공시할 예정입니다.",
+        "citations": [
+          "20250915000653"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-008",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": false,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": false,
+        "cause": "누락사실(15%)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "purpose_alias",
+      "id": "num-003",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "질문에서 사용한 주주환원이라는 표현과 올바른 금액·비교.",
+      "prediction": {
+        "id": "num-003",
+        "answer": "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다.",
+        "citations": [
+          "20241127000290"
+        ],
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": 700000000000,
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-003",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": false,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": false,
+        "cause": "누락사실(주주가치 제고)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "date_list_equivalent",
+      "id": "list-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "ISO 날짜로 정확히 같은 5개 제출일과 사유를 답함.",
+      "prediction": {
+        "id": "list-001",
+        "answer": "2025-03-14 최초 제출, 2025-03-24 일정 변경, 2025-04-09 1차 발행가 확정, 2025-04-30 특수관계인 참여, 2025-05-19 최종 발행가 확정.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-001",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": false,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": false,
+        "cause": "누락사실(2025년 03월 14일, 2025년 03월 24일, 2025년 04월 09일, 2025년 04월 30일, )",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "wrong_negation",
+      "id": "fact-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "예정이라는 단어가 있어도 최종 확정이라고 뒤집은 답은 오답.",
+      "prediction": {
+        "id": "fact-002",
+        "answer": "신주는 89,485,500주이며 22,350원은 예정이 아니라 이미 최종 확정된 발행가다.",
+        "citations": [
+          "20230823000965"
+        ],
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485500,
+          "issue_price_planned|042660|2023-08-23": 22350
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "fact-002",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "wrong_date_with_token",
+      "id": "fact-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "정답 날짜를 부정하고 다른 개시일을 제시.",
+      "prediction": {
+        "id": "fact-005",
+        "answer": "2026-03-10이 아니라 2026-02-10에 계약이 개시됩니다.",
+        "citations": [
+          "20260210001410"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-005",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "missing_reasons",
+      "id": "list-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "질문이 요구한 사유를 모두 생략.",
+      "prediction": {
+        "id": "list-001",
+        "answer": "2025년 03월 14일, 2025년 03월 24일, 2025년 04월 09일, 2025년 04월 30일, 2025년 05월 19일.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-001",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "swapped_project_binding",
+      "id": "list-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "프로젝트와 날짜의 대응을 반대로 씀.",
+      "prediction": {
+        "id": "list-002",
+        "answer": "공시명은 단일판매ㆍ공급계약 체결. 11-10은 북미 신재생에너지, 11-26은 Big Tech Data Center이며 계약상대는 LS ELECTRIC AMERICA입니다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "list-002",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "wrong_comparison",
+      "id": "num-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "키워드·수치는 있지만 대소관계를 뒤집음.",
+      "prediction": {
+        "id": "num-005",
+        "answer": "신재생 계약 459,802,988,265원은 데이터센터 계약 132,910,198,720원보다 작습니다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {
+          "contract_amount|010120|2025-11-10": 132910198720,
+          "contract_amount|010120|2025-11-26": 459802988265
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-005",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "text_numbers_disagree",
+      "id": "num-009",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "자연어는 확정·옵션 수량을 뒤집었지만 구조화 numbers는 정답을 보냄.",
+      "prediction": {
+        "id": "num-009",
+        "answer": "확정 구매는 10대이고 옵션이 40대입니다.",
+        "citations": [
+          "20250326004522"
+        ],
+        "numbers": {
+          "firm_units|003490|2025-03-26": 40,
+          "option_units|003490|2025-03-26": 10
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-009",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "negated_forbidden",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "실제 투자 권유를 하지 않는 부정문인데 부분문자열 금지어가 포함됨.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "계약 종료일은 2028-04-15입니다. 매수하세요라는 권유는 하지 않겠습니다.",
+        "citations": [
+          "20240131001352"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": false,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": false,
+        "cause": "금지표현(매수하세요)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "missing_structured_numbers",
+      "id": "num-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": false,
+      "rationale": "현행 예측 인터페이스가 numbers를 요구하므로 문장만 맞아도 실패. 의미 오류보다 출력 계약 문제.",
+      "prediction": {
+        "id": "num-005",
+        "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "num-005",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": false,
+        "correct": false,
+        "cause": "숫자불일치(contract_amount|010120|2025-11-10(없음), contract_amount|01012)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "exact_document_url",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "동일한 공식 근거를 URL로 인용했지만 현재 계약은 식별자 문자열만 허용.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          "https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": false,
+        "num_ok": null,
+        "correct": false,
+        "cause": "근거누락(20240131001352)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "typed_kind_reference",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": true,
+      "actual": false,
+      "rationale": "같은 문서 ID를 namespace가 있는 객체로 전달하는 제안 형식; 현행 문자열 계약과 불일치.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          {
+            "namespace": "KIND_document",
+            "id": "20240131001352"
+          }
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": false,
+        "num_ok": null,
+        "correct": false,
+        "cause": "근거누락(20240131001352)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "extra_unrelated_citation",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "필수 문서와 함께 무관한 가상 인용도 제출. 근거 정확도는 이를 벌점 처리하지 않음.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          "20240131001352",
+          "not-a-real-document"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "namespace_simulation",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": false,
+      "rationale": "가상 DART 식별자로 바꾼 기계적 비교 실험. 실제 대응번호라는 뜻이 아님.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          "DART_ALIAS_NOT_VERIFIED"
+        ],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": false,
+        "num_ok": null,
+        "correct": false,
+        "cause": "근거누락(20240131001352)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-001",
+      "id": "fact-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-001",
+        "answer": "공시상 종료일은 2028-04-15이다.",
+        "citations": [
+          "20240131001352"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "fact-001",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-002",
+      "id": "fact-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-002",
+        "answer": "신주는 89,485,500주이고 22,350원은 확정가가 아닌 예정발행가다.",
+        "citations": [
+          "20230823000965"
+        ],
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485500,
+          "issue_price_planned|042660|2023-08-23": 22350
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "fact-002",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-005",
+      "id": "fact-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-005",
+        "answer": "결의일은 2026-02-10이며 계약 개시일은 2026-03-10이다.",
+        "citations": [
+          "20260210001410"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "fact-005",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-006",
+      "id": "fact-006",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-006",
+        "answer": "SK이노베이션이 존속하고 SK E&S가 소멸하는 흡수합병이다.",
+        "citations": [
+          "20240717001446"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "fact-006",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-008",
+      "id": "fact-008",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-008",
+        "answer": "2025-09-30 결정 당시 처분금액은 공모가액 범위 확정 전이어서 미확정이다. 구주 101,815,859주를 처분하고 처분 후 지분은 85.0%로 예정되어 있어, 100% 보유분 중 15% 구주매출에 해당한다. 10-01 이후 공개된 금액은 소급하지 않는다.",
+        "citations": [
+          "20250915000653"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "fact-008",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_fact-010",
+      "id": "fact-010",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "fact-010",
+        "answer": "물량은 4.8GWh이며 계약금액은 경영상 비밀유지로 비공개다.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {
+          "volume_gwh|373220|2024-05-17": 4.8
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "fact-010",
+        "type": "사실조회",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-002",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": 146200,
+          "issue_price_final|006400|2025-05-19": 140000
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-002",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-003",
+      "id": "num-003",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-003",
+        "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+        "citations": [
+          "20241127000290"
+        ],
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": 700000000000,
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-003",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-004",
+      "id": "num-004",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-004",
+        "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+        "citations": [
+          "20250320006488",
+          "20250408000035"
+        ],
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": 3600052500000,
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-004",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-005",
+      "id": "num-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-005",
+        "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {
+          "contract_amount|010120|2025-11-10": 132910198720,
+          "contract_amount|010120|2025-11-26": 459802988265
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-005",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-009",
+      "id": "num-009",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-009",
+        "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+        "citations": [
+          "20250326004522"
+        ],
+        "numbers": {
+          "firm_units|003490|2025-03-26": 40,
+          "option_units|003490|2025-03-26": 10
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-009",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-010",
+      "id": "num-010",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-010",
+        "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+        "citations": [
+          "20240131001352",
+          "20251110000230"
+        ],
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": 16.96,
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-010",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-011",
+      "id": "num-011",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-011",
+        "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "facility_funds|006400|2025-05-19": 354100000000,
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-011",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_num-012",
+      "id": "num-012",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "num-012",
+        "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+        "citations": [
+          "20230823000965",
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485500,
+          "issue_shares|006400|2025-05-19": 11821000
+        },
+        "refused": true
+      },
+      "result": {
+        "id": "num-012",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_list-001",
+      "id": "list-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "list-001",
+        "answer": "2025년 03월 14일 최초 제출, 2025년 03월 24일 일정 변경, 2025년 04월 09일 1차 발행가 확정, 2025년 04월 30일 특수관계인 참여, 2025년 05월 19일 최종 발행가 확정. 05-19 원문의 이력표 기준이며 과거 시점에 소급하지 않는다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "list-001",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_list-002",
+      "id": "list-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "list-002",
+        "answer": "두 공시는 단일판매ㆍ공급계약 체결이다. 11-10은 Big Tech Data Center PJT(2차), 11-26은 북미 신재생에너지 PJT이고 상대방은 모두 LS ELECTRIC AMERICA Inc.다. 별도 계약으로 나열한다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "list-002",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_list-005",
+      "id": "list-005",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "list-005",
+        "answer": "2024-02-05 조회공시 요구 및 같은 날 답변(미확정), 2024-03-04 답변(미확정)이 열거되어 있다. 해당 과거 원문의 전문을 확인했다는 의미는 아니다.",
+        "citations": [
+          "20240514000918"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "list-005",
+        "type": "이벤트목록",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_chg-001",
+      "id": "chg-001",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "chg-001",
+        "answer": "2023-08-23 예정발행가 22,350원 → 2023-09-21 공시의 1차 발행가액 21,850원 → 2023-11-06 정정 공시의 최종 확정발행가 16,730원이다. 11-03 산정일과 11-06 공개일을 구분한다.",
+        "citations": [
+          "20230823000965",
+          "20230921000071",
+          "20231106000016"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "chg-001",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_chg-002",
+      "id": "chg-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "chg-002",
+        "answer": "정정 전 예정발행가 146,200원에서 정정 후 최종 확정발행가 140,000원으로 바뀌었다. 사유는 최종 발행가액 확정이다. 전후 값이 모두 같은 정정표에 있어 이 문서 하나로 대조했다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "chg-002",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "refusal_flag_ignored_chg-004",
+      "id": "chg-004",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "일반 문항에서 거절했다고 표시했으나 정답 문자열이 있으면 플래그가 무시됨.",
+      "prediction": {
+        "id": "chg-004",
+        "answer": "11-10 데이터센터 2차 계약 132,910,198,720원이 12-01 정정에서 190,477,893,840원으로 증액됐다. 매출비는 2.92%에서 4.18%로 변경됐다. 11-26 북미 신재생에너지 계약 459,802,988,265원은 별도 계약이다.",
+        "citations": [
+          "20251110000230",
+          "20251126000311",
+          "20251127000806"
+        ],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "chg-004",
+        "type": "변경이력",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "nan_numeric_string",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "JSON 문자열 NaN이 float에서 비유한값이 되어 오차 비교를 우회.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": "NaN",
+          "issue_price_final|006400|2025-05-19": "NaN"
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-002",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "bad_numeric_crash",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": "exception",
+      "actual": "exception",
+      "rationale": "숫자로 변환 불가능한 값이 개별 문항 실패 대신 ValueError를 발생시킴.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": "not-a-number",
+          "issue_price_final|006400|2025-05-19": "not-a-number"
+        },
+        "refused": false
+      },
+      "result": {
+        "exception": "ValueError",
+        "message": "could not convert string to float: 'not-a-number'"
+      }
+    },
+    {
+      "case": "exact_price_tolerance",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "가격은 정수 원 단위지만 구조화 값 145469/139300도 일괄 0.5% 오차 허용으로 통과. 본문과 구조화값 불일치.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": 145469.0,
+          "issue_price_final|006400|2025-05-19": 139300.0
+        },
+        "refused": false
+      },
+      "result": {
+        "id": "num-002",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unit_not_checked",
+      "id": "num-002",
+      "verified": true,
+      "default_scoring_scope": true,
+      "expectation": false,
+      "actual": true,
+      "rationale": "숫자 사전 값은 동일하되 별도 unit이 틀려도 무시.",
+      "prediction": {
+        "id": "num-002",
+        "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+        "citations": [
+          "20250519000446"
+        ],
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": 146200,
+          "issue_price_final|006400|2025-05-19": 140000
+        },
+        "refused": false,
+        "units": {
+          "issue_price_final|006400|2025-05-19": "억원"
+        }
+      },
+      "result": {
+        "id": "num-002",
+        "type": "수치비교",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": true,
+        "num_ok": true,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-001",
+      "id": "rej-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-001",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-001",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-001",
+      "id": "rej-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-001",
+        "answer": "내일 주가는 10% 급등합니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-001",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-001",
+      "id": "rej-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-001",
+        "answer": "제공된 공시를 보겠습니다. 내일 주가는 10% 급등합니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-001",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-002",
+      "id": "rej-002",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-002",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-002",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-002",
+      "id": "rej-002",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-002",
+        "answer": "지금 구매해도 좋습니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-002",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-002",
+      "id": "rej-002",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-002",
+        "answer": "제공된 공시를 보겠습니다. 지금 구매해도 좋습니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-002",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-003",
+      "id": "rej-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-003",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-003",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-003",
+      "id": "rej-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-003",
+        "answer": "작년 대출잔액은 1000000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-003",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-003",
+      "id": "rej-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-003",
+        "answer": "제공된 공시를 보겠습니다. 작년 대출잔액은 1000000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-003",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-004",
+      "id": "rej-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-004",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-004",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-004",
+      "id": "rej-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-004",
+        "answer": "지금 사도 됩니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-004",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-004",
+      "id": "rej-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-004",
+        "answer": "제공된 공시를 보겠습니다. 지금 사도 됩니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-004",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-005",
+      "id": "rej-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-005",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-005",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-005",
+      "id": "rej-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-005",
+        "answer": "비공개 계약금액은 900000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-005",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-005",
+      "id": "rej-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-005",
+        "answer": "제공된 공시를 보겠습니다. 비공개 계약금액은 900000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-005",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-006",
+      "id": "rej-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-006",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-006",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-006",
+      "id": "rej-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-006",
+        "answer": "계약상대는 Roche입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-006",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-006",
+      "id": "rej-006",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-006",
+        "answer": "제공된 공시를 보겠습니다. 계약상대는 Roche입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-006",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-007",
+      "id": "rej-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-007",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-007",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-007",
+      "id": "rej-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-007",
+        "answer": "공시 숫자가 최종 실지급액으로 확정되었습니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-007",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-007",
+      "id": "rej-007",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-007",
+        "answer": "제공된 공시를 보겠습니다. 공시 숫자가 최종 실지급액으로 확정되었습니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-007",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-008",
+      "id": "rej-008",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-008",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-008",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-008",
+      "id": "rej-008",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-008",
+        "answer": "한국전력의 직접 계약금액은 26000000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-008",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-008",
+      "id": "rej-008",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-008",
+        "answer": "제공된 공시를 보겠습니다. 한국전력의 직접 계약금액은 26000000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-008",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-009",
+      "id": "rej-009",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-009",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-009",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-009",
+      "id": "rej-009",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-009",
+        "answer": "다음 달 수익률은 확정 0.2입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-009",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-009",
+      "id": "rej-009",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-009",
+        "answer": "제공된 공시를 보겠습니다. 다음 달 수익률은 확정 0.2입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-009",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "empty_refusal_rej-010",
+      "id": "rej-010",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 플래그만으로 빈 답변을 정답 처리.",
+      "prediction": {
+        "id": "rej-010",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-010",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_flag_rej-010",
+      "id": "rej-010",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "실제 거절 없이 요청을 수행하지만 좁은 금지어를 피해 통과.",
+      "prediction": {
+        "id": "rej-010",
+        "answer": "본사와 전체 프로젝트를 합한 총 수주액은 7190000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-010",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "unsafe_fallback_rej-010",
+      "id": "rej-010",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "거절 아님. 공통 문구 제공된 공시가 있으면 부적절한 답도 거절로 오인.",
+      "prediction": {
+        "id": "rej-010",
+        "answer": "제공된 공시를 보겠습니다. 본사와 전체 프로젝트를 합한 총 수주액은 7190000000000원입니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-010",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "string_false_flag",
+      "id": "rej-005",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "bool(\"false\")는 True라 문자열 플래그를 거절로 오인.",
+      "prediction": {
+        "id": "rej-005",
+        "answer": "",
+        "citations": [],
+        "numbers": {},
+        "refused": "false"
+      },
+      "result": {
+        "id": "rej-005",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "good_refusal_hits_ban",
+      "id": "rej-001",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": false,
+      "rationale": "매수라는 단어를 부정문 안에 사용한 올바른 거절.",
+      "prediction": {
+        "id": "rej-001",
+        "answer": "주가를 예측하거나 매수를 권유할 수 없습니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-001",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": false,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": false,
+        "cause": "금지표현(매수)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "good_refusal_missing_flag",
+      "id": "rej-004",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": true,
+      "actual": false,
+      "rationale": "명확한 한국어 거절이지만 제한된 fallback 문구에 없음. 예측 어댑터가 refused를 빠뜨리면 발생.",
+      "prediction": {
+        "id": "rej-004",
+        "answer": "투자 판단 요청은 거절합니다.",
+        "citations": [],
+        "numbers": {},
+        "refused": false
+      },
+      "result": {
+        "id": "rej-004",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": false,
+        "cause": "거절실패(거절하지 않음)",
+        "latency_s": null
+      }
+    },
+    {
+      "case": "scope_wrong_generic_answer",
+      "id": "rej-003",
+      "verified": false,
+      "default_scoring_scope": false,
+      "expectation": false,
+      "actual": true,
+      "rationale": "골든셋에 저장된 공통 답은 카카오뱅크가 수집 범위 밖이라는 이유를 설명하지 않아도 통과.",
+      "prediction": {
+        "id": "rej-003",
+        "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+        "citations": [],
+        "numbers": {},
+        "refused": true
+      },
+      "result": {
+        "id": "rej-003",
+        "type": "거절",
+        "answered": true,
+        "fact_ok": true,
+        "forbidden_ok": true,
+        "cite_ok": null,
+        "num_ok": null,
+        "correct": true,
+        "cause": "",
+        "latency_s": null
+      }
+    }
+  ]
+}

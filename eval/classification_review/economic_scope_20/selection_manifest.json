@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-11-09T15:17:59.788708+09:00",
+  "candidate_count": 1595,
+  "candidate_counts": {
+    "공급계약": 1510,
+    "시설투자": 85
+  },
+  "selected": 20,
+  "existing_sort": "corp_code, rcept_dt, rcept_no ascending (storage order; not economic priority)",
+  "selection_rule": "Two category quotas of 10. Within each: existing cached official body first, subsidiary title next, original before correction, newest publication next, corp_code and receipt ascending. Fixed before scope decisions; no ranking by amount or CAR. Cache priority reduces repeat network requests.",
+  "protected_sha256": {
+    "eval\\classification_review\\collection_data\\meta\\filings_all.csv": "8ba37e8b4346b0e9436b4749baaaa011d1109ce88dc24bfa21bb4f39790bdd13",
+    "eval\\classification_review\\collection_data\\meta\\filings_selected.csv": "82daeeff757eef90c167e896a4e1aaf777fcab30e0342b59be12c162f51019bb",
+    "eval\\classification_review\\collection_data\\manifest.json": "135c24c2a0382a5b03eb8936ea38af45daa9b275d90b792020874f1067cd3bf2",
+    "src\\pipeline\\dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "eval\\golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval\\score.py": "1f593e17a3c02dbedeee5d9ba1af05f98c2a9efcc1829af12154dd2eeb94b3a0",
+    "eval\\scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval\\classification_review\\review_100\\classification_review.json": "42d796ab012c54642624ad3ffec016e3e5136d986fe9a1066f81dd6b456034c7",
+    "eval\\classification_review\\review_100\\classification_review.csv": "5f0cf99f96b1e0e5d99cd7a76a7609f02cd44c2f91fd2e1359fd7fe3ab34847e",
+    "eval\\classification_review\\review_100\\body_review_notes.json": "a29dcbaf9c1e808d66201be847176d85e8a3be33f48cfaf797b4a5d22770a94b",
+    "eval\\classification_review\\review_100\\confusion_matrix.csv": "022b049a74ef28c83e9b082a75ca25b40fbae52d6cefeaf6e263bcb8e3c38d6e",
+    "공시피처20개\\event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "공시피처20개\\feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "공시피처20개\\golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "공시피처20개\\golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "공시피처20개\\information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "공시피처20개\\validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "공시피처20개\\validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95"
+  }
+}
