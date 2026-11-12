@@ -125,6 +125,49 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
 # ---------------------------------------------------------------------------
 # 시연 - 데이터가 없어도 돌려 볼 수 있게
 # ---------------------------------------------------------------------------
+# 짧게 부르는 이름 → 공시에 쓰이는 정식 이름. 늘려도 된다.
+CORP_ALIAS = {"현대차": "현대자동차", "기아차": "기아", "엘지": "LG", "에스케이": "SK",
+              "포스코": "POSCO홀딩스", "한국전력공사": "한국전력"}
+
+
+def scoped_index(question: str, chunks_path=None, meta=None, *,
+                 verbose: bool = True, limit: int | None = None):
+    """질문에서 기업·공시유형을 알아내 **그 범위만 색인**한다.
+
+    왜 범위를 좁히나: `chunks.jsonl`은 54.7만 청크다. 전부 색인하면 질문 하나에
+    수십 초가 걸려 시연을 할 수 없다. 질문은 보통 특정 기업·유형에 대한 것이므로
+    `docs_index.csv`로 공시를 먼저 고르고 그 청크만 색인한다.
+    오프셋 색인이 있으면 필요한 줄만 읽는다 (`retrieve.py --build-offsets`).
+
+    기업을 못 알아내면 범위를 좁히지 않는다 — 느리지만 답은 한다.
+    """
+    from retrieve import docs_for, read_docs_index
+    if chunks_path is None:
+        from paths import data_file
+        chunks_path = data_file("parsed", "chunks.jsonl")
+    chunks_path = Path(chunks_path)
+    if meta is None:
+        meta = read_docs_index(chunks_path.parent / "docs_index.csv")
+
+    names = {m["corp_name"] for m in meta.values() if m["corp_name"]}
+    corp = next((n for n in sorted(names, key=len, reverse=True) if n and n in question), None)
+    if corp is None:
+        for short, full in CORP_ALIAS.items():
+            if short in question and full in names:
+                corp = full
+                break
+    cats = {m["category"] for m in meta.values() if m["category"]}
+    cat = next((c for c in sorted(cats, key=len, reverse=True) if c in question), None)
+
+    want = docs_for(meta, corp=corp, category=cat) if (corp or cat) else None
+    idx = Index.load(chunks_path, meta=meta, only_rcept=want, limit=limit)
+    if verbose:
+        scope = " + ".join(x for x in (corp, cat) if x) or "전체"
+        print(f"[색인] {scope} → 공시 {len(want) if want is not None else len(meta):,}건, "
+              f"청크 {len(idx.chunks):,}개")
+    return idx
+
+
 def demo_index() -> Index:
     from sample import SAMPLE_CHUNKS
     return Index.from_chunks(SAMPLE_CHUNKS)
@@ -160,13 +203,7 @@ def main(argv=None) -> int:
         idx, car = demo_index(), demo_car_path()
         print(f"[시연] 합성 샘플 {len(idx.chunks)}개 청크로 실행합니다. 실제 공시가 아닙니다.\n")
     else:
-        try:
-            idx = Index.load(a.chunks, limit=a.limit)
-        except FileNotFoundError as e:
-            print(f"{e}\n\n데이터 없이 돌려 보려면:  python src/agent/answer.py --demo")
-            return 1
-        car = a.car
-        print(f"[색인] 청크 {len(idx.chunks):,}개\n")
+        idx, car = None, a.car            # 질문마다 범위를 좁혀 색인한다(아래)
 
     questions = [" ".join(a.question)] if a.question else [
         "삼성전자 부채비율은 얼마야?",
@@ -175,10 +212,26 @@ def main(argv=None) -> int:
         "SK하이닉스 시설투자 공시 금액이 얼마야?",
         "삼성전자 CEO 이름이 뭐야?",
     ]
+    meta = None
     for q in questions:
         print("=" * 64)
         print(f"Q. {q}")
-        r = answer(q, index=idx, car_path=car)
+        use = idx
+        if use is None:                    # 실데이터: 질문 범위만 색인한다
+            try:
+                if meta is None:
+                    from retrieve import read_docs_index
+                    cp = Path(a.chunks) if a.chunks else None
+                    if cp is None:
+                        from paths import data_file
+                        cp = Path(data_file("parsed", "chunks.jsonl"))
+                    meta = read_docs_index(cp.parent / "docs_index.csv")
+                    a.chunks = str(cp)
+                use = scoped_index(q, a.chunks, meta, limit=a.limit)
+            except FileNotFoundError as e:
+                print(f"{e}\n\n데이터 없이 돌려 보려면:  python src/agent/answer.py --demo")
+                return 1
+        r = answer(q, index=use, car_path=car)
         print(f"[{r.kind}]")
         print(r)
         print()
