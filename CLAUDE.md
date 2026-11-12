@@ -30,7 +30,7 @@
 - 원본은 구글 드라이브 `DArtB_공시데이터` 폴더(ADR-006). 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
 - **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
 - **로컬**: `python src/pipeline/fetch_data.py --set core` (small 80MB / core 1.7GB / full 3.8GB).
-- 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, 일치율 95.0%).
+- 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, 일치율 98.7%). **parsed/는 2026-11-12 재파싱분** — 파서 버그 7종을 고치고 7,679건 전부 다시 파싱했다(이전 95.0%).
 - **주가·지수 패널은 `market/`에 있다** (2026-11-08 승문 추가, ADR-011 표준 형식): `prices.csv`(종가·거래량), `indices.csv`, `market_of.csv`, `calendar.csv` + 품질 점검(`quality_report.md`·`price_issues.csv`·`price_coverage.csv`). `fetch_data.py --set small`에 포함된다. 유니버스 50개가 `universe.csv`와 정확히 일치함을 확인했다(2026-11-10).
 - **`prices.csv`에는 `volume`이 있고, `stock_returns()`가 거래량 0인 날(거래정지)을 결측으로 돌린다**(ADR-012). 종가만 넘기면 정지일이 수익률 0으로 들어가 가짜 비정상수익률이 쌓인다.
 - `meta/events_base.csv`·`event_counts.csv`는 코스피 교체(ADR-008) 전 산출물일 수 있으니 `universe.csv`와 대조 후 쓴다.

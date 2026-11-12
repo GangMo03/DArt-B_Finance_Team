@@ -145,5 +145,47 @@ class 요약재무정보_양식(unittest.TestCase):
                     caption="나. 요약 재무정보 (단위: 백만원)")
         self.assertEqual(extract_key_figures([별도]), {})
 
+class 각주캡션(unittest.TestCase):
+    """표 바로 위의 각주가 caption으로 잡히면 기준 판정에 쓰지 않는다.
+
+    실제 사례: POSCO홀딩스 별도 요약재무정보 표 위에
+    '* 상기 연결에 포함된 회사수...' 각주가 붙어 별도 표를 연결로 오판했다
+    (2026-11-12 재파싱에서 확인).
+    """
+
+    각주 = "* 상기 연결에 포함된 회사수는 전기 대비 2개 증가하였습니다."
+
+    def test_각주_캡션은_연결로_읽지_않는다(self):
+        self.assertEqual(statement_basis(FIN, self.각주), "불명")
+        self.assertEqual(statement_basis(FIN, "※ 상기 금액은 연결 기준입니다"), "불명")
+        self.assertEqual(statement_basis(FIN, "주1) 연결 범위 변동"), "불명")
+
+    def test_각주를_버려도_섹션경로는_살린다(self):
+        """caption만 무효가 된다. 섹션 경로가 연결이면 그대로 연결이다."""
+        self.assertEqual(
+            statement_basis("III. 재무에 관한 사항 > 2. 연결재무제표", self.각주), "연결")
+
+    def test_정상_캡션은_그대로_읽는다(self):
+        self.assertEqual(statement_basis(FIN, "가. 요약 연결재무정보"), "연결")
+        self.assertEqual(statement_basis(FIN, "나. 요약 재무정보"), "별도")
+
+    def test_각주달린_별도표를_연결로_쓰지_않는다(self):
+        """POSCO홀딩스 사례. 각주 때문에 별도표가 연결로 뽑혀 별도 값이 들어갔다."""
+        연결 = table("t0100", [["구 분", "제57기", "제56기"],
+                             ["연결당기순이익", "1,847,000", "3,566,000"]],
+                    caption="가. 요약 연결재무정보")
+        별도 = table("t0101", [["구 분", "제57기", "제56기"],
+                             ["당기순이익", "923,000", "1,200,000"]],
+                    caption=self.각주)
+        got = extract_key_figures([연결, 별도])
+        self.assertEqual(got["당기순이익"][1], "t0100")
+        self.assertEqual(got["당기순이익"][0], 1_847_000 * 1e6)
+
+    def test_각주달린_별도표만_있으면_쓰지_않는다(self):
+        별도 = table("t0101", [["구 분", "제57기"], ["당기순이익", "923,000"]],
+                   caption=self.각주, section_path="III. 재무에 관한 사항 > 3. 재무제표")
+        self.assertEqual(extract_key_figures([별도]), {})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

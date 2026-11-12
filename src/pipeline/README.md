@@ -153,23 +153,29 @@ python src/pipeline/dart_parse.py validate --data "G:/내 드라이브/DArtB_공
 python src/pipeline/check_parse_quality.py --data "G:/내 드라이브/DArtB_공시데이터"
 ```
 
-3번이 통과해야 끝이다. 기대하는 변화는 이렇다.
+3번이 통과해야 끝이다.
 
-| 항목 | 수정 전 (기준선) | 기대 |
+**2026-11-12 재파싱을 이미 한 번 돌렸다** (Colab, 7,679건 전부, `parsed/` 5개 파일 드라이브 교체 완료). 결과는 이렇다.
+
+| 항목 | 수정 전 | 재파싱 후 |
 |---|---|---|
-| 당기순이익 일치율 | 82.0% | 올라간다 |
-| 당기순이익 불일치 중 **별도값을 집은 건** | **46건** | **크게 줄어든다** |
-| 전체 일치율 | 95.0% | 올라가거나 유지 |
-| 단위 자릿수 의심 | 7건 | 유지하거나 줄어든다 |
+| 당기순이익 일치율 | 82.0% | **99.1%** |
+| 당기순이익 불일치 중 **별도값을 집은 건** | **46건** | **0건** |
+| 전체 일치율 | 95.0% (3,808건 대조) | **98.7%** (3,801건 대조) |
+| 단위 자릿수 의심 | 7건 | 4건 |
+| 파싱 실패 공시 | — | 0건 (7,679건 전부 `ok`) |
 
-기준선은 `src/pipeline/parse_quality_baseline.json`에 박아 뒀다. 결과를 확인하고 받아들이기로 했으면 `--save-baseline`으로 갱신한다.
+재파싱 중에 버그가 하나 더 나와서 함께 고쳤다(7종). 표 위에 붙은 **각주**가 캡션으로 잡혀 별도 표를 연결로 오판한 경우다 — POSCO홀딩스 별도 요약재무정보 표 위의 `* 상기 연결에 포함된 회사수...`. `statement_basis()`가 `*`·`※`로 시작하거나 `상기`가 든 캡션을 버린다.
+
+기준선은 `src/pipeline/parse_quality_baseline.json`에 박아 뒀고 위 수치로 갱신했다. 다음에 또 재파싱해서 결과를 받아들이기로 했으면 `--save-baseline --note "어느 파싱인지"`로 갱신한다.
 
 ### 재파싱 후 할 일
 
-1. `parsed/` 5개 파일을 드라이브에 올린다 (`sections.jsonl`·`tables.jsonl`·`chunks.jsonl`·`docs_index.csv`·`validation.csv`)
+1. `parsed/` 5개 파일을 드라이브에 올린다 (`sections.jsonl`·`tables.jsonl`·`chunks.jsonl`·`docs_index.csv`·`validation.csv`). **같은 파일을 덮어써서 드라이브 ID를 유지한다** — ID가 바뀌면 `drive_files.json`의 `id`도 전부 고쳐야 한다
 2. **`drive_files.json`의 `size`를 갱신한다.** 파일을 덮어쓰면 드라이브 ID는 유지되지만 크기가 바뀐다. `fetch_data.py`가 크기로 최신 여부를 판단하므로 갱신하지 않으면 팀원이 옛 파일을 계속 쓴다
-3. `데이터_설명.md`의 일치율 줄과 `manifest.json`을 갱신한다
-4. 팀에 공지한다 — **팀원은 `python src/pipeline/fetch_data.py --set core`(또는 `full`)를 다시 돌리면 된다**
+3. `데이터_설명.md`의 일치율 줄과 `manifest.json`을 갱신한다 (드라이브 쪽 파일). 리포 쪽도 같이 본다 — `CLAUDE.md`·`docs/데이터-구조.md`에도 일치율이 적혀 있다
+4. **`cloud_setup.sh`를 다시 만든다** — `drive_files.json`을 그대로 품고 있어서 같이 갱신해야 한다. `python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh`
+5. 팀에 공지한다 — **팀원은 `python src/pipeline/fetch_data.py --set core`(또는 `full`)를 다시 돌리면 된다**
 
 ### 주의 — 함께 확인할 것
 

@@ -133,6 +133,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="파싱 품질 점검")
     ap.add_argument("--data", help="데이터 폴더 (기본: DARTB_DATA 또는 data/DArtB_공시데이터)")
     ap.add_argument("--save-baseline", action="store_true", help="현재 수치를 기준선으로 저장")
+    ap.add_argument("--note", default="", help="기준선에 남길 설명 (어느 파싱 결과인지)")
     a = ap.parse_args(argv)
 
     data = find_data(a.data)
@@ -198,7 +199,9 @@ def main(argv=None) -> int:
         flags.append(f"단위 자릿수 의심이 {u}건 — 기준선 {bu}건보다 많다")
 
     if a.save_baseline:
-        snap = {"기준일": pd.Timestamp.now().strftime("%Y-%m-%d"), "계정별": cur,
+        snap = {"기준일": pd.Timestamp.now().strftime("%Y-%m-%d"),
+                "설명": a.note or "(설명 없음 — --note 로 어느 파싱 결과인지 남기세요)",
+                "validation_행수": int(len(v)), "계정별": cur,
                 "전체_일치율": round(rate, 1) if len(tot) else None,
                 "단위배수_의심": u}
         if not fin.empty:
@@ -208,7 +211,7 @@ def main(argv=None) -> int:
         return 0
 
     print()
-    # 기준선과 건수가 똑같으면 아직 재파싱하지 않은 산출물이다
+    # 기준선과 건수가 똑같으면 기준선을 만든 그 산출물을 보고 있다는 뜻이다
     same = bool(base_rates) and all(
         cur.get(k, {}).get("일치") == b.get("일치") and cur.get(k, {}).get("대조") == b.get("대조")
         for k, b in base_rates.items())
@@ -222,10 +225,13 @@ def main(argv=None) -> int:
         print("기준선보다 나빠졌습니다. research/parsing/ 분석 문서를 참고하세요.")
         return 1
     if same:
-        print("기준선과 건수가 같습니다 — 아직 재파싱하지 않은 산출물로 보입니다.")
-        print("재파싱 절차: src/pipeline/README.md 7절")
-        for g in goals:
-            print(f"  재파싱 후 기대: {g}")
+        print("기준선과 건수가 완전히 같습니다 — 기준선을 만든 그 산출물을 보고 있습니다.")
+        print(f"  기준선: {base.get('설명', base.get('기준일', '설명 없음'))}")
+        if goals:
+            print("  재파싱했는데 이 메시지가 나오면 새 parsed/를 받았는지 확인하세요"
+                  " (python src/pipeline/fetch_data.py --set small).")
+            for g in goals:
+                print(f"  남은 목표: {g}")
         return 0
     for g in goals:
         print(f"[목표 미달] {g}")

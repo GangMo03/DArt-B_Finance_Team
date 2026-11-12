@@ -346,36 +346,170 @@ if __name__ == "__main__":
 __DARTB_PY_EOF__
 cat > "$D/bin/drive_files.json" <<'__DARTB_JSON_EOF__'
 {
-  "_설명": "구글 드라이브 DArtB_공시데이터 폴더의 파일 ID 목록. fetch_data.py가 이 목록으로 데이터를 받는다. 드라이브에서 파일을 '덮어쓰기(같은 ID 유지)'로 갱신하면 이 파일은 고칠 필요가 없다. 파일을 지우고 새로 올려 ID가 바뀌었으면 여기 id를 바꾼다. size는 기록 시점(2026-11-07) 크기이며 참고용이다 — 실제 비교는 드라이브의 현재 크기로 한다.",
+  "_설명": "구글 드라이브 DArtB_공시데이터 폴더의 파일 ID 목록. fetch_data.py가 이 목록으로 데이터를 받는다. 드라이브에서 파일을 '덮어쓰기(같은 ID 유지)'로 갱신하면 이 파일은 고칠 필요가 없다. 파일을 지우고 새로 올려 ID가 바뀌었으면 여기 id를 바꾼다. size는 기록 시점(2026-11-07, parsed/·manifest.json·데이터_설명.md는 2026-11-12 재파싱분) 크기이며 참고용이다 — 실제 비교는 드라이브의 현재 크기로 한다.",
   "folder": {
     "name": "DArtB_공시데이터",
     "id": "1M-2ChaCJXN8cf5cH4QxQDDPf4celMt0J",
     "url": "https://drive.google.com/drive/folders/1M-2ChaCJXN8cf5cH4QxQDDPf4celMt0J"
   },
   "sets": {
-    "small": "meta 표 + 문서 + docs_index·validation (약 80MB) — 공시 목록·재무 API·기업 목록",
+    "small": "meta 표 + market 주가 패널 + 문서 + docs_index·validation (약 83MB) — 공시 목록·재무 API·기업 목록·주가/지수",
     "core": "small + chunks.jsonl + sections.jsonl (약 1.7GB) — 에이전트 검색·텍스트 분석까지",
     "full": "core + tables.jsonl (약 3.8GB) — 공시 표에서 피처를 뽑을 때"
   },
   "files": [
-    {"path": "manifest.json",                 "id": "1_lEkgwTQBYELv-nd9SqnAiXfzuL7KCq3", "size": 2247,       "set": "small"},
-    {"path": "데이터_설명.md",                  "id": "1G4l47JwHtmCraxKsYmMhLTqtA0g80smX", "size": 3343,       "set": "small"},
-    {"path": "데이터_수정기록.md",              "id": "1ToGnZ8P5nOpukOGCIKA9ZvZ2cn2PmiAY", "size": 2246,       "set": "small"},
-    {"path": "meta/universe.csv",             "id": "1EArVe9Xc68HzSY9sH0H7IYwXMnI-Q9oA", "size": 3894,       "set": "small"},
-    {"path": "meta/universe_candidates.csv",  "id": "1KjjEJ2URAChoA1awLfimS9pKVAtXSc1F", "size": 10705,      "set": "small"},
-    {"path": "meta/filings_selected.csv",     "id": "1z53oJwadEVjdxygwVOQetYniv51irN7F", "size": 1742429,    "set": "small"},
-    {"path": "meta/filings_all.csv",          "id": "1Kxq-ST8vuFthfjxd-CpkUGhHvMo0ggY9", "size": 6343224,    "set": "small"},
-    {"path": "meta/financials_api.csv",       "id": "1VHmwAh8mqrBlzTvFdVyRN2InWwsa6I4h", "size": 64505979,   "set": "small"},
-    {"path": "meta/majorstock.csv",           "id": "1SeWlerfW_yRK9HGWymmn0HgTnbZn8iqv", "size": 90844,      "set": "small"},
-    {"path": "meta/summary_counts.csv",       "id": "1gpU4P4KFTKGtAI0mcJDm8t0K05ULP98s", "size": 2950,       "set": "small"},
-    {"path": "meta/corp_codes.csv",           "id": "1NHUngz8IyqnGIPqJ9jdOsJn-bd01EGa5", "size": 4698116,    "set": "small"},
-    {"path": "meta/events_base.csv",          "id": "1_eMaOcJwISTfaD0FNzosPu1cMCb5IsN3", "size": 1603970,    "set": "small", "note": "2026-11-06 생성 — 코스피 교체(11-07) 전 기업 기준일 수 있음. 쓰기 전에 universe.csv와 corp_code를 대조"},
-    {"path": "meta/event_counts.csv",         "id": "1yfPubu8WJ4vM6wy3e1g9nE1njbK6RWUt", "size": 1289,       "set": "small", "note": "events_base.csv와 같은 시점 — 위와 같은 주의"},
-    {"path": "parsed/docs_index.csv",         "id": "1EKsnaQn9fzIT8azkOO25uCJZCV66Gobd", "size": 1839809,    "set": "small"},
-    {"path": "parsed/validation.csv",         "id": "1LOnKNzOb5aotHTCvFLdhJa8Ot5uuUQbC", "size": 787447,     "set": "small"},
-    {"path": "parsed/sections.jsonl",         "id": "1Y2t8RWcFcQ9UL-CfINu9biLkxFPtJiig", "size": 322931458,  "set": "core"},
-    {"path": "parsed/chunks.jsonl",           "id": "1n7mFvhMhAvFLrnEffi1ZgDRjdYElZeQW", "size": 1268061033, "set": "core"},
-    {"path": "parsed/tables.jsonl",           "id": "1gq-FEskaLIooE3mhHh04OUlloNjrK-rG", "size": 2129407006, "set": "full"}
+    {
+      "path": "manifest.json",
+      "id": "1_lEkgwTQBYELv-nd9SqnAiXfzuL7KCq3",
+      "size": 3184,
+      "set": "small"
+    },
+    {
+      "path": "데이터_설명.md",
+      "id": "1G4l47JwHtmCraxKsYmMhLTqtA0g80smX",
+      "size": 8573,
+      "set": "small"
+    },
+    {
+      "path": "데이터_수정기록.md",
+      "id": "1ToGnZ8P5nOpukOGCIKA9ZvZ2cn2PmiAY",
+      "size": 2246,
+      "set": "small"
+    },
+    {
+      "path": "meta/universe.csv",
+      "id": "1EArVe9Xc68HzSY9sH0H7IYwXMnI-Q9oA",
+      "size": 3894,
+      "set": "small"
+    },
+    {
+      "path": "meta/universe_candidates.csv",
+      "id": "1KjjEJ2URAChoA1awLfimS9pKVAtXSc1F",
+      "size": 10705,
+      "set": "small"
+    },
+    {
+      "path": "meta/filings_selected.csv",
+      "id": "1z53oJwadEVjdxygwVOQetYniv51irN7F",
+      "size": 1742429,
+      "set": "small"
+    },
+    {
+      "path": "meta/filings_all.csv",
+      "id": "1Kxq-ST8vuFthfjxd-CpkUGhHvMo0ggY9",
+      "size": 6343224,
+      "set": "small"
+    },
+    {
+      "path": "meta/financials_api.csv",
+      "id": "1VHmwAh8mqrBlzTvFdVyRN2InWwsa6I4h",
+      "size": 64505979,
+      "set": "small"
+    },
+    {
+      "path": "meta/majorstock.csv",
+      "id": "1SeWlerfW_yRK9HGWymmn0HgTnbZn8iqv",
+      "size": 90844,
+      "set": "small"
+    },
+    {
+      "path": "meta/summary_counts.csv",
+      "id": "1gpU4P4KFTKGtAI0mcJDm8t0K05ULP98s",
+      "size": 2950,
+      "set": "small"
+    },
+    {
+      "path": "meta/corp_codes.csv",
+      "id": "1NHUngz8IyqnGIPqJ9jdOsJn-bd01EGa5",
+      "size": 4698116,
+      "set": "small"
+    },
+    {
+      "path": "meta/events_base.csv",
+      "id": "1_eMaOcJwISTfaD0FNzosPu1cMCb5IsN3",
+      "size": 1603970,
+      "set": "small",
+      "note": "2026-11-06 생성 — 코스피 교체(11-07) 전 기업 기준일 수 있음. 쓰기 전에 universe.csv와 corp_code를 대조"
+    },
+    {
+      "path": "meta/event_counts.csv",
+      "id": "1yfPubu8WJ4vM6wy3e1g9nE1njbK6RWUt",
+      "size": 1289,
+      "set": "small",
+      "note": "events_base.csv와 같은 시점 — 위와 같은 주의"
+    },
+    {
+      "path": "market/prices.csv",
+      "id": "1fmAhHCXf_J3-Ij0e1GdSxmX6KAY-PSiO",
+      "size": 3188045,
+      "set": "small"
+    },
+    {
+      "path": "market/indices.csv",
+      "id": "1yYYqFtUp0oTVOP3io_M_edEM8TmhvSJR",
+      "size": 63778,
+      "set": "small"
+    },
+    {
+      "path": "market/market_of.csv",
+      "id": "1No5z45HOuVU8D8O3l_-iZLqa5T6FIHRI",
+      "size": 2188,
+      "set": "small"
+    },
+    {
+      "path": "market/calendar.csv",
+      "id": "1eTuZA97v5rYleVd70lHMCfexum0fOn_J",
+      "size": 14745,
+      "set": "small"
+    },
+    {
+      "path": "market/price_coverage.csv",
+      "id": "1Rpw4-kXWZalmHYhq6bqR0QNb9F0NVpzN",
+      "size": 4024,
+      "set": "small"
+    },
+    {
+      "path": "market/price_issues.csv",
+      "id": "1BRnZpHDHlctF4eyEB86O6V78B8FqrV66",
+      "size": 6803,
+      "set": "small"
+    },
+    {
+      "path": "market/quality_report.md",
+      "id": "1uPe-mzuWL7a2WIbAVGf89wVITiJFOnLt",
+      "size": 4175,
+      "set": "small"
+    },
+    {
+      "path": "parsed/docs_index.csv",
+      "id": "1EKsnaQn9fzIT8azkOO25uCJZCV66Gobd",
+      "size": 2070175,
+      "set": "small"
+    },
+    {
+      "path": "parsed/validation.csv",
+      "id": "1LOnKNzOb5aotHTCvFLdhJa8Ot5uuUQbC",
+      "size": 786562,
+      "set": "small"
+    },
+    {
+      "path": "parsed/sections.jsonl",
+      "id": "1Y2t8RWcFcQ9UL-CfINu9biLkxFPtJiig",
+      "size": 322931458,
+      "set": "core"
+    },
+    {
+      "path": "parsed/chunks.jsonl",
+      "id": "1n7mFvhMhAvFLrnEffi1ZgDRjdYElZeQW",
+      "size": 1268084152,
+      "set": "core"
+    },
+    {
+      "path": "parsed/tables.jsonl",
+      "id": "1gq-FEskaLIooE3mhHh04OUlloNjrK-rG",
+      "size": 2129425349,
+      "set": "full"
+    }
   ]
 }
 __DARTB_JSON_EOF__
