@@ -1,0 +1,7 @@
+{
+  "name": "car-local-dashboard",
+  "private": true,
+  "scripts": {
+    "dev": "python3 server.py"
+  }
+}
