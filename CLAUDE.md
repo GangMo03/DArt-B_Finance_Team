@@ -17,7 +17,7 @@
 | 기업 | 2026-10-30(금) 종가 기준 **코스피** 시가총액 상위 50개 **비금융** 기업 (보통주, 금융·보험업 KSIC 64~66 제외, 비금융지주 64992 포함). 코스닥 제외 근거: ADR-008 |
 | 공시 수집 기간 | 2023-01-01 ~ 2026-10-31 |
 | **분석 기간** | **공시는 2026년 반기보고서(공시일 2026-08 중순)까지 분석에 사용.** 2026년은 특수 장세지만 가장 최신 반기 실적까지 들어가야 연구가 현재를 설명한다. 단, 주가가 2026-10까지라 **2026-07 이후 공시는 사후 60거래일이 없어 장기 창(0,60)·BHAR 계산 불가** — `car_table`이 NaN으로 두고 `obs_max_rel_day`로 관측 지평을 표시한다. 장기 창 분석은 `obs_max_rel_day >= 60` 표본으로 하고 표본 수를 함께 보고한다 |
-| 검증(홀드아웃) | 학습 = 2023-01 ~ 2025-12 공시, 검증 = 2026-01 ~ 2026-08 공시(반기보고서 포함). 검증 기간 변동성이 학습 기간의 2.5배라 커버리지가 명목치보다 낮게 나오는 것이 정상 — 시장 변동성 비교를 리포트에 반드시 포함 |
+| 검증(홀드아웃) | 학습 = 2023-01 ~ 2025-12 공시, 검증 = 2026-01 ~ 2026-08 공시(반기보고서 포함). 검증 기간 변동성이 학습 기간의 **KOSPI 3.35배**(일간 σ 1.20%→4.02%, 동일가중 50종목 기준으로는 2.4배)라 커버리지가 명목치보다 낮게 나오는 것이 정상 — 시장 변동성 비교를 리포트에 반드시 포함한다. **커버리지를 해석할 숫자는 AR(비정상수익률) 변동성 배수**이고 시장 배수는 배경 설명이다. 근거: ADR-014 |
 | 주가 | **2021-12** ~ 2026-10. 이벤트 스터디 추정 기간이 [−250, −30]거래일이라 공시 시작(2023-01)보다 약 13개월 앞에서 시작해야 한다. 2022-07로 시작하면 2023년 상반기 공시가 추정 기간 부족으로 전량 탈락한다 |
 | 공시 유형 | 정기(사업·반기·분기) + 선별 수시(공급계약, 시설투자, 증자·CB, 자기주식, 배당, 합병·분할, 잠정실적, 소송 등) + 지분(대량보유, 최대주주 변동) |
 
@@ -72,18 +72,32 @@
 ## 디렉토리 컨벤션
 
 ```
-src/pipeline/       공시 수집·파싱 (dart_collect.py, dart_parse.py)
-src/analysis/       이벤트 스터디·재무위험 지표 계산 모듈 (결정적 계산)
-src/agent/          공시 에이전트 (검색, 도구, 프롬프트, 데모 UI)
-data/               로컬 데이터 — git에 올리지 않음. 원본은 구글 드라이브 공유 폴더가 기준
-eval/               골든셋, 평가 스크립트, 평가 결과
-research/           선행연구 정리, EDA 보고서, 분석 노트
-docs/decisions/     의사결정 기록 (ADR-NNN-제목.md)
+src/pipeline/       공시 수집·파싱 + 데이터 받기·품질점검
+                      dart_collect.py  dart_parse.py  fetch_data.py
+                      check_parse_quality.py  inspect_figures.py  cloud_setup.sh
+src/analysis/       결정적 계산 모듈 (+ 테스트 4개)
+                      event_study.py  risk_metrics.py  panel.py  keys.py  paths.py
+src/agent/          공시 에이전트 — retrieve(검색) / tools(도구) / answer(조립) + 테스트
+data/               로컬 데이터 — git에 올리지 않음. 원본은 구글 드라이브가 기준 (ADR-006)
+eval/               평가 — 자세히는 eval/README.md
+  golden_set.jsonl    골든셋 50문항 (정본)
+  score.py            채점
+  revisions/          개정 스냅샷 + 근거 원문. **해시 고정 — 건드리지 않는다**
+  classification_review/  공시 유형 분류 검수 100건과 그 근거
+  audit/ results/     감사 기록·평가 결과
+research/           사람이 읽는 산출물 — 색인은 research/README.md
+                      literature/ universe/ disclosure_features/
+                      financial_risk/ market/ parsing/ references/
+docs/               현황.md(온보딩) · 팀-역할과-분담.md · 데이터-구조.md · 구조-점검-*.md
+docs/decisions/     의사결정 기록 (ADR-NNN-제목.md) — 현재 14건
 docs/dictionary/    팀 용어 사전 (금융·회계·통계·AI)
 docs/meetings/      회의록 (YYYY-MM-DD.md)
 presentation/       발표 자료, 시연 시나리오
-_workspace/         에이전트 중간 산출물 ({phase}_{agent}_{artifact}.md)
+_workspace/         중간 산출물·판단 요청 ({단계}_{담당}_{산출물}.md)
 ```
+
+- **`eval/`과 `research/disclosure_features/`의 일부 파일은 SHA256으로 고정돼 있다.** 옮기거나 고치면 `eval/test_scoring.py`가 깨진다. 옮길 때는 `eval/README.md` 5절을 먼저 읽는다.
+- **PR을 병합하면 `docs/현황.md`를 같이 본다.** 온보딩 문서가 낡으면 새로 합류한 사람이 해결된 문제를 다시 파헤친다.
 
 ## 공통 키와 날짜 규칙
 
