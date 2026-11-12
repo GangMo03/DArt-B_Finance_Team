@@ -367,7 +367,7 @@ cat > "$D/bin/drive_files.json" <<'__DARTB_JSON_EOF__'
     {
       "path": "데이터_설명.md",
       "id": "1G4l47JwHtmCraxKsYmMhLTqtA0g80smX",
-      "size": 9503,
+      "size": 10227,
       "set": "small"
     },
     {
@@ -489,7 +489,7 @@ cat > "$D/bin/drive_files.json" <<'__DARTB_JSON_EOF__'
     {
       "path": "parsed/validation.csv",
       "id": "1LOnKNzOb5aotHTCvFLdhJa8Ot5uuUQbC",
-      "size": 786562,
+      "size": 937044,
       "set": "small"
     },
     {

@@ -77,6 +77,27 @@ def clean(s: str | None) -> str:
     return s.strip()
 
 
+def comma_groups_ok(t: str) -> bool:
+    """천 단위 쉼표 묶음이 올바른지 본다. 깨져 있으면 원문이 잘린 것이다.
+
+    쉼표를 그냥 떼면 자릿수가 틀린 값이 **조용히** 들어간다. 실제 사례:
+    대한항공 반기보고서(20250814004301) 요약연결재무정보의 자본총계가
+    원문에 `11,531,36`으로 적혀 있었다(마지막 자리 누락, 공시 자체의 오타).
+    쉼표를 떼면 1,153,136이 되어 참값 11,531,367의 10분의 1이 된다.
+    같은 표에서 자산 47,337,999 = 부채 35,806,632 + 자본 11,531,367이
+    성립하므로 마지막 한 자리가 빠진 것이 맞다.
+
+    쉼표가 없으면 검사하지 않는다(판단 근거가 없다). 쉼표가 있으면
+    첫 묶음은 1~3자리, 나머지는 정확히 3자리여야 한다.
+    """
+    head = re.sub(r"^[(\s+\-−–△▲]+", "", t.split(".")[0])
+    head = re.sub(r"[)\s]+$", "", head)
+    if "," not in head:
+        return True
+    g = head.split(",")
+    return 1 <= len(g[0]) <= 3 and all(len(x) == 3 for x in g[1:])
+
+
 def to_number(s) -> float | None:
     """'1,234' '(1,234)' '△1,234' '-1,234.5' → 숫자. 숫자가 아니면 None."""
     if s is None:
@@ -86,6 +107,14 @@ def to_number(s) -> float | None:
     t = re.sub(r"\((?:주|주석)\s*\d*\)|\(단위[^)]*\)", "", t)
     t = re.sub(r"[*＊※†‡]", "", t)
     t = re.sub(r"(?<=\d)\s*(?:원|주|명|배|백만원|천원|억원)\s*$", "", t)
+    # 숫자 **안쪽**의 줄바꿈·공백을 먼저 없앤다. 원문 HTML이 긴 숫자를 줄바꿈으로
+    # 끊어 놓는 경우가 있다. 예: 한화오션 20240813001552의 부채총계 셀이
+    # '11,890,72\n5'였다. 이대로는 숫자로 안 읽혀 전기 값 9,632,616이 들어갔다.
+    # 붙이면 11,890,725가 되어 API값 11,890,725,149,507과 맞는다.
+    # 두 숫자가 한 칸에 들어 있어 잘못 붙는 경우는 아래 쉼표 묶음 검사가 잡는다.
+    t = re.sub(r"(?<=[\d,])[\s 　]+(?=[\d,])", "", t)
+    if not comma_groups_ok(t):     # '11,531,36' 같은 잘린 숫자는 쓰지 않는다
+        return None
     t = t.replace(",", "").replace(" ", "").replace(" ", "")
     if t in ("", "-", "−", "–", "0-", "N/A", "해당사항없음"):
         return None
@@ -577,13 +606,61 @@ STATEMENT_HINT = re.compile(
     r"|연결\s*재무상태표|연결\s*(포괄)?손익계산서"
 )
 # 재무제표가 아닌 섹션. 캡션에 '연결재무제표' 같은 말이 섞여 들어오는 표를 막는다.
+# '기타 재무에 관한 사항'은 'III. 재무에 관한 사항' 아래에 있지만 본 재무제표가 아니다
+# (대손충당금·재고자산·공정가치, 그리고 소급적용 조정내역 같은 부속 표가 들어간다).
 NON_FINANCIAL_SECTION = re.compile(
     r"주주에\s*관한|주식의\s*총수|임원|직원|계열회사|감사(인|위원)|이해관계자|대주주|배당에\s*관한"
+    r"|기타\s*재무에\s*관한"
 )
+
+# 재작성·소급적용 조정 표. 열이 '소급적용전 | 조정 | 소급적용후'라서 첫 숫자를 집으면
+# **재작성 전 값**이 들어간다. 게다가 비교 기간이 그 보고서의 당기가 아닐 수 있다.
+# 실제 사례: 현대건설 20260515002899_00_t0552 캡션
+#   '- 2025년 1월 1일에서 2025년 12월 31일까지 연결포괄손익계산서 조정내역'
+# 에서 2025년 연간 소급적용전 당기순이익 559,068(백만원)을 2026년 1분기 값으로 집었다.
+ADJUSTMENT_TABLE = re.compile(r"조정\s*내역|소급\s*적용|재작성|수정\s*전후")
 
 # 각주로 시작하는 캡션 — 기준(연결/별도) 판정에 쓰지 않는다.
 # '*', '※' 등으로 시작하거나 '상기'(= 위에 있는 표를 가리키는 말)를 포함하면 각주로 본다.
 FOOTNOTE_CAPTION = re.compile(r"^\s*(?:[*＊※†‡]|주\s*\d*\))|상기")
+
+# 표 제목으로 볼 수 있는 길이의 상한. 이보다 길면 제목이 아니라 문장으로 본다.
+# 실제 제목은 '가. 요약 연결재무정보'(11자)·'2-1. 연결 재무상태표'(13자) 수준이다.
+CAPTION_TITLE_MAX = 60
+
+# '(단위 : 백만원)'처럼 단위만 적은 줄. 제목이 아니므로 제목을 고를 때 건너뛴다.
+UNIT_NOTE_LINE = re.compile(r"^[(\[【]?\s*단위\s*[:：]")
+
+
+def caption_title(caption: str) -> str:
+    """캡션에서 **표 제목**만 남긴다.
+
+    캡션에는 앞 표의 각주 본문이 함께 끌려 들어오는 일이 있다. 이때 진짜 제목은
+    줄바꿈 뒤 **마지막 줄**이다 — 표에 가장 가까운 줄이기 때문이다.
+
+    실제 사례 1: 효성중공업 20230308000776_00_t0063(별도 요약재무정보)의 캡션이
+      '익은 연결재무제표상 지배기업 소유주지분 기준 당기순이익을 ...
+       (2) 요약재무정보(별도재무제표 기준)'
+    였다. 전체를 보면 '연결'과 '별도'가 다 들어 있어 '혼재'로 판정됐고, 연결 표에
+    없던 영업이익이 이 별도 표에서 채워졌다. 마지막 줄만 보면 '별도'로 바르게 잡힌다.
+
+    단, **단위 표기 줄은 제목이 아니다.** 아주 흔한 양식이라 이걸 빼지 않으면
+    제목을 통째로 잃는다.
+    실제 사례 2: LIG디펜스앤에어로스페이스 20230515000336_00_t0048의 캡션이
+      '가. 요약연결재무정보
+       (단위 : 백만원)'
+    인데 마지막 줄만 쓰면 '연결' 신호가 사라져 '불명'이 되고, 짝이 되는 별도 표도
+    같이 '불명'이 되어 걸러지지 않는다. 그 바람에 단위가 잘못 붙은 본 재무제표 표가
+    뽑혀 값이 10⁶배로 튀었다.
+
+    마지막 줄도 제목이라 보기 힘들게 길면(= 문장이면) 기준 판정에 쓰지 않는다.
+    """
+    lines = [x.strip() for x in (caption or "").split("\n") if x.strip()]
+    lines = [x for x in lines if not UNIT_NOTE_LINE.match(x)]
+    if not lines:
+        return ""
+    title = lines[-1]
+    return "" if len(title) > CAPTION_TITLE_MAX else title
 
 
 def norm_label(s: str) -> str:
@@ -593,11 +670,25 @@ def norm_label(s: str) -> str:
     return s
 
 
+# 계정명 안에 괄호로 끼워 넣은 기간·손실 표기. '당(분)기순이익'은 '당기순이익 또는
+# 분기순이익'을 한 줄에 쓴 것이다. 괄호를 떼면 '당기순이익'이 되어 제대로 매칭된다.
+# 실제 사례: 현대건설 20260515002899_00_t0045의 '당(분)기순이익'이 매칭에 실패해,
+# 대신 '기타 재무에 관한 사항'의 조정내역 표 값이 들어갔다.
+# **괄호 안을 아무거나 떼면 안 된다** — '당기순이익(지배)'를 떼면 총 순이익으로 오인한다.
+# 그래서 기간·손익 표기만 화이트리스트로 떼낸다.
+#   '영업이익(영업손실)'처럼 반대쪽 부호 표기를 괄호에 적는 경우도 포함한다
+#   (한화에어로스페이스 20260814003198_00_t0092).
+PERIOD_PAREN = re.compile(
+    r"\((?:당|전|분|반|기|당기|전기|분기|반기|누적|손실|손익|이익"
+    r"|영업손실|영업손익|당기순손실|분기순손실|반기순손실|순손실)\)")
+
+
 def match_account(label: str) -> str | None:
     lab = norm_label(label)
-    for acc, pats in ACCOUNTS.items():
-        if any(re.fullmatch(p, lab) for p in pats):
-            return acc
+    for cand in (lab, PERIOD_PAREN.sub("", lab)):
+        for acc, pats in ACCOUNTS.items():
+            if any(re.fullmatch(p, cand) for p in pats):
+                return acc
     return None
 
 
@@ -612,9 +703,10 @@ def statement_basis(section_path: str, caption: str) -> str:
     #   POSCO홀딩스 별도 요약재무정보 표 위에 '* 상기 연결에 포함된 회사수...' 각주가
     #   붙어서 별도 표를 연결로 오판했다 (2026-11-12 재파싱에서 확인).
     # caption을 버리면 섹션 경로로 판정하거나 '요약재무정보' 양식 규칙이 받는다.
-    if FOOTNOTE_CAPTION.search(caption or ""):
+    caption = caption_title(caption)
+    if FOOTNOTE_CAPTION.search(caption):
         caption = ""
-    cap = (caption or "").replace(" ", "")
+    cap = caption.replace(" ", "")
     # 사업보고서 'III. 재무에 관한 사항 > 1. 요약재무정보'는 양식이 정해져 있다.
     #   가. 요약 연결재무정보  → 연결
     #   나. 요약 재무정보      → 별도 ('별도'라는 말을 쓰지 않는다)
@@ -635,6 +727,37 @@ def statement_basis(section_path: str, caption: str) -> str:
     return "불명"
 
 
+def has_account_row(t: dict) -> bool:
+    """표에 우리가 찾는 계정 행이 하나라도 있는지 본다 (= 재무제표 표인가)."""
+    for row in t.get("cells", [])[t.get("header_rows", 1):]:
+        if row and any(match_account(row[i]) for i in range(min(2, len(row)))):
+            return True
+    return False
+
+
+def first_period_value(cells: list) -> float | None:
+    """계정명 오른쪽 첫 **당기** 값을 찾는다. 읽을 수 없으면 None (다음 열로 넘어가지 않는다).
+
+    표의 열 순서는 당기 → 전기 → 전전기다. 그래서 계정명 다음의 **첫 숫자 칸**이
+    당기 값이다. 그 칸을 못 읽었다고 다음 칸을 쓰면 **전기 값이 당기 값으로 들어간다.**
+
+    실제 사례: 대한항공 20250814004301 요약연결재무정보의 자본총계 행이
+      ['자본총계', '11,531,36', '10,963,192', '9,815,208']
+    인데 첫 칸이 원문 오타로 잘려 있다(`comma_groups_ok` 참고). 첫 칸을 버리고
+    다음 칸을 쓰면 전기(2024년 12월말) 10,963,192가 당기 값이 된다.
+
+    빈 칸은 건너뛴다 — 병합 셀을 펼치면서 생긴 빈 칸이나 구분용 칸이 섞인다.
+    숫자가 들어 있는데 읽히지 않는 칸은 **거기서 멈춘다.**
+    """
+    for c in cells:
+        v = to_number(c)
+        if v is not None:
+            return v
+        if re.search(r"\d", str(c or "")):   # 숫자가 있는데 못 읽었다 = 깨진 칸 → 포기
+            return None
+    return None
+
+
 def extract_key_figures(tables: list[dict]) -> dict:
     """연결재무제표·요약재무정보 표에서 주요 계정의 첫 번째 숫자(당기)를 찾는다.
 
@@ -649,6 +772,8 @@ def extract_key_figures(tables: list[dict]) -> dict:
         sp, cap = t.get("section_path", ""), t.get("caption", "")
         if "주석" in f"{sp} {cap}" or NON_FINANCIAL_SECTION.search(sp):
             continue
+        if ADJUSTMENT_TABLE.search(cap):     # 소급적용 조정내역 표 — 첫 숫자가 재작성 전 값이다
+            continue
         # 재무제표 표인지는 섹션 경로로 판단한다. 캡션만 걸릴 때는 섹션이
         # '재무에 관한 사항'일 때만 인정한다 — 주주 섹션의 표가 통과하던 문제를 막는다.
         in_fin_section = "재무에관한사항" in sp.replace(" ", "")
@@ -661,7 +786,14 @@ def extract_key_figures(tables: list[dict]) -> dict:
     # 같은 섹션에 '연결' 표가 있으면, 그 섹션의 '불명' 표는 짝이 되는 별도 표로 본다.
     # DART 양식이 '가. 요약 연결재무정보' / '나. 요약 재무정보(=별도)'로 나란히 쓰기 때문이다.
     # 연결 짝이 없는 '불명' 표는 그 자체가 연결 기준인 경우가 많아 살려 둔다.
-    sections_with_con = {t.get("section_path", "") for b, t in kept if b == "연결"}
+    #
+    # **짝으로 세는 '연결' 표는 계정 행이 실제로 있는 표만이다.** 같은 섹션에 있는
+    # 비재무 표가 제목에 '연결'을 달고 있으면 짝 규칙이 오염된다.
+    #   포스코퓨처엠 20240315000859: '1. 요약재무정보' 섹션의
+    #   '나. 연결재무제표의 연결에 포함된 회사'(= 종속회사 목록)가 연결로 판정돼,
+    #   정작 수치가 든 '불명' 표(t0059, 캡션이 '(단위 : 원)'뿐)가 전량 탈락했다.
+    sections_with_con = {t.get("section_path", "") for b, t in kept
+                         if b == "연결" and has_account_row(t)}
     chosen = [t for b, t in kept
               if b != "불명" or t.get("section_path", "") not in sections_with_con]
     chosen.sort(key=lambda x: 0 if statement_basis(x.get("section_path", ""), x.get("caption", "")) == "연결" else 1)
@@ -676,10 +808,9 @@ def extract_key_figures(tables: list[dict]) -> dict:
             li, acc = next(((i, match_account(row[i])) for i in range(min(2, len(row))) if match_account(row[i])), (0, None))
             if not acc or acc in found:
                 continue
-            nums = [to_number(x) for x in row[li + 1:]]
-            nums = [x for x in nums if x is not None]
-            if nums:
-                found[acc] = (nums[0] * mult, t["table_id"])
+            v = first_period_value(row[li + 1:])
+            if v is not None:
+                found[acc] = (v * mult, t["table_id"])
     return found
 
 
