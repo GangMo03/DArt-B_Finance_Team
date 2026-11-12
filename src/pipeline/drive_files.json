@@ -1,5 +1,5 @@
 {
-  "_설명": "구글 드라이브 DArtB_공시데이터 폴더의 파일 ID 목록. fetch_data.py가 이 목록으로 데이터를 받는다. 드라이브에서 파일을 '덮어쓰기(같은 ID 유지)'로 갱신하면 이 파일은 고칠 필요가 없다. 파일을 지우고 새로 올려 ID가 바뀌었으면 여기 id를 바꾼다. size는 기록 시점(2026-11-07) 크기이며 참고용이다 — 실제 비교는 드라이브의 현재 크기로 한다.",
+  "_설명": "구글 드라이브 DArtB_공시데이터 폴더의 파일 ID 목록. fetch_data.py가 이 목록으로 데이터를 받는다. 드라이브에서 파일을 '덮어쓰기(같은 ID 유지)'로 갱신하면 이 파일은 고칠 필요가 없다. 파일을 지우고 새로 올려 ID가 바뀌었으면 여기 id를 바꾼다. size는 기록 시점(2026-11-07, parsed/·manifest.json·데이터_설명.md는 2026-11-12 재파싱분) 크기이며 참고용이다 — 실제 비교는 드라이브의 현재 크기로 한다.",
   "folder": {
     "name": "DArtB_공시데이터",
     "id": "1M-2ChaCJXN8cf5cH4QxQDDPf4celMt0J",
@@ -14,13 +14,13 @@
     {
       "path": "manifest.json",
       "id": "1_lEkgwTQBYELv-nd9SqnAiXfzuL7KCq3",
-      "size": 2247,
+      "size": 3184,
       "set": "small"
     },
     {
       "path": "데이터_설명.md",
       "id": "1G4l47JwHtmCraxKsYmMhLTqtA0g80smX",
-      "size": 3343,
+      "size": 10227,
       "set": "small"
     },
     {
@@ -136,13 +136,13 @@
     {
       "path": "parsed/docs_index.csv",
       "id": "1EKsnaQn9fzIT8azkOO25uCJZCV66Gobd",
-      "size": 1839809,
+      "size": 2070175,
       "set": "small"
     },
     {
       "path": "parsed/validation.csv",
       "id": "1LOnKNzOb5aotHTCvFLdhJa8Ot5uuUQbC",
-      "size": 787447,
+      "size": 937044,
       "set": "small"
     },
     {
@@ -154,13 +154,13 @@
     {
       "path": "parsed/chunks.jsonl",
       "id": "1n7mFvhMhAvFLrnEffi1ZgDRjdYElZeQW",
-      "size": 1268061033,
+      "size": 1268084152,
       "set": "core"
     },
     {
       "path": "parsed/tables.jsonl",
       "id": "1gq-FEskaLIooE3mhHh04OUlloNjrK-rG",
-      "size": 2129407006,
+      "size": 2129425349,
       "set": "full"
     }
   ]

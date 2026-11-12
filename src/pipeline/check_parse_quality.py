@@ -108,6 +108,52 @@ def separate_basis_hits(v: pd.DataFrame, fin: pd.DataFrame) -> dict:
     return res
 
 
+def add_basis(v: pd.DataFrame, fin: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
+    """각 행이 '같은 공시'와 비교됐는지 '정정 재작성본'과 비교됐는지 표시한다.
+
+    DART API는 한 사업연도·보고서에 대해 **마지막 정정 수치 하나만** 준다. 그래서
+    원문 표(공시 시점)와 재작성본(정정 시점)을 비교하는 일이 생기고, 값이 달라도
+    파서 잘못이 아니다. 예: 고려아연 20230309000731(2023-03 공시)의 API 상대는
+    20260813001663(2026-08 정정)이며, 양쪽 모두 자산=부채+자본이 성립했다.
+
+    `validation.csv`에 `대조기준` 열이 있으면 그대로 쓰고(2026-11-12 이후 validate),
+    없으면 `financials_api.csv`에 그 접수번호가 있는지로 되살린다. 두 번째 반환값은
+    "열이 이미 있었나"다 — 없으면 추정했다고 알려 줘야 한다.
+    """
+    if "대조기준" in v.columns:
+        return v, True
+    if fin.empty or "rcept_no" not in fin.columns:
+        return v, False
+    have = set(fin["rcept_no"].dropna())
+    v = v.copy()
+    v["대조기준"] = v["rcept_no"].map(
+        lambda r: "같은공시" if r in have else "정정비교")
+    return v, False
+
+
+def basis_report(v: pd.DataFrame, had_col: bool) -> None:
+    """같은 공시 비교와 정정 재작성 비교를 나눠 출력한다."""
+    both = v[v["status"].isin(["일치", "불일치"])]
+    if "대조기준" not in both.columns or both.empty:
+        return
+    print()
+    print("대조 상대가 같은 공시인가  — 정정 재작성 효과를 파서 오류와 분리한다")
+    if not had_col:
+        print("  (validation.csv에 열이 없어 financials_api.csv로 되살린 값입니다)")
+    LAB = {"같은공시": "같은 공시끼리 비교 (= 파서 정확도)",
+           "정정비교": "정정 재작성본과 비교 (값이 달라도 파서 잘못 아님)"}
+    for b in ("같은공시", "정정비교"):
+        g = both[both["대조기준"] == b]
+        if g.empty:
+            continue
+        ok = int((g["status"] == "일치").sum())
+        print(f"  {LAB[b]}")
+        print(f"    {len(g):,}건 중 {ok:,}건 일치 → {100 * ok / len(g):.1f}%"
+              f"   (불일치 {len(g) - ok:,}건)")
+    print("  ※ 한쪽만 분모에서 빼면 안 된다 — 정정비교 중에도 값이 맞는 건이 훨씬 많다.")
+    print("     발표에서는 '전체 N건 기준 X%'와 '같은 공시 기준 Y%'를 함께 말한다.")
+
+
 def unit_scale_hits(v: pd.DataFrame) -> int:
     """파싱값이 API값의 10·100·1000·1e6배인 불일치 건수. 버그 4(단위 배수)를 본다."""
     n = 0
@@ -133,6 +179,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="파싱 품질 점검")
     ap.add_argument("--data", help="데이터 폴더 (기본: DARTB_DATA 또는 data/DArtB_공시데이터)")
     ap.add_argument("--save-baseline", action="store_true", help="현재 수치를 기준선으로 저장")
+    ap.add_argument("--note", default="", help="기준선에 남길 설명 (어느 파싱 결과인지)")
     a = ap.parse_args(argv)
 
     data = find_data(a.data)
@@ -143,6 +190,7 @@ def main(argv=None) -> int:
     print(f"데이터: {data}")
     print(f"validation.csv {len(v):,}행\n")
 
+    v, had_basis = add_basis(v, fin)
     cur = match_rates(v)
     base = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
     base_rates = base.get("계정별", {})
@@ -172,6 +220,8 @@ def main(argv=None) -> int:
         print(f"\n  전체 {rate:.1f}%  (대조 {len(tot):,}건)"
               + (f"  기준선 {bt:.1f}%  {rate - bt:+.1f}p" if bt is not None else ""))
 
+    basis_report(v, had_basis)
+
     flags, goals = [], []
     if not fin.empty:
         sep = separate_basis_hits(v, fin)
@@ -198,9 +248,17 @@ def main(argv=None) -> int:
         flags.append(f"단위 자릿수 의심이 {u}건 — 기준선 {bu}건보다 많다")
 
     if a.save_baseline:
-        snap = {"기준일": pd.Timestamp.now().strftime("%Y-%m-%d"), "계정별": cur,
+        snap = {"기준일": pd.Timestamp.now().strftime("%Y-%m-%d"),
+                "설명": a.note or "(설명 없음 — --note 로 어느 파싱 결과인지 남기세요)",
+                "validation_행수": int(len(v)), "계정별": cur,
                 "전체_일치율": round(rate, 1) if len(tot) else None,
                 "단위배수_의심": u}
+        # 같은 공시끼리 비교한 것만 모은 일치율 = 파서 정확도. 정정 재작성 효과가 섞이지 않는다.
+        if "대조기준" in tot.columns:
+            same = tot[tot["대조기준"] == "같은공시"]
+            if len(same):
+                snap["같은공시_일치율"] = round(100 * (same["status"] == "일치").mean(), 1)
+                snap["같은공시_대조"] = int(len(same))
         if not fin.empty:
             snap["당기순이익_불일치_정체"] = sep
         BASELINE.write_text(json.dumps(snap, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -208,7 +266,7 @@ def main(argv=None) -> int:
         return 0
 
     print()
-    # 기준선과 건수가 똑같으면 아직 재파싱하지 않은 산출물이다
+    # 기준선과 건수가 똑같으면 기준선을 만든 그 산출물을 보고 있다는 뜻이다
     same = bool(base_rates) and all(
         cur.get(k, {}).get("일치") == b.get("일치") and cur.get(k, {}).get("대조") == b.get("대조")
         for k, b in base_rates.items())
@@ -222,10 +280,13 @@ def main(argv=None) -> int:
         print("기준선보다 나빠졌습니다. research/parsing/ 분석 문서를 참고하세요.")
         return 1
     if same:
-        print("기준선과 건수가 같습니다 — 아직 재파싱하지 않은 산출물로 보입니다.")
-        print("재파싱 절차: src/pipeline/README.md 7절")
-        for g in goals:
-            print(f"  재파싱 후 기대: {g}")
+        print("기준선과 건수가 완전히 같습니다 — 기준선을 만든 그 산출물을 보고 있습니다.")
+        print(f"  기준선: {base.get('설명', base.get('기준일', '설명 없음'))}")
+        if goals:
+            print("  재파싱했는데 이 메시지가 나오면 새 parsed/를 받았는지 확인하세요"
+                  " (python src/pipeline/fetch_data.py --set small).")
+            for g in goals:
+                print(f"  남은 목표: {g}")
         return 0
     for g in goals:
         print(f"[목표 미달] {g}")

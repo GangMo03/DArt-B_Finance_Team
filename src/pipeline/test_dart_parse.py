@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dart_parse import (  # noqa: E402
     detect_unit, to_number, match_account, statement_basis, extract_key_figures,
+    comma_groups_ok, caption_title, first_period_value,
 )
 
 FIN = "III. 재무에 관한 사항 > 1. 요약재무정보"
@@ -144,6 +145,229 @@ class 요약재무정보_양식(unittest.TestCase):
                              ["당기순이익(손실)", "482,854", "234,192"]],
                     caption="나. 요약 재무정보 (단위: 백만원)")
         self.assertEqual(extract_key_figures([별도]), {})
+
+class 각주캡션(unittest.TestCase):
+    """표 바로 위의 각주가 caption으로 잡히면 기준 판정에 쓰지 않는다.
+
+    실제 사례: POSCO홀딩스 별도 요약재무정보 표 위에
+    '* 상기 연결에 포함된 회사수...' 각주가 붙어 별도 표를 연결로 오판했다
+    (2026-11-12 재파싱에서 확인).
+    """
+
+    각주 = "* 상기 연결에 포함된 회사수는 전기 대비 2개 증가하였습니다."
+
+    def test_각주_캡션은_연결로_읽지_않는다(self):
+        self.assertEqual(statement_basis(FIN, self.각주), "불명")
+        self.assertEqual(statement_basis(FIN, "※ 상기 금액은 연결 기준입니다"), "불명")
+        self.assertEqual(statement_basis(FIN, "주1) 연결 범위 변동"), "불명")
+
+    def test_각주를_버려도_섹션경로는_살린다(self):
+        """caption만 무효가 된다. 섹션 경로가 연결이면 그대로 연결이다."""
+        self.assertEqual(
+            statement_basis("III. 재무에 관한 사항 > 2. 연결재무제표", self.각주), "연결")
+
+    def test_정상_캡션은_그대로_읽는다(self):
+        self.assertEqual(statement_basis(FIN, "가. 요약 연결재무정보"), "연결")
+        self.assertEqual(statement_basis(FIN, "나. 요약 재무정보"), "별도")
+
+    def test_각주달린_별도표를_연결로_쓰지_않는다(self):
+        """POSCO홀딩스 사례. 각주 때문에 별도표가 연결로 뽑혀 별도 값이 들어갔다."""
+        연결 = table("t0100", [["구 분", "제57기", "제56기"],
+                             ["연결당기순이익", "1,847,000", "3,566,000"]],
+                    caption="가. 요약 연결재무정보")
+        별도 = table("t0101", [["구 분", "제57기", "제56기"],
+                             ["당기순이익", "923,000", "1,200,000"]],
+                    caption=self.각주)
+        got = extract_key_figures([연결, 별도])
+        self.assertEqual(got["당기순이익"][1], "t0100")
+        self.assertEqual(got["당기순이익"][0], 1_847_000 * 1e6)
+
+    def test_각주달린_별도표만_있으면_쓰지_않는다(self):
+        별도 = table("t0101", [["구 분", "제57기"], ["당기순이익", "923,000"]],
+                   caption=self.각주, section_path="III. 재무에 관한 사항 > 3. 재무제표")
+        self.assertEqual(extract_key_figures([별도]), {})
+
+
+class 잘린숫자(unittest.TestCase):
+    """쉼표 묶음이 깨진 숫자는 원문이 잘린 것이다 — 쉼표를 떼면 자릿수가 틀린다.
+
+    실제 사례: 대한항공 20250814004301 요약연결재무정보의 자본총계가
+    '11,531,36'(마지막 자리 누락, 공시 자체의 오타)이었다.
+    """
+
+    def test_쉼표묶음_검사(self):
+        for s in ("11,531,367", "1,234", "1234567", "123", "1,234,567.89", "(1,234)", "△1,234"):
+            self.assertTrue(comma_groups_ok(s), s)
+        for s in ("11,531,36", "12,34", "1,2", "1,2345"):
+            self.assertFalse(comma_groups_ok(s), s)
+
+    def test_잘린숫자는_읽지_않는다(self):
+        self.assertIsNone(to_number("11,531,36"))
+        self.assertEqual(to_number("11,531,367"), 11_531_367)
+
+    def test_쉼표없는_숫자는_검사하지_않는다(self):
+        """판단 근거가 없다. 쉼표가 없으면 그대로 읽는다."""
+        self.assertEqual(to_number("1153136"), 1_153_136)
+
+    def test_숫자_안쪽_줄바꿈은_붙인다(self):
+        """실제 사례: 한화오션 20240813001552의 부채총계 셀이 '11,890,72\\n5'였다.
+
+        원문 HTML이 긴 숫자를 줄바꿈으로 끊어 놓았다. 못 읽어서 전기 값
+        9,632,616이 당기 값으로 들어갔다.
+        """
+        self.assertEqual(to_number("11,890,72\n5"), 11_890_725)
+        self.assertEqual(to_number("1 234 567"), 1_234_567)
+
+    def test_한_칸에_숫자_둘이면_쓰지_않는다(self):
+        """줄바꿈을 붙이다 두 숫자가 합쳐지는 경우는 쉼표 묶음 검사가 잡는다."""
+        self.assertIsNone(to_number("1,234\n5,678"))
+
+
+class 당기값선택(unittest.TestCase):
+    """계정명 다음 첫 숫자 칸이 당기다. 못 읽으면 다음 칸으로 넘어가지 않는다."""
+
+    def test_빈칸은_건너뛴다(self):
+        self.assertEqual(first_period_value(["", "  ", "1,234", "5,678"]), 1234)
+
+    def test_깨진칸에서_멈춘다(self):
+        """넘어가면 전기 값이 당기 값으로 들어간다."""
+        self.assertIsNone(first_period_value(["11,531,36", "10,963,192", "9,815,208"]))
+
+    def test_대한항공_자본총계는_비운다(self):
+        """실제 사례: 20250814004301. 전기 10,963,192가 당기로 들어갔다."""
+        t = table("t0090", [["구 분", "제64기 반기", "제63기", "제62기"],
+                            ["자산총계", "47,337,999", "47,012,066", "30,391,776"],
+                            ["자본총계", "11,531,36", "10,963,192", "9,815,208"]],
+                  caption="가. 요약연결재무정보")
+        got = extract_key_figures([t])
+        self.assertEqual(got["자산총계"][0], 47_337_999 * 1e6)
+        self.assertNotIn("자본총계", got)
+
+
+class 괄호낀_계정명(unittest.TestCase):
+    def test_당분기순이익을_인정한다(self):
+        """실제 사례: 현대건설 20260515002899_00_t0045의 '당(분)기순이익'."""
+        self.assertEqual(match_account("당(분)기순이익"), "당기순이익")
+        self.assertEqual(match_account("당(반)기순이익"), "당기순이익")
+        self.assertEqual(match_account("영업이익(손실)"), "영업이익")
+
+    def test_지배지분_표기는_인정하지_않는다(self):
+        """괄호 안을 아무거나 떼면 총 순이익으로 오인한다."""
+        for lab in ("당기순이익(지배)", "지배주주지분순이익", "비지배주주지분순이익",
+                    "지배기업소유주지분순이익"):
+            self.assertIsNone(match_account(lab), lab)
+
+
+class 캡션제목(unittest.TestCase):
+    """캡션에 앞 표의 각주 본문이 끌려 들어온다. 진짜 제목은 마지막 줄이다."""
+
+    효성 = ("익은 연결재무제표상 지배기업 소유주지분 기준 당기순이익을 연결그룹이 매입하여 "
+          "자기주식으로 보유하고 있는 보통주를 제외한 당기의 가중 평균 유통보통주식수로 "
+          "나누어 산정하였습니다.\n(2) 요약재무정보(별도재무제표 기준)")
+
+    def test_마지막_줄을_제목으로_쓴다(self):
+        self.assertEqual(caption_title(self.효성), "(2) 요약재무정보(별도재무제표 기준)")
+
+    def test_마지막_줄도_문장이면_버린다(self):
+        self.assertEqual(caption_title("가" * 80), "")
+        self.assertEqual(caption_title(""), "")
+
+    def test_단위표기_줄은_제목이_아니다(self):
+        """실제 사례: LIG디펜스앤에어로스페이스 20230515000336_00_t0048.
+
+        '가. 요약연결재무정보\\n(단위 : 백만원)'에서 마지막 줄만 쓰면 '연결' 신호가
+        사라져, 짝이 되는 별도 표도 걸러지지 않고 단위가 틀린 본 재무제표 표가
+        뽑혀 값이 10⁶배로 튀었다.
+        """
+        self.assertEqual(caption_title("가. 요약연결재무정보\n(단위 : 백만원)"), "가. 요약연결재무정보")
+        self.assertEqual(statement_basis(FIN, "가. 요약연결재무정보\n(단위 : 백만원)"), "연결")
+        self.assertEqual(statement_basis(FIN, "나. 요약별도재무정보\n(단위 : 백만원)"), "별도")
+        self.assertEqual(caption_title("(단위 : 원)"), "")
+        self.assertEqual(caption_title("다. 별도요약재무정보 (단위 : 원)"), "다. 별도요약재무정보 (단위 : 원)")
+
+    def test_LIG_단위폭발을_막는다(self):
+        요약 = table("t0048", [["구분", "제?기 1분기", "제?기", "제?기"],
+                             ["자산총계", "3,034,394", "3,012,727", "2,576,847"]],
+                    caption="가. 요약연결재무정보\n(단위 : 백만원)")
+        본표 = table("t0051", [["구분", "당분기말", "전기말"],
+                             ["자산총계", "3,034,393,978,096", "3,012,727,223,129"]],
+                    caption="나. 요약별도재무정보\n(단위 : 백만원)",
+                    section_path="III. 재무에 관한 사항 > 2. 연결재무제표")
+        got = extract_key_figures([요약, 본표])
+        self.assertEqual(got["자산총계"][1], "t0048")
+        self.assertEqual(got["자산총계"][0], 3_034_394 * 1e6)
+
+    def test_효성중공업_별도표를_별도로_읽는다(self):
+        """실제 사례: 20230308000776_00_t0063. '혼재'로 판정돼 영업이익이 거기서 채워졌다."""
+        self.assertEqual(statement_basis(FIN, self.효성), "별도")
+
+    def test_연결표에_없으면_별도에서_채우지_않는다(self):
+        연결 = table("t0062", [["구분", "제5기말"], ["매출액", "3,510,143,917,637"]],
+                    caption="(1) 요약연결재무정보", unit_mult=1.0)
+        별도 = table("t0063", [["구 분", "제5기말"], ["영업이익", "125,375,720,517"]],
+                   caption=self.효성, unit_mult=1.0)
+        got = extract_key_figures([연결, 별도])
+        self.assertIn("매출액", got)
+        self.assertNotIn("영업이익", got)
+
+
+class 짝규칙(unittest.TestCase):
+    """같은 섹션에 연결 표가 있으면 '불명' 표는 짝이 되는 별도 표로 본다.
+
+    단, 짝으로 세는 연결 표는 **계정 행이 실제로 있는 표**만이다.
+    """
+
+    def test_비재무_연결표는_짝으로_세지_않는다(self):
+        """실제 사례: 포스코퓨처엠 20240315000859. '1. 요약재무정보' 섹션의
+        '나. 연결재무제표의 연결에 포함된 회사'(종속회사 목록)가 연결로 판정돼
+        정작 수치가 든 표가 전량 탈락했다."""
+        목록 = table("t0060", [["회사명", "소재지"], ["포스코필바라리튬솔루션", "한국"]],
+                   caption="나. 연결재무제표의 연결에 포함된 회사")
+        수치 = table("t0059", [["구분", "제?기", "제?기"],
+                             ["자산총계", "6,334,593,297,871", "4,637,476,140,189"]],
+                   caption="(단위 : 원)", unit_mult=1.0)
+        got = extract_key_figures([목록, 수치])
+        self.assertEqual(got["자산총계"][0], 6_334_593_297_871)
+        self.assertEqual(got["자산총계"][1], "t0059")
+
+    def test_계정행이_있는_연결표는_짝으로_센다(self):
+        연결 = table("t1", [["구분", "제?기"], ["연결당기순이익", "100"]],
+                    caption="가. 요약 연결재무정보")
+        불명 = table("t2", [["구분", "제?기"], ["당기순이익", "999"]], caption="(단위 : 백만원)")
+        got = extract_key_figures([연결, 불명])
+        self.assertEqual(got["당기순이익"][1], "t1")
+
+
+class 조정내역표(unittest.TestCase):
+    """소급적용 조정 표는 '소급적용전 | 조정 | 소급적용후' 열이라 첫 숫자가 재작성 전 값이다."""
+
+    def test_조정내역_캡션은_제외한다(self):
+        """실제 사례: 현대건설 20260515002899_00_t0552. 2025년 연간값이 2026년 1분기로 들어갔다."""
+        t = table("t0552", [["구분", "소급적용전", "조정", "소급적용후"],
+                            ["당기순이익", "559,068", "9,867", "568,935"]],
+                  caption="- 2025년 1월 1일에서 2025년 12월 31일까지 연결포괄손익계산서 조정내역",
+                  section_path="III. 재무에 관한 사항 > 8. 기타 재무에 관한 사항")
+        self.assertEqual(extract_key_figures([t]), {})
+
+    def test_기타_재무에_관한_사항_섹션을_제외한다(self):
+        t = table("t1", [["구분", "값"], ["연결당기순이익", "559,068"]],
+                  caption="연결포괄손익계산서",
+                  section_path="III. 재무에 관한 사항 > 8. 기타 재무에 관한 사항")
+        self.assertEqual(extract_key_figures([t]), {})
+
+    def test_현대건설_요약표를_고른다(self):
+        요약 = table("t0045", [["구 분", "제77기 1분기", "제76기", "제75기"],
+                             ["당(분)기순이익", "206,753", "568,935", "(751,347)"],
+                             ["지배주주지분순이익", "173,503", "380,777", "(152,550)"]],
+                    caption="가. 연결요약재무제표")
+        조정 = table("t0552", [["구분", "소급적용전", "조정", "소급적용후"],
+                             ["당기순이익", "559,068", "9,867", "568,935"]],
+                    caption="- 2025년 1월 1일에서 2025년 12월 31일까지 연결포괄손익계산서 조정내역",
+                    section_path="III. 재무에 관한 사항 > 8. 기타 재무에 관한 사항")
+        got = extract_key_figures([요약, 조정])
+        self.assertEqual(got["당기순이익"][0], 206_753 * 1e6)
+        self.assertEqual(got["당기순이익"][1], "t0045")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
