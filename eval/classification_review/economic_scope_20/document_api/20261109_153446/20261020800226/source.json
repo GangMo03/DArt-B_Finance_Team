@@ -1,0 +1,18 @@
+{
+  "rcept_no": "20261020800226",
+  "company": "HD한국조선해양",
+  "endpoint": "https://opendart.fss.or.kr/api/document.xml",
+  "viewer_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020800226",
+  "http_status": 200,
+  "status": "zip_saved_pending_scope_review",
+  "zip_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800226\\original.zip",
+  "sha256": "8c1841ae50d491711984b193869631d61045e3a4106aee004c0484b9e812c362",
+  "members": [
+    {
+      "zip_member": "20261020800226.xml",
+      "xml_sha256": "c26b7ba86b755bdc1c062c50aa8ae1337e6e859bc118a07d0a3f922bc88e8c92",
+      "text_file": "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\classification_review\\economic_scope_20\\document_api\\20261109_153446\\20261020800226\\member_000.txt",
+      "characters": 1626
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "date": "2026-11-09",
+  "status": "waiting_for_existing_classification_export",
+  "scope": "현재 프로젝트 전체(숨김/ignore 데이터 포함, .git/환경/캐시 제외); 상위 CSV/노트북/기존 CSV ZIP 보조 확인",
+  "external_data_scope": "C:\\dartb 및 Google Drive/팀원 별도 저장소는 현재 프로젝트 검수 범위에 포함하지 않음",
+  "rules_source": "src/pipeline/dart_collect.py",
+  "rules_sha256": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+  "existing_rules": [
+    {
+      "order": 1,
+      "group": "정기",
+      "category": "사업보고서",
+      "pattern": "^사업보고서"
+    },
+    {
+      "order": 2,
+      "group": "정기",
+      "category": "반기보고서",
+      "pattern": "^반기보고서"
+    },
+    {
+      "order": 3,
+      "group": "정기",
+      "category": "분기보고서",
+      "pattern": "^분기보고서"
+    },
+    {
+      "order": 4,
+      "group": "수시",
+      "category": "공급계약",
+      "pattern": "단일판매공급계약"
+    },
+    {
+      "order": 5,
+      "group": "수시",
+      "category": "시설투자",
+      "pattern": "신규시설투자"
+    },
+    {
+      "order": 6,
+      "group": "수시",
+      "category": "증자감자",
+      "pattern": "(유상|무상|유무상)증자결정|감자결정"
+    },
+    {
+      "order": 7,
+      "group": "수시",
+      "category": "사채발행",
+      "pattern": "(전환사채권|신주인수권부사채권|교환사채권|조건부자본증권).*발행결정"
+    },
+    {
+      "order": 8,
+      "group": "수시",
+      "category": "자기주식",
+      "pattern": "자기주식(취득|처분)|자기주식.*신탁계약|주식소각결정"
+    },
+    {
+      "order": 9,
+      "group": "수시",
+      "category": "배당",
+      "pattern": "현금현물배당결정|현금배당결정|중간배당|분기배당"
+    },
+    {
+      "order": 10,
+      "group": "수시",
+      "category": "타법인주식",
+      "pattern": "타법인주식및출자증권(취득|처분)결정"
+    },
+    {
+      "order": 11,
+      "group": "수시",
+      "category": "유형자산",
+      "pattern": "유형자산(취득|처분)결정"
+    },
+    {
+      "order": 12,
+      "group": "수시",
+      "category": "합병분할",
+      "pattern": "회사(분할합병|합병|분할)결정|주식교환|주식이전결정|영업(양수|양도)결정"
+    },
+    {
+      "order": 13,
+      "group": "수시",
+      "category": "실적",
+      "pattern": "영업\\(잠정\\)실적|매출액또는손익구조"
+    },
+    {
+      "order": 14,
+      "group": "수시",
+      "category": "소송",
+      "pattern": "소송등의(제기|판결|결정)"
+    },
+    {
+      "order": 15,
+      "group": "지분",
+      "category": "대량보유",
+      "pattern": "주식등의대량보유상황보고서"
+    },
+    {
+      "order": 16,
+      "group": "지분",
+      "category": "최대주주변동",
+      "pattern": "최대주주등소유주식변동|최대주주변경"
+    }
+  ],
+  "existing_exclude_rules": [
+    "임원주요주주특정증권등소유상황보고서",
+    "기업설명회",
+    "증권신고서",
+    "투자설명서"
+  ],
+  "expected_files_found": {
+    "filings_all.csv": [],
+    "filings_selected.csv": [],
+    "manifest.json": [],
+    "summary_counts.csv": []
+  },
+  "csv_classification_candidates": [],
+  "structured_classification_candidates": [],
+  "parse_errors": [],
+  "local_classifier_output_rows": 0,
+  "project_csvs": [
+    {
+      "path": "공시피처20개/event_master.csv",
+      "rows": 20,
+      "columns": [
+        "사건 ID",
+        "기업",
+        "종목코드",
+        "사건 유형",
+        "사건명",
+        "가장 이른 확인일(배경 포함)",
+        "대표 확정/기준일",
+        "공개 이력 행 수",
+        "대표 추출 정답(핵심 수치)",
+        "기준일에 새로 확인된 정보",
+        "기준일 피처값",
+        "개별 근거 상태",
+        "대표 공시/출처 URL",
+        "샘플 판정",
+        "타임라인 검증 원칙",
+        "활용 범위"
+      ],
+      "sha256": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e"
+    },
+    {
+      "path": "공시피처20개/feature_dictionary.csv",
+      "rows": 47,
+      "columns": [
+        "유형",
+        "피처명",
+        "구분",
+        "형식/단위",
+        "정의·추출 규칙",
+        "예시",
+        "누락/예외",
+        "근거·계산"
+      ],
+      "sha256": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530"
+    },
+    {
+      "path": "공시피처20개/golden_events_20.csv",
+      "rows": 20,
+      "columns": [
+        "event_id",
+        "company",
+        "event_type",
+        "event_name",
+        "earliest_confirmed_or_background_date",
+        "reference_date",
+        "representative_gold_value_raw",
+        "reference_point_value_raw",
+        "verification_status",
+        "sample_judgement",
+        "source_url",
+        "notes"
+      ],
+      "sha256": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0"
+    },
+    {
+      "path": "공시피처20개/golden_samples.csv",
+      "rows": 92,
+      "columns": [
+        "sample_id",
+        "event_id",
+        "information_id",
+        "company",
+        "published_date",
+        "stage",
+        "feature_name_raw",
+        "feature_value_raw",
+        "value_status",
+        "evidence_status",
+        "source_url",
+        "raw_disclosed_features",
+        "extraction_note"
+      ],
+      "sha256": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590"
+    },
+    {
+      "path": "공시피처20개/information_history.csv",
+      "rows": 72,
+      "columns": [
+        "information_id",
+        "사건 ID",
+        "기업",
+        "공개일",
+        "정보 단계",
+        "변화 유형 코드",
+        "이번 공개에서 새로 알게 된 내용",
+        "당시 공개 피처/값",
+        "근거 검증 상태",
+        "해당 공개의 직접 출처 URL",
+        "공개 시각/거래일 주의",
+        "검증 메모"
+      ],
+      "sha256": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567"
+    },
+    {
+      "path": "공시피처20개/validation_issues.csv",
+      "rows": 15,
+      "columns": [
+        "사건 ID",
+        "기업",
+        "등급",
+        "검증 이슈",
+        "현재 처리",
+        "자료 제작 판정"
+      ],
+      "sha256": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca"
+    },
+    {
+      "path": "공시피처20개/validation_rules.csv",
+      "rows": 15,
+      "columns": [
+        "분야",
+        "원칙",
+        "예시",
+        "검증 시 처리"
+      ],
+      "sha256": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95"
+    }
+  ],
+  "parent_csvs": [
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\기업.csv",
+      "rows": 51,
+      "columns": [
+        "순위",
+        "티커",
+        "종목명",
+        "시가총액",
+        "종가",
+        "거래량",
+        "거래대금",
+        "다트고유번호"
+      ],
+      "sha256": "7ce99dff6652fe511cdcd40867709d50d51ee1fb78e135403a19136b2c844645"
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\기업별_재무정보.csv",
+      "rows": 711,
+      "columns": [
+        "티커",
+        "종목명",
+        "연도",
+        "분기",
+        "매출액",
+        "매출원가",
+        "영업이익",
+        "당기순이익",
+        "자산총계",
+        "유동자산",
+        "현금성자산",
+        "재고자산",
+        "부채총계",
+        "유동부채",
+        "자본총계",
+        "영업현금흐름"
+      ],
+      "sha256": "8e90dcdb265b569ee3ace04ad6c54b396abe98c373fe20001abd4e6ab4424dfc"
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\주가.csv",
+      "rows": 933,
+      "columns": [
+        "날짜",
+        "삼성전자",
+        "SK하이닉스",
+        "SK스퀘어",
+        "삼성전기",
+        "LG에너지솔루션",
+        "삼성바이오로직스",
+        "현대차",
+        "삼성물산",
+        "셀트리온",
+        "삼성SDI",
+        "기아",
+        "SK",
+        "한화에어로스페이스",
+        "두산에너빌리티",
+        "현대모비스",
+        "HD현대중공업",
+        "NAVER",
+        "LG전자",
+        "LS ELECTRIC",
+        "HMM",
+        "SK이노베이션",
+        "POSCO홀딩스",
+        "KT&G",
+        "한국전력",
+        "고려아연",
+        "한미반도체",
+        "효성중공업",
+        "LG화학",
+        "HD한국조선해양",
+        "SK텔레콤",
+        "삼성에스디에스",
+        "한화오션",
+        "HD현대일렉트릭",
+        "알테오젠",
+        "LG",
+        "포스코퓨처엠",
+        "삼성중공업",
+        "S-Oil",
+        "현대글로비스",
+        "카카오",
+        "두산",
+        "삼성E&A",
+        "KT",
+        "한화시스템",
+        "HD현대",
+        "에코프로",
+        "대한항공",
+        "에이피알",
+        "한국항공우주",
+        "현대건설",
+        "LIG디펜스앤에어로스페이스"
+      ],
+      "sha256": "7a9c87f98acaa3ca5fcfa44dff24dfb6b7f65c60430b6ce62a498363169e0ea9"
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\코스피_코스닥_지수.csv",
+      "rows": 933,
+      "columns": [
+        "날짜",
+        "코스피지수",
+        "코스닥지수"
+      ],
+      "sha256": "4585779d8eaa4dc7997ae7d219034c72121e757d3ce434bd0937f8f70709a98a"
+    }
+  ],
+  "workbooks": [
+    {
+      "path": "공시유형별_피처정의서_정답샘플20건.xlsx",
+      "sha256": "d378fa772d5d394c4234216c104a5fbcc76267aab7a5fe9d142f8d1cef4d0f6c",
+      "sheets": [
+        {
+          "name": "읽는 법",
+          "physical_rows": 13,
+          "first_row": [
+            "공시·뉴스 유형별 피처 정의서 + 정답 샘플 20건",
+            "2026-11-06 기준 / 검증용 연구자료"
+          ]
+        },
+        {
+          "name": "유형별 피처 정의서",
+          "physical_rows": 48,
+          "first_row": [
+            "유형",
+            "피처명",
+            "구분",
+            "형식/단위",
+            "정의·추출 규칙",
+            "예시",
+            "누락/예외",
+            "근거·계산"
+          ]
+        },
+        {
+          "name": "정답 샘플 20건",
+          "physical_rows": 21,
+          "first_row": [
+            "사건 ID",
+            "기업",
+            "종목코드",
+            "사건 유형",
+            "사건명",
+            "가장 이른 확인일(배경 포함)",
+            "대표 확정/기준일",
+            "공개 이력 행 수",
+            "대표 추출 정답(핵심 수치)",
+            "기준일에 새로 확인된 정보",
+            "기준일 피처값",
+            "개별 근거 상태",
+            "대표 공시/출처 URL",
+            "샘플 판정",
+            "타임라인 검증 원칙",
+            "활용 범위"
+          ]
+        },
+        {
+          "name": "정보 공개 이력 72행",
+          "physical_rows": 73,
+          "first_row": [
+            "사건 ID",
+            "기업",
+            "공개일",
+            "정보 단계",
+            "변화 유형 코드",
+            "이번 공개에서 새로 알게 된 내용",
+            "당시 공개 피처/값",
+            "근거 검증 상태",
+            "해당 공개의 직접 출처 URL",
+            "공개 시각/거래일 주의",
+            "검증 메모"
+          ]
+        },
+        {
+          "name": "검증 및 결측 규칙",
+          "physical_rows": 16,
+          "first_row": [
+            "분야",
+            "원칙",
+            "예시",
+            "검증 시 처리"
+          ]
+        },
+        {
+          "name": "검증 이슈",
+          "physical_rows": 16,
+          "first_row": [
+            "사건 ID",
+            "기업",
+            "등급",
+            "검증 이슈",
+            "현재 처리",
+            "자료 제작 판정"
+          ]
+        }
+      ]
+    }
+  ],
+  "parent_notebooks": [
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\financial_agent.ipynb",
+      "cells": 8,
+      "classification_related_cells": []
+    },
+    {
+      "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\.ipynb_checkpoints\\financial_agent-checkpoint.ipynb",
+      "cells": 0,
+      "classification_related_cells": []
+    }
+  ],
+  "parent_csv_archive": {
+    "path": "C:\\pythonstudy\\다트비_2026_2_학술제\\공시피처20개.zip",
+    "members": [
+      "README.txt",
+      "event_master.csv",
+      "feature_dictionary.csv",
+      "golden_events_20.csv",
+      "golden_samples.csv",
+      "information_history.csv",
+      "validation_issues.csv",
+      "validation_rules.csv"
+    ]
+  },
+  "golden_set": {
+    "rows": 50,
+    "verified": 33,
+    "purpose": "AI 질문 정답 평가; 공시 자동분류 예측 파일 아님"
+  },
+  "selected_for_review": 0,
+  "reviewed": 0,
+  "review_status": "입력 부족으로 100건 선정 및 원문 대조 시작 전 보류",
+  "error_counts": null,
+  "confusion_matrix": null,
+  "metrics_reason": "기존 자동분류 라벨과 독립 원문 검수 라벨의 쌍이 없음",
+  "criteria_confirmation": "실행 규칙은 존재. 별도 최종 승인 문서/수집 당시 규칙 manifest는 검색 범위에서 발견하지 못함. 미확정이라고 단정하지 않음.",
+  "original_files_sha256": {
+    "공시피처20개/event_master.csv": "4d67fabd7f58288d233d22438355419869bc86fb3088e779e8ff48cf6446a19e",
+    "공시피처20개/feature_dictionary.csv": "b1ab52cbfc6eddef8a0d441465ef7774936190f2675ecc122872dbfe9b215530",
+    "공시피처20개/golden_events_20.csv": "797273bb1b41d581b438e94c0c2e9999a2e2614774b30df791b062e7c44a13e0",
+    "공시피처20개/golden_samples.csv": "ba06bf708309714ba390139708b5241b624bf845136f8a06725f712fa0b94590",
+    "공시피처20개/information_history.csv": "558ae2e1d5a86d5b39c86af2969362bed417ffa157da7c54610b081a79998567",
+    "공시피처20개/validation_issues.csv": "537fdeeb7ed46df13e8d1a8ce58fb1e3864ef3681da51eccba51b1acbd4849ca",
+    "공시피처20개/validation_rules.csv": "b90438411d2fe65e6f9c35b43d189b7d7b1056d2b24f5b1ed5b77fe0212a8c95",
+    "공시유형별_피처정의서_정답샘플20건.xlsx": "d378fa772d5d394c4234216c104a5fbcc76267aab7a5fe9d142f8d1cef4d0f6c",
+    "src/pipeline/dart_collect.py": "b4f8f5cfe8a27d95a61636ca60eef05f24b87e6515ad7ae56c13f00e46472c37",
+    "eval/golden_set.jsonl": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "eval/scoring_rules.json": "6747c9e7aa3c60862272ad0d232b3e91fab440a9ac979abbb27cf76c48750787",
+    "eval/score.py": "1f593e17a3c02dbedeee5d9ba1af05f98c2a9efcc1829af12154dd2eeb94b3a0"
+  },
+  "original_files_unchanged": true
+}

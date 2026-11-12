@@ -1,0 +1,7 @@
+{
+  "rcept_no": "20230413001163",
+  "main_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230413001163",
+  "status": "unavailable",
+  "bodies": [],
+  "error": "ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+}

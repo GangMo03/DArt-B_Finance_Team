@@ -29,7 +29,9 @@
 - **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
 - **로컬**: `python src/pipeline/fetch_data.py --set core` (small 80MB / core 1.7GB / full 3.8GB).
 - 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, 일치율 95.0%).
-- **주가·지수 패널은 이 폴더에 없다**(ADR-007). `meta/events_base.csv`·`event_counts.csv`는 코스피 교체(ADR-008) 전 산출물일 수 있으니 `universe.csv`와 대조 후 쓴다.
+- **주가·지수 패널은 `market/`에 있다** (2026-11-08 승문 추가, ADR-011 표준 형식): `prices.csv`(종가·거래량), `indices.csv`, `market_of.csv`, `calendar.csv` + 품질 점검(`quality_report.md`·`price_issues.csv`·`price_coverage.csv`). `fetch_data.py --set small`에 포함된다. 유니버스 50개가 `universe.csv`와 정확히 일치함을 확인했다(2026-11-10).
+- **`prices.csv`에는 `volume`이 있고, `stock_returns()`가 거래량 0인 날(거래정지)을 결측으로 돌린다**(ADR-012). 종가만 넘기면 정지일이 수익률 0으로 들어가 가짜 비정상수익률이 쌓인다.
+- `meta/events_base.csv`·`event_counts.csv`는 코스피 교체(ADR-008) 전 산출물일 수 있으니 `universe.csv`와 대조 후 쓴다.
 - 큰 jsonl은 `pd.read_json(lines=True)`로 통째로 읽지 말고 한 줄씩 읽거나 필요한 `rcept_no`만 거른다(tables.jsonl 2.1GB).
 
 ## 팀 구성 (6인)
@@ -83,7 +85,8 @@ _workspace/         에이전트 중간 산출물 ({phase}_{agent}_{artifact}.md
 
 ## 공통 키와 날짜 규칙
 
-- 모든 테이블은 `corp_code`(8자리), `stock_code`(6자리), `rcept_no`(14자리)로 붙인다. **문자열로 읽는다**(`dtype=str`) — 앞자리 0이 사라지면 조인이 조용히 깨진다.
+- 키는 `corp_code`(8자리), `stock_code`(6자리), `rcept_no`(14자리)다. **문자열로 읽는다**(`dtype=str`) — 앞자리 0이 사라지면 조인이 조용히 깨진다.
+- **기업 조인은 `corp_code` 하나로 한다. `stock_code`는 주가를 붙일 때만**, `market/market_of.csv` 매핑으로 변환해서 쓴다(ADR-013). `src/analysis/keys.py`의 `read_table`(읽기·키 복구, 중복 `stock_code` 제거) → `add_stock_code`/`add_corp_code`(변환). `corp_name`으로는 조인하지 않는다.
 - `event_date` = **공시일(거래일이 아니면 다음 거래일) = 0일.** DART는 공시 시각을 주지 않지만, 주 사건창 CAR(0,+1)이 장중 공시의 당일 반응과 장 마감 후 공시의 다음날 반응을 둘 다 담는다. 선행연구의 "공시일"과 0일이 같아져 결과를 변환 없이 비교할 수 있다. 다음 거래일 기준(lag=1)은 민감도 분석으로 따로 본다. 근거: ADR-004.
 - 표준 사건창: **CAR(−5,−1) 사전 유출(별도 결과) / CAR(0,+1) 주 결과 / CAR(−1,+1) 선행연구 비교 / CAR(0,+5)·(0,+20)·BHAR(0,+60) 지속.** 결과를 보고 나서 바꾸지 않는다.
 
@@ -96,3 +99,5 @@ _workspace/         에이전트 중간 산출물 ({phase}_{agent}_{artifact}.md
 5. **원본은 불변.** 수집한 원문 ZIP·API 응답은 수정하지 않는다. 가공은 새 파일로, 무엇을 왜 바꿨는지 기록한다.
 6. **수치는 출처와 함께.** 리서치 문서의 통계·선행연구 결과에는 출처(논문명·연도·페이지 또는 URL)를 붙인다. 확인 못 한 내용은 "확인 필요"로 표시한다. 기억으로 논문을 지어내지 않는다.
 7. 커밋 메시지는 한국어로, 산출물 단위로 커밋한다. 브랜치는 개인 브랜치 + PR로 main에 합친다. **API 키·데이터 파일은 커밋하지 않는다** (`.env`, `data/`는 .gitignore).
+   - **main에 직접 푸시하거나 강제 푸시(`--force`)하지 않는다.** 다른 사람의 PR 브랜치에는 그 사람과 합의 없이 커밋·푸시하지 않는다.
+   - PR 본문은 `.github/pull_request_template.md` 양식(작업 목적 · 주요 변경 · 수정 파일 · 테스트 결과 · 데이터·키 포함 여부)을 채운다. PR 병합은 리뷰 후 사람이 한다 — 에이전트가 병합·승인·닫기를 하지 않는다.

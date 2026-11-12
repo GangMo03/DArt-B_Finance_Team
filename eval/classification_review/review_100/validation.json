@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-11-09T15:04:23.889070+09:00",
+  "reviewer": "Codex (AI; 사람 최종 승인과 별개)",
+  "target": 100,
+  "initial_selected": 100,
+  "completed": 99,
+  "pending_initial": 1,
+  "reserve_attempts": 10,
+  "pending_total_attempts": 11,
+  "correct": 99,
+  "errors": 0,
+  "accuracy_reviewed_only": 1.0,
+  "coverage_initial": 0.99,
+  "population_accuracy_estimated": false,
+  "completed_100": false,
+  "source_preservation": {
+    "src\\pipeline\\dart_collect.py": true,
+    "eval\\classification_review\\collection_data\\manifest.json": true,
+    "eval\\classification_review\\collection_data\\meta\\filings_all.csv": true,
+    "eval\\classification_review\\collection_data\\meta\\filings_selected.csv": true,
+    "공시피처20개/event_master.csv": true,
+    "공시피처20개/feature_dictionary.csv": true,
+    "공시피처20개/golden_events_20.csv": true,
+    "공시피처20개/golden_samples.csv": true,
+    "공시피처20개/information_history.csv": true,
+    "공시피처20개/validation_issues.csv": true,
+    "공시피처20개/validation_rules.csv": true,
+    "공시유형별_피처정의서_정답샘플20건.xlsx": true,
+    "src/pipeline/dart_collect.py": true,
+    "eval/golden_set.jsonl": true,
+    "eval/scoring_rules.json": true,
+    "eval/score.py": true
+  },
+  "api_list_calls_this_task": 0,
+  "original_source": "DART public main and report/viewer pages",
+  "confusion_matrix_axes": {
+    "rows": "independent reviewed truth",
+    "columns": "existing prediction"
+  },
+  "human_approved": false
+}
