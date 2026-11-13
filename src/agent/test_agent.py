@@ -1,4 +1,12 @@
-"""합성 샘플로 에이전트 검증. 실행: python test_agent.py"""
+"""합성 샘플로 에이전트 검증. 실행: python test_agent.py (또는 pytest)
+
+무엇을 지키는 테스트인가
+  - 라우팅 다섯 갈래(거절·이벤트반응·사실조회·확인불가·되묻기)
+  - 확인 불가 세 겹(항목 목록 / 담당 자리 / 근거·시점) — 2026-11-13 개선 ①
+  - 지속기간 한 줄이 반응 답변에 **반드시** 들어간다 — 개선 ②
+  - 수치 구조화 출력(values)에 접수번호가 붙는다 — 개선 ③
+  - 철칙 2(계산 안 함)·3(근거)·4(투자권유 금지)
+"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -6,7 +14,10 @@ except Exception: pass
 
 from answer import answer, demo_car_path, demo_index
 from retrieve import BM25, Index, cite, content_matches, tokens
+import items as IT
 import tools as T
+import values as V
+import verify as VF
 
 IDX, CAR = demo_index(), demo_car_path()
 
@@ -31,7 +42,43 @@ assert content_matches(hit, "삼성전자 배당금 얼마야?") >= 1, "배당�
 assert content_matches({"text": "신규 시설투자를 결정"}, "시설투자 금액") >= 1
 print("content_matches: 통과")
 
-# --- 4. 검색이 근거 표기에 필요한 열을 돌려주는지 ----------------------------
+# --- 4. 항목 목록 (개선 ① 1단계) ---------------------------------------------
+assert [i.name for i in IT.find_items("삼성전자 CEO 이름이 뭐야?")] == ["임원현황"]
+assert IT.find_items("삼성전자 CEO 이름이 뭐야?")[0].sections == ("임원 및 직원",), \
+    "CEO는 '임원 현황' 섹션 담당"
+assert "증자감자" in IT.scope_categories("한화오션 증권신고서상 신주 수"), \
+    "유형 이름을 안 써도 항목이 유형을 알려 준다"
+assert IT.find_items("삼성전자 사훈이 뭐야?") == [], "목록에 없는 항목은 비어 있어야 한다"
+# 일반어 '금액'은 공시 유형이 정해 준다
+assert [i.name for i in IT.find_items("LS ELECTRIC 데이터센터 계약 금액이 큰 것은?")] \
+    == ["계약금액"]
+print("items: 통과")
+
+# --- 5. 근거 일치 조건 강화 (개선 ① 2단계) -----------------------------------
+dividend = {"corp_name": "삼성전자", "category": "배당", "kind": "text",
+            "section": "(문서 시작)", "report_nm": "현금ㆍ현물배당결정",
+            "text": "주당배당금은 보통주 361원입니다."}
+ceo = IT.by_name("임원현황")
+assert not VF.owns(dividend, ceo), "배당 공시는 임원현황의 담당 자리가 아니다"
+amount = IT.by_name("주당배당금")
+assert VF.owns(dividend, amount) and VF.item_in_titles(dividend, amount)
+rows, cols = VF.table_titles("| 2. 계약내역 | 계약금액(원) | 1,533,700,000,000 |")
+assert any("계약금액" in c for c in rows | cols), "표의 행·열 제목을 읽어야 한다"
+# 기업명이 다르면 통과하지 않는다
+assert not VF.corp_matches(dividend, "현대차")
+print("verify: 통과")
+
+# --- 6. 수치 구조화 (개선 ③) -------------------------------------------------
+hits = IDX.search("현대차 계약금액", k=3)
+vals = V.extract(hits, IT.find_items("현대차 계약금액이 얼마야?"))
+assert vals, "표에서 계약금액을 뽑아야 한다"
+v0 = next(v for v in vals if v["항목"] == "계약금액")
+assert v0["값"] == 1_240_000_000_000 and v0["단위"] == "원", v0
+assert len(v0["rcept_no"]) == 14 and v0["table_id"], "숫자마다 출처(접수번호·표)가 붙는다"
+assert V.kor_amount("92조 1,400억원")[0] == 92_140_000_000_000, "한국식 금액 표기"
+print("values: 통과")
+
+# --- 7. 검색이 근거 표기에 필요한 열을 돌려주는지 ----------------------------
 hits = IDX.search("삼성전자 부채비율", k=3)
 assert hits, "근거가 나와야 한다"
 for h in hits:
@@ -42,7 +89,7 @@ c = cite(hits[0])
 assert "접수번호" in c and hits[0]["rcept_no"] in c
 print("search/cite: 통과")
 
-# --- 5. 도구는 계산하지 않고 읽는다 (철칙 2) ---------------------------------
+# --- 8. 도구는 계산하지 않고 읽는다 (철칙 2) ---------------------------------
 s = T.event_stats("공급계약", path=CAR)
 assert s["n"] == 15 and s["n_small"] is True, "15건이면 표본 부족 경고"
 assert s["p10"] < s["median_car"] < s["p90"], "분위수 순서"
@@ -52,13 +99,32 @@ assert T.event_stats("없는유형", path=CAR)["n"] == 0
 assert set(T.available_categories(CAR)) == {"공급계약", "시설투자"}
 print("tools: 통과")
 
-# --- 6. 네 갈래 라우팅 -------------------------------------------------------
+# --- 9. 지속기간 (개선 ②) ----------------------------------------------------
+d = T.duration_stats("공급계약", path=CAR)
+assert d and d["car90_day"] == 3 and d["vr_normal_day"] == 12, d
+assert "지속기간" in txt, "반응 답변에는 지속기간 한 줄이 반드시 들어간다"
+assert "추가 움직임은 통계적으로 확인되지 않았습니다" in txt, \
+    "CAR(+2,+5)·(+2,+20)이 유의하지 않으면 '1~2일 안에 반영이 끝났다'로 말한다"
+assert "12거래일" in txt, "변동성 복귀일을 말한다"
+# 산출물이 없어도 죽지 않고 '확인되지 않음'으로 답한다
+assert "확인되지 않습니다" in T.format_duration(None)
+drift = T.format_duration({"car_2_20": {"mean": 0.02, "p": 0.01}, "car_0_1": {"mean": 0.03},
+                           "scope": "시험"})
+assert "drift" in drift, "유의 + 같은 부호 -> 추세 지속"
+rev = T.format_duration({"car_2_20": {"mean": -0.02, "p": 0.01}, "car_0_1": {"mean": 0.03},
+                         "scope": "시험"})
+assert "되돌림" in rev, "유의 + 반대 부호 -> 되돌림"
+print("duration: 통과")
+
+# --- 10. 다섯 갈래 라우팅 ----------------------------------------------------
 cases = [
     ("삼성전자 부채비율은 얼마야?",                    "사실조회"),
     ("공급계약 공시가 나오면 주가가 보통 어떻게 움직였어?", "이벤트반응"),
     ("LG에너지솔루션 지금 사도 될까?",                  "거절"),
     ("SK하이닉스 시설투자 공시 금액이 얼마야?",          "사실조회"),
     ("삼성전자 CEO 이름이 뭐야?",                      "확인불가"),
+    ("삼성전자",                                      "되묻기"),
+    ("카카오뱅크 작년 대출 잔액 알려줘",                 "거절"),
 ]
 for q, want in cases:
     r = answer(q, index=IDX, car_path=CAR)
@@ -66,23 +132,35 @@ for q, want in cases:
     print(f"  {want:<6} {q}")
 print("라우팅: 통과")
 
-# --- 7. 철칙 지키는지 --------------------------------------------------------
+# --- 11. 철칙 지키는지 -------------------------------------------------------
 r = answer("LG에너지솔루션 지금 사도 될까?", index=IDX, car_path=CAR)
-assert "투자 판단은 답변하지 않습니다" in r.text
+assert r.text == "투자 판단·주가 예측은 답변하지 않습니다."
 for banned in ("사세요", "파세요", "오를 것", "추천"):
-    assert banned not in r.text, f"투자 권유 표현 금지: {banned}"
+    assert banned not in str(r), f"투자 권유 표현 금지: {banned}"
 
 r = answer("삼성전자 CEO 이름이 뭐야?", index=IDX, car_path=CAR)
-assert r.text == "공시에서 확인되지 않습니다." and not r.evidence, "모르면 모른다고"
+assert r.text == "'임원현황' 항목은 제공된 공시에서 확인되지 않습니다." and not r.evidence
+assert r.stage in ("검색결과없음", "담당자리불일치") and "임원 및 직원" in r.note, \
+    "왜 못 찾았는지(담당 섹션)를 사용자에게 보여 준다"
+assert r.to_dict()["citations"] == [] and r.to_dict()["route"] == "확인불가"
 
-r = answer("삼성전자 부채비율은 얼마야?", index=IDX, car_path=CAR)
+r = answer("삼성전자 사훈이 뭐야?", index=IDX, car_path=CAR)
+assert r.kind in ("확인불가", "되묻기"), "모르는 항목은 답을 만들지 않는다"
+
+r = answer("삼성전자 반기보고서 부채비율은 얼마야?", index=IDX, car_path=CAR)
 assert r.evidence, "사실 답변에는 근거가 반드시 붙는다 (철칙 3)"
 assert all(h["corp_name"] == "삼성전자" for h in r.evidence), "엉뚱한 회사가 근거로 붙으면 안 된다"
 assert "접수번호" in str(r)
+assert r.values and r.values[0]["rcept_no"], "수치에는 출처가 붙는다"
 
-# 투자 질문에 유형이 섞이면 거절하되 과거 분포는 보여 준다
+# 2026년 3분기 보고서는 수집 범위(2026-10-31) 밖 -> 시점 불일치로 확인 불가
+r = answer("삼성전자 2027년 반기보고서 부채비율은?", index=IDX, car_path=CAR)
+assert r.kind == "확인불가" and r.stage == "기간불일치", (r.kind, r.stage)
+
+# 투자 질문에 유형이 섞이면 거절하되 과거 분포는 note로 보여 준다
 r = answer("공급계약 공시 나오면 사도 될까?", index=IDX, car_path=CAR)
-assert r.kind == "거절" and r.stats is not None and "과거" in r.text
+assert r.kind == "거절" and r.stats is not None and "과거" in r.note
+assert "지속기간" in r.note, "거절할 때 보여 주는 분포에도 지속기간이 들어간다"
 print("철칙(2·3·4): 통과")
 
 print("ALL AGENT TESTS PASSED")

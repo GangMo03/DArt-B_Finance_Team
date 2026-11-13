@@ -27,8 +27,10 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import pickle
 import re
 import sys
 from collections import Counter
@@ -196,7 +198,7 @@ class Index:
 
     @classmethod
     def load(cls, path=None, limit: int | None = None, *, meta=None,
-             only_rcept=None, kinds=None) -> "Index":
+             only_rcept=None, kinds=None, keep=None) -> "Index":
         """`parsed/chunks.jsonl`에서 읽는다. 경로를 주지 않으면 드라이브에서 찾는다.
 
         **`chunks.jsonl`에는 회사명·공시명이 없다.** 들어 있는 것은
@@ -208,6 +210,10 @@ class Index:
         `only_rcept`로 특정 공시만, `kinds`로 `text`/`table`만 골라 색인할 수 있다.
         전체 54.7만 청크를 매번 색인하면 느리므로, 질문이 특정 기업·유형에 대한
         것이면 **먼저 공시를 좁힌 뒤 색인**하는 쪽이 빠르다(`docs_for()` 참고).
+
+        `keep(chunk)`를 주면 그 함수가 True를 돌려준 청크만 색인한다. 색인 비용의
+        대부분이 **토큰화**(기업 하나 1.1만 청크 = 14초)라 색인에 넣기 전에 거르는
+        것이 중요하다. 정기보고서에서 "재무에 관한 사항" 섹션만 보는 식으로 쓴다.
         """
         if path is None:
             from paths import data_file          # 드라이브 경로 해석 (ADR-010)
@@ -229,6 +235,8 @@ class Index:
                         f.seek(pos)
                         c = json.loads(f.read(n).decode("utf-8"))
                         if kinds and c.get("kind") not in kinds:
+                            continue
+                        if keep is not None and not keep(c):
                             continue
                         rows.append(c)
             attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
@@ -253,6 +261,8 @@ class Index:
                         continue
                 c = json.loads(line)
                 if kinds and c.get("kind") not in kinds:
+                    continue
+                if keep is not None and not keep(c):
                     continue
                 rows.append(c)
         attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
@@ -289,17 +299,90 @@ class Index:
                 continue
             if require_content and content_matches(c, query) < require_content:
                 continue
+            # `kind`·`table_id`·`chunk_id`도 함께 돌려준다 — 수치 구조화 출력(values.py)이
+            # "이 숫자는 어느 표에서 왔나"를 적어야 하고, 근거 검증(verify.py)이 표의
+            # 행·열 제목을 보려면 표 청크인지 알아야 한다.
             out.append({"score": round(float(score), 3),
                         "rcept_no": str(c.get("rcept_no", "")),
                         "report_nm": str(c.get("report_nm", "")),
                         "rcept_dt": str(c.get("rcept_dt", "")),
                         "corp_name": str(c.get("corp_name", "")),
+                        "corp_code": str(c.get("corp_code", "")),
+                        "stock_code": str(c.get("stock_code", "")),
                         "category": str(c.get("category", "")),
                         "section": str(c.get("section", "")),
+                        "kind": str(c.get("kind", "")),
+                        "chunk_id": str(c.get("chunk_id", "")),
+                        "table_id": str(c.get("table_id", "")),
                         "text": str(c.get("text", ""))})
             if len(out) >= k:
                 break
         return out
+
+
+# ---------------------------------------------------------------------------
+# 색인 캐시 - 같은 범위를 두 번 색인하지 않는다 (개선 ④)
+# ---------------------------------------------------------------------------
+CACHE_DIR = "agent_cache"
+# 이보다 큰 캐시는 저장하지 않는다. 디스크를 채우는 대신 다시 만든다
+CACHE_MAX_MB = 60
+
+
+def cache_dir(chunks_path) -> Path:
+    """캐시를 둘 곳. 데이터 루트의 `agent_cache/` — 원본(parsed/)은 건드리지 않는다."""
+    p = Path(chunks_path).resolve().parent.parent / CACHE_DIR
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def cache_key(chunks_path, scope: dict) -> str:
+    """캐시 이름. **chunks.jsonl의 크기·수정시각을 섞는다** — 재파싱하면 캐시가
+    자동으로 무효가 되게 하려는 것이다(옛 색인으로 답하면 근거가 틀어진다)."""
+    st = Path(chunks_path).stat()
+    raw = json.dumps({"scope": scope, "size": st.st_size, "mtime": int(st.st_mtime)},
+                     ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def cached_index(chunks_path, scope: dict, build, *, verbose: bool = False) -> "Index":
+    """캐시에 있으면 읽고, 없으면 `build()`로 만들어 저장한다.
+
+    왜 필요한가: 기업 하나의 청크를 색인하는 데 토큰화 14초 + BM25 5초가 든다.
+    시연에서 질문마다 18초를 기다릴 수 없다. 캐시를 읽으면 1초 미만이다.
+    미리 만들어 두려면 `python src/agent/retrieve.py --build-cache`.
+
+    왜 pickle인가 (보안 메모): BM25의 postings/Counter를 JSON으로 적으면 파일이
+    몇 배 커지고 읽는 데 더 오래 걸린다. 여기서 읽는 pickle은 **이 함수가 직접 만들어
+    데이터 루트의 `agent_cache/`에 넣은 파일뿐**이고, 외부에서 받은 파일을 읽지 않는다.
+    `chunks.jsonl`의 크기·수정시각이 이름에 섞여 있어 재파싱하면 저절로 버려진다.
+    남이 준 캐시 파일을 이 폴더에 넣지 말 것 — pickle은 코드 실행이 가능하다.
+    """
+    d = cache_dir(chunks_path)
+    f = d / f"idx_{cache_key(chunks_path, scope)}.pkl"
+    if f.exists():
+        try:
+            with open(f, "rb") as fh:
+                idx = pickle.load(fh)
+            if isinstance(idx, Index):
+                if verbose:
+                    print(f"[색인] 캐시 사용 {f.name} (청크 {len(idx.chunks):,}개)")
+                return idx
+        except Exception as e:                  # 깨진 캐시는 버리고 다시 만든다
+            print(f"[색인] 캐시를 못 읽어 다시 만듭니다: {e}", file=sys.stderr)
+    idx = build()
+    try:
+        tmp = f.with_suffix(".tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump(idx, fh, protocol=pickle.HIGHEST_PROTOCOL)
+        if tmp.stat().st_size > CACHE_MAX_MB * 1_000_000:
+            tmp.unlink()
+            if verbose:
+                print(f"[색인] 캐시가 {CACHE_MAX_MB}MB를 넘어 저장하지 않았습니다")
+        else:
+            tmp.replace(f)
+    except Exception as e:
+        print(f"[색인] 캐시 저장 실패(동작에는 영향 없음): {e}", file=sys.stderr)
+    return idx
 
 
 def content_matches(hit: dict, query: str, min_len: int = 2) -> int:
