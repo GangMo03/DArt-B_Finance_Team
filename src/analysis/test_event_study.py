@@ -36,7 +36,9 @@ assert w["event_date"].iloc[0] == pd.Timestamp("2025-03-17"), w
 w1 = assign_event_dates(pd.DataFrame([dict(rcept_no="W", stock_code="000000", rcept_dt="20250314")]), sret.index, lag=1)
 assert w1["event_date"].iloc[0] == pd.Timestamp("2025-03-17"), w1
 
-ar = abnormal_returns(e, sret, mret, market_of={c: "KOSPI" for c in codes})
+# 아래 블록은 **시장모형**을 명시해서 돌린다. 팀 기본값은 시장조정모형(ADR-015)으로 바뀌었지만,
+# 여기서는 베타 추정이 참값을 복원하는지 보는 것이 목적이라 베타를 추정하는 모형이어야 한다.
+ar = abnormal_returns(e, sret, mret, market_of={c: "KOSPI" for c in codes}, model="market")
 assert ar["rcept_no"].nunique() == 80, ar.attrs["dropped"]
 b = ar.groupby("rcept_no")["beta"].first().to_numpy()
 true_b = np.array([betas[int(c)] for c in e["stock_code"]])
@@ -233,3 +235,147 @@ assert r_halt.attrs["halt_days"] == len(halt_i) + 1, r_halt.attrs["halt_days"]
 ok = ~h.index.isin(h.index[halt_i + [halt_i[-1] + 1]])
 assert (h[ok].fillna(-9) == q[ok].fillna(-9)).all(), "정지 구간 밖 수익률이 달라졌다"
 print(f"HALT TEST PASSED (정지 {len(halt_i)}일 + 해제일 1일 = {r_halt.attrs['halt_days']}일 결측 처리)")
+
+# ===========================================================================
+# 결정 1~3 (ADR-015·016·017) 구현 테스트
+# 회의에서 정한 방법이 합성 데이터에서 의도대로 동작하는지 고정한다.
+# ===========================================================================
+
+# --- 알파 0 시장모형: 베타는 살리고 알파만 0 -------------------------------
+ar_b = abnormal_returns(e, sret, mret, market_of={c: "KOSPI" for c in codes}, model="market_beta")
+assert (ar_b["alpha"] == 0).all()                                  # 알파는 쓰지 않는다
+bb = ar_b.groupby("rcept_no")["beta"].first().to_numpy()
+assert np.abs(bb - true_b).mean() < 0.12, np.abs(bb - true_b).mean()   # 베타는 참값을 복원
+cars_b = car_table(ar_b)
+assert abs(cars_b["CAR_0_1"].mean() - 0.04) < 0.012, cars_b["CAR_0_1"].mean()
+# 시장조정모형(팀 기본값)도 같은 효과를 잡는다
+ar_adj = abnormal_returns(e, sret, mret, market_of={c: "KOSPI" for c in codes})
+assert (ar_adj["beta"] == 1).all() and (ar_adj["alpha"] == 0).all()
+assert abs(car_table(ar_adj)["CAR_0_1"].mean() - 0.04) < 0.015
+print("MODEL VARIANTS TEST PASSED (market_adj 기본 / market_beta 알파0)")
+
+# --- sigma_pre: 사건 직전 변동성 -------------------------------------------
+sp = ar["sigma_pre"].dropna()
+assert len(sp) and (sp > 0).all()
+# 합성 데이터의 잔차 표준편차는 0.015 → 사건 직전 구간에서도 그 근처여야 한다
+assert 0.010 < sp.mean() < 0.021, sp.mean()
+# 추정 기간 sigma와 같은 값이 아니다(다른 구간에서 재므로)
+assert not np.allclose(ar.groupby("rcept_no")["sigma"].first(),
+                       ar.groupby("rcept_no")["sigma_pre"].first(), atol=1e-6)
+print(f"SIGMA_PRE TEST PASSED (평균 {sp.mean():.4f}, 추정기간 σ 평균 {ar['sigma'].mean():.4f})")
+
+# --- 군집 보정 검정: 같은 날 몰리면 t가 깎인다 ------------------------------
+from event_study import _cs_test, _cluster_test, _newey_west_t   # `import *`는 _ 로 시작하는 걸 안 가져온다
+# 같은 군집 안에서 값이 똑같은 극단적 경우 → 독립 관측치는 사실 군집 수만큼뿐이다
+x_cl = np.repeat(rng.normal(0.01, 0.02, 10), 50)          # 10군집 × 50건 = 500건
+g_cl = np.repeat(np.arange(10), 50)
+n_i, m_i, t_i, p_i = _cs_test(x_cl)
+n_c, m_c, t_c, p_c, G = _cluster_test(x_cl, g_cl)
+assert G == 10 and abs(m_i - m_c) < 1e-12
+assert abs(t_c) < abs(t_i) / 4, (t_i, t_c)                 # sqrt(50)배 가까이 깎여야 한다
+assert p_c > p_i
+print(f"CLUSTER TEST PASSED (t {t_i:+.2f} → 군집보정 {t_c:+.2f}, G={G})")
+# aar_caar가 군집 열을 함께 돌려준다
+st_cl = aar_caar(ar, 0, 5)
+assert {"t_AAR_cl", "p_AAR_cl", "t_CAAR_cl", "G"} <= set(st_cl.columns)
+assert st_cl.attrs["cluster"] == "event_date"
+
+# --- 같은 날 같은 기업 공시 묶기 --------------------------------------------
+same = assign_event_dates(pd.DataFrame([
+    dict(rcept_no="s2", corp_code="C1", stock_code="000001", rcept_dt="20250102", category="실적"),
+    dict(rcept_no="s1", corp_code="C1", stock_code="000001", rcept_dt="20250102", category="배당"),
+    dict(rcept_no="s3", corp_code="C1", stock_code="000001", rcept_dt="20250110", category="실적"),
+    dict(rcept_no="s4", corp_code="C2", stock_code="000002", rcept_dt="20250102", category="실적"),
+]), sret.index)
+mg = merge_same_day_events(same)
+assert len(mg) == 3, mg[["event_id", "n_merged"]]
+row = mg[mg["event_id"] == "C1_20250102"].iloc[0]
+assert row["n_merged"] == 2 and row["categories"] == "배당|실적"
+assert row["rcept_no"] == "s1"                              # 대표는 먼저 접수된 쪽
+assert mg.attrs["n_before"] == 4 and mg.attrs["n_after"] == 3
+print("MERGE SAME-DAY TEST PASSED (4건 → 3사건, 복합 사건 1건)")
+
+# --- 겹침을 주 사건창 기준으로 다시 재기 -----------------------------------
+# 같은 종목에 8거래일 간격 두 건: ±20일 기준으로는 겹치지만 ±2일 기준으로는 안 겹친다
+assert overlap_flags(e3, window=20).tolist() == [True, True, False, False]
+assert overlap_flags(e3, window=2).tolist() == [False, False, False, False]
+print("OVERLAP WINDOW TEST PASSED (±20일 겹침 → ±2일 기준 해소)")
+
+# --- 달력시간 포트폴리오 (강건성) -------------------------------------------
+ctp = calendar_time_portfolio(ar, rel=(0, 1))
+assert ctp["n_days"] > 50
+assert abs(ctp["implied_CAR"] - 0.04) < 0.02, ctp
+assert ctp["t"] > 2, ctp
+ctp0 = calendar_time_portfolio(ar2, rel=(0, 1))             # 효과 없는 표본
+assert abs(ctp0["t"]) < 3, ctp0
+print(f"CALENDAR-TIME TEST PASSED (내포 CAR {ctp['implied_CAR']:+.3%}, NW t {ctp['t']:+.2f})")
+
+# --- CAR 경로 기반 지속기간 -------------------------------------------------
+# 합성 효과는 0·1·2일에 +2%씩 → CAR(2,5)는 유의한 drift, CAR(2,20)도 그 효과를 담는다
+cp = car_path_tests(ar, end=20)
+assert cp["CAR_0_1"]["n"] == 80
+assert cp["verdict"]["2_5"] == "drift(추세 지속)", cp["verdict"]
+assert cp["settled_in_main_window"] is False
+# car90_day는 **최종 CAAR 기준**이라 꼬리의 잡음이 최종값을 키우면 늦게 잡힌다(여기선 13일).
+# 실제 효과는 2일에 끝나므로, 이 값은 상한으로 읽고 판정은 경로 검정(verdict)으로 한다.
+assert cp["car90_day"] is not None and 2 <= cp["car90_day"] <= 15, cp["car90_day"]
+# 효과가 없는 표본은 "추가 움직임 없음"
+cp0 = car_path_tests(ar2, end=20)
+assert cp0["settled_in_main_window"] is True, cp0["verdict"]
+print(f"CAR PATH TEST PASSED (효과표본 {cp['verdict']}, car90_day={cp['car90_day']} / 무효과표본 종결)")
+
+# --- 매칭 변동성 비율: 분모를 같은 날 비공시 종목으로 ------------------------
+apanel = abnormal_panel(sret, mret, market_of={c: "KOSPI" for c in codes})
+assert apanel.shape[1] == len(codes)
+vrm = variance_ratio_matched(ar, apanel, 0, 60)
+assert vrm["by_day"].iloc[0] > 2, vrm["by_day"].iloc[:3].to_list()
+# 5거래일 연속 규칙은 표본이 작으면 잡음 때문에 늦게 걸린다. 여기는 이벤트 80건이라
+# 일별 평균 AR²의 변동계수가 sqrt(2/80)=16%로 1.1배 문턱을 자주 넘는다(실데이터 6천건은 1.8%).
+assert vrm["normal_day"] is not None and vrm["normal_day"] <= 25, vrm["normal_day"]
+tail = vrm["by_day"].loc[5:]                   # 효과가 끝난 뒤 구간은 평균 1 근처여야 한다
+assert 0.85 < tail.mean() < 1.25, tail.mean()
+assert vrm["rule"] == "1.1배 이내가 5거래일 연속"
+assert vrm["n_control_dates"] > 50
+print(f"MATCHED VARIANCE TEST PASSED (최고 {vrm['peak_ratio']:.2f}배 @{vrm['peak_day']}일, "
+      f"복귀 {vrm['normal_day']}일, 규칙='{vrm['rule']}')")
+
+# --- 표준화 커버리지: 검증 기간 변동성이 2배여도 범위가 따라 넓어진다 --------
+# 학습: σ=0.05 / 검증: σ=0.10 (2026년처럼 체제가 바뀐 상황을 모사)
+tr_c = pd.DataFrame({"category": ["A"] * 1500, "CAR_0_1": rng.normal(0, 0.05, 1500),
+                     "sigma_pre": 0.05})
+te_c = pd.DataFrame({"category": ["A"] * 500, "CAR_0_1": rng.normal(0, 0.10, 500),
+                     "sigma_pre": 0.10})
+raw, _ = coverage(tr_c, te_c, "CAR_0_1")                       # 원단위 범위
+std, det = coverage(tr_c, te_c, "CAR_0_1", scale="sigma_pre")   # 표준화 범위
+assert raw.loc["A", "coverage"] < 0.65, raw.loc["A", "coverage"]      # 체제 차이로 무너진다
+assert 0.74 < std.loc["A", "coverage"] < 0.86, std.loc["A", "coverage"]  # 표준화하면 회복
+assert std.attrs["scale"] == "sigma_pre"
+assert {"lo_raw", "hi_raw"} <= set(det.columns)                 # 이벤트별 원단위 범위도 준다
+assert abs(det["hi_raw"].median() / det["hi"].median() - 0.10) < 1e-9
+print(f"SCALED COVERAGE TEST PASSED (원단위 {raw.loc['A','coverage']:.1%} → "
+      f"표준화 {std.loc['A','coverage']:.1%}, 명목 80%)")
+
+# --- AR 변동성 배수 --------------------------------------------------------
+vm = ar_vol_multiple(pd.concat([
+    tr_c.assign(event_date=pd.Timestamp("2025-06-01")),
+    te_c.assign(event_date=pd.Timestamp("2026-06-01"))]), value="CAR_0_1")
+assert abs(vm["car_sd_multiple"] - 2.0) < 0.2, vm
+assert abs(vm["sigma_pre_mean_multiple"] - 2.0) < 1e-6
+print(f"AR VOL MULTIPLE TEST PASSED (CAR 표준편차 배수 {vm['car_sd_multiple']:.2f})")
+
+# --- 플라시보(가짜 사건일) 검정 ---------------------------------------------
+fake = placebo_events(e, n_days=len(sret.index), n_per=2, seed=20261113)
+assert len(fake) > 100 and fake["event_pos"].between(260, len(sret.index) - 61).all()
+# 가짜 사건일은 실제 사건일에서 20거래일 넘게 떨어져 있어야 한다
+for code, g in fake.groupby("stock_code"):
+    real = e.loc[e["stock_code"] == code, "event_pos"].to_numpy()
+    if len(real):
+        assert np.abs(g["event_pos"].to_numpy()[:, None] - real[None, :]).min() > 20
+pl = placebo_test(fake.head(300), sret, mret, market_of={c: "KOSPI" for c in codes})
+print("placebo:\n", pl.to_string(index=False))
+assert set(pl["model"]) == {"market_adj", "market", "market_beta"}
+# 효과를 넣지 않은 날이므로 편향 없는 모형은 0 근처여야 한다
+assert abs(float(pl.loc[pl.model == "market_adj", "mean"].iloc[0])) < 0.01
+print("PLACEBO TEST PASSED")
+
+print("\n결정 1~3 구현 테스트 전부 통과")

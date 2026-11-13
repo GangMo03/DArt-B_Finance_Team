@@ -93,18 +93,28 @@ def assign_event_dates(events: pd.DataFrame, calendar: pd.Index, lag: int = 0) -
 # ----------------------------------------------------------------------------
 def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFrame | pd.Series,
                      market_of: dict | None = None, est: tuple[int, int] = (-250, -30),
-                     win: tuple[int, int] = (-5, 60), model: str = "market",
-                     min_obs: int = 120) -> pd.DataFrame:
+                     win: tuple[int, int] = (-5, 60), model: str = "market_adj",
+                     min_obs: int = 120, pre: tuple[int, int] = (-60, -11),
+                     min_pre: int = 20) -> pd.DataFrame:
     """이벤트별 비정상수익률(AR) long 테이블.
-    model = "market"      : AR = R - (alpha + beta*Rm), 추정 기간 OLS (기본)
-            "market_adj"  : AR = R - Rm
+    model = "market_adj"  : AR = R - Rm                        **주 결과 (ADR-015)**
+            "market"      : AR = R - (alpha + beta*Rm), 추정 기간 OLS  (강건성)
+            "market_beta"  : AR = R - beta*Rm (알파 0, 베타만 추정)      (강건성, ADR-015)
             "mean_adj"    : AR = R - 추정기간 평균 R
     추정 기간은 이벤트일 기준 상대 거래일(est). 관측치가 min_obs 미만이면 그 이벤트는 제외된다
     (제외 사유는 반환 테이블 attrs['dropped']에 남김).
 
     추정 기간이 주가 데이터 시작에 걸리면 **통째로 버리지 않고 데이터 시작점까지만 줄여서** 추정한다.
     표본 초기(주가 시작 직후) 공시를 전부 날리지 않기 위한 처리이고, 줄여도 min_obs는 지켜야 한다.
-    줄인 이벤트는 est_truncated=True로 표시되므로, 베타 추정이 짧은 구간에서 나왔는지 확인할 수 있다."""
+    줄인 이벤트는 est_truncated=True로 표시되므로, 베타 추정이 짧은 구간에서 나왔는지 확인할 수 있다.
+
+    **sigma vs sigma_pre** — 두 가지 변동성을 돌려준다.
+      sigma     : 추정 기간([est]) 잔차 표준편차. 모형 적합도 진단용
+      sigma_pre : **사건 직전 [pre] 구간** 잔차 표준편차 (기본 [−60,−11]거래일)
+    추정 기간 σ는 사건창과 200거래일 넘게 떨어져 있어 시장 체제가 바뀌면 어긋난다. 2026년
+    변동성이 학습 기간의 3.35배라(ADR-014) 추정 기간 σ로 나누면 공시 효과가 아니라 체제
+    변화를 재게 된다. **지속기간·커버리지 표준화에는 sigma_pre를 쓴다**(ADR-017).
+    [pre] 구간 관측치가 min_pre 미만이면 sigma_pre는 NaN이다(이벤트 자체는 남긴다)."""
     cal = sret.index
     if isinstance(mret, pd.Series):
         mret = mret.to_frame("MKT")
@@ -139,6 +149,15 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
         elif model == "market_adj":
             alpha, beta = 0.0, 1.0
             resid, dof = y - x, len(y) - 1
+        elif model == "market_beta":
+            # 알파 0 시장모형(ADR-015 강건성). 시장모형 오염의 원인은 알파 하나다 —
+            # 추정 구간(상승장)과 사건창(하락 전환 뒤)의 장세 차이가 알파로 들어와
+            # 기대수익률을 과대평가한다. 그 알파만 0으로 두고 **종목별 베타 차이는 살린다.**
+            # 베타는 절편 있는 OLS 기울기로 추정한다. 절편 없이 추정하면 기울기가 알파를
+            # 흡수해서 같은 오염이 베타로 옮겨간다.
+            beta = float(np.cov(x, y, ddof=1)[0, 1] / np.var(x, ddof=1))
+            alpha = 0.0
+            resid, dof = y - beta * x, len(y) - 1
         elif model == "mean_adj":
             alpha, beta = float(y.mean()), 0.0
             resid, dof = y - alpha, len(y) - 1
@@ -154,6 +173,15 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
         tss = float(((y - y.mean()) ** 2).sum())
         r2 = 1.0 - ssr / tss if tss > 1e-25 else np.nan
         dw = float(np.diff(resid) @ np.diff(resid) / ssr) if ssr > 1e-25 else np.nan
+        # 사건 직전 변동성 — 지속기간·커버리지 표준화의 분모 (ADR-017)
+        pa, pb = pos + pre[0], pos + pre[1]
+        sigma_pre = np.nan
+        if pb >= 0:
+            pr, pm = r[max(pa, 0):pb + 1], m[max(pa, 0):pb + 1]
+            pmask = ~(np.isnan(pr) | np.isnan(pm))
+            if pmask.sum() >= min_pre:
+                pexp = alpha if model == "mean_adj" else alpha + beta * pm[pmask]
+                sigma_pre = float((pr[pmask] - pexp).std(ddof=1))
         for k in range(win[0], win[1] + 1):
             p = pos + k
             if p >= len(cal):
@@ -161,9 +189,10 @@ def abnormal_returns(events: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFram
             ret, mk = r[p], m[p]
             exp = alpha + beta * mk if model != "mean_adj" else alpha
             rows.append((e.rcept_no, code, k, cal[p], ret, mk, ret - exp, alpha, beta, sigma,
-                         int(mask.sum()), truncated, r2, dw))
+                         sigma_pre, int(mask.sum()), truncated, r2, dw))
     out = pd.DataFrame(rows, columns=["rcept_no", "stock_code", "rel_day", "date", "ret", "mkt", "ar",
-                                      "alpha", "beta", "sigma", "n_est", "est_truncated", "r2", "dw"])
+                                      "alpha", "beta", "sigma", "sigma_pre", "n_est", "est_truncated",
+                                      "r2", "dw"])
     meta_cols = [c for c in events.columns if c not in ("stock_code", "event_pos")]
     out = out.merge(events[meta_cols], on="rcept_no", how="left")
     out.attrs["dropped"] = dropped
@@ -231,10 +260,49 @@ def _cs_test(x: np.ndarray) -> tuple[int, float, float, float]:
     return n, mean, t, _p_two_sided(t, n - 1)
 
 
-def aar_caar(ar: pd.DataFrame, start: int = 0, end: int = 60) -> pd.DataFrame:
-    """날짜별 평균 AR(AAR)과 누적(CAAR). 검정은 횡단면 t-검정(이벤트 간 독립 가정).
-    같은 날 여러 이벤트가 몰리면 독립 가정이 깨지므로 overlap_flags 결과와 함께 해석한다."""
+def _cluster_test(x: np.ndarray, groups: np.ndarray) -> tuple[int, float, float, float, int]:
+    """군집 보정 평균 검정 — 같은 군집(기본: 같은 공시일) 안의 이벤트는 상관을 허용한다.
+
+    **왜 필요한가**: 횡단면 t검정은 이벤트가 서로 독립이라고 가정한다. 우리 표본은 50종목에
+    6천여 건이라 같은 날 공시가 몰리고(실적 시즌 등), 같은 날 사건들의 AR은 그날의 시장·업종
+    충격을 함께 타서 양의 상관이 있다. 독립으로 보면 **분산이 과소추정돼 t값이 부풀려진다.**
+
+    군집 로버스트 SE: SE² = (G/(G−1)) · Σ_g (Σ_{i∈g}(x_i − x̄))² / n²  — 군집 안의 편차를
+    먼저 합쳐서 제곱하므로 양의 상관이 분산에 그대로 반영된다. 검정 자유도는 관측치 수가
+    아니라 **군집 수 − 1**이다 (유효 표본은 독립 단위의 수).
+    근거: ADR-016. 같은 목적의 대안(Kolari–Pynnönen 보정)과 달리 상관계수를 따로
+    추정하지 않고 데이터에서 직접 보정한다."""
+    m = ~np.isnan(x)
+    x, g = x[m], np.asarray(groups)[m]
+    n = len(x)
+    if n < 2:
+        return n, float("nan"), float("nan"), float("nan"), 0
+    mean = float(x.mean())
+    dev = x - mean
+    _, inv = np.unique(g, return_inverse=True)
+    G = int(inv.max()) + 1
+    gsum = np.bincount(inv, weights=dev, minlength=G)      # 군집별 편차 합
+    if G < 2:
+        return n, mean, float("nan"), float("nan"), G
+    var = (G / (G - 1)) * float((gsum ** 2).sum()) / (n ** 2)
+    se = math.sqrt(var) if var > 0 else float("nan")
+    t = mean / se if se and se == se and se > 0 else float("nan")
+    return n, mean, t, _p_two_sided(t, G - 1), G
+
+
+def aar_caar(ar: pd.DataFrame, start: int = 0, end: int = 60,
+             cluster: str | None = "event_date") -> pd.DataFrame:
+    """날짜별 평균 AR(AAR)과 누적(CAAR), 그리고 검정.
+
+    `cluster`(기본 `event_date` = 공시일)가 ar에 있으면 **군집 보정 t를 함께 돌려준다**.
+      t_AAR / p_AAR            독립 가정 횡단면 t — 비교용으로 남긴다
+      t_AAR_cl / p_AAR_cl / G  군집 보정 t (**주 검정**, ADR-016)
+    우리 표본은 같은 날 공시가 몰려 독립 가정이 깨지므로, 유의성은 `_cl` 쪽으로 말한다.
+    둘을 나란히 보고하면 "겹침을 보정하면 t가 얼마나 깎이는가"를 그대로 보여줄 수 있다."""
     wide = ar.pivot_table(index="rcept_no", columns="rel_day", values="ar")
+    key = None
+    if cluster and cluster in ar.columns:
+        key = ar.groupby("rcept_no")[cluster].first().reindex(wide.index).astype(str).to_numpy()
     rows = []
     for d in range(start, end + 1):
         if d not in wide.columns:
@@ -243,13 +311,24 @@ def aar_caar(ar: pd.DataFrame, start: int = 0, end: int = 60) -> pd.DataFrame:
         cols = [c for c in wide.columns if start <= c <= d]
         car = wide[cols].sum(axis=1, min_count=1).to_numpy()
         n2, caar, t2, p2 = _cs_test(car)
-        rows.append({"rel_day": d, "N": n, "AAR": aar, "t_AAR": t, "p_AAR": p,
-                     "CAAR": caar, "t_CAAR": t2, "p_CAAR": p2})
+        row = {"rel_day": d, "N": n, "AAR": aar, "t_AAR": t, "p_AAR": p,
+               "CAAR": caar, "t_CAAR": t2, "p_CAAR": p2}
+        if key is not None:
+            _, _, tc, pc, G = _cluster_test(wide[d].to_numpy(), key)
+            _, _, tc2, pc2, _ = _cluster_test(car, key)
+            row.update(t_AAR_cl=tc, p_AAR_cl=pc, t_CAAR_cl=tc2, p_CAAR_cl=pc2, G=G)
+        rows.append(row)
     pre = [c for c in wide.columns if c < start]
     res = pd.DataFrame(rows)
     if pre:   # 공시 전 구간(정보 유출 여부 확인용)
-        n, m, t, p = _cs_test(wide[pre].sum(axis=1, min_count=1).to_numpy())
-        res.attrs["pre_event_CAR"] = {"window": (min(pre), max(pre)), "N": n, "mean": m, "t": t, "p": p}
+        x = wide[pre].sum(axis=1, min_count=1).to_numpy()
+        n, m, t, p = _cs_test(x)
+        info = {"window": (min(pre), max(pre)), "N": n, "mean": m, "t": t, "p": p}
+        if key is not None:
+            _, _, tc, pc, G = _cluster_test(x, key)
+            info.update(t_cl=tc, p_cl=pc, G=G)
+        res.attrs["pre_event_CAR"] = info
+    res.attrs["cluster"] = cluster if key is not None else None
     return res
 
 
@@ -324,18 +403,47 @@ def overlap_flags(events: pd.DataFrame, window: int = 20) -> pd.Series:
 
 
 def coverage(train: pd.DataFrame, test: pd.DataFrame, value: str, by: str = "category",
-             q: tuple[float, float] = (0.1, 0.9), min_train: int = 20) -> tuple[pd.DataFrame, pd.DataFrame]:
+             q: tuple[float, float] = (0.1, 0.9), min_train: int = 20,
+             scale: str | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """예측 범위 검증. 학습 기간(train) 이벤트의 value 분포에서 그룹별 [q_low, q_high] 범위를 만들고,
     검증 기간(test) 이벤트가 그 안에 들어간 비율을 계산한다. 명목 수준은 q_high - q_low (기본 80%).
-    학습 표본이 min_train 미만인 그룹은 범위를 만들지 않는다."""
-    tr = train.dropna(subset=[value]).groupby(by)[value]
+    학습 표본이 min_train 미만인 그룹은 범위를 만들지 않는다.
+
+    **`scale`을 주면 표준화 범위로 만든다**(권장: `scale="sigma_pre"`). 범위를 value가 아니라
+    `value / scale` 분포에서 만들고, 검증 이벤트마다 그 이벤트의 scale을 다시 곱해 원래 단위로
+    돌린다. 왜 필요한가: 검증 기간(2026)의 변동성이 학습 기간의 몇 배라 원단위 범위를 그대로
+    쓰면 커버리지가 체제 차이 때문에 떨어진다. 변동성으로 나눠 두면 **"평소 변동성의 몇 배까지
+    움직였나"**로 비교하게 되어 체제가 달라도 범위가 따라 넓어진다(ADR-017).
+    `scale`이 결측이거나 0 이하인 행은 빠진다 — 빠진 수를 attrs['dropped_scale']에 남긴다.
+
+    반환: (그룹별 요약, 이벤트별 판정표)
+      요약 열: n_test, coverage, lo/hi(표준화 단위면 z), n_train, lo_med/hi_med(원단위 중앙 범위)"""
+    tr_df, te_df = train.dropna(subset=[value]).copy(), test.dropna(subset=[value]).copy()
+    col, dropped = value, 0
+    if scale:
+        n0 = len(tr_df) + len(te_df)
+        for d in (tr_df, te_df):
+            d[scale] = pd.to_numeric(d[scale], errors="coerce")
+        tr_df = tr_df[tr_df[scale] > 0]
+        te_df = te_df[te_df[scale] > 0]
+        dropped = n0 - len(tr_df) - len(te_df)
+        col = f"_z_{value}"
+        tr_df[col] = tr_df[value] / tr_df[scale]
+        te_df[col] = te_df[value] / te_df[scale]
+    tr = tr_df.groupby(by)[col]
     bands = pd.DataFrame({"lo": tr.quantile(q[0]), "hi": tr.quantile(q[1]), "n_train": tr.size()})
     bands = bands[bands["n_train"] >= min_train]
-    t = test.dropna(subset=[value]).merge(bands, left_on=by, right_index=True, how="inner")
-    t["covered"] = (t[value] >= t["lo"]) & (t[value] <= t["hi"])
+    t = te_df.merge(bands, left_on=by, right_index=True, how="inner")
+    t["covered"] = (t[col] >= t["lo"]) & (t[col] <= t["hi"])
+    if scale:   # 이벤트별 원단위 범위 — 에이전트·발표에서 "이 공시의 예상 범위"로 쓴다
+        t["lo_raw"], t["hi_raw"] = t["lo"] * t[scale], t["hi"] * t[scale]
     summary = t.groupby(by).agg(n_test=("covered", "size"), coverage=("covered", "mean")).join(bands)
-    summary.loc["전체"] = [len(t), t["covered"].mean() if len(t) else np.nan, np.nan, np.nan, bands["n_train"].sum()]
-    summary.attrs["nominal"] = q[1] - q[0]
+    if scale and len(t):
+        med = t.groupby(by)[["lo_raw", "hi_raw"]].median()
+        summary = summary.join(med.rename(columns={"lo_raw": "lo_med", "hi_raw": "hi_med"}))
+    summary.loc["전체"] = [len(t), t["covered"].mean() if len(t) else np.nan,
+                          np.nan, np.nan, bands["n_train"].sum()] + ([np.nan, np.nan] if scale and len(t) else [])
+    summary.attrs.update(nominal=q[1] - q[0], scale=scale, dropped_scale=dropped, value=value)
     return summary, t
 
 
@@ -462,3 +570,313 @@ def cross_section_regression(df: pd.DataFrame, y: str, x, fe=("year",),
                      formula=f"{y} ~ {' + '.join(x)}" + (f" + FE({', '.join(fe)})" if fe else ""),
                      joint_x=joint, fit=fit, warnings=warn)
     return res
+
+
+# ----------------------------------------------------------------------------
+# 6. 모형 진단 — 가짜 사건일(플라시보) 검정                         결정 1 / ADR-015
+# ----------------------------------------------------------------------------
+def placebo_events(events: pd.DataFrame, n_days: int, exclude: int = 20,
+                   n_per: int = 1, seed: int = 20261113) -> pd.DataFrame:
+    """공시가 **없는** 날을 무작위로 뽑아 가짜 이벤트 테이블을 만든다.
+
+    왜: 모형이 편향됐는지 보는 가장 직접적인 진단이다. 공시가 없는 날에는 비정상수익률의
+    기대값이 0이어야 하므로, 가짜 사건일로 계산한 CAR(0,+1) 평균이 0에서 유의하게 벗어나면
+    **그 모형이 공시와 무관한 무언가를 재고 있다는 뜻**이다. 모형 선택이 "결과를 보고 고른 것"
+    이라는 지적에 객관적 진단으로 답하기 위해 쓴다(ADR-015).
+
+    같은 종목의 실제 공시일에서 `exclude` 거래일 이상 떨어진 날만 뽑는다(공시 반응이 섞이지
+    않게). 추정 기간 250일 + 사건창을 확보하려고 앞쪽 260일과 뒤쪽 61일은 뽑지 않는다.
+    `n_per` = 실제 이벤트 1건당 가짜 이벤트 수. seed를 고정해 **재현 가능하게** 한다."""
+    rng = np.random.default_rng(seed)
+    lo, hi = 260, n_days - 61
+    rows = []
+    for code, g in events[events["event_pos"] >= 0].groupby("stock_code"):
+        real = np.sort(g["event_pos"].to_numpy())
+        pool = np.arange(lo, max(hi, lo + 1))
+        if len(real):
+            near = np.abs(pool[:, None] - real[None, :]).min(axis=1)
+            pool = pool[near > exclude]
+        need = len(g) * n_per
+        if len(pool) == 0:
+            continue
+        pick = rng.choice(pool, size=min(need, len(pool)), replace=False)
+        for i, p in enumerate(np.sort(pick)):
+            rows.append((f"PLACEBO_{code}_{i:04d}", str(code), int(p)))
+    out = pd.DataFrame(rows, columns=["rcept_no", "stock_code", "event_pos"])
+    out.attrs["n_real"] = int((events["event_pos"] >= 0).sum())
+    return out
+
+
+def placebo_test(fake: pd.DataFrame, sret: pd.DataFrame, mret: pd.DataFrame | pd.Series,
+                 market_of: dict | None = None, models=("market_adj", "market", "market_beta"),
+                 win: tuple[int, int] = (0, 1), est: tuple[int, int] = (-250, -30),
+                 min_obs: int = 120) -> pd.DataFrame:
+    """가짜 사건일 CAR(win) 평균이 0인지 모형별로 검정한다.
+
+    편향 없는 모형은 `mean 약 0`, `|t| < 2`가 나와야 한다. 어느 모형이 0에서 벗어나는지가
+    모형 선택의 **사후 선택이 아닌** 근거가 된다. 반환: 모형별 (N, mean, t, p)."""
+    rows = []
+    for mdl in models:
+        ar = abnormal_returns(fake, sret, mret, market_of=market_of, est=est,
+                              win=win, model=mdl, min_obs=min_obs)
+        if not len(ar):
+            rows.append({"model": mdl, "N": 0, "mean": np.nan, "t": np.nan, "p": np.nan})
+            continue
+        cars = car_table(ar, windows=(win,))
+        x = pd.to_numeric(cars[f"CAR_{win[0]}_{win[1]}"], errors="coerce").to_numpy()
+        n, mean, t, p = _cs_test(x)
+        rows.append({"model": mdl, "N": n, "mean": mean, "t": t, "p": p})
+    out = pd.DataFrame(rows)
+    out.attrs["window"] = win
+    return out
+
+
+# ----------------------------------------------------------------------------
+# 7. 겹침 처리 — 같은 날 묶기와 달력시간 포트폴리오                 결정 2 / ADR-016
+# ----------------------------------------------------------------------------
+def merge_same_day_events(events: pd.DataFrame, key: str = "corp_code",
+                          cat_col: str = "category") -> pd.DataFrame:
+    """**같은 기업 · 같은 이벤트일**의 공시를 한 사건으로 묶는다.
+
+    왜: 잠정실적과 배당이 같은 날 나오면 주가 반응을 둘로 나눌 수 없다. 둘을 독립 관측치로
+    세면 같은 하루의 반응을 두 번 쓰는 것이 되어 표본 수가 부풀고 t값이 과대평가된다.
+    묶으면 "유형이 여러 개인 한 사건"이 되고, 유형별 분석에서는 복합 사건을 따로 볼 수 있다.
+
+    대표 접수번호는 그 날 가장 작은 `rcept_no`(먼저 접수된 것)로 한다. 추가 열:
+      event_id   묶음 식별자 (`<key>_<YYYYMMDD>`)
+      n_merged   그 날 묶인 공시 수 (1이면 단독 사건)
+      categories 묶인 유형을 `|`로 이어 붙인 문자열 (n_merged>1이면 복합 사건)
+    근거: ADR-016."""
+    ev = events[events["event_pos"] >= 0].copy()
+    d = pd.to_datetime(ev["event_date"]).dt.strftime("%Y%m%d")
+    ev["event_id"] = ev[key].astype(str) + "_" + d
+    agg = {"n_merged": ("rcept_no", "size")}
+    if cat_col in ev.columns:
+        agg["categories"] = (cat_col, lambda s: "|".join(sorted(set(s.astype(str)))))
+    info = ev.groupby("event_id").agg(**agg)
+    rep = ev.sort_values("rcept_no").groupby("event_id").first().reset_index()
+    out = rep.merge(info, on="event_id", how="left")
+    out.attrs["n_before"] = len(ev)
+    out.attrs["n_after"] = len(out)
+    return out
+
+
+def _newey_west_t(x: np.ndarray, lags: int = 5) -> tuple[int, float, float, float]:
+    """시계열 평균의 Newey-West(HAC) t검정. 자기상관과 불균일분산을 보정한다."""
+    x = np.asarray(x, float)
+    x = x[~np.isnan(x)]
+    n = len(x)
+    if n < 3:
+        return n, float("nan"), float("nan"), float("nan")
+    mean = float(x.mean())
+    e = x - mean
+    s = float(e @ e) / n
+    for l in range(1, min(lags, n - 1) + 1):
+        s += 2 * (1 - l / (lags + 1)) * float(e[l:] @ e[:-l]) / n
+    se = math.sqrt(s / n) if s > 0 else float("nan")
+    t = mean / se if se == se and se > 0 else float("nan")
+    return n, mean, t, _p_two_sided(t, n - 1)
+
+
+def calendar_time_portfolio(ar: pd.DataFrame, rel: tuple[int, int] = (0, 1),
+                            lags: int = 5) -> dict:
+    """달력시간 포트폴리오 — 겹침을 피하는 가장 보수적인 검정 (강건성, ADR-016).
+
+    매 거래일마다 그날 사건창 안에 있는 이벤트들의 AR을 **평균 하나로** 묶어 시계열을 만들고,
+    그 시계열 평균을 Newey-West t로 검정한다. 같은 날 사건이 몇 건이든 관측치는 하루에 1개라서
+    **횡단면 상관 문제가 구조적으로 사라진다.** 대신 사건이 많은 날과 적은 날이 같은 가중을
+    받는다(동일가중 — 사건 수 가중은 다시 몰림에 민감해진다).
+
+    반환: n_days(거래일 수), mean_daily_AR, t, p, implied_CAR(= 평균 x 창 길이), series"""
+    x = ar[(ar["rel_day"] >= rel[0]) & (ar["rel_day"] <= rel[1])]
+    s = x.groupby("date")["ar"].mean().sort_index()
+    n, mean, t, p = _newey_west_t(s.to_numpy(), lags=lags)
+    L = rel[1] - rel[0] + 1
+    return {"window": rel, "n_days": n, "mean_daily_AR": mean, "t": t, "p": p,
+            "implied_CAR": mean * L if mean == mean else float("nan"),
+            "lags": lags, "series": s}
+
+
+# ----------------------------------------------------------------------------
+# 8. 지속기간 — 가격 경로와 매칭 변동성                            결정 3 / ADR-017
+# ----------------------------------------------------------------------------
+def car_path_tests(ar: pd.DataFrame, main: tuple[int, int] = (0, 1),
+                   paths=((2, 5), (2, 20)), end: int = 20, frac: float = 0.9,
+                   cluster: str | None = "event_date") -> dict:
+    """**가격 기준 지속기간** — 공시 반응이 주 사건창 뒤에도 이어졌는지 본다.
+
+    변동성 비율은 분모(sigma)가 체제 변화에 오염돼 지속기간을 말할 수 없었다(ADR-015 한계 2).
+    가격 경로는 분모가 없어서 그 문제가 없다. 판정 규칙(ADR-017에서 사전 고정):
+      · CAR(+2,+5)와 CAR(+2,+20)이 **둘 다 유의하지 않음** -> "1~2일 안에 반영이 끝났다"
+      · 유의하고 **부호가 주 사건창과 같음**  -> drift (추세 지속)
+      · 유의하고 **부호가 반대**              -> reversal (되돌림)
+    `car90_day` = 최종 CAAR(0,end)의 `frac`(기본 90%)에 처음 도달한 뒤 그 수준을 유지한 날.
+    **주의**: 분모가 '최종' CAAR이라 사건창 뒤쪽의 잡음이 최종값을 키우면 도달일이 늦게 잡힌다
+    (합성 테스트에서 실제 2일 효과가 13일로 나왔다). **상한으로 읽고, 지속 여부 판정은 위
+    경로 검정(`verdict`)으로 한다.** car90_day는 "효과가 있었다"가 확인된 뒤 보조로 쓴다.
+
+    검정은 군집 보정(기본 공시일)을 주 결과로 쓴다. 표본은 호출 전에
+    `obs_max_rel_day >= end`로 걸러 넣어야 한다 — 이 함수는 부분 관측을 자동으로 빼지 않는다."""
+    wide = ar.pivot_table(index="rcept_no", columns="rel_day", values="ar")
+    key = (ar.groupby("rcept_no")[cluster].first().reindex(wide.index).astype(str).to_numpy()
+           if cluster and cluster in ar.columns else None)
+
+    def win_test(a: int, b: int) -> dict:
+        cols = [c for c in wide.columns if a <= c <= b]
+        if not cols:
+            return {"n": 0, "mean": np.nan, "t": np.nan, "p": np.nan}
+        x = wide[cols].sum(axis=1, min_count=1).to_numpy()
+        n, mean, t, p = _cs_test(x)
+        r = {"n": n, "mean": mean, "t": t, "p": p}
+        if key is not None:
+            _, _, tc, pc, G = _cluster_test(x, key)
+            r.update(t_cl=tc, p_cl=pc, G=G)
+        return r
+
+    res = {f"CAR_{main[0]}_{main[1]}": win_test(*main)}
+    for a, b in paths:
+        res[f"CAR_{a}_{b}"] = win_test(a, b)
+
+    # 판정 — 유의성은 군집 보정 p를 쓴다 (없으면 독립 가정 p)
+    def sig(d: dict) -> bool:
+        p = d.get("p_cl", d.get("p"))
+        return bool(p == p and p < 0.05)
+
+    m = res[f"CAR_{main[0]}_{main[1]}"]
+    verdicts = {}
+    for a, b in paths:
+        d = res[f"CAR_{a}_{b}"]
+        if not sig(d):
+            verdicts[f"{a}_{b}"] = "추가 움직임 없음"
+        elif (d["mean"] > 0) == (m["mean"] > 0):
+            verdicts[f"{a}_{b}"] = "drift(추세 지속)"
+        else:
+            verdicts[f"{a}_{b}"] = "reversal(되돌림)"
+    res["verdict"] = verdicts
+    res["settled_in_main_window"] = all(v == "추가 움직임 없음" for v in verdicts.values())
+
+    # CAAR 경로에서 frac 도달일
+    days = [c for c in sorted(wide.columns) if 0 <= c <= end]
+    caar = wide[days].mean().cumsum() if days else pd.Series(dtype=float)
+    res[f"car{int(frac * 100)}_day"] = None
+    if len(caar) and abs(caar.iloc[-1]) > 1e-12:
+        ratio = caar / caar.iloc[-1]          # 부호가 음수면 비율도 같은 방향으로 커진다
+        reached = ratio >= frac
+        for i, d in enumerate(caar.index):
+            if reached.iloc[i:].all():
+                res[f"car{int(frac * 100)}_day"] = int(d)
+                break
+        res["caar_final"] = float(caar.iloc[-1])
+        res["caar_target"] = float(frac * caar.iloc[-1])
+    res["caar_path"] = caar
+    res["main_window"] = main
+    res["end"] = end
+    return res
+
+
+def abnormal_panel(sret: pd.DataFrame, mret: pd.DataFrame | pd.Series,
+                   market_of: dict | None = None) -> pd.DataFrame:
+    """**모든 종목 x 모든 날**의 시장조정 비정상수익률(AR = R - Rm) 표.
+    `variance_ratio_matched`의 대조군(공시가 없는 종목)을 만드는 데 쓴다."""
+    if isinstance(mret, pd.Series):
+        mret = mret.to_frame("MKT")
+    mret = mret.reindex(sret.index)
+    first = mret.columns[0]
+    cols = {}
+    for code in sret.columns:
+        mcol = (market_of or {}).get(str(code), first)
+        cols[code] = sret[code] - mret[mcol]
+    return pd.DataFrame(cols, index=sret.index)
+
+
+def control_denominator(ar: pd.DataFrame, apanel: pd.DataFrame, exclude: int = 2) -> pd.Series:
+    """날짜별 **대조군 평균 AR²** — `variance_ratio_matched`의 분모.
+
+    대조군 = 그 날짜에 ±`exclude` 거래일 안의 공시가 없는 종목. 유형별로 여러 번 돌릴 때
+    **전체 이벤트로 한 번만 계산해서 넘겨 쓴다**(대조군 정의는 유형과 무관해야 하고,
+    날짜 루프가 비싸다). 유형별로 따로 계산하면 다른 유형의 공시일이 대조군에 섞인다."""
+    a = ar.assign(date=pd.to_datetime(ar["date"]))
+    near = a[(a["rel_day"] >= -exclude) & (a["rel_day"] <= exclude)]
+    bad = set(zip(near["date"], near["stock_code"].astype(str)))
+    sq = apanel ** 2
+    out = {}
+    for dt in pd.unique(a["date"]):
+        if dt not in sq.index:
+            continue
+        keep = [c for c in sq.columns if (dt, str(c)) not in bad]
+        v = sq.loc[dt, keep].dropna()
+        out[dt] = float(v.mean()) if len(v) else np.nan
+    s = pd.Series(out, name="control_ar2").sort_index()
+    s.attrs["exclude"] = exclude
+    return s
+
+
+def variance_ratio_matched(ar: pd.DataFrame, apanel: pd.DataFrame | None = None, start: int = 0,
+                           end: int = 60, tol: float = 0.10, run: int = 5, exclude: int = 2,
+                           denom: pd.Series | None = None) -> dict:
+    """**매칭 변동성 비율** — 같은 날 공시가 없는 종목을 분모로 쓴다 (결정 3-B / ADR-017).
+
+    기존 `variance_ratio`의 분모는 추정 기간([-250,-30])의 sigma였다. 2026년 변동성이 학습
+    기간의 3.35배라(ADR-014) sigma가 구조적으로 작게 잡혀서 **60일이 지나도 비율이 1.8배로
+    남았다** — 공시 효과가 아니라 시장 체제 변화를 재고 있었다. 분모를 **같은 날짜의 비공시
+    종목**으로 바꾸면 그날의 시장 전체 변동성이 분자와 분모에서 함께 상쇄된다.
+
+      ratio(d) = mean_i[ AR_i,d^2 ]  /  mean_i[ 같은 날짜 대조군 평균 AR^2 ]
+
+    대조군 = 그 날짜에 `+-exclude` 거래일 안의 공시가 없는 종목(기본 +-2거래일 = 주 사건창 범위).
+    공시가 8거래일마다 한 건씩 나오는 표본이라 더 넓게 잡으면 대조군이 비어 버린다.
+
+    복귀 판정은 **사전에 고정한 규칙**이다(사후 선택 방지): `1+tol`(기본 1.1배) **이내가 `run`
+    (기본 5)거래일 연속**인 첫날 = `normal_day`. 그 뒤로도 계속 유지되는 첫날은
+    `normal_day_sustained`로 따로 돌려준다(더 보수적인 읽기)."""
+    if denom is None:
+        if apanel is None:
+            raise ValueError("apanel 또는 denom 중 하나는 있어야 한다")
+        denom = control_denominator(ar, apanel, exclude=exclude)
+    ctrl = denom
+    x = ar[(ar["rel_day"] >= start) & (ar["rel_day"] <= end)].copy()
+    x["date"] = pd.to_datetime(x["date"])
+    x["denom"] = x["date"].map(ctrl)
+    x["num"] = x["ar"] ** 2
+    g = x.dropna(subset=["num", "denom"]).groupby("rel_day")
+    s = (g["num"].mean() / g["denom"].mean()).rename("variance_ratio")
+
+    normal = normal_sus = None
+    for i, d in enumerate(list(s.index)):
+        seg = s.iloc[i:i + run]
+        if len(seg) == run and (seg <= 1 + tol).all():
+            if normal is None:
+                normal = int(d)
+            if (s.iloc[i:] <= 1 + tol).all():
+                normal_sus = int(d)
+                break
+    return {"by_day": s, "normal_day": normal, "normal_day_sustained": normal_sus,
+            "peak_ratio": float(s.max()) if len(s) else float("nan"),
+            "peak_day": int(s.idxmax()) if len(s) else None,
+            "rule": f"{1 + tol:.1f}배 이내가 {run}거래일 연속", "tol": tol, "run": run,
+            "exclude": exclude, "n_control_dates": len(ctrl),
+            "n_events": int(x["rcept_no"].nunique())}
+
+
+def ar_vol_multiple(cars: pd.DataFrame, value: str = "CAR_0_1", date_col: str = "event_date",
+                    train_end: str = "2025-12-31", sigma_col: str = "sigma_pre") -> dict:
+    """학습/검증 기간의 **AR 변동성 배수**. 커버리지 표와 같은 장에 싣는다(스킬 5절).
+
+    왜 시장 변동성 배수(3.35배, ADR-014)로는 부족한가: 예상 범위는 시장 움직임을 걷어낸
+    비정상수익률 분포로 만든다. 그래서 커버리지가 떨어진 이유를 설명하는 숫자는 시장
+    변동성이 아니라 **AR 변동성의 배수**다. 시장 배수는 배경 설명으로만 쓴다."""
+    d = cars.copy()
+    d[date_col] = pd.to_datetime(d[date_col], errors="coerce")
+    tr = d[d[date_col] <= pd.Timestamp(train_end)]
+    te = d[d[date_col] > pd.Timestamp(train_end)]
+    out = {"train_end": train_end, "n_train": int(len(tr)), "n_test": int(len(te))}
+    for name, col in (("car_sd", value), ("sigma_pre_mean", sigma_col)):
+        if col not in d.columns:
+            continue
+        a = pd.to_numeric(tr[col], errors="coerce").dropna()
+        b = pd.to_numeric(te[col], errors="coerce").dropna()
+        f = (lambda s: float(s.std(ddof=1))) if name == "car_sd" else (lambda s: float(s.mean()))
+        va, vb = (f(a) if len(a) > 1 else np.nan), (f(b) if len(b) > 1 else np.nan)
+        out[f"{name}_train"], out[f"{name}_test"] = va, vb
+        out[f"{name}_multiple"] = (vb / va) if va and va == va and va != 0 else np.nan
+    return out
