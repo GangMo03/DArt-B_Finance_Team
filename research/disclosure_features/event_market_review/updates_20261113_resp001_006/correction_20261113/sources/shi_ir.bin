@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html lang="ko" class="sub">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+    <meta name="HandheldFriendly" content="true">
+    <meta http-equiv="imagetoolbar" content="no">
+    <meta name="format-detection" content="telephone=no, address=no, email=no, date=no" />
+
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="/images/" /> -->
+    <link rel="canonical" href="http://www.samsungshi.com">
+    <meta name="title" content="삼성중공업">
+    <meta name="keywords" content="삼성중공업,">
+    <meta name="description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내. ">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="삼성중공업">
+    <meta property="og:site_name" content="삼성중공업" />
+    <meta property="og:url" content="http://www.samsungshi.com">
+    <meta property="og:image" content="/images/og_images.jpg">
+    <meta property="og:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="삼성중공업">
+    <meta name="twitter:url" content="http://www.samsungshi.com">
+    <meta name="twitter:image" content="/images/og_images.jpg">
+    <meta name="twitter:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+
+    <title>삼성중공업</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/common/css/layout.css">
+    <link rel="stylesheet" href="/common/css/contents.css">
+    <link rel="stylesheet" href="/common/css/main.css">
+    <link rel="stylesheet" href="/common/css/sub.css">
+    <link rel="stylesheet" href="/common/css/front.css">
+    <link rel="stylesheet" href="/common/css/aos.css">
+    <link rel="stylesheet" href="/common/css/jquery.fancybox.css">
+
+    <script src="/common/js/jquery.lastest.js"></script>
+    <script src="/common/js/jquery.ui.lastest.js"></script>
+    <script src="/common/js/link.js"></script>
+    <script src="/common/js/menu.js"></script>
+    <script src="/common/js/aos.js"></script>
+    <script src="/common/js/jquery.fancybox.js"></script>
+    <script src="/common/js/jquery.throttledresize.js"></script>
+    <script src="/common/js/publisher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+	<!-- Google tag (gtag.js) 2024-10-17 -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-GE49X3H7L1"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-GE49X3H7L1');
+	</script>
+</head>
+<body data-pgCode="050204">
+
+    <div id="wrap">
+        <div id="header" class="hh">
+            <p class="gnbBg"></p>
+            <div class="inner">
+                <h1><a href="/Ko/Default.aspx"><img class="header_logo" src="" alt="" /></a></h1>
+                <div id="pcMenu">
+                    <ul id="list">
+                        <script type="text/javascript">globalNavigationBar();</script>
+                    </ul>
+                </div>
+                <div class="right-utill">
+                    <a href="" class="years50"><img src="/images/50th.png" alt=""></a>
+                    <div class="language-area">
+                        <div class="language">
+                            <a href="javascript:void(0);"><span>KO</span></a>
+                            <ul>
+                                <li><a href="/En"><span>EN</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="button" class="mMenu"><span></span></button>
+                </div>
+            </div>
+        </div>
+        <div id="menuArea" class="menuLayer">
+            <div class="language">
+                <a href="/" class="active"><span>KOR</span></a>
+                <a href="javascript:alert('준비중입니다.')"><span>ENG</span></a>
+            </div>
+            <ul id="menu" class="gnb">
+                <script type="text/javascript">globalNavigationBar();</script>
+            </ul>
+        </div>
+
+        <div id="sVisual">
+            <div class="sVisual_inner">
+                <h2 class="sVisual_title" data-aos="fade-up" data-aos-delay="200"></h2>
+                <ul class="sVisual_nav" data-aos="fade-up" data-aos-delay="600"></ul>
+            </div>
+        </div>
+
+        <div id="snb">
+            <ul id="nav">
+                <script type="text/javascript">
+                    var pgCode = $("body").attr("data-pgCode");
+                    if (pgCode) {
+                        leftMenuList(pgCode);
+                    }
+                </script>
+            </ul>
+        </div>
+
+        <div id="pageTop">
+            <h3 data-aos="fade-up" data-aos-duration="1000"></h3>
+        </div>
+
+        <div id="container" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+            <div class="board_view">
+                <div class="board_view_top">
+                    <h4 class="board_view_title"><span id="Label1">(회사소개자료) 2026년 9월 14일 업데이트</span></h4>
+                    <p class="board_view_date"><span id="Label2">2026-09-23</span></p>
+                </div>
+                <div class="board_view_contents">
+                    <div class="board_view_filedownArr">
+<!--
+                        <a href="" download=""><span>결산공고_제61기(송부용).pdf</span>
+                            <div class="icon"></div>
+                        </a>
+                        <a href="" download=""><span>결산공고기(송부용).pdf</span>
+                            <div class="icon"></div>
+                        </a>
+                        <a href="" download=""><span>결63기(송부용).pdf</span>
+                            <div class="icon"></div>
+                        </a>
+-->
+                        <span id="Label4"><image border='0' src='/FileIcon/btn_pdf.gif' width='16' height='16' /> <a href="/include/download.aspx?tb=Board_ir&no=165&fname=삼성중공업 IR PPT_2026년 9월_14일 기준.pdf">삼성중공업 IR PPT_2026년 9월_14일 기준.pdf</a> (  824.7 KB  )</span>
+                        <span id="Label5"></span>
+                        <span id="Label6"></span>
+                    </div>
+
+                    <div class="board_view_contents_desc">
+                        <span id="Label7"></span>
+
+                        <span id="Label3"><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px;">﻿</span><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px;">﻿</span><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">(회사소개자료) 2026년 9월 14일 업데이트</span></font><br></p></span>
+                    </div>
+
+                </div>
+
+
+                <div class="pageNavigation">
+                    <dl class="prev"><dt>이전글</dt><dd><a href="?no=1&keyfield=&keyword=#pageTop">(회사소개자료) 2013년 1월 기준</a></dd></dl>
+                    <dl class="prev"><dt>다음글</dt><dd><a href="?no=166&keyfield=&keyword=#pageTop">(회사소개자료) 2026년 10월</a></dd></dl>
+                </div>
+
+
+            </div>
+            <div class="board_btn end">
+                <ul class="board_user">
+                    <li><a href="Ir_data.aspx?keyfield=&page=1&keyword=#pageTop" class="click write big">목록</a></li>
+                </ul>
+            </div>
+        </div>
+
+         
+        <footer id="footer">
+            <div class="inner">
+                <div class="footer_etc">
+                    <ul>
+                        <li class="point big"><a href="#" onclick="popwin('/Ko/p_private2_17.html','640','640','no');return false;">개인정보처리방침</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_private3_11.html','640','640','no');return false;">영상정보 처리기기 운영/관리 방침</a></li>
+			<li class="point"><a href="#" onclick="popwin('/Ko/p_email.html','640','240','no');return false;">이메일주소 무단수집거부</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_security.html','640','550','no');return false;">보안신고</a></li>
+			<li class=""><a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">윤리경영/제보</a></li>
+                    </ul>
+
+                    <div class="famArea">
+                        <div class="famLay">
+                            <p>FAMILY SITE</p>
+                            <div class="in_fam">
+                                <a href="http://www.snsys.net/" target="_blank">S&amp;SYS</a>
+                                <a href="http://www.sghotel.co.kr" target="_blank">거제삼성호텔</a>
+                                <a href="https://www.samsungfocus.com/" target="_blank">FOCUS</a>
+                                <a href="http://www.s-gips.co.kr" target="_blank">구매업무</a>
+                                <a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">사이버감사팀</a>
+                                <a href="http://visit.samsungshi.com/" target="_blank">내방신청</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer_desc">
+                    <div class="fHead">
+                        <div class="logo"><img src="/images/logo_point.png" alt=""></div>
+                        <p class="copyright">COPYRIGHT© <span class="point">SAMSUNG HEAVY INDUSTRIES</span><br
+                                class="mmmView"> CO., LTD. ALL RIGHTS RESERVED.</p>
+                    </div>
+                    <div class="fHeader">
+                        <ul class="">
+                            <script type="text/javascript">globalNavigationBar();</script>
+                        </ul>
+                    </div>
+                    <div class="fContact">
+                        <ul class="fSns">
+                            <li><a href="https://www.youtube.com/user/samsungshi" target="_blank"><img src="/images/sns_youtube.png" alt=""></a></li>
+                            <li><a href="https://blog.samsungshi.com/" target="_blank"><img src="/images/sns_blog.png" alt=""></a></li>
+                            <li><a href="https://kr.linkedin.com/company/samsungshi" target="_blank"><img src="/images/sns_linkIn.png" alt=""></a></li>
+                            <li><a href="https://www.facebook.com/samsungshi" target="_blank"><img src="/images/sns_facebook.png" alt=""></a></li>
+                        </ul>
+                        <p class="fContact_text">경기도 성남시 분당구 판교로 227번길 23 (삼평동 615)</p>
+                        <p class="fContact_text">대표전화 : 031-5171-7000</p>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                AOS.init({
+                    offset: 200,
+                    once: true,
+                    duration: 700,
+                    easing: "ease-in-out-sine"
+                });
+            </script>
+        </footer>
+
+	<script>
+	    function popwin(url, w, h, scroll) {
+		var option = "status=no,height=" + h + ",width=" + w + ",resizable=no,left=0,top=0,screenX=0,screenY=0,scrollbars=" + scroll;
+
+		commonPopWin = window.open(url, '', option);
+		commonPopWin.focus();
+	    }
+	</script>
+
+<script src="/common/js/jquery.rwdImageMaps.min.js"></script>
+<script>
+	$(document).ready(function () {
+		$('img[usemap]').rwdImageMaps();
+	});
+</script>
+
+    </div>
+</body>
+
+</html>

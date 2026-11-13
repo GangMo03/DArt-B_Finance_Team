@@ -1,0 +1,17 @@
+﻿evidence_id,event_id,source_type,url,namespace,document_id,local_path,source_sha256,verification_status,supports
+EV01-OFFICIAL,EV01,OFFICIAL_DOCUMENT,https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm,KIND_document,20240131001352,,,PRIOR_VERIFICATION_RECORD_ONLY,공시 사실·날짜·계약 금액 등; 초 단위 게시 시각·주가 인과관계를 입증하지 않음
+EV01-USER,EV01,USER_REVIEW,,,,user_review_input.json,,USER_PROVIDED,"중요성 판단, 최초 확인 시각·기사 순서, 지정 관측값 및 미확인 사항"
+EV02-OFFICIAL,EV02,OFFICIAL_DOCUMENT,https://kind.krx.co.kr/external/2023/08/23/000283/20230823000965/10001.htm,KIND_document,20230823000965,,,PRIOR_VERIFICATION_RECORD_ONLY,공시 사실·날짜·계약 금액 등; 초 단위 게시 시각·주가 인과관계를 입증하지 않음
+EV02-USER,EV02,USER_REVIEW,,,,user_review_input.json,,USER_PROVIDED,"중요성 판단, 최초 확인 시각·기사 순서, 지정 관측값 및 미확인 사항"
+EV02-MEDIA,EV02,MEDIA_REFERENCE,https://www.hankyung.com/article/2023082172701,,,,,USER_REFERENCE_NOT_REOPENED,최초 보도·보도자료 URL 및 시각은 사용자 검수값; 이번 전문 재열람 없음
+EV05-OFFICIAL,EV05,OFFICIAL_DOCUMENT,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260910800388,DART,20260910800388,revisions/20261109_general_completion/sources/ef8d811cd143cd12.html,7a2bffca16dd1f5cab7b1862b2f667a09fc997a41c4863b6b969feadbaa22c04,SAVED_ORIGINAL_READ,공시 사실·날짜·계약 금액 등; 초 단위 게시 시각·주가 인과관계를 입증하지 않음
+EV05-USER,EV05,USER_REVIEW,,,,user_review_input.json,,USER_PROVIDED,"중요성 판단, 최초 확인 시각·기사 순서, 지정 관측값 및 미확인 사항"
+EV05-MEDIA,EV05,MEDIA_REFERENCE,https://www.hankyung.com/article/202609107066P,,,,,USER_REFERENCE_NOT_REOPENED,최초 보도·보도자료 URL 및 시각은 사용자 검수값; 이번 전문 재열람 없음
+EV09-OFFICIAL,EV09,OFFICIAL_DOCUMENT,https://kind.krx.co.kr/external/2023/05/08/000002/20230502001887/99621.htm,KIND_document,20230502001887,revisions/20261109_general_completion/sources/8e75ef47071b3f1e.html,2a256e6836e03cf1c35e0bc9aa1eaaf81742d960eb3ba668a1763589e111b252,SAVED_ORIGINAL_READ,정책/공시 본문 사실; 시각·인과효과·사용자 승인과 구분
+EV09-USER,EV09,USER_REVIEW,https://www.asiae.co.kr/realtime/sokbo_viewNew.htm?idxno=2023050808082128823,,,updates_20261112/user_review_claims.json,,USER_PROVIDED_PARTIALLY_CORROBORATED,중요성 승인과 시각·거래량·동시 사건 주장; 객관 검증 완료 의미 아님
+EV10-OFFICIAL,EV10,OFFICIAL_DOCUMENT,https://kind.krx.co.kr/external/2026/02/10/000425/20260210001410/11334.htm,KIND_document,20260210001410,,,PRIOR_VERIFICATION_RECORD_ONLY,정책/공시 본문 사실; 시각·인과효과·사용자 승인과 구분
+EV10-USER,EV10,USER_REVIEW,,,,updates_20261112/user_review_claims.json,,USER_PROVIDED_PARTIALLY_CORROBORATED,중요성 승인과 시각·거래량·동시 사건 주장; 객관 검증 완료 의미 아님
+EV11-OFFICIAL,EV11,OFFICIAL_DOCUMENT,https://kind.krx.co.kr/external/2024/07/17/000575/20240717001446/11344.htm,KIND_document,20240717001446,,,PRIOR_VERIFICATION_RECORD_ONLY,정책/공시 본문 사실; 시각·인과효과·사용자 승인과 구분
+EV11-USER,EV11,USER_REVIEW,,,,updates_20261112/user_review_claims.json,,USER_PROVIDED_PARTIALLY_CORROBORATED,중요성 승인과 시각·거래량·동시 사건 주장; 객관 검증 완료 의미 아님
+EV21-OFFICIAL,EV21,GOVERNMENT_POLICY_NEWS_KEPCO_RELEASE,https://www.korea.kr/news/policyNewsView.do?newsId=148935391,GOV_POLICY_URL,,../research/disclosure_features/event_market_review/updates_20261112/policy_sources/kepco_148935391.html,5ea37a510dd6cf670c207854a7d0c1e15c32f96d4250d3e7d1a5e2a929c5ac0e,SAVED_ORIGINAL_READ,정책/공시 본문 사실; 시각·인과효과·사용자 승인과 구분
+EV21-USER,EV21,USER_REVIEW,,,,updates_20261112/user_review_claims.json,,USER_PROVIDED_PARTIALLY_CORROBORATED,중요성 승인과 시각·거래량·동시 사건 주장; 객관 검증 완료 의미 아님

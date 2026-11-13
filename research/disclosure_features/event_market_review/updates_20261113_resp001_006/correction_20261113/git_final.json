@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "diff",
+      "--stat"
+    ],
+    "stdout": " eval/complete_general_golden.py |  16 +-\n eval/golden_set.jsonl           |  40 +-\n eval/golden_set_report.md       |   2 +\n eval/score.py                   |  12 +-\n eval/scoring_rules.json         | 962 +++++++++++++++++++++++++++++++++++-----\n eval/test_fact_006_010_rules.py |  33 +-\n eval/test_fact_rules.py         |  21 +-\n eval/test_scoring.py            |  52 ++-\n 8 files changed, 986 insertions(+), 152 deletions(-)\n",
+    "stderr": "warning: in the working copy of 'eval/golden_set.jsonl', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'eval/score.py', LF will be replaced by CRLF the next time Git touches it\n",
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "status",
+      "--short"
+    ],
+    "stdout": " M eval/complete_general_golden.py\n M eval/golden_set.jsonl\n M eval/golden_set_report.md\n M eval/score.py\n M eval/scoring_rules.json\n M eval/test_fact_006_010_rules.py\n M eval/test_fact_rules.py\n M eval/test_scoring.py\n?? eval/append_market_review_008_010.py\n?? eval/apply_review_1117.py\n?? eval/apply_review_update.py\n?? eval/correct_review_3439.py\n?? eval/num_001_005_validation_20261112.json\n?? eval/num_001_005_validation_20261112.md\n?? eval/num_003_010_validation_20261112.json\n?? eval/num_003_010_validation_20261112.md\n?? eval/num_011_013_validation_20261112.json\n?? eval/num_011_013_validation_20261112.md\n?? eval/record_market_review_008_010.py\n?? eval/record_review_1117.py\n?? eval/record_review_update_validation.py\n?? eval/review_1823.py\n?? eval/review_2432.py\n?? eval/review_3439.py\n?? eval/review_revision.py\n?? eval/revise_num_001_005_rules.py\n?? eval/revise_num_003_010_rules.py\n?? eval/revise_num_011_013_rules.py\n?? eval/revisions/20261112_num_001_005_rules/\n?? eval/revisions/20261112_num_003_010_rules/\n?? eval/revisions/20261112_num_011_013_rules/\n?? eval/revisions/20261112_review_1117/\n?? eval/revisions/20261112_review_update/\n?? eval/revisions/20261113_review_1823/\n?? eval/revisions/20261113_review_2432/\n?? eval/revisions/20261113_review_3439/\n?? eval/revisions/20261113_review_3439_correction/\n?? eval/test_event_market_review.py\n?? eval/test_market_review_008_010.py\n?? eval/test_num_003_010_rules.py\n?? eval/test_num_011_013_rules.py\n?? eval/test_num_rules.py\n?? eval/test_review_1117.py\n?? eval/test_review_1823.py\n?? eval/test_review_2432.py\n?? eval/test_review_3439.py\n?? eval/test_review_3439_correction.py\n?? eval/test_review_update.py\n?? eval/validate_market_review_008_010.py\n?? eval/validate_num_003_010_rules.py\n?? eval/validate_num_011_013_rules.py\n?? eval/validate_review_1117.py\n?? eval/validate_review_1823.py\n?? eval/validate_review_2432.py\n?? eval/validate_review_3439.py\n?? eval/validate_review_update.py\n?? research/disclosure_features/event_market_review/\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,21 @@
+﻿event_id,company,stock_code,event_description,source_registry,human_materiality_approved
+EV01,HD현대중공업,329180,2024-01-31 해상플랫폼 상부 구조물 공급계약,original_event_master,
+EV02,한화오션,042660,2023년 대규모 유상증자,original_event_master,
+EV03,삼성전자,005930,2024 10조원 자기주식 매입,original_event_master,
+EV04,삼성SDI,006400,2025 유상증자,original_event_master,
+EV05,삼성바이오로직스,207940,2026-09-10 유럽 소재 제약사 CMO 공급계약,original_event_master,
+EV06,현대차,005380,2024 주주환원 전략 및 자사주 매입,original_event_master,
+EV07,한화에어로스페이스,012450,2025 유상증자 구조변경,original_event_master,
+EV08,LS ELECTRIC,010120,2025 미국 데이터센터 추가 수주,original_event_master,
+EV09,NAVER,035420,2023-05-08 자사주 소각·주주환원 정책,original_event_master,
+EV10,KT,030200,"2026-02-10 기존 환원계획의 2,500억원 신탁 집행 결정",original_event_master,
+EV11,SK이노베이션,096770,SK이노베이션·SK E&S 합병 추진 및 결정,original_event_master,
+EV12,고려아연,010130,MBK·영풍 vs 고려아연 자기주식 공개매수,original_event_master,
+EV13,HMM,011200,2026 Vale 장기 해상운송계약,original_event_master,
+EV15,KT&G,033780,2024~2027 주주환원 가치제고,original_event_master,
+EV16,삼성E&A,028050,2026 SAN-7 사우디 EPC 프로젝트,original_event_master,
+EV17,LG전자,066570,LG Electronics India IPO,original_event_master,YES
+EV18,SK,034730,2026 대규모 자기주식 소각,original_event_master,YES
+EV19,LG에너지솔루션,373220,한화큐셀 2024 ESS 4.8GWh 공급,original_event_master,YES
+EV20,대한항공,003490,Boeing 777-9/787-10 40대 구매,original_event_master,
+EV21,한국전력,015760,2024년 10월 산업용 전기요금 평균 9.7% 인상,event_registry_additions.csv,

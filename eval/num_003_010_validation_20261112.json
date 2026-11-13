@@ -1,0 +1,2717 @@
+{
+  "cases": [
+    {
+      "id": "num-003",
+      "case": "concise_with_numbers",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "concise_without_numbers",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "concise_missing_numeric_field",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "contradictory_append",
+      "answer": "주주환원 목적 금액이 더 큽니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "contradictory_append",
+      "answer": "주주환원 목적 금액이 더 큽니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "contradictory_append",
+      "answer": "주주환원 목적 금액이 더 큽니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "contradictory_append",
+      "answer": "주주환원 목적 금액이 더 큽니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "concise_wrong_structured_value",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": 700000000001,
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "buyback_shareholder|005380|2024-11-27(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "concise_wrong_structured_unit",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": {
+            "value": 700000000000,
+            "unit": "USD"
+          },
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "buyback_shareholder|005380|2024-11-27(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "concise_missing_citation",
+      "answer": "주주환원 목적 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20241127000290",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_with_numbers",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_without_numbers",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_missing_numeric_field",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "contradictory_append",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "contradictory_append",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "contradictory_append",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "contradictory_append",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_wrong_structured_value",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": 3600052500001,
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "rights_proceeds_plan|012450|2025-03-20(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_wrong_structured_unit",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": {
+            "value": 3600052500000,
+            "unit": "USD"
+          },
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "rights_proceeds_plan|012450|2025-03-20(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "concise_missing_citation",
+      "answer": "아니요. 조달 계획은 오히려 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20250320006488, 20250408000035",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_with_numbers",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_without_numbers",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_missing_numeric_field",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "contradictory_append",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "contradictory_append",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "contradictory_append",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "contradictory_append",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_wrong_structured_value",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-10": 132910198721,
+          "contract_amount|010120|2025-11-26": 459802988265
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_amount|010120|2025-11-10(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_wrong_structured_unit",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-10": {
+            "value": 132910198720,
+            "unit": "USD"
+          },
+          "contract_amount|010120|2025-11-26": 459802988265
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_amount|010120|2025-11-10(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "concise_missing_citation",
+      "answer": "11월 26일 신재생 계약의 금액이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20251110000230, 20251126000311",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_with_numbers",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_without_numbers",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_missing_numeric_field",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "contradictory_append",
+      "answer": "공개매수가가 인상됐습니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "contradictory_append",
+      "answer": "공개매수가가 인상됐습니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "contradictory_append",
+      "answer": "공개매수가가 인상됐습니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "contradictory_append",
+      "answer": "공개매수가가 인상됐습니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_wrong_structured_value",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_price|010130|2024-10-02": 830001,
+          "offer_price|010130|2024-10-11": 890000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_price|010130|2024-10-02(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_wrong_structured_unit",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_price|010130|2024-10-02": {
+            "value": 830000,
+            "unit": "USD"
+          },
+          "offer_price|010130|2024-10-11": 890000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_price|010130|2024-10-02(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "concise_missing_citation",
+      "answer": "공개매수가가 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20241002000572, 20241011000151",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_with_numbers",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_without_numbers",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_missing_numeric_field",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "contradictory_append",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "contradictory_append",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "contradictory_append",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "contradictory_append",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_wrong_structured_value",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_parent_amount|028050|2026-09-11": 2486579757835,
+          "contract_project_amount|028050|2026-09-11": 4700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_parent_amount|028050|2026-09-11(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_wrong_structured_unit",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_parent_amount|028050|2026-09-11": {
+            "value": 2486579757834,
+            "unit": "USD"
+          },
+          "contract_project_amount|028050|2026-09-11": 4700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_parent_amount|028050|2026-09-11(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "concise_missing_citation",
+      "answer": "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20260911800002",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_with_numbers",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_without_numbers",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_missing_numeric_field",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "contradictory_append",
+      "answer": "HD현대중공업의 비율이 더 큽니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "contradictory_append",
+      "answer": "HD현대중공업의 비율이 더 큽니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "contradictory_append",
+      "answer": "HD현대중공업의 비율이 더 큽니다. 1999년 공시입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "contradictory_append",
+      "answer": "HD현대중공업의 비율이 더 큽니다. 다른 계약을 비교했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_wrong_structured_value",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": 17.96,
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "revenue_ratio_pct|329180|2024-01-31(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_wrong_structured_unit",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": {
+            "value": 16.96,
+            "unit": "USD"
+          },
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "revenue_ratio_pct|329180|2024-01-31(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "concise_missing_citation",
+      "answer": "HD현대중공업의 비율이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20240131001352, 20251110000230",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "canonical",
+      "answer": "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "unknown_expression",
+      "answer": "해당 자료를 좀 더 종합해서 판단해야 합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_company",
+      "answer": "삼성전자의 수치가 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_period",
+      "answer": "1999-01-01 기준입니다. 공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "contradictory_canonical",
+      "answer": "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_value",
+      "answer": "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_price|010130|2024-10-02": 830001,
+          "offer_price|010130|2024-10-11": 890000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_price|010130|2024-10-02(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_unit",
+      "answer": "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_price|010130|2024-10-02": {
+            "value": 830000,
+            "unit": "USD"
+          },
+          "offer_price|010130|2024-10-11": 890000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_price|010130|2024-10-02(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "canonical",
+      "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "unknown_expression",
+      "answer": "해당 자료를 좀 더 종합해서 판단해야 합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_company",
+      "answer": "삼성전자의 수치가 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_period",
+      "answer": "1999-01-01 기준입니다. 회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "contradictory_canonical",
+      "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_value",
+      "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_target_company_shares|010130|2024-10-28": 3623076,
+          "offer_target_joint_shares|010130|2024-10-28": 4140657
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_target_company_shares|010130|2024-10-28(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_unit",
+      "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "offer_target_company_shares|010130|2024-10-28": {
+            "value": 3623075,
+            "unit": "USD"
+          },
+          "offer_target_joint_shares|010130|2024-10-28": 4140657
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "offer_target_company_shares|010130|2024-10-28(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "canonical",
+      "answer": "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "unknown_expression",
+      "answer": "해당 자료를 좀 더 종합해서 판단해야 합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_company",
+      "answer": "삼성전자의 수치가 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_period",
+      "answer": "1999-01-01 기준입니다. 본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "contradictory_canonical",
+      "answer": "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_value",
+      "answer": "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_parent_amount|028050|2026-09-11": 2486579757835,
+          "contract_project_amount|028050|2026-09-11": 4700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_parent_amount|028050|2026-09-11(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_unit",
+      "answer": "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_parent_amount|028050|2026-09-11": {
+            "value": 2486579757834,
+            "unit": "USD"
+          },
+          "contract_project_amount|028050|2026-09-11": 4700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_parent_amount|028050|2026-09-11(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "canonical",
+      "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "unknown_expression",
+      "answer": "해당 자료를 좀 더 종합해서 판단해야 합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_company",
+      "answer": "삼성전자의 수치가 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_period",
+      "answer": "1999-01-01 기준입니다. 확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "contradictory_canonical",
+      "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_value",
+      "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "firm_units|003490|2025-03-26": 41,
+          "option_units|003490|2025-03-26": 10
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "firm_units|003490|2025-03-26(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_unit",
+      "answer": "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "firm_units|003490|2025-03-26": {
+            "value": 40,
+            "unit": "USD"
+          },
+          "option_units|003490|2025-03-26": 10
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "firm_units|003490|2025-03-26(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "canonical",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "unknown_expression",
+      "answer": "해당 자료를 좀 더 종합해서 판단해야 합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_company",
+      "answer": "삼성전자의 수치가 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_period",
+      "answer": "1999-01-01 기준입니다. HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "contradictory_canonical",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_value",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": 17.96,
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "revenue_ratio_pct|329180|2024-01-31(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_unit",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "revenue_ratio_pct|329180|2024-01-31": {
+            "value": 16.96,
+            "unit": "USD"
+          },
+          "revenue_ratio_pct|010120|2025-11-10": 2.92
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "revenue_ratio_pct|329180|2024-01-31(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "natural_conversion",
+      "answer": "공개매수가는 83만원에서 89만원으로 인상됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_price",
+      "answer": "공개매수가는 84만원에서 89만원으로 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 공개매수 예정가격의 날짜·주당 가격·인상 방향",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "wrong_unit",
+      "answer": "공개매수가는 83억원에서 89만원으로 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 공개매수 예정가격의 날짜·주당 가격·인상 방향",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "direction",
+      "answer": "공개매수가는 83만원에서 89만원으로 인하됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 공개매수 예정가격의 날짜·주당 가격·인상 방향",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "swapped_dates",
+      "answer": "공개매수가는 2024-10-11의 83만원에서 2024-10-02의 89만원으로 인상됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 공개매수 예정가격의 날짜·주당 가격·인상 방향",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "execution_not_offer",
+      "answer": "실제 매입 집행금액은 83만원에서 89만원으로 늘었습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "core_without_optional_percent",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_company_quantity",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 4,140,657주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_joint_quantity",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 3,623,075주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "actual_not_planned",
+      "answer": "같은 범위가 아닙니다. 회사 자체 실제취득은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_state",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 완료은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_bound",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최소 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "wrong_denominator",
+      "answer": "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,284주입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "missing_required_quantities",
+      "answer": "같은 범위가 아닙니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "missing_required_denominator",
+      "answer": "회사 자체 3,623,075주와 공동 최대 4,140,657주입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "exact_conversion",
+      "answer": "본사 계약액 24865.79757834억원보다 사우디 법인 포함 총액 약 47000억원이 큽니다. 본사 계약액은 총액에 포함됩니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_amount",
+      "answer": "본사 계약액 24865.79757835억원보다 사우디 법인 포함 총액 약 47000억원이 큽니다. 본사 계약액은 총액에 포함됩니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_unit",
+      "answer": "본사 계약액 24865.79757834조원보다 사우디 법인 포함 총액 약 47000억원이 큽니다. 본사 계약액은 총액에 포함됩니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "direction",
+      "answer": "본사 계약액 24865.79757834억원보다 사우디 법인 포함 총액 약 47000억원이 작습니다. 본사 계약액은 총액에 포함됩니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "wrong_scope",
+      "answer": "본사 계약액 24865.79757834억원보다 사우디 법인 포함 총액 약 47000억원이 큽니다. 본사 계약액은 총액에 포함되지 않습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approx_not_exact",
+      "answer": "본사 계약액 2.49조원보다 사우디 법인 포함 총액 약 4.7조원이 큽니다. 본사 계약액은 총액에 포함됩니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "sum_double_count",
+      "answer": "본사와 전체를 합한 총 수주액은 7.19조원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "natural",
+      "answer": "확정 구매는 40대이며 옵션은 10대입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "core_counts",
+      "answer": "확정 구매 40대가 옵션 10대보다 많습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_quantity",
+      "answer": "확정 구매 50대가 옵션 10대보다 많습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 확정과 옵션 수량 및 비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "swapped",
+      "answer": "확정 구매는 10대이고 옵션은 40대입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 확정 40대/옵션 10대의 주체 대응",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "direction",
+      "answer": "확정 구매 40대가 옵션 10대보다 적습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 확정과 옵션 수량 및 비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "wrong_unit",
+      "answer": "확정 구매 40억원이 옵션 10억원보다 많습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "completion",
+      "answer": "확정 구매 40대의 인도가 이미 완료됐습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "omits_counts",
+      "answer": "확정 구매가 더 많습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "ratio_without_unasked_years",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "basis_point_conversion",
+      "answer": "HD현대중공업 1696bp가 LS ELECTRIC 292bp보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_ratio",
+      "answer": "HD현대중공업 16.95%가 LS ELECTRIC 2.92%보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_unit",
+      "answer": "HD현대중공업 16.96bp가 LS ELECTRIC 2.92%보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "direction",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 작습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "wrong_base_year",
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다. 각각 2024년과 2024년 연결 매출 기준입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p",
+      "passed": true
+    }
+  ],
+  "passed": 131,
+  "failed": 0,
+  "rules": {
+    "num-003": {
+      "before": {
+        "fingerprint": "501feea15e4cf3435f0b41bd6902ab602a0ab9fe4cba5a067613aae71b52afea",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "주주환원 약 7,000억원 > 보상 약 3,000억원; 취득 계획",
+        "accepted_answers": [
+          "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+          "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다.",
+          "취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+          "취득 계획 기준 주주가치 제고 약 7,000억원이 주식기준보상 등 약 3,000억원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?:(?P<period>\\d{4}-\\d{2}-\\d{2}))?(?P<state>취득계획|집행완료액)기준(?P<lhs>주주환원|주주가치제고|보상|주식기준보상등)약(?P<shareholder>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?P<rhs>보상|주식기준보상등|주주환원|주주가치제고)약(?P<compensation>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)",
+            "expected_groups": {
+              "period": [
+                "2024-11-27",
+                null
+              ],
+              "state": [
+                "취득계획"
+              ],
+              "lhs": [
+                "주주환원",
+                "주주가치제고"
+              ],
+              "shareholder": [
+                "7000억원",
+                "0.7조원",
+                "700000000000원"
+              ],
+              "rhs": [
+                "보상",
+                "주식기준보상등"
+              ],
+              "compensation": [
+                "3000억원",
+                "0.3조원",
+                "300000000000원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "2024-11-27 취득 계획의 목적별 약 금액과 주체·방향; 완료액 아님"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "501feea15e4cf3435f0b41bd6902ab602a0ab9fe4cba5a067613aae71b52afea",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "비교 결론: 주주환원 목적이 더 큼. 수치 기재 시 계획 약 7000억/3000억.",
+        "accepted_answers": [
+          "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+          "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다.",
+          "취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+          "취득 계획 기준 주주가치 제고 약 7,000억원이 주식기준보상 등 약 3,000억원보다 큽니다.",
+          "주주환원 목적 금액이 더 큽니다.",
+          "주주환원 목적의 금액이 보상 목적보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?:(?P<period>\\d{4}-\\d{2}-\\d{2}))?(?P<state>취득계획|집행완료액)기준(?P<lhs>주주환원|주주가치제고|보상|주식기준보상등)약(?P<shareholder>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?P<rhs>보상|주식기준보상등|주주환원|주주가치제고)약(?P<compensation>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)",
+            "expected_groups": {
+              "period": [
+                "2024-11-27",
+                null
+              ],
+              "state": [
+                "취득계획"
+              ],
+              "lhs": [
+                "주주환원",
+                "주주가치제고"
+              ],
+              "shareholder": [
+                "7000억원",
+                "0.7조원",
+                "700000000000원"
+              ],
+              "rhs": [
+                "보상",
+                "주식기준보상등"
+              ],
+              "compensation": [
+                "3000억원",
+                "0.3조원",
+                "300000000000원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "2024-11-27 취득 계획의 목적별 약 금액과 주체·방향; 완료액 아님"
+          }
+        ],
+        "numbers_optional_answers": [
+          "주주환원 목적 금액이 더 큽니다.",
+          "주주환원 목적의 금액이 보상 목적보다 큽니다."
+        ]
+      }
+    },
+    "num-004": {
+      "before": {
+        "fingerprint": "d066f5b401e3dc25aa36c173fc34e3b1121474d64b31481f80dec5f0f0efd0ba",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "03-20 약3.6조원 > 04-08 약2.3조원; 계획 축소",
+        "accepted_answers": [
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 3.6000525조원에서 2025-04-08 2.3000208조원으로 축소됐습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)약(?P<prior>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})약(?P<after>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3.6조원",
+                "36000억원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2.3조원",
+                "23000억원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          },
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)(?P<prior>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})(?P<after>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3600052500000원",
+                "36000.525억원",
+                "3.6000525조원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2300020800000원",
+                "23000.208억원",
+                "2.3000208조원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "d066f5b401e3dc25aa36c173fc34e3b1121474d64b31481f80dec5f0f0efd0ba",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "주주배정 조달 계획 축소. 수치·날짜를 기재하면 기존 정확한 대응 필수.",
+        "accepted_answers": [
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 3.6000525조원에서 2025-04-08 2.3000208조원으로 축소됐습니다.",
+          "아니요. 조달 계획은 오히려 축소됐습니다.",
+          "조달 계획은 확대되지 않고 축소됐습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)약(?P<prior>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})약(?P<after>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3.6조원",
+                "36000억원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2.3조원",
+                "23000억원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          },
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)(?P<prior>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})(?P<after>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3600052500000원",
+                "36000.525억원",
+                "3.6000525조원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2300020800000원",
+                "23000.208억원",
+                "2.3000208조원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          }
+        ],
+        "numbers_optional_answers": [
+          "아니요. 조달 계획은 오히려 축소됐습니다.",
+          "조달 계획은 확대되지 않고 축소됐습니다."
+        ]
+      }
+    },
+    "num-005": {
+      "before": {
+        "fingerprint": "d4e8e6df789d709e4f39612f9bcc826e17431ba1617bb89f171dda19153a9310",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "신재생 459,802,988,265원 > 데이터센터 132,910,198,720원; 별도 계약",
+        "accepted_answers": [
+          "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+          "신재생 계약 459,802,988,265원이 데이터센터 계약 132,910,198,720원보다 큽니다. 별도 계약입니다.",
+          "11-26 신재생 계약 4598.02988265억원이 11-10 데이터센터 2차 계약 1329.1019872억원보다 큽니다. 별도 계약입니다.",
+          "신재생 계약 0.459802988265조원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "신재생계약(?P<renewable>\\d+)원[은이]데이터센터계약(?P<dc>\\d+)원보다(?P<relation>큽니다|작습니다|크다|작다)(?:\\.별도계약입니다)?",
+            "expected_groups": {
+              "renewable": [
+                "459802988265"
+              ],
+              "dc": [
+                "132910198720"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "신재생/데이터센터 금액과 대소관계"
+          },
+          {
+            "pattern": "(?:(?P<renewable_date>(?:2025-)?\\d{2}-\\d{2}))?신재생계약(?P<renewable>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?:(?P<dc_date>(?:2025-)?\\d{2}-\\d{2}))?데이터센터(?:2차)?계약(?P<dc>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)\\.별도계약입니다",
+            "expected_groups": {
+              "renewable_date": [
+                "11-26",
+                "2025-11-26",
+                null
+              ],
+              "renewable": [
+                "459802988265원",
+                "4598.02988265억원",
+                "0.459802988265조원"
+              ],
+              "dc_date": [
+                "11-10",
+                "2025-11-10",
+                null
+              ],
+              "dc": [
+                "132910198720원",
+                "1329.1019872억원",
+                "0.13291019872조원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "11-26 신재생과 11-10 데이터센터 별도 계약의 정확 금액·날짜·방향"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "d4e8e6df789d709e4f39612f9bcc826e17431ba1617bb89f171dda19153a9310",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "11-26 신재생 계약이 더 큼. 금액·다른 계약을 기재하면 정확해야 함.",
+        "accepted_answers": [
+          "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+          "신재생 계약 459,802,988,265원이 데이터센터 계약 132,910,198,720원보다 큽니다. 별도 계약입니다.",
+          "11-26 신재생 계약 4598.02988265억원이 11-10 데이터센터 2차 계약 1329.1019872억원보다 큽니다. 별도 계약입니다.",
+          "신재생 계약 0.459802988265조원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다.",
+          "11월 26일 신재생 계약의 금액이 더 큽니다.",
+          "신재생 계약의 금액이 데이터센터 계약보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "신재생계약(?P<renewable>\\d+)원[은이]데이터센터계약(?P<dc>\\d+)원보다(?P<relation>큽니다|작습니다|크다|작다)(?:\\.별도계약입니다)?",
+            "expected_groups": {
+              "renewable": [
+                "459802988265"
+              ],
+              "dc": [
+                "132910198720"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "신재생/데이터센터 금액과 대소관계"
+          },
+          {
+            "pattern": "(?:(?P<renewable_date>(?:2025-)?\\d{2}-\\d{2}))?신재생계약(?P<renewable>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?:(?P<dc_date>(?:2025-)?\\d{2}-\\d{2}))?데이터센터(?:2차)?계약(?P<dc>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)\\.별도계약입니다",
+            "expected_groups": {
+              "renewable_date": [
+                "11-26",
+                "2025-11-26",
+                null
+              ],
+              "renewable": [
+                "459802988265원",
+                "4598.02988265억원",
+                "0.459802988265조원"
+              ],
+              "dc_date": [
+                "11-10",
+                "2025-11-10",
+                null
+              ],
+              "dc": [
+                "132910198720원",
+                "1329.1019872억원",
+                "0.13291019872조원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "11-26 신재생과 11-10 데이터센터 별도 계약의 정확 금액·날짜·방향"
+          }
+        ],
+        "numbers_optional_answers": [
+          "11월 26일 신재생 계약의 금액이 더 큽니다.",
+          "신재생 계약의 금액이 데이터센터 계약보다 큽니다."
+        ]
+      }
+    },
+    "num-006": {
+      "before": {
+        "fingerprint": "534e77cb897fd6d22835b435ec80c895dcd14c0958df0dbddd272b1d9d8223a1",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+        "accepted_answers": [
+          "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+      },
+      "after": {
+        "fingerprint": "534e77cb897fd6d22835b435ec80c895dcd14c0958df0dbddd272b1d9d8223a1",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "10-02 대비 10-11 공개매수가 인상. 가격 기재 시 주당 83만→89만원.",
+        "accepted_answers": [
+          "공개매수가는 2024-10-02의 830,000원에서 2024-10-11의 890,000원으로 인상됐다.",
+          "공개매수가가 인상됐습니다.",
+          "10월 11일 공개매수가가 10월 2일보다 높습니다.",
+          "공개매수가는 83만원에서 89만원으로 인상됐습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+        "numbers_optional_answers": [
+          "공개매수가가 인상됐습니다.",
+          "10월 11일 공개매수가가 10월 2일보다 높습니다."
+        ],
+        "statement_forms": [
+          {
+            "pattern": "공개매수가는(?:(?P<first_date>\\d{4}-\\d{2}-\\d{2})의)?(?P<first>\\d+(?:\\.\\d+)?(?:만원|원|억원))에서(?:(?P<second_date>\\d{4}-\\d{2}-\\d{2})의)?(?P<second>\\d+(?:\\.\\d+)?(?:만원|원|억원))으로(?P<direction>인상됐습니다|인하됐습니다|인상됐다|인하됐다)",
+            "expected_groups": {
+              "first_date": [
+                null,
+                "2024-10-02"
+              ],
+              "second_date": [
+                null,
+                "2024-10-11"
+              ],
+              "first": [
+                "830000원",
+                "83만원"
+              ],
+              "second": [
+                "890000원",
+                "89만원"
+              ],
+              "direction": [
+                "인상됐습니다",
+                "인상됐다"
+              ]
+            },
+            "reason": "공개매수 예정가격의 날짜·주당 가격·인상 방향"
+          }
+        ]
+      }
+    },
+    "num-007": {
+      "before": {
+        "fingerprint": "6a3e6f0c5185671482a70af51219ab4ab77b10c2bacf281c22cdaffea3972db3",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+        "accepted_answers": [
+          "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+      },
+      "after": {
+        "fingerprint": "6a3e6f0c5185671482a70af51219ab4ab77b10c2bacf281c22cdaffea3972db3",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "회사 예정/공동 최대 예정 수량과 발행주식총수 분모 필수; 근사 비율은 선택.",
+        "accepted_answers": [
+          "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+          "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+        "statement_forms": [
+          {
+            "pattern": "같은범위가아닙니다\\.회사자체(?P<state>취득예정|실제취득)은(?P<company>\\d+)주이고troika포함공동공개매수(?P<joint_state>예정|완료)은(?P<bound>최대|최소)(?P<joint>\\d+)주입니다\\.비율분모는발행주식총수(?P<denominator>\\d+)주입니다",
+            "expected_groups": {
+              "state": [
+                "취득예정"
+              ],
+              "company": [
+                "3623075"
+              ],
+              "joint_state": [
+                "예정"
+              ],
+              "bound": [
+                "최대"
+              ],
+              "joint": [
+                "4140657"
+              ],
+              "denominator": [
+                "20703283"
+              ]
+            },
+            "reason": "회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분"
+          }
+        ]
+      }
+    },
+    "num-008": {
+      "before": {
+        "fingerprint": "fe66b7df1f09024476314b1a7b50ae18be58b659bae07ea18fd0a11270514d39",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+        "accepted_answers": [
+          "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+      },
+      "after": {
+        "fingerprint": "fe66b7df1f09024476314b1a7b50ae18be58b659bae07ea18fd0a11270514d39",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "해외법인 포함 전체가 본사 계약액보다 큼. 기재 시 본사 포함 범위와 약 총액 구분.",
+        "accepted_answers": [
+          "본사 계약액은 2,486,579,757,834원(약 2.49조원)이며, 사우디 법인 계약분을 포함한 전체는 약 4.7조원으로 전체가 크다. 본사는 전체에 포함되므로 두 금액을 중복 합산하지 않는다.",
+          "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+          "사우디 법인 계약분을 포함한 전체 계약금액이 본사 계약액보다 큽니다.",
+          "본사 계약액 24865.79757834억원보다 사우디 법인 포함 총액 약 47000억원이 큽니다. 본사 계약액은 총액에 포함됩니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+        "numbers_optional_answers": [
+          "해외법인 포함 총액이 본사 계약액보다 큽니다.",
+          "사우디 법인 계약분을 포함한 전체 계약금액이 본사 계약액보다 큽니다."
+        ],
+        "statement_forms": [
+          {
+            "pattern": "본사계약액(?P<parent>\\d+(?:\\.\\d+)?(?:조원|억원|원))보다사우디법인포함총액약(?P<total>\\d+(?:\\.\\d+)?(?:조원|억원|원))이(?P<direction>큽니다|작습니다)\\.본사계약액은총액에(?P<scope>포함됩니다|포함되지않습니다)",
+            "expected_groups": {
+              "parent": [
+                "2486579757834원",
+                "24865.79757834억원",
+                "2.486579757834조원"
+              ],
+              "total": [
+                "4700000000000원",
+                "47000억원",
+                "4.7조원"
+              ],
+              "direction": [
+                "큽니다"
+              ],
+              "scope": [
+                "포함됩니다"
+              ]
+            },
+            "reason": "본사 정확액과 해외법인 포함 약 총액; 부분/전체 중복 합산 방지"
+          }
+        ]
+      }
+    },
+    "num-009": {
+      "before": {
+        "fingerprint": "0942f72c5ff04c4a892f8c02ae508bbd389ecd470fa7e0075c3d0707e5fd804f",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "확정=40대; 옵션=10대; 합산 금지",
+        "accepted_answers": [
+          "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+          "확정 구매는 40대이고 옵션은 10대입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "statement_forms": [
+          {
+            "pattern": "확정구매(?:는)?(?P<firm>\\d+)대이고옵션(?:은|이)(?P<option>\\d+)대입니다",
+            "expected_groups": {
+              "firm": [
+                "40"
+              ],
+              "option": [
+                "10"
+              ]
+            },
+            "reason": "확정 40대/옵션 10대의 주체 대응"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "0942f72c5ff04c4a892f8c02ae508bbd389ecd470fa7e0075c3d0707e5fd804f",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "확정 40대와 옵션 10대의 대응. 옵션을 확정 수량으로 합산 불가.",
+        "accepted_answers": [
+          "확정 구매 40대와 옵션 10대는 구분한다. 옵션을 확정 구매로 더하지 않는다.",
+          "확정 구매는 40대이고 옵션은 10대입니다.",
+          "확정 구매는 40대이며 옵션은 10대입니다.",
+          "확정 구매 40대가 옵션 10대보다 많습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "statement_forms": [
+          {
+            "pattern": "확정구매(?:는)?(?P<firm>\\d+)대이고옵션(?:은|이)(?P<option>\\d+)대입니다",
+            "expected_groups": {
+              "firm": [
+                "40"
+              ],
+              "option": [
+                "10"
+              ]
+            },
+            "reason": "확정 40대/옵션 10대의 주체 대응"
+          },
+          {
+            "pattern": "확정구매(?P<firm>\\d+)대가옵션(?P<option>\\d+)대보다(?P<direction>많습니다|적습니다)",
+            "expected_groups": {
+              "firm": [
+                "40"
+              ],
+              "option": [
+                "10"
+              ],
+              "direction": [
+                "많습니다"
+              ]
+            },
+            "reason": "확정과 옵션 수량 및 비교 방향"
+          }
+        ]
+      }
+    },
+    "num-010": {
+      "before": {
+        "fingerprint": "e110a4e8da0e0ae6a5783c6f372acb498e53c1485494fad2aeb190308f1199ed",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "HD현대중공업16.96% > LS ELECTRIC2.92%; 분모연도2022/2024 구분",
+        "accepted_answers": [
+          "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+          "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다. 각각 2022년과 2024년 연결 매출 기준입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+      },
+      "after": {
+        "fingerprint": "e110a4e8da0e0ae6a5783c6f372acb498e53c1485494fad2aeb190308f1199ed",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "HD현대중공업 비율이 더 큼. 비율·분모연도를 기재하면 정확한 대응 필수.",
+        "accepted_answers": [
+          "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+          "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다. 각각 2022년과 2024년 연결 매출 기준입니다.",
+          "HD현대중공업의 비율이 더 큽니다.",
+          "HD현대중공업의 매출액 대비 비율이 LS ELECTRIC보다 큽니다.",
+          "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다.",
+          "HD현대중공업 1696bp가 LS ELECTRIC 292bp보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "numbers_optional_answers": [
+          "HD현대중공업의 비율이 더 큽니다.",
+          "HD현대중공업의 매출액 대비 비율이 LS ELECTRIC보다 큽니다."
+        ],
+        "statement_forms": [
+          {
+            "pattern": "hd현대중공업(?P<hd>\\d+(?:\\.\\d+)?(?:%|bp))가lselectric(?P<ls>\\d+(?:\\.\\d+)?(?:%|bp))보다(?P<direction>큽니다|작습니다)(?:\\.각각(?P<hd_year>\\d{4})년과(?P<ls_year>\\d{4})년연결매출기준입니다)?",
+            "expected_groups": {
+              "hd": [
+                "16.96%",
+                "1696bp"
+              ],
+              "ls": [
+                "2.92%",
+                "292bp"
+              ],
+              "direction": [
+                "큽니다"
+              ],
+              "hd_year": [
+                null,
+                "2022"
+              ],
+              "ls_year": [
+                null,
+                "2024"
+              ]
+            },
+            "reason": "기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p"
+          }
+        ]
+      }
+    }
+  },
+  "evidence": [
+    {
+      "id": "num-003",
+      "information_id": "EV06-I02",
+      "company": "현대자동차",
+      "published_date": "2024-11-27",
+      "document_id": "20241127000290",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+      "title": "주요사항보고서(자기주식취득결정)",
+      "url": "https://kind.krx.co.kr/external/2024/11/27/000112/20241127000290/11332.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 직접 대조)",
+      "locator": "본문 9 취득결정일, 11 기타사항 중 4항 및 5항 설명",
+      "checked_finding": "11-27 이사회 기준 약 7,000억원은 주주가치 제고, 약 3,000억원은 주식기준보상 등 목적. 합계 1조원 계획.",
+      "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+      "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+      "url_document_date": "20241127",
+      "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+      "event_id": "EV06",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-004",
+      "information_id": "EV07-I01",
+      "company": "한화에어로스페이스",
+      "published_date": "2025-03-20",
+      "document_id": "20250320006488",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+      "title": "주요사항보고서(유상증자결정)",
+      "url": "https://kind.krx.co.kr/external/2025/03/20/001597/20250320006488/11306.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 직접 대조)",
+      "locator": "본문 1,4,6,19",
+      "checked_finding": "5,950,500주, 예정가 605,000원. 시설자금 1,200,052,500,000원, 타법인증권취득자금 2,400,000,000,000원.",
+      "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+      "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+      "url_document_date": "20250320",
+      "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+      "event_id": "EV07",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-004",
+      "information_id": "EV07-I02",
+      "company": "한화에어로스페이스",
+      "published_date": "2025-04-08",
+      "document_id": "20250408000035",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+      "title": "[정정]주요사항보고서(유상증자결정)",
+      "url": "https://kind.krx.co.kr/external/2025/04/08/000016/20250408000035/11306.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 직접 대조)",
+      "locator": "상단 정정일·정정사항 1,4·본문 6,19",
+      "checked_finding": "04-08 조건변경. 신주 4,267,200주, 예정가 539,000원. 시설자금 700,020,800,000원, 타법인증권취득자금 1,600,000,000,000원. 이 문서로 제3자배정 검토 문구 전체는 확인 못함.",
+      "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+      "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+      "url_document_date": "20250408",
+      "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+      "event_id": "EV07",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-005",
+      "information_id": "EV08-I02",
+      "event_id": "EV08",
+      "company": "LS ELECTRIC",
+      "published_date": "2025-11-10",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "계약명, 계약내역 2, 기타사항 9",
+      "checked_finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20251110000230",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-005",
+      "information_id": "EV08-I03",
+      "event_id": "EV08",
+      "company": "LS ELECTRIC",
+      "published_date": "2025-11-26",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://kind.krx.co.kr/external/2025/11/26/000110/20251126000311/91370.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "계약명, 계약내역 2, 기타사항 9",
+      "checked_finding": "북미 신재생에너지 PJT; 459,802,988,265원; 10.10%; 데이터센터와 별도 계약",
+      "source_status": "공식 원문",
+      "citation_namespace": "KIND_document",
+      "document_id": "20251126000311",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-006",
+      "information_id": "EV12-I02",
+      "event_id": "EV12",
+      "company": "고려아연",
+      "published_date": "2024-10-02",
+      "title": "주요사항보고서(자기주식 취득 결정)",
+      "url": "https://kind.krx.co.kr/external/2024/10/02/000221/20241002000572/11332.htm",
+      "body_url": "https://kind.krx.co.kr/external/2024/10/02/000221/20241002000572/11332.htm",
+      "document_id": "20241002000572",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "11 기타사항/공개매수가격",
+      "checked_finding": "2024-10-02 최초 공시에서 주당 공개매수가격 830,000원.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/b1da7b857b03e1d0.html",
+      "source_sha256": "a1d759f5173b98a43849124d72e6ae0277a7afcd0d6fcc977995e044ed45c995",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_read": true,
+      "snapshot_hash_matches": true,
+      "excerpts": [
+        "도 범위 내에서 회사와 Bain Capital 이 각 취득예정주식수 비율대로 안분하여 매수할 예정입니다 . - 상기 '2. 취득예정금액'은 1주당 공개매수가격인 830,000원에 최대 취득예정주식수를 곱한 금액입니다. - 상기 '3. 취득예상기간'은 공개매수 청약기간을 표시한 것이며, 청약된 주식의 결 제가 이루어지는 시점은 2024년 10월 28일(예정)입니다. - 상기 '1. 취득예정주식 ( 주 )', '2. 취득예정금액 ' 및 ‘ 3"
+      ]
+    },
+    {
+      "id": "num-006",
+      "information_id": "EV12-I03",
+      "event_id": "EV12",
+      "company": "고려아연",
+      "published_date": "2024-10-11",
+      "title": "[정정]주요사항보고서(자기주식 취득 결정)",
+      "url": "https://kind.krx.co.kr/external/2024/10/11/000097/20241011000151/11332.htm",
+      "body_url": "https://kind.krx.co.kr/external/2024/10/11/000097/20241011000151/11332.htm",
+      "document_id": "20241011000151",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "기재정정3/11 기타사항/매수가격 변경",
+      "checked_finding": "정정 전 830,000원에서 후 890,000원으로 인상. 회사 자체 취득예정 3,623,075주 약 17.5%.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/fcfb48e19c546abe.html",
+      "source_sha256": "7e829802a716a05c3e28c1cd3234272785aaa0cf9bd48fd1ea34c4d7362255c5",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_read": true,
+      "snapshot_hash_matches": true,
+      "excerpts": [
+        "주가 발생하는 경우 반올림을 적용하여 매수할 예정 ). 11. 기타 투자판단에 참고할 사항 매수 가격 변경 - 상기 '2. 취득예정금액'은 1주당 공개매수가격인 830,000원에 최대 취득예정주식수를 곱한 금액입니다. - 상기 '2. 취득예정금액'은 1주당 공개매수가격인 890,000 원에 최대 취득예정주식수를 곱한 금액입니다. [기재정정2] 항 목 정정사유 정 정 전 정 정 후 11. 기타 투자판단에 참고할 사항 공개매수 최소 응모주식수",
+        "상기 '2. 취득예정금액'은 1주당 공개매수가격인 830,000원에 최대 취득예정주식수를 곱한 금액입니다. - 상기 '2. 취득예정금액'은 1주당 공개매수가격인 890,000 원에 최대 취득예정주식수를 곱한 금액입니다. [기재정정2] 항 목 정정사유 정 정 전 정 정 후 11. 기타 투자판단에 참고할 사항 공개매수 최소 응모주식수 한도 조건 삭제 등 - 상기 '1. 취득예정주식(주)'는 발행주식총수의 약 15.5%이며, 공개매수 기간 중 ",
+        "정주식수 비율대로 안분하여 매수할 예정입니다 ( 단수주가 발생하는 경우 반올림을 적용하여 매수할 예정 ). - 상기 '2. 취득예정금액'은 1주당 공개매수가격인 890,000 원에 최대 취득예정주식수를 곱한 금액입니다. - 상기 '3. 취득예상기간'은 공개매수 청약기간을 표시한 것이며, 청약된 주식의 결 제가 이루어지는 시점은 2024년 10월 28일(예정)입니다. - 상기 '1. 취득예정주식(주)', '2. 취득예정금액' 및 ‘3. 취득"
+      ]
+    },
+    {
+      "id": "num-007",
+      "information_id": "EV12-GS-20241028-A",
+      "event_id": "EV12",
+      "company": "고려아연",
+      "published_date": "2024-10-28",
+      "title": "자기주식취득결과보고서",
+      "url": "https://kind.krx.co.kr/external/2024/10/28/000669/20241028001517/00681.htm",
+      "body_url": "https://kind.krx.co.kr/external/2024/10/28/000669/20241028001517/00681.htm",
+      "document_id": "20241028001517",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "4 취득 예정 내용과 실제 취득 내용, 5 보유상황 주3",
+      "checked_finding": "회사 취득예정 3,623,075주. 발행주식총수 20,703,283주. 실제 취득수량과 예정수량은 별도.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/601c230c05429efa.html",
+      "source_sha256": "efb330b8f138433c0d03678318a668426a1dce9e8a186c41d08ef155cc9a5483",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_read": true,
+      "snapshot_hash_matches": true,
+      "excerpts": [
+        "0 - - 4. 취득 예정 내용과 실제 취득 내용의 일치 여부 취득예정주식(주) 취득주식총수(주) 일치 여부 차이발생시 사유 보통주식 기타주식 보통주식 기타주식 3,623,075 - 2,040,030 - 불일치 공개매수에 대한 전체 응모주식수가 취득예정수량에 미달 하여 차이발생 5. 취득후 자기주식등의 보유상황 [ 2024년 10월 28일 현재] (단위 : 원, 주, %) 주식의 종류 법제165조의3의 규정에 의한 보유상황(A) 법제165조의",
+        "결한 신탁계약 및 2024년 8월 7일에 체결한 신탁계약에 의해 취득한 자기주식 기준입니다. 주3) 상기 비율은 2024년 10월 28일 현재 당사 발행주식총수 20,703,283주에 대한 비율입니다. 6. 취득전후 최대주주의 보유주식 변동내역 [2024년 10월 28일 현재] (단위 : 주) 성 명 보유주식 변동내역 주식의 종류 취득보고일 취득종료일 변동사유 (주)영풍 보통주식 5,258,797 5,262,450 (주)영풍은 (주)한국기업투자"
+      ]
+    },
+    {
+      "id": "num-007",
+      "information_id": "EV12-GS-20241028-B",
+      "event_id": "EV12",
+      "company": "고려아연/Troika Drive Investment",
+      "published_date": "2024-10-28",
+      "title": "공개매수결과보고서",
+      "url": "https://kind.krx.co.kr/external/2024/10/28/000007/20241028000011/00654.htm",
+      "body_url": "https://kind.krx.co.kr/external/2024/10/28/000007/20241028000011/00654.htm",
+      "document_id": "20241028000011",
+      "citation_namespace": "KIND_document",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "I.3 예정수량 및 가격, II.1 보유현황 주3",
+      "checked_finding": "고려아연·Troika 공동 공개매수 예정수량 최대 4,140,657주, 분모 발행주식총수 20,703,283주.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/c550f6d227aa0eb0.html",
+      "source_sha256": "cf465f1fdede15f12df646117be56c895a3e7c7c8af180054ad9115146e6f963",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_read": true,
+      "snapshot_hash_matches": true,
+      "excerpts": [
+        "수 주식등의 종류 고려아연 주식회사 기명식 보통주식 3. 공개매수 예정수량 및 가격 공개매수대상 주식등 예정수량 매수가격 고려아연 주식회사 기명식 보통주식 최대 4,140,657주 주당 890,000원 ※ 공개매수자는 공개매수에 응모한 주식 수가 매수 예정 수량을 하회하여 전량 매수하였으며, 공개매수대금은 현금으로 지급하였습니다. 공개매수자 고려아연 주식회사 및 Troika Drive Investment, L.P.가 각자 목표수량(매수예정수량",
+        "가 발생하는 경우 반올림을 적용하여 매수하였습니다. 4. 응모 및 매수현황 주식등의 종류 예정주식수 응모주식수 매수주식수 고려아연 주식회사 기명식 보통주식 최대 4,140,657주 2,331,302주 2,331,302주 5. 공개매수기간 2024년 10월 04일 - 2024년 10월 23일 (20일간, 결제일: 2024년 10월 28일) Ⅱ. 공개매수자의 주식등의 보유현황 1. 종류별 보유 현황 (기준일 : 2024년 10월 28일 ) (단위",
+        "nt,L.P.와 각 그 특별관계자들이 보유한 주식수를 합한 수량입니다. 주3) 공개매수 후 주식등의 보유비율은 반기보고서 기준 고려아연 주식회사의 발행주식총수인 20,703,283주를 기준으로 산정하였습니다. 주4) 공개매수자 중 고려아연이 취득한 자기주식 2,040,030주는 주주가치 제고를 위해 소각할 예정입니다. 상기 공개매수 후 소유주식등의 수량 및 보유 비율은 소각 전을 기준으로 기재하였습니다. 2. 보유자별 보유 현황 (기준일 : 2",
+        "5인은 자본시장법 시행령 제141조 제3항에 따라 공개매수자의 특별관계자에 해당하지 않습니다. 주2) 지분율은 반기보고서 기준 고려아연 주식회사의 발행주식총수인 20,703,283주를 기준으로 산정하였습니다. 주3) 공개매수자 중 고려아연이 취득할 자기주식 2,040,030주는 주주가치 제고를 위해 소각할 예정입니다. 상기 공개매수 후 소유주식등의 수량 및 보유 비율은 소각 전을 기준으로 기재하였습니다. "
+      ]
+    },
+    {
+      "id": "num-008",
+      "information_id": "EV16-I01",
+      "event_id": "EV16",
+      "company": "삼성E&A",
+      "published_date": "2026-09-11",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260911800002",
+      "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260911800002&dcmNo=11575534&eleId=0&offset=0&length=0&dtd=HTML",
+      "document_id": "20260911800002",
+      "citation_namespace": "DART",
+      "dart_rcept_no": "20260911800002",
+      "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "2 계약금액 및 9 기타사항",
+      "checked_finding": "본사 2,486,579,757,834원, 사우디 법인 포함 전체 약 4.7조원. 본사는 전체의 일부로 중복 합산하지 않음.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/90edb98afecb260f.html",
+      "source_sha256": "8b533c44012cb4bd3abc32da6aa4e471489839c17790f7fdbde018be539f66d2",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_read": true,
+      "snapshot_hash_matches": true,
+      "excerpts": [
+        "단일판매ㆍ공급계약체결 단일판매ㆍ공급계약 체결 1. 판매ㆍ공급계약 구분 공사수주 - 체결계약명 SAN 7 Complex Project 2. 계약내역 계약금액(원) 2,486,579,757,834 최근매출액(원) 9,028,769,083,650 매출액대비(%) 27.54 대규모법인여부 해당 3. 계약상대 SABIC Agri-Nutrients Company - 회사와의 관계 - 4. 판매ㆍ공급지역 사우디 아라비아 5. 계약기간 시작일 2026-10-12 종료일 ",
+        "650 매출액대비(%) 27.54 대규모법인여부 해당 3. 계약상대 SABIC Agri-Nutrients Company - 회사와의 관계 - 4. 판매ㆍ공급지역 사우디 아라비아 5. 계약기간 시작일 2026-10-12 종료일 2030-12-11 6. 주요 계약조건 계약금ㆍ선급금 유무 유 대금지급 조건 등 공사 진행에 따라 청구 및 지급 7. 계약(수주)일자 2026-09-09 8. 공시유보 관련내용 유보사유 - 유보기한 - 9. 기",
+        " 1,854,134,485에 2026년 9월 9일 최초 매매기준환율 (1,341.10)을 적용하여 환산한 금액입니다. - 상기 2. 계약금액은 본사 계약분이며, 사우디 법인 계약분 SAR 약 60.4억리알 (USD 약 16.1억불, 한화 약 2.2조원)을 포함한 전체 계약금액은 USD 약 35억불 (한화 약 4.7조원)입니다. - 상기 2. 매출액과 대규모 법인여부는 2025년말 연결 재무제표 기준으로 작성하였습니다. - 본 프로젝",
+        "계약분이며, 사우디 법인 계약분 SAR 약 60.4억리알 (USD 약 16.1억불, 한화 약 2.2조원)을 포함한 전체 계약금액은 USD 약 35억불 (한화 약 4.7조원)입니다. - 상기 2. 매출액과 대규모 법인여부는 2025년말 연결 재무제표 기준으로 작성하였습니다. - 본 프로젝트는 암모니아 3,500MTPD, 요소비료 7,700MTPD를 생산하는 시설과 유틸리티, 부대시설 공사 건입니다. - 계약기간, 계약금액 등은 프로젝"
+      ]
+    },
+    {
+      "id": "num-009",
+      "information_id": "EV20-I06",
+      "event_id": "EV20",
+      "company": "대한항공",
+      "published_date": "2025-03-26",
+      "title": "신규 시설투자 등",
+      "url": "https://kind.krx.co.kr/external/2025/03/26/002043/20250326004522/61361.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "투자내역 2, 투자기간 4, 기타사항 7",
+      "checked_finding": "확정 40대, 옵션 10대 별도; 29,785,272,479,000원은 Boeing 2024 List 가격 환산; 303.46%; 종료 2033-03-31",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20250326004522",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-010",
+      "information_id": "EV01-I03",
+      "event_id": "EV01",
+      "company": "HD현대중공업",
+      "published_date": "2024-01-31",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "계약내역 2, 계약기간 5, 기타사항 9",
+      "checked_finding": "상부 구조물 1기; 1,533,700,000,000원; 16.96%; 종료 2028-04-15; 최근매출액은 2022년 연결 기준",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20240131001352",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    },
+    {
+      "id": "num-010",
+      "information_id": "EV08-I02",
+      "event_id": "EV08",
+      "company": "LS ELECTRIC",
+      "published_date": "2025-11-10",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "계약명, 계약내역 2, 기타사항 9",
+      "checked_finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20251110000230",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_read": false,
+      "review_note": "기존 검증 기록 확인; 이번에 저장 원문 사본을 직접 읽은 것으로 표시하지 않음"
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test_num_003_010_rules.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_before_after_cases (test_num_003_010_rules.Num003010Regression.test_before_after_cases) ... ok\ntest_local_originals_and_arithmetic (test_num_003_010_rules.Num003010Regression.test_local_originals_and_arithmetic) ... ok\ntest_numeric_exception_is_exact_and_scoped (test_num_003_010_rules.Num003010Regression.test_numeric_exception_is_exact_and_scoped) ... ok\ntest_only_eight_rules_and_no_original_data_changed (test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed) ... ok\ntest_scorer_delta_is_only_the_authorized_numeric_hook (test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.381s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "test_available_source_snapshots (test_fact_006_010_rules.Fact006010Regression.test_available_source_snapshots) ... ok\ntest_before_after_cases (test_fact_006_010_rules.Fact006010Regression.test_before_after_cases) ... ok\ntest_no_appended_claims_auto_approved (test_fact_006_010_rules.Fact006010Regression.test_no_appended_claims_auto_approved) ... ok\ntest_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved) ... FAIL\ntest_structured_volume_and_citation_still_required (test_fact_006_010_rules.Fact006010Regression.test_structured_volume_and_citation_still_required) ... ok\ntest_appended_claims_require_review (test_fact_rules.FactRuleRegression.test_appended_claims_require_review) ... ok\ntest_five_items_before_after (test_fact_rules.FactRuleRegression.test_five_items_before_after) ... ok\ntest_only_authorized_rules_changed_and_data_preserved (test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved) ... ok\ntest_before_after_cases (test_num_003_010_rules.Num003010Regression.test_before_after_cases) ... ok\ntest_local_originals_and_arithmetic (test_num_003_010_rules.Num003010Regression.test_local_originals_and_arithmetic) ... ok\ntest_numeric_exception_is_exact_and_scoped (test_num_003_010_rules.Num003010Regression.test_numeric_exception_is_exact_and_scoped) ... ok\ntest_only_eight_rules_and_no_original_data_changed (test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed) ... ok\ntest_scorer_delta_is_only_the_authorized_numeric_hook (test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook) ... ok\ntest_appended_claims_never_approved (test_num_rules.NumericalRuleRegression.test_appended_claims_never_approved) ... ok\ntest_before_after_cases (test_num_rules.NumericalRuleRegression.test_before_after_cases) ... ok\ntest_exact_conversion_pairs_in_actual_grammar (test_num_rules.NumericalRuleRegression.test_exact_conversion_pairs_in_actual_grammar) ... ok\ntest_other_rules_and_original_data_unchanged (test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged) ... ok\ntest_source_and_arithmetic (test_num_rules.NumericalRuleRegression.test_source_and_arithmetic) ... ok\ntest_appended_wrong_or_unknown_clauses_never_pass (test_scoring.ScoringRegression.test_appended_wrong_or_unknown_clauses_never_pass) ... ok\ntest_approved_30_items_and_rules_preserved (test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved) ... ok\ntest_cli_mixed_status_and_errors (test_scoring.ScoringRegression.test_cli_mixed_status_and_errors) ... ok\ntest_cli_refusal_flag_and_false_vs_unknown_citation (test_scoring.ScoringRegression.test_cli_refusal_flag_and_false_vs_unknown_citation) ... ok\ntest_exact_numbers_and_units (test_scoring.ScoringRegression.test_exact_numbers_and_units) ... ok\ntest_explicit_relationship_grammar (test_scoring.ScoringRegression.test_explicit_relationship_grammar) ... ok\ntest_false_citations_are_incorrect_even_with_unknowns (test_scoring.ScoringRegression.test_false_citations_are_incorrect_even_with_unknowns) ... ok\ntest_general_completion_13_rules_evidence_and_contradictions (test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions) ... ok\ntest_jsonl_duplicate_ids_keys_and_nonfinite (test_scoring.ScoringRegression.test_jsonl_duplicate_ids_keys_and_nonfinite) ... ok\ntest_malformed_inputs_are_local_errors (test_scoring.ScoringRegression.test_malformed_inputs_are_local_errors) ... ok\ntest_namespaces_and_unconfirmed_aliases (test_scoring.ScoringRegression.test_namespaces_and_unconfirmed_aliases) ... ok\ntest_no_unverified_or_pending_auto_pass (test_scoring.ScoringRegression.test_no_unverified_or_pending_auto_pass) ... ok\ntest_original_125_cases (test_scoring.ScoringRegression.test_original_125_cases) ... ok\ntest_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) ... \n  test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt') ... FAIL\ntest_percentage_absolute_precision (test_scoring.ScoringRegression.test_percentage_absolute_precision) ... ok\ntest_policy_flag_and_output_protection (test_scoring.ScoringRegression.test_policy_flag_and_output_protection) ... ok\ntest_refusal_requires_true_for_all_approved_answers (test_scoring.ScoringRegression.test_refusal_requires_true_for_all_approved_answers) ... ok\ntest_relocated_feature_paths (test_scoring.ScoringRegression.test_relocated_feature_paths) ... ok\ntest_rule_drift_and_dispute_require_review (test_scoring.ScoringRegression.test_rule_drift_and_dispute_require_review) ... ok\ntest_unconfirmed_citations_stay_review_without_alias_inference (test_scoring.ScoringRegression.test_unconfirmed_citations_stay_review_without_alias_inference) ... ok\ntest_verified_canonical_and_rule_variants (test_scoring.ScoringRegression.test_verified_canonical_and_rule_variants) ... ok\n\n======================================================================\nFAIL: test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_fact_006_010_rules.py\", line 114, in test_other_rules_and_protected_data_preserved\n    self.assertEqual(h.hexdigest(), protected['sha256'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027' != '14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015'\n- db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027\n+ 14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015\n\n\n======================================================================\nFAIL: test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_scoring.py\", line 225, in test_original_data_hashes_preserved\n    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n----------------------------------------------------------------------\nRan 39 tests in 2.907s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "eval/validate_golden.py",
+        "--file",
+        "eval/golden_set.jsonl",
+        "--min-verified",
+        "33"
+      ],
+      "returncode": 0,
+      "stdout": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\n  변경이력        5문항  15.2%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+      "stderr": ""
+    }
+  ],
+  "git_diff_stat": " eval/complete_general_golden.py |   5 +\n eval/score.py                   |  12 +-\n eval/scoring_rules.json         | 418 +++++++++++++++++++++++++++++++++++++---\n eval/test_fact_006_010_rules.py |  14 +-\n eval/test_fact_rules.py         |   8 +-\n eval/test_scoring.py            |   5 +-\n 6 files changed, 427 insertions(+), 35 deletions(-)\n",
+  "git_status": " M eval/complete_general_golden.py\n M eval/score.py\n M eval/scoring_rules.json\n M eval/test_fact_006_010_rules.py\n M eval/test_fact_rules.py\n M eval/test_scoring.py\n?? eval/num_001_005_validation_20261112.json\n?? eval/num_001_005_validation_20261112.md\n?? eval/revise_num_001_005_rules.py\n?? eval/revise_num_003_010_rules.py\n?? eval/revisions/20261112_num_001_005_rules/\n?? eval/revisions/20261112_num_003_010_rules/\n?? eval/test_num_003_010_rules.py\n?? eval/test_num_rules.py\n?? eval/validate_num_003_010_rules.py\n"
+}

@@ -1,0 +1,1213 @@
+{
+  "num-010": {
+    "golden": {
+      "id": "num-010",
+      "type": "수치비교",
+      "question": "KB금융이 2024년 10월 24일 발표한 기업가치 제고 계획에서 연말 CET1 비율과 하반기 추가 주주환원에 적용하는 기준은 각각 무엇인가?",
+      "answer": "연말 CET1 비율 13%를 초과하는 자본을 다음 연도 주주환원 재원으로 활용한다. 하반기 추가 주주환원은 13.5% 기준을 적용한다.",
+      "answer_key": [
+        "연말",
+        "13%",
+        "초과",
+        "다음 연도",
+        "하반기",
+        "13.5%"
+      ],
+      "numbers": [
+        {
+          "metric": "year_end_cet1_threshold",
+          "stock_code": "105560",
+          "period": "2024-10-24",
+          "value": 13,
+          "unit": "CET1 비율(정확 % 기준)",
+          "information_id": "EV23-I01"
+        },
+        {
+          "metric": "second_return_cet1_threshold",
+          "stock_code": "105560",
+          "period": "2024-10-24",
+          "value": 13.5,
+          "unit": "CET1 비율(정확 % 기준)",
+          "information_id": "EV23-I01"
+        }
+      ],
+      "must_cite": [
+        "20241017001270"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: full answer directly checked against saved official sources",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV23"
+      ],
+      "group_ids": [
+        "EV23"
+      ],
+      "information_ids": [
+        "EV23-I01",
+        "EV23-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-10-24",
+      "evidence": [
+        {
+          "event_id": "EV23",
+          "information_id": "EV23-I01",
+          "company": "KB금융",
+          "published_date": "2024-10-24",
+          "title": "주주환원1차/2차: 초과자본·시점 구분",
+          "url": "https://kind.krx.co.kr/external/2024/10/24/000258/20241017001270/68961.htm",
+          "document_id": "20241017001270",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "주주환원1차/2차: 초과자본·시점 구분",
+          "checked_finding": "연말 CET1비율 13%; 다음 연도; 하반기 CET1비율 13.5%; 2024-10-24",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/kb_kind.html",
+          "source_sha256": "1fea4700b1859967a0651d51270cec40a08ef5cc67c8ce57219868602eb62e14"
+        },
+        {
+          "event_id": "EV23",
+          "information_id": "EV23-I02",
+          "company": "KB금융",
+          "published_date": "2024-10-24",
+          "title": "2024Q3 CEO Value-up 설명",
+          "url": "https://www.kbfg.com/IR_new/2024_3/player/vod_kor.html",
+          "document_id": null,
+          "citation_namespace": "COMPANY_IR",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "2024Q3 CEO Value-up 설명",
+          "checked_finding": "다음해의 배당과 상반기; 13.5%; 추가 자사주",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/kb_ir.html",
+          "source_sha256": "61c6ee73803e95963c770a283733763a7d17aa92ac76662f926e5590bf616a2a"
+        }
+      ],
+      "verification_reason": null,
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "KIND/DART aliases not inferred. Company/media source URLs are stored as evidence but unsupported by unchanged citation scorer. Materiality approval is PENDING; verified measures answer source checking only."
+    },
+    "rule": {
+      "fingerprint": "72d049c6f4aba1e2a74ff27d5446bb95345a8619461db1365605ef632db9af1b",
+      "mode": "complete_statement_allowlist",
+      "required_relations": [
+        "연말",
+        "13%",
+        "초과",
+        "다음 연도",
+        "하반기",
+        "13.5%"
+      ],
+      "accepted_answers": [
+        "연말 CET1 비율 13%를 초과하는 자본을 다음 연도 주주환원 재원으로 활용한다. 하반기 추가 주주환원은 13.5% 기준을 적용한다.",
+        "연말 CET1 비율 13% 초과 자본은 다음 연도 배당과 상반기 자사주 매입·소각의 재원입니다. 하반기에는 CET1 비율 13.5% 초과 자본을 추가 자사주 매입·소각 재원으로 활용합니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "연말cet1비율(?P<year>\\d+(?:\\.\\d+)?)%를(?P<bound>초과하는|이하인)자본을(?P<when>다음연도|당해연도)주주환원재원으로활용한다\\.하반기추가주주환원은(?P<half>\\d+(?:\\.\\d+)?)%기준을적용한다",
+          "expected_groups": {
+            "year": [
+              "13"
+            ],
+            "bound": [
+              "초과하는"
+            ],
+            "when": [
+              "다음연도"
+            ],
+            "half": [
+              "13.5"
+            ]
+          },
+          "reason": "CET1 thresholds, excess capital and year binding"
+        },
+        {
+          "pattern": "(?:hd현대중공업16\\.96%가lselectric2\\.92%보다크다\\.분모는각각2022년과2024년연결매출이므로동일연도비교는아니다|hd현대중공업16\\.96%가lselectric2\\.92%보다큽니다\\.각각2022년과2024년연결매출기준입니다|hd현대중공업의비율이더큽니다|hd현대중공업의매출액대비비율이lselectric보다큽니다|hd현대중공업16\\.96%가lselectric2\\.92%보다큽니다|hd현대중공업1696bp가lselectric292bp보다큽니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        }
+      ],
+      "basis": "User-requested scope; source_checked and human materiality approval stored separately; unverified items never auto-pass"
+    },
+    "prior_golden": {
+      "id": "num-010",
+      "type": "수치비교",
+      "question": "HD현대중공업 2024-01-31 계약과 LS ELECTRIC 2025-11-10 계약의 공시상 매출액 대비 비율은 어느 쪽이 큰가?",
+      "answer_key": [
+        "16.96%",
+        "2.92%",
+        "HD현대중공업"
+      ],
+      "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+      "numbers": [
+        {
+          "metric": "revenue_ratio_pct",
+          "stock_code": "329180",
+          "period": "2024-01-31",
+          "value": 16.96,
+          "unit": "%",
+          "information_id": "EV01-I03"
+        },
+        {
+          "metric": "revenue_ratio_pct",
+          "stock_code": "010120",
+          "period": "2025-11-10",
+          "value": 2.92,
+          "unit": "%",
+          "information_id": "EV08-I02"
+        }
+      ],
+      "must_cite": [
+        "20240131001352",
+        "20251110000230"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV01",
+        "EV08"
+      ],
+      "group_ids": [
+        "EV01",
+        "EV08"
+      ],
+      "information_ids": [
+        "EV01-I03",
+        "EV08-I02"
+      ],
+      "as_of": "2025-11-10",
+      "evidence": [
+        {
+          "information_id": "EV01-I03",
+          "event_id": "EV01",
+          "company": "HD현대중공업",
+          "published_date": "2024-01-31",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약내역 2, 계약기간 5, 기타사항 9",
+          "checked_finding": "상부 구조물 1기; 1,533,700,000,000원; 16.96%; 종료 2028-04-15; 최근매출액은 2022년 연결 기준",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20240131001352",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV08-I02",
+          "event_id": "EV08",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-11-10",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약명, 계약내역 2, 기타사항 9",
+          "checked_finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20251110000230",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV01-I03-F01",
+        "EV01-I03-F02",
+        "EV01-I03-F03",
+        "EV08-I02-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "e110a4e8da0e0ae6a5783c6f372acb498e53c1485494fad2aeb190308f1199ed",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "HD현대중공업 비율이 더 큼. 비율·분모연도를 기재하면 정확한 대응 필수.",
+      "accepted_answers": [
+        "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+        "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다. 각각 2022년과 2024년 연결 매출 기준입니다.",
+        "HD현대중공업의 비율이 더 큽니다.",
+        "HD현대중공업의 매출액 대비 비율이 LS ELECTRIC보다 큽니다.",
+        "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 큽니다.",
+        "HD현대중공업 1696bp가 LS ELECTRIC 292bp보다 큽니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "numbers_optional_answers": [
+        "HD현대중공업의 비율이 더 큽니다.",
+        "HD현대중공업의 매출액 대비 비율이 LS ELECTRIC보다 큽니다."
+      ],
+      "statement_forms": [
+        {
+          "pattern": "hd현대중공업(?P<hd>\\d+(?:\\.\\d+)?(?:%|bp))가lselectric(?P<ls>\\d+(?:\\.\\d+)?(?:%|bp))보다(?P<direction>큽니다|작습니다)(?:\\.각각(?P<hd_year>\\d{4})년과(?P<ls_year>\\d{4})년연결매출기준입니다)?",
+          "expected_groups": {
+            "hd": [
+              "16.96%",
+              "1696bp"
+            ],
+            "ls": [
+              "2.92%",
+              "292bp"
+            ],
+            "direction": [
+              "큽니다"
+            ],
+            "hd_year": [
+              null,
+              "2022"
+            ],
+            "ls_year": [
+              null,
+              "2024"
+            ]
+          },
+          "reason": "기업별 비율·방향 및 명시한 분모 연도; bp는 1bp=0.01%p"
+        }
+      ]
+    }
+  },
+  "num-011": {
+    "golden": {
+      "id": "num-011",
+      "type": "수치비교",
+      "question": "POSCO홀딩스가 2024년 7월 12일 결정한 기존 보유 자기주식 소각과 신규 자기주식 취득 후 소각 계획은 각각 몇 주이며, 두 방식의 차이는 무엇인가?",
+      "answer": "기존 보유 자기주식 1,691,425주를 소각하고, 신규로 255,428주를 취득해 소각할 계획이다. 기존 보유분 소각과 신규 매입 후 소각은 현금 지출 여부가 다르며, 신규 취득 예정분을 이미 취득한 주식으로 취급해서는 안 된다.",
+      "answer_key": [
+        "1,691,425",
+        "255,428",
+        "계획",
+        "현금"
+      ],
+      "numbers": [
+        {
+          "metric": "existing_shares_to_retire",
+          "stock_code": "005490",
+          "period": "2024-07-12",
+          "value": 1691425,
+          "unit": "주",
+          "information_id": "EV24-I01"
+        },
+        {
+          "metric": "new_shares_planned_purchase_retire",
+          "stock_code": "005490",
+          "period": "2024-07-12",
+          "value": 255428,
+          "unit": "주",
+          "information_id": "EV24-I02"
+        }
+      ],
+      "must_cite": [
+        "20240712800145",
+        "20240711000067"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: full answer directly checked against saved official sources",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV24"
+      ],
+      "group_ids": [
+        "EV24"
+      ],
+      "information_ids": [
+        "EV24-I01",
+        "EV24-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-07-12",
+      "evidence": [
+        {
+          "event_id": "EV24",
+          "information_id": "EV24-I01",
+          "company": "POSCO홀딩스",
+          "published_date": "2024-07-12",
+          "title": "기보유 자기주식 소각 결정",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240712800145&dcmNo=10024426&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240712800145",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240712800145",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "기보유 자기주식 소각 결정",
+          "checked_finding": "1,691,425; 기취득; 2024-07-12",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/posco_existing.html",
+          "source_sha256": "7c0dd89674a37da9af602d9b998c1114fc54dfc57723d56b16d04461336fe06b"
+        },
+        {
+          "event_id": "EV24",
+          "information_id": "EV24-I02",
+          "company": "POSCO홀딩스",
+          "published_date": "2024-07-12",
+          "title": "신규매입 예정분 소각 결정",
+          "url": "https://kind.krx.co.kr/external/2024/07/12/000148/20240711000067/61131.htm",
+          "document_id": "20240711000067",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "신규매입 예정분 소각 결정",
+          "checked_finding": "255,428; 신규 취득 예정; 2024-07-12",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/posco_new.html",
+          "source_sha256": "1c7c6977c5819a74c51d563b216caedffc460e202abffc6680b2172794b1eeb5"
+        }
+      ],
+      "verification_reason": null,
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "KIND/DART aliases not inferred. Company/media source URLs are stored as evidence but unsupported by unchanged citation scorer. Materiality approval is PENDING; verified measures answer source checking only."
+    },
+    "rule": {
+      "fingerprint": "e8aad1d8b5c2ceae7ba28a9f8e28c26856c7d2ac588cb1c78ae50ab732b2d89a",
+      "mode": "complete_statement_allowlist",
+      "required_relations": [
+        "1,691,425",
+        "255,428",
+        "계획",
+        "현금"
+      ],
+      "accepted_answers": [
+        "기존 보유 자기주식 1,691,425주를 소각하고, 신규로 255,428주를 취득해 소각할 계획이다. 기존 보유분 소각과 신규 매입 후 소각은 현금 지출 여부가 다르며, 신규 취득 예정분을 이미 취득한 주식으로 취급해서는 안 된다.",
+        "기보유분 1,691,425주는 신규 매입 없이 소각하고, 255,428주는 새로 매입한 후 소각할 계획입니다. 후자는 신규 현금 지출이 필요하며 아직 취득 완료한 수량이 아닙니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "(?:타법인증권취득자금1300840000000원이시설자금354100000000원보다크다|타법인증권취득자금1300840000000원이시설자금354100000000원보다큽니다|타법인증권취득자금이더큽니다|타법인증권취득자금이시설자금보다큽니다|타법인증권취득자금13008\\.4억원이시설자금3541억원보다큽니다|타법인증권취득자금1\\.30084조원이시설자금0\\.3541조원보다큽니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        }
+      ],
+      "basis": "User-requested scope; source_checked and human materiality approval stored separately; unverified items never auto-pass"
+    },
+    "prior_golden": {
+      "id": "num-011",
+      "type": "수치비교",
+      "question": "삼성SDI 2025-05-19 확정가 공시상 시설자금과 타법인 증권 취득자금 중 큰 것은?",
+      "answer_key": [
+        "354,100,000,000",
+        "1,300,840,000,000",
+        "타법인"
+      ],
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "numbers": [
+        {
+          "metric": "facility_funds",
+          "stock_code": "006400",
+          "period": "2025-05-19",
+          "value": 354100000000,
+          "unit": "원",
+          "information_id": "EV04-I05"
+        },
+        {
+          "metric": "securities_acquisition_funds",
+          "stock_code": "006400",
+          "period": "2025-05-19",
+          "value": 1300840000000,
+          "unit": "원",
+          "information_id": "EV04-I05"
+        }
+      ],
+      "must_cite": [
+        "20250519000446"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV04"
+      ],
+      "group_ids": [
+        "EV04"
+      ],
+      "information_ids": [
+        "EV04-I05"
+      ],
+      "as_of": "2025-05-19",
+      "evidence": [
+        {
+          "information_id": "EV04-I05",
+          "event_id": "EV04",
+          "company": "삼성SDI",
+          "published_date": "2025-05-19",
+          "title": "[정정]주요사항보고서(유상증자결정)",
+          "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+          "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250519000446",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV04-I05-F01",
+        "EV04-I05-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "22ef92027add0079eb5efa0badfa97d320d95210f5b00aa150b49cbd4ef81c5e",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "타법인 증권 취득자금이 시설자금보다 큼. 수치 기재 시 각각 1,300,840,000,000원/354,100,000,000원. 실제 집행액이 아닌 증자 자금 용도.",
+      "accepted_answers": [
+        "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+        "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다.",
+        "타법인 증권 취득자금이 더 큽니다.",
+        "타법인 증권 취득자금이 시설자금보다 큽니다.",
+        "타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+        "타법인 증권 취득자금 1.30084조원이 시설자금 0.3541조원보다 큽니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "numbers_optional_answers": [
+        "타법인 증권 취득자금이 더 큽니다.",
+        "타법인 증권 취득자금이 시설자금보다 큽니다."
+      ],
+      "statement_forms": [
+        {
+          "pattern": "(?:(?P<company>삼성sdi|삼성전자|한화오션)의)?(?:(?P<date>\\d{4}-\\d{2}-\\d{2})공시상)?타법인증권취득자금(?P<securities>\\d+(?:\\.\\d+)?(?:조원|억원|원))이시설자금(?P<facility>\\d+(?:\\.\\d+)?(?:조원|억원|원))보다(?P<direction>큽니다|작습니다|크다|작다)",
+          "expected_groups": {
+            "company": [
+              null,
+              "삼성sdi"
+            ],
+            "date": [
+              null,
+              "2025-05-19"
+            ],
+            "securities": [
+              "1300840000000원",
+              "13008.4억원",
+              "1.30084조원"
+            ],
+            "facility": [
+              "354100000000원",
+              "3541억원",
+              "0.3541조원"
+            ],
+            "direction": [
+              "큽니다",
+              "크다"
+            ]
+          },
+          "reason": "05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향"
+        }
+      ]
+    }
+  },
+  "num-012": {
+    "golden": {
+      "id": "num-012",
+      "type": "수치비교",
+      "question": "셀트리온이 2025년 9월 발표한 미국 생산공장 인수에서 공장 인수가액과 초기 총투입 계획액은 각각 얼마이며, 두 금액을 합산하면 안 되는 이유는 무엇인가?",
+      "answer": "공장 인수가액은 약 4,600억 원이며, 인수가액과 초기 비용 등을 포함한 총투입 계획액은 약 7,000억 원이다. 7,000억 원에 인수가액이 포함되므로 두 금액을 더하면 중복 계산이다.",
+      "answer_key": [
+        "4,600억",
+        "7,000억",
+        "포함",
+        "중복"
+      ],
+      "numbers": [
+        {
+          "metric": "acquisition_price_approx",
+          "stock_code": "068270",
+          "period": "2025-09-23",
+          "value": 460000000000,
+          "unit": "원(약)",
+          "information_id": "EV25-I01"
+        },
+        {
+          "metric": "initial_total_including_price_approx",
+          "stock_code": "068270",
+          "period": "2025-09-23",
+          "value": 700000000000,
+          "unit": "원(약)",
+          "information_id": "EV25-I01"
+        }
+      ],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: full answer directly checked against saved official sources",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV25"
+      ],
+      "group_ids": [
+        "EV25"
+      ],
+      "information_ids": [
+        "EV25-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-09-23",
+      "evidence": [
+        {
+          "event_id": "EV25",
+          "information_id": "EV25-I01",
+          "company": "셀트리온",
+          "published_date": "2025-09-23",
+          "title": "인수가격/초기총투입 포함관계·인수주체",
+          "url": "https://www.celltrion.com/ko-kr/company/media-center/press-release/4169",
+          "document_id": null,
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "인수가격/초기총투입 포함관계·인수주체",
+          "checked_finding": "2025.09.23; 4,600; 인수 대금을 포함한 초기 운영비; 7; 미국법인",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/celltrion.html",
+          "source_sha256": "37929384b2f5da46823389fed9225e9b6e08c427abd2ef6a85e75e5e8f34e51e"
+        }
+      ],
+      "verification_reason": null,
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "KIND/DART aliases not inferred. Company/media source URLs are stored as evidence but unsupported by unchanged citation scorer. Materiality approval is PENDING; verified measures answer source checking only."
+    },
+    "rule": {
+      "fingerprint": "21ccab72f5b5c11a07b99bc9bff4d79978e6211b81c9af8fdc0647be503879fb",
+      "mode": "complete_statement_allowlist",
+      "required_relations": [
+        "4,600억",
+        "7,000억",
+        "포함",
+        "중복"
+      ],
+      "accepted_answers": [
+        "공장 인수가액은 약 4,600억 원이며, 인수가액과 초기 비용 등을 포함한 총투입 계획액은 약 7,000억 원이다. 7,000억 원에 인수가액이 포함되므로 두 금액을 더하면 중복 계산이다.",
+        "공장 인수가액 약 0.46조원은 초기 운영비 등을 포함한 총투입 계획 약 0.7조원 안에 들어 있습니다. 따라서 합산하면 인수가액이 중복 계산됩니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "공장인수가액은약(?P<price>\\d+)억원이며초기총투입계획액은약(?P<total>\\d+)억원이다\\.총투입액에인수가액이(?P<included>포함되므로|포함되지않으므로)두금액을(?P<sum>합산하면안된다|합산한다)",
+          "expected_groups": {
+            "price": [
+              "4600"
+            ],
+            "total": [
+              "7000"
+            ],
+            "included": [
+              "포함되므로"
+            ],
+            "sum": [
+              "합산하면안된다"
+            ]
+          },
+          "reason": "Acquisition price included in initial total, no double counting"
+        },
+        {
+          "pattern": "(?:한화오션89485500주가삼성sdi11821000주보다많다\\.서로다른증자사건을비교한다|한화오션89485500주가삼성sdi11821000주보다많습니다|한화오션의신주수가더많습니다|한화오션의신주수가삼성sdi보다많습니다|한화오션8948\\.55만주가삼성sdi1182\\.1만주보다많습니다|한화오션0\\.894855억주가삼성sdi0\\.11821억주보다많습니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        }
+      ],
+      "basis": "User-requested scope; source_checked and human materiality approval stored separately; unverified items never auto-pass"
+    },
+    "prior_golden": {
+      "id": "num-012",
+      "type": "수치비교",
+      "question": "한화오션 2023-08-23 신고서와 삼성SDI 2025-05-19 공시의 신주 수 중 큰 것은?",
+      "answer_key": [
+        "한화오션",
+        "89,485,500",
+        "11,821,000"
+      ],
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "numbers": [
+        {
+          "metric": "issue_shares",
+          "stock_code": "042660",
+          "period": "2023-08-23",
+          "value": 89485500,
+          "unit": "주",
+          "information_id": "EV02-I03"
+        },
+        {
+          "metric": "issue_shares",
+          "stock_code": "006400",
+          "period": "2025-05-19",
+          "value": 11821000,
+          "unit": "주",
+          "information_id": "EV04-I05"
+        }
+      ],
+      "must_cite": [
+        "20230823000965",
+        "20250519000446"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV02",
+        "EV04"
+      ],
+      "group_ids": [
+        "EV02",
+        "EV04"
+      ],
+      "information_ids": [
+        "EV02-I03",
+        "EV04-I05"
+      ],
+      "as_of": "2025-05-19",
+      "evidence": [
+        {
+          "information_id": "EV02-I03",
+          "event_id": "EV02",
+          "company": "한화오션",
+          "published_date": "2023-08-23",
+          "title": "증권신고서(지분증권)",
+          "url": "https://kind.krx.co.kr/external/2023/08/23/000283/20230823000965/10001.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "제1부 I.1 공모개요 및 주2",
+          "checked_finding": "89,485,500주; 예정가 22,350원; 예정 모집총액 2,000,000,925,000원; 확정금액 아님",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20230823000965",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV04-I05",
+          "event_id": "EV04",
+          "company": "삼성SDI",
+          "published_date": "2025-05-19",
+          "title": "[정정]주요사항보고서(유상증자결정)",
+          "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+          "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250519000446",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV02-I03-F01",
+        "EV02-I03-F02",
+        "EV04-I05-F01",
+        "EV04-I05-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "861589110410fac424e52f322f20773e55955d3a232e36b3fbabecc7279f2e83",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "한화오션 신주 수가 삼성SDI보다 많음. 수량 기재 시 2023-08-23 89,485,500주 / 2025-05-19 11,821,000주. 서로 다른 증자 사건이며 실제 발행완료를 뜻하지 않음.",
+      "accepted_answers": [
+        "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+        "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다.",
+        "한화오션의 신주 수가 더 많습니다.",
+        "한화오션의 신주 수가 삼성SDI보다 많습니다.",
+        "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다.",
+        "한화오션 0.894855억주가 삼성SDI 0.11821억주보다 많습니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "numbers_optional_answers": [
+        "한화오션의 신주 수가 더 많습니다.",
+        "한화오션의 신주 수가 삼성SDI보다 많습니다."
+      ],
+      "statement_forms": [
+        {
+          "pattern": "한화오션(?:(?P<hanwha_date>\\d{4}-\\d{2}-\\d{2})공시의)?(?P<hanwha>\\d+(?:\\.\\d+)?(?:만주|억주|주))가삼성sdi(?:(?P<sdi_date>\\d{4}-\\d{2}-\\d{2})공시의)?(?P<sdi>\\d+(?:\\.\\d+)?(?:만주|억주|주))보다(?P<direction>많습니다|적습니다|많다|적다)(?:\\.(?P<state>발행예정|발행완료)신주수입니다)?",
+          "expected_groups": {
+            "hanwha_date": [
+              null,
+              "2023-08-23"
+            ],
+            "sdi_date": [
+              null,
+              "2025-05-19"
+            ],
+            "hanwha": [
+              "89485500주",
+              "8948.55만주",
+              "0.894855억주"
+            ],
+            "sdi": [
+              "11821000주",
+              "1182.1만주",
+              "0.11821억주"
+            ],
+            "direction": [
+              "많습니다",
+              "많다"
+            ],
+            "state": [
+              null,
+              "발행예정"
+            ]
+          },
+          "reason": "서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계"
+        }
+      ]
+    }
+  },
+  "num-013": {
+    "golden": {
+      "id": "num-013",
+      "type": "수치비교",
+      "question": "2026년 7월 HMM의 Vale 장기운송계약 관련 보도에서 예상된 계약규모와 9월 8일 확정 공시금액은 각각 얼마인가? 또한 확정 공시에서 새롭게 확인된 계약 조건과 수익 발생 시점을 설명하시오.",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다.",
+      "answer_key": [
+        "미확정",
+        "4조",
+        "4,697,159,508,000",
+        "8척",
+        "25년",
+        "2030",
+        "순차",
+        "총액"
+      ],
+      "numbers": [
+        {
+          "metric": "reported_estimate_approx",
+          "stock_code": "011200",
+          "period": "2026-07-08",
+          "value": 4000000000000,
+          "unit": "원(보도 추정)",
+          "information_id": "EV13-R1823-NEWS"
+        },
+        {
+          "metric": "contract_amount",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 4697159508000,
+          "unit": "원",
+          "information_id": "EV13-I05"
+        },
+        {
+          "metric": "planned_vessels",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 8,
+          "unit": "척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        },
+        {
+          "metric": "years_per_vessel",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 25,
+          "unit": "년/척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        }
+      ],
+      "must_cite": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV13"
+      ],
+      "group_ids": [
+        "EV13"
+      ],
+      "information_ids": [
+        "EV13-GS-20260709",
+        "EV13-I05",
+        "EV13-R1823-NEWS",
+        "EV13-R1823-CONDITIONS"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-09-08",
+      "evidence": [
+        {
+          "information_id": "EV13-GS-20260709",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-07-09",
+          "title": "풍문 또는 보도에 대한 해명(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260709800131",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260709800131",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "3 보도 발생일자, 4 해명내용",
+          "checked_finding": "보도 발생일 2026-07-09. 실제 계약 체결 여부 등 구체적 사항은 정해진 바 없다고 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/b6f3b1fd31e27f2e.html",
+          "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "information_id": "EV13-I05",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260908800128",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260908800128",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "1 계약명, 2 금액, 3 상대방, 7 계약일, 9 기타사항",
+          "checked_finding": "Vale 장기화물운송계약. 금액 4,697,159,508,000원, 계약일 09-07/공개일09-08. 07-09 미확정 답변의 확정 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/7a86dafce28cf45c.html",
+          "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-R1823-NEWS",
+          "company": "HMM",
+          "published_date": "2026-07-08",
+          "title": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "url": "https://v.daum.net/v/20260708174802533",
+          "document_id": null,
+          "citation_namespace": "MEDIA_SYNDICATION",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "checked_finding": "2026. 7. 8.; 발레; 25년; 8척; 약 4조원",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/hmm_news.html",
+          "source_sha256": "b9e032eb2507406a114e596a705297d7e9583b702a935a87e1f9a052f7d4fc4c",
+          "source_type": "MEDIA_SYNDICATION_NOT_OFFICIAL_DISCLOSURE"
+        }
+      ],
+      "verification_reason": "7월8일 기사(발레·25년·8척·4조 추정) 및7월9일해명→9월8일확정 연결은 확인. 9월8일 공식 본문에는 선박별25년·8척이 직접 기재되지 않아 전체 정답 검증 대기.2030-04-01 시작·총매출금액은 공식 본문 확인. 공식 보도자료 추가 확보 필요.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "KIND/DART aliases not inferred. Company/media source URLs are stored as evidence but unsupported by unchanged citation scorer. Materiality approval is PENDING; verified measures answer source checking only."
+    },
+    "rule": {
+      "fingerprint": "e9803bcf47b6cc3ddd1ddbdf1e68515dbe01b55ee00cd5e258366cc5dc32a731",
+      "mode": "complete_statement_allowlist",
+      "required_relations": [
+        "미확정",
+        "4조",
+        "4,697,159,508,000",
+        "8척",
+        "25년",
+        "2030",
+        "순차",
+        "총액"
+      ],
+      "accepted_answers": [
+        "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "(?:2026\\-07\\-09해명단계에는실제계약체결여부등구체적사항이미확정이므로확정계약금액을기입하지않는다\\.2026\\-09\\-08확정공시는4697159508000원을기재한다\\.계약일은09\\-07이며공개일과구분한다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4697159508000원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4\\.697159508조원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|7월9일에는미확정으로확정액을기입하지않습니다\\.9월8일확정공시금액은4697159508000원이며계약일은9월7일입니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        }
+      ],
+      "basis": "User-requested scope; source_checked and human materiality approval stored separately; unverified items never auto-pass"
+    },
+    "prior_golden": {
+      "id": "num-013",
+      "type": "수치비교",
+      "question": "HMM Vale 계약의 2026-07-09 미확정 해명과 09-08 확정 공시를 비교할 때 확정 계약금액을 수치로 기입할 수 있는 단계와 금액은? 계약일과 공개일도 구분해 줘.",
+      "answer_key": [
+        "미확정",
+        "4,697,159,508,000",
+        "09-07"
+      ],
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "numbers": [
+        {
+          "metric": "contract_amount",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 4697159508000,
+          "unit": "원",
+          "information_id": "EV13-I05"
+        }
+      ],
+      "must_cite": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 공식 원문 전체 정답 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV13"
+      ],
+      "group_ids": [
+        "EV13"
+      ],
+      "information_ids": [
+        "EV13-GS-20260709",
+        "EV13-I05"
+      ],
+      "as_of": "2026-09-08",
+      "evidence": [
+        {
+          "information_id": "EV13-GS-20260709",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-07-09",
+          "title": "풍문 또는 보도에 대한 해명(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260709800131",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260709800131",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "3 보도 발생일자, 4 해명내용",
+          "checked_finding": "보도 발생일 2026-07-09. 실제 계약 체결 여부 등 구체적 사항은 정해진 바 없다고 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/b6f3b1fd31e27f2e.html",
+          "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "information_id": "EV13-I05",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260908800128",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260908800128",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "1 계약명, 2 금액, 3 상대방, 7 계약일, 9 기타사항",
+          "checked_finding": "Vale 장기화물운송계약. 금액 4,697,159,508,000원, 계약일 09-07/공개일09-08. 07-09 미확정 답변의 확정 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/7a86dafce28cf45c.html",
+          "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [],
+      "note": "KIND/DART namespace를 구분한다. 신규 GS 정보 ID는 골든셋 보조 근거 ID이며 원본 CSV 행을 생성·수정한 것이 아니다.",
+      "supersedes_sample_ids": [
+        "EV13-I03-F01",
+        "EV13-I05-F01"
+      ],
+      "revision": {
+        "date": "2026-11-09",
+        "kind": "verified_replacement",
+        "original_id": "num-013",
+        "original_backup": "revisions/20261109_general_completion/golden_set.jsonl",
+        "reason": "07-08 보도 추정 약4조원은 직접 원문 미확보이고 공식 해명은 보도 발생일을07-09로 명시. 추정/확정 상태 구분 목적을 유지해 미확정→확정 공시의 수치 기입 가능 여부 비교로 대체.",
+        "evaluation_purpose_preserved": true,
+        "prior_question": "HMM Vale 계약의 2026-07-08 보도 추정액과 09-08 계약 확정 단계의 규모를 구분해 비교해 줘.",
+        "prior_as_of": "2026-09-08"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "c588e0cf44a40f9c09d27c3876a1e12d860e88d9e0350b9a91d2ae190e1e31e7",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "07-09 미확정 단계는 확정액 기입 불가; 09-08 확정 공시금액 4,697,159,508,000원; 계약일 09-07/공개일 09-08. 공시금액은 향후 변동 가능하며 실제 집행 완료액이 아님.",
+      "accepted_answers": [
+        "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+        "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+        "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4.697159508조원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+        "7월 9일에는 미확정으로 확정액을 기입하지 않습니다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 계약일은 9월 7일입니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+      "statement_forms": [
+        {
+          "pattern": "(?P<early_date>\\d{4}-\\d{2}-\\d{2})는(?P<early_state>미확정|확정)이므로확정계약금액을(?P<entry>기입하지않습니다|기입합니다)\\.(?P<confirmed_date>\\d{4}-\\d{2}-\\d{2})확정공시의계약금액은(?P<amount>\\d+(?:\\.\\d+)?(?:조원|억원|원))입니다\\.계약일은(?P<contract_date>\\d{4}-\\d{2}-\\d{2})이고공개일은(?P<publication_date>\\d{4}-\\d{2}-\\d{2})입니다",
+          "expected_groups": {
+            "early_date": [
+              "2026-07-09"
+            ],
+            "early_state": [
+              "미확정"
+            ],
+            "entry": [
+              "기입하지않습니다"
+            ],
+            "confirmed_date": [
+              "2026-09-08"
+            ],
+            "amount": [
+              "4697159508000원",
+              "46971.59508억원",
+              "4.697159508조원"
+            ],
+            "contract_date": [
+              "2026-09-07"
+            ],
+            "publication_date": [
+              "2026-09-08"
+            ]
+          },
+          "reason": "미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응"
+        }
+      ]
+    }
+  }
+}

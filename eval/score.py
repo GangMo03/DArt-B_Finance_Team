@@ -194,10 +194,14 @@ def citation_check(g: dict, citations: list) -> tuple[bool | None, str | None, s
     return (True if required else None), None, ''
 
 
-def number_check(g: dict, p: dict) -> tuple[bool | None, list[str]]:
+def number_check(g: dict, p: dict, *, allow_omission: bool = False) -> tuple[bool | None, list[str]]:
     expected = {f"{n['metric']}|{n.get('stock_code') or n.get('corp_code')}|{n.get('period','')}":n
                 for n in g.get('numbers', []) if 'value' in n}
     given, units = p.get('numbers', {}), p.get('units', {})
+    # Only an explicitly approved, complete comparison conclusion may omit the
+    # entire numeric payload. Supplied values/units still use the strict checks.
+    if allow_omission and not given and not units:
+        return None, []
     problems = []
     if set(given)-set(expected) or set(units)-set(expected):
         problems.append('미정의 숫자/단위 키')
@@ -282,7 +286,11 @@ def score_item(g: dict, p: dict | None) -> dict:
     elif status == 'incorrect':
         r['fact_ok'] = False
     cite_ok, cite_status, cite_reason = citation_check(g, p.get('citations', []))
-    num_ok, number_errors = number_check(g, p)
+    rule = load_rules().get(g['id'], {})
+    allow_omission = (status == 'correct'
+                      and rule.get('fingerprint') == rubric_fingerprint(g)
+                      and norm(p['answer']) in {norm(s) for s in rule.get('numbers_optional_answers', [])})
+    num_ok, number_errors = number_check(g, p, allow_omission=allow_omission)
     r.update(cite_ok=cite_ok, num_ok=num_ok)
     if cite_status == 'invalid_input':
         status, reason = cite_status, cite_reason

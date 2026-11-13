@@ -1,0 +1,97 @@
+[
+  {
+    "event_id": "EV18",
+    "date": "2026-03-11",
+    "user_values": [
+      "359500",
+      "2.42",
+      "1.40",
+      "1.02"
+    ],
+    "local_values": [
+      "359500",
+      "2.42",
+      "1.40",
+      "1.02"
+    ],
+    "match_within_001": true,
+    "exact_display_match": true,
+    "resolution": "LOCAL_DISPLAY_MATCH_OFFICIAL_PRICE_SOURCE_NOT_REOPENED"
+  },
+  {
+    "event_id": "EV19",
+    "date": "2024-02-05",
+    "user_values": [
+      "389000",
+      ".39",
+      "-.92",
+      "1.31"
+    ],
+    "local_values": [
+      "389000",
+      "0.39",
+      "-0.92",
+      "1.30"
+    ],
+    "match_within_001": true,
+    "exact_display_match": false,
+    "resolution": "DISPLAY_ROUNDING_METHOD_DIFFERENCE_PENDING"
+  },
+  {
+    "event_id": "EV19",
+    "date": "2024-02-06",
+    "user_values": [
+      "377000",
+      "-3.08",
+      "-.58",
+      "-2.50"
+    ],
+    "local_values": [
+      "377000",
+      "-3.08",
+      "-0.58",
+      "-2.50"
+    ],
+    "match_within_001": true,
+    "exact_display_match": true,
+    "resolution": "LOCAL_DISPLAY_MATCH_OFFICIAL_PRICE_SOURCE_NOT_REOPENED"
+  },
+  {
+    "event_id": "EV19",
+    "date": "2024-05-17",
+    "user_values": [
+      "376500",
+      "-1.31",
+      "-1.03",
+      "-.28"
+    ],
+    "local_values": [
+      "376500",
+      "-1.31",
+      "-1.03",
+      "-0.28"
+    ],
+    "match_within_001": true,
+    "exact_display_match": true,
+    "resolution": "LOCAL_DISPLAY_MATCH_OFFICIAL_PRICE_SOURCE_NOT_REOPENED"
+  },
+  {
+    "event_id": "EV19",
+    "date": "2024-05-20",
+    "user_values": [
+      "372000",
+      "-1.20",
+      ".64",
+      "-1.84"
+    ],
+    "local_values": [
+      "372000",
+      "-1.20",
+      "0.64",
+      "-1.84"
+    ],
+    "match_within_001": true,
+    "exact_display_match": true,
+    "resolution": "LOCAL_DISPLAY_MATCH_OFFICIAL_PRICE_SOURCE_NOT_REOPENED"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "canonical_scan_status": "NO_OLD_ADOPTED_RETURN_REMAINS_FOR_EV34_EV39",
+  "preserved_occurrences": [
+    "local_* and portal_* candidate values",
+    "source response bytes",
+    "revision before files",
+    "historical report sections explicitly superseded by correction header",
+    "prior CLI and validation logs are historical"
+  ],
+  "meaning": "A number retained as an attributed candidate or historical evidence is not an adopted corrected value."
+}

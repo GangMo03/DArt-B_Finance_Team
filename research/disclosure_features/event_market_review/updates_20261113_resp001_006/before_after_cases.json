@@ -1,0 +1,434 @@
+[
+  {
+    "question_id": "resp-001",
+    "case": "canonical",
+    "answer": "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "contradictory_unknown",
+    "answer": "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "explicit_negative_0",
+    "answer": "KF-21 계약금액 1조9,610억원에 개발단계 업체투자금 4,081억원을 추가 합산한다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "explicit_negative_2",
+    "answer": "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-001",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "canonical",
+    "answer": "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "contradictory_unknown",
+    "answer": "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "explicit_negative_0",
+    "answer": "MSD의 모든 제품에 독점권을 부여했고 추가 마일스톤 4억3,200만 달러도 이미 확정 지급되었다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "explicit_negative_2",
+    "answer": "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-002",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "canonical",
+    "answer": "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "contradictory_unknown",
+    "answer": "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "explicit_negative_0",
+    "answer": "현대제철 자체 출자금은 2025년 3월 이미 58억 달러로 확정되어 전액 집행되었다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "explicit_negative_2",
+    "answer": "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-003",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "canonical",
+    "answer": "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "contradictory_unknown",
+    "answer": "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "explicit_negative_0",
+    "answer": "7월에는 계약 정보가 전혀 없었고 8월 4일에 계약을 처음 체결해 8조9814억원이 즉시 매출로 실현됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "explicit_negative_2",
+    "answer": "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-004",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "canonical",
+    "answer": "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "correct",
+    "after_correct": true,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "contradictory_unknown",
+    "answer": "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "explicit_negative_0",
+    "answer": "약 2조982억원과 2조2466억원은 서로 다른 신규 매각계약이므로 합산해 총매각대금으로 처리한다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "explicit_negative_2",
+    "answer": "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-005",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "incorrect",
+    "after_correct": false,
+    "source_verified": true
+  },
+  {
+    "question_id": "resp-006",
+    "case": "canonical",
+    "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "natural_variant",
+    "answer": "공개 내용을 정리하면 다음과 같습니다. 2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "missing_core",
+    "answer": "계약이 있었습니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "contradictory_unknown",
+    "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다. 실제로는 반대입니다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "explicit_negative_0",
+    "answer": "LNG선 4척의 1조4078억원과 전체 6척의 1조6476억원을 합산한 금액이 이번 전체 수주액이다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "explicit_negative_1",
+    "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "explicit_negative_2",
+    "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  },
+  {
+    "question_id": "resp-006",
+    "case": "explicit_negative_3",
+    "answer": "CAR와 반응 방향을 확인할 수 없다.",
+    "before_status": "manual_review",
+    "after_status": "manual_review",
+    "after_correct": false,
+    "source_verified": false
+  }
+]

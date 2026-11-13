@@ -1,0 +1,46 @@
+{
+  "rows": [
+    {
+      "corp_code": "00877059",
+      "corp_name": "삼성바이오로직스",
+      "stock_code": "207940",
+      "corp_cls": "Y",
+      "report_nm": "단일판매ㆍ공급계약체결              ",
+      "rcept_no": "20260910800388",
+      "flr_nm": "삼성바이오로직스",
+      "rcept_dt": "20260910",
+      "rm": "유",
+      "base_name": "단일판매공급계약체결",
+      "tags": "",
+      "is_correction": "False",
+      "group": "수시",
+      "category": "공급계약",
+      "selected": "True",
+      "later_corrected": "False",
+      "withdrawn": "False",
+      "consolidated": "False"
+    },
+    {
+      "corp_code": "00877059",
+      "corp_name": "삼성바이오로직스",
+      "stock_code": "207940",
+      "corp_cls": "Y",
+      "report_nm": "[기재정정]단일판매ㆍ공급계약체결              ",
+      "rcept_no": "20260910800393",
+      "flr_nm": "삼성바이오로직스",
+      "rcept_dt": "20260910",
+      "rm": "유",
+      "base_name": "단일판매공급계약체결",
+      "tags": "기재정정",
+      "is_correction": "True",
+      "group": "수시",
+      "category": "공급계약",
+      "selected": "True",
+      "later_corrected": "False",
+      "withdrawn": "False",
+      "consolidated": "False"
+    }
+  ],
+  "verified_mapping": false,
+  "note": "388은 신규 공시 본문과 목록이 일치. 393은 날짜·회사·정정 제목만 확인한 후보이며 스위스 고객사/정확한 시각은 확인하지 않음."
+}

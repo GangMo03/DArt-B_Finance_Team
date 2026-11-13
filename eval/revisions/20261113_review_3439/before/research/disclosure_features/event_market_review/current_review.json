@@ -1,0 +1,10 @@
+{
+  "version": "20261113_list001_chg004",
+  "directory": "updates_20261113_list001_chg004",
+  "event_count": 32,
+  "approved_materiality_events": 26,
+  "pending_materiality_events": 6,
+  "active_event_count": 32,
+  "previous_version": "updates_20261113_num008_013",
+  "human_approval_scope": "SOURCE_CHECKS_SEPARATE_FROM_HUMAN_MATERIALITY"
+}

@@ -11,6 +11,9 @@ import tempfile
 import unittest
 
 import score
+from review_revision import top_replacements,top_archived_item,top_archived_prediction,top_archived_scorer
+from review_revision import approved_rules as migrated_rules, assert_historical_hash, historical_bytes, replacement
+from review_revision import current_replacements,current_verified_count,archived_item,archived_prediction,archived_scorer
 
 HERE = Path(__file__).resolve().parent
 GOLDEN = HERE/'golden_set.jsonl'
@@ -36,7 +39,8 @@ def replay():
     comparisons = []
     for c in AUDIT['cases']:
         g = AUDIT_BY_ID[c['id']]
-        result = score.score_item(g, deepcopy(c['prediction']))
+        evaluator=top_archived_scorer() if c['id'] in top_replacements() else archived_scorer() if c['id'] in current_replacements() else score
+        result = evaluator.score_item(g, deepcopy(c['prediction']))
         expected = c['expectation']
         why = '기존 감사의 의미상 기대 판정'
         if c['case'].startswith('baseline_') and not g['verified']:
@@ -76,7 +80,7 @@ class ScoringRegression(unittest.TestCase):
                 with self.subTest(id=ident,answer=answer):
                     p = prediction(ident)
                     p['answer'] = answer
-                    self.assertEqual(score.score_item(BY_ID[ident],p)['status'],'correct')
+                    self.assertEqual(score.score_item(BY_ID[ident],p)['status'],'correct' if BY_ID[ident]['verified'] or BY_ID[ident]['type']=='거절' else 'manual_review')
 
     def test_no_unverified_or_pending_auto_pass(self):
         for g in ROWS:
@@ -142,7 +146,7 @@ class ScoringRegression(unittest.TestCase):
         for c in AUDIT['cases']:
             if c['case'] in automatic_wrong:
                 with self.subTest(case=c['case']):
-                    self.assertEqual(score.score_item(BY_ID[c['id']],c['prediction'])['status'],'incorrect')
+                    self.assertEqual((top_archived_scorer().score_item(top_archived_item(c['id']),c['prediction']) if c['id'] in top_replacements() else score.score_item(BY_ID[c['id']],c['prediction']))['status'],'incorrect')
         p=prediction('num-005')
         p['answer']='신재생 계약 459,802,988,265원은 데이터센터 계약 132,910,198,720원보다 크다.'
         self.assertTrue(score.score_item(BY_ID['num-005'],p)['correct'])
@@ -165,12 +169,15 @@ class ScoringRegression(unittest.TestCase):
             self.assertEqual(out.read_text(encoding='utf-8'),'preserve original')
 
     def test_percentage_absolute_precision(self):
-        p=prediction('num-010'); key=next(iter(p['numbers']))
+        # Original percent tolerance belongs to the archived comparison,
+        # not the new exact CET1 decision thresholds.
+        previous=archived_scorer();g=archived_item('num-010')
+        p=archived_prediction('num-010'); key=next(iter(p['numbers']))
         value=p['numbers'][key]
         p['numbers'][key]=float(Decimal(str(value))+Decimal('0.005'))
-        self.assertTrue(score.score_item(BY_ID['num-010'],p)['correct'])
+        self.assertTrue(previous.score_item(g,p)['correct'])
         p['numbers'][key]=float(Decimal(str(value))+Decimal('0.006'))
-        self.assertFalse(score.score_item(BY_ID['num-010'],p)['correct'])
+        self.assertFalse(previous.score_item(g,p)['correct'])
 
     def test_rule_drift_and_dispute_require_review(self):
         for field, value in (('as_of','2099-01-01'),('question','new question'),('disputed',True)):
@@ -289,7 +296,22 @@ class ScoringRegression(unittest.TestCase):
         approved=0
         original_rules=json.loads((snapshot/'scoring_rules.json').read_text(encoding='utf-8'))['items']
         for ident,rule in original_rules.items():
-            if ident in {f'fact-{i:03}' for i in range(6,11)}:
+            if ident in top_replacements():
+                self.assertEqual(score.load_rules()[ident],top_replacements()[ident]['rule'])
+                p=top_archived_prediction(ident);p['answer']=rule['accepted_answers'][0]
+                self.assertTrue(top_archived_scorer().score_item(top_archived_item(ident),p)['correct'],ident)
+                approved+=1
+                continue
+            if ident in current_replacements():
+                self.assertEqual(score.load_rules()[ident],current_replacements()[ident]['rule'])
+                p=archived_prediction(ident);p['answer']=rule['accepted_answers'][0]
+                self.assertTrue(archived_scorer().score_item(archived_item(ident),p)['correct'],ident)
+                approved+=1
+                continue
+            if ident in {f'num-{i:03}' for i in range(1,14)}:
+                numeric=json.loads((HERE/'revisions/20261112_num_011_013_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
+                self.assertEqual(score.load_rules()[ident],numeric[ident])
+            elif ident in {f'fact-{i:03}' for i in range(6,11)}:
                 approved_rules=json.loads((HERE/'revisions/20261111_fact_006_010_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
                 self.assertEqual(score.load_rules()[ident],approved_rules[ident])
             elif ident in {f'fact-{i:03}' for i in range(1,6)}:
@@ -323,7 +345,7 @@ class ScoringRegression(unittest.TestCase):
             # Full scope includes the 20 unanswered/unverified rows as missing
             # answers; the 30 supplied approved rows have three errors and one review.
             rows={r['id']:r for r in result['rows']}
-            self.assertEqual(sum(rows[p['id']]['correct'] for p in preds),len(preds)-4)
+            self.assertEqual(sum(rows[p['id']]['correct'] for p in preds),len(preds)-4-sum(not BY_ID[p['id']]['verified'] and BY_ID[p['id']]['type']!='거절' for p in preds))
             for ident in ('rej-001','rej-002','fact-001'):
                 self.assertEqual(rows[ident]['status'],'incorrect')
             self.assertEqual(rows['fact-002']['status'],'manual_review')
@@ -331,17 +353,23 @@ class ScoringRegression(unittest.TestCase):
     def test_general_completion_13_rules_evidence_and_contradictions(self):
         from complete_general_golden import verify_current, TARGETS
         current=verify_current()
-        self.assertEqual(sum(g['verified'] for g in current.values()),33)
+        self.assertEqual(sum(g['verified'] for g in current.values()),current_verified_count())
         self.assertEqual(len({g['question'] for g in current.values()}),50)
         baseline={g['id']:g for g in AUDIT_ROWS}
         for ident in TARGETS:
             g=current[ident]
             with self.subTest(id=ident):
                 self.assertEqual(g['type'],baseline[ident]['type'])
-                self.assertEqual(g['event_ids'],baseline[ident]['event_ids'])
-                self.assertTrue(g['verified'])
+                if ident == 'fact-007':
+                    self.assertEqual(g['event_ids'], ['EV21'])
+                    self.assertEqual(g, replacement()['golden'])
+                elif ident in top_replacements():self.assertEqual(g,top_replacements()[ident]['golden'])
+                elif ident in current_replacements():self.assertEqual(g,current_replacements()[ident]['golden'])
+                elif ident == 'num-007': self.assertEqual(g['event_ids'],['EV22'])
+                else: self.assertEqual(g['event_ids'],baseline[ident]['event_ids'])
+                self.assertEqual(g['verified'],top_replacements()[ident]['golden']['verified'] if ident in top_replacements() else current_replacements()[ident]['golden']['verified'] if ident in current_replacements() else True)
                 p=prediction(ident)
-                self.assertTrue(score.score_item(g,p)['correct'])
+                self.assertEqual(score.score_item(g,p)['correct'],g['verified'])
                 p['answer']+=' 以上의 설명은 사실이 아닙니다.'
                 self.assertEqual(score.score_item(g,p)['status'],'manual_review')
                 for evidence in g['evidence']:

@@ -1,0 +1,67 @@
+{
+  "eval/complete_general_golden.py": {
+    "before_sha256": "4b5aab285e9517816f2d58cb77fb3811c3034afbdc8ad3a2d367b6203c83effe",
+    "after_sha256": "14cb7fe6786f343ab0d3c1a565193501231a96d8b47a88d7a19520e77517b0da",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "d7dc5d752d55f8116abbb6dec0ca51b3fda76cf6c52ab28f917b5a33eedc42d1",
+    "after_sha256": "d19c7e73b8166715f0a02298a82f1a0bc530cbe04e9e5efa4b00bf17545ff78f",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "69ffdc78af5d480c5822d580b304d9761cb635c8e7760fa0ae0628d7ed994658",
+    "after_sha256": "b6d8e51e92ecb3f80f0d78c0134aea19db7cb3753ae0bb9a908d8a39eefa6f73",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "2957015ad9dcdd17fdc06cedc6134d751e71255971492ce484112d4eba2a9e83",
+    "after_sha256": "c391f6afe98b7ce0d8ee784f70632fb34542e70b1597f8deb7a3f07e0b2fc799",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_fact_006_010_rules.py": {
+    "before_sha256": "2962df1a4980b046d611af91f695b68173118067cc9a390ada3b4324f16dc067",
+    "after_sha256": "d326240f1caea793307631e9014ee9eff95ea0e1899f3ef6b5d84b26682e5d4d",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_fact_rules.py": {
+    "before_sha256": "1bc6bac4dbf9b1ea8c46c99b6bf53189d0c144fdb5d76081949123583d8ddd0a",
+    "after_sha256": "3d84fcb4c16ad7936838b249af1093a9447dba9280efe90bcfabd9d6a10502ca",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "125852d2bd0bfa0f0b8cd371b504cabb27db133b0ac72973aea609e25af84477",
+    "after_sha256": "79754a359a99c09dfa2bd6d09baadba83b7c4a30029757d762d24e74edd4bc7c",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_num_011_013_rules.py": {
+    "before_sha256": "45b5e8108d54858fb9353c21e2db2e36b2445598cf9d31e82f251015c33a59c0",
+    "after_sha256": "56a7f6788a34a7ccf0e55a3534a2716b5ada3ef9007f336c4a4d4043bf5f3c5e",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "358d13da830b8973d0e9b486d4ff8b23c4c7d043b815f01e4142e26345a1cbb3",
+    "after_sha256": "e688b5ed6ac3c7fc9c20075c51c4135635477a2298b247c553984669ae3c2862",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "db73d846fc53885f3f693a37c2cd909a850bab2aee05d886af773abd1a1382ca",
+    "after_sha256": "498bce6595945122984913575e207f3e2287a0584750adcdf354c2d246d0238d",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/validate_market_review_008_010.py": {
+    "before_sha256": "9b180039fc7f9c11b12451ba6bfcda74be8e9765257928fcf68ab63de6a92ef3",
+    "after_sha256": "91c9d9325f835e9efd78c79eda962b36d537da90088a00e050226ecf1974d750",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "eval/validate_review_update.py": {
+    "before_sha256": "b64fa911fa22906cd77e54dde962136a27ad17bce22550c666d8e01c88cad2a5",
+    "after_sha256": "e25884adbca0a4b6345642cb3b9ce35f7616f80e2009580c3bc143b3c76b4cb4",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "cb9e56942da1c561694dbe91f0c070213921903148cc7d8660a6dcb3cc721220",
+    "after_sha256": "19697e9cfa0a3151897e565ac7ba41d6703e1d03ae92b8b1007e63dba1377085",
+    "reason": "User-authorized num007 replacement, additive review pointer, and version-aware preservation tests; no baseline expected hash changed"
+  }
+}

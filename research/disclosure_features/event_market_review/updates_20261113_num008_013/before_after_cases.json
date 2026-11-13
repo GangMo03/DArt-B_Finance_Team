@@ -1,0 +1,98 @@
+[
+  {
+    "id": "num-010",
+    "case": "new_canonical",
+    "answer": "연말 CET1 비율 13%를 초과하는 자본을 다음 연도 주주환원 재원으로 활용한다. 하반기 추가 주주환원은 13.5% 기준을 적용한다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct",
+    "verified": true
+  },
+  {
+    "id": "num-010",
+    "case": "previous_answer",
+    "answer": "HD현대중공업 16.96%가 LS ELECTRIC 2.92%보다 크다. 분모는 각각 2022년과 2024년 연결 매출이므로 동일 연도 비교는 아니다.",
+    "before_on_new_question": "manual_review",
+    "after": "incorrect",
+    "verified": true
+  },
+  {
+    "id": "num-010",
+    "case": "contradictory_append",
+    "answer": "연말 CET1 비율 13%를 초과하는 자본을 다음 연도 주주환원 재원으로 활용한다. 하반기 추가 주주환원은 13.5% 기준을 적용한다. ???? ?????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": true
+  },
+  {
+    "id": "num-011",
+    "case": "new_canonical",
+    "answer": "기존 보유 자기주식 1,691,425주를 소각하고, 신규로 255,428주를 취득해 소각할 계획이다. 기존 보유분 소각과 신규 매입 후 소각은 현금 지출 여부가 다르며, 신규 취득 예정분을 이미 취득한 주식으로 취급해서는 안 된다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct",
+    "verified": true
+  },
+  {
+    "id": "num-011",
+    "case": "previous_answer",
+    "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+    "before_on_new_question": "manual_review",
+    "after": "incorrect",
+    "verified": true
+  },
+  {
+    "id": "num-011",
+    "case": "contradictory_append",
+    "answer": "기존 보유 자기주식 1,691,425주를 소각하고, 신규로 255,428주를 취득해 소각할 계획이다. 기존 보유분 소각과 신규 매입 후 소각은 현금 지출 여부가 다르며, 신규 취득 예정분을 이미 취득한 주식으로 취급해서는 안 된다. ???? ?????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": true
+  },
+  {
+    "id": "num-012",
+    "case": "new_canonical",
+    "answer": "공장 인수가액은 약 4,600억 원이며, 인수가액과 초기 비용 등을 포함한 총투입 계획액은 약 7,000억 원이다. 7,000억 원에 인수가액이 포함되므로 두 금액을 더하면 중복 계산이다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct",
+    "verified": true
+  },
+  {
+    "id": "num-012",
+    "case": "previous_answer",
+    "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+    "before_on_new_question": "manual_review",
+    "after": "incorrect",
+    "verified": true
+  },
+  {
+    "id": "num-012",
+    "case": "contradictory_append",
+    "answer": "공장 인수가액은 약 4,600억 원이며, 인수가액과 초기 비용 등을 포함한 총투입 계획액은 약 7,000억 원이다. 7,000억 원에 인수가액이 포함되므로 두 금액을 더하면 중복 계산이다. ???? ?????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": true
+  },
+  {
+    "id": "num-013",
+    "case": "new_canonical",
+    "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": false
+  },
+  {
+    "id": "num-013",
+    "case": "previous_answer",
+    "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": false
+  },
+  {
+    "id": "num-013",
+    "case": "contradictory_append",
+    "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다. ???? ?????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review",
+    "verified": false
+  }
+]

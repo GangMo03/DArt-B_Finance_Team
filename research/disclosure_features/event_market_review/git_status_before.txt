@@ -1,0 +1,24 @@
+ M eval/complete_general_golden.py
+ M eval/score.py
+ M eval/scoring_rules.json
+ M eval/test_fact_006_010_rules.py
+ M eval/test_fact_rules.py
+ M eval/test_scoring.py
+?? eval/num_001_005_validation_20261112.json
+?? eval/num_001_005_validation_20261112.md
+?? eval/num_003_010_validation_20261112.json
+?? eval/num_003_010_validation_20261112.md
+?? eval/num_011_013_validation_20261112.json
+?? eval/num_011_013_validation_20261112.md
+?? eval/revise_num_001_005_rules.py
+?? eval/revise_num_003_010_rules.py
+?? eval/revise_num_011_013_rules.py
+?? eval/revisions/20261112_num_001_005_rules/
+?? eval/revisions/20261112_num_003_010_rules/
+?? eval/revisions/20261112_num_011_013_rules/
+?? eval/test_num_003_010_rules.py
+?? eval/test_num_011_013_rules.py
+?? eval/test_num_rules.py
+?? eval/validate_num_003_010_rules.py
+?? eval/validate_num_011_013_rules.py
+?? research/disclosure_features/event_market_review/

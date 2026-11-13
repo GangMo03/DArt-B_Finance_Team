@@ -1,0 +1,1385 @@
+{
+  "date": "2026-11-12",
+  "summary": {
+    "num-001": {
+      "total": 15,
+      "passed": 15,
+      "before": {
+        "correct": 1,
+        "manual_review": 10,
+        "incorrect": 4
+      },
+      "after": {
+        "correct": 3,
+        "manual_review": 2,
+        "incorrect": 10
+      }
+    },
+    "num-002": {
+      "total": 14,
+      "passed": 14,
+      "before": {
+        "correct": 1,
+        "manual_review": 9,
+        "incorrect": 4
+      },
+      "after": {
+        "correct": 3,
+        "manual_review": 3,
+        "incorrect": 8
+      }
+    },
+    "num-003": {
+      "total": 14,
+      "passed": 14,
+      "before": {
+        "correct": 1,
+        "manual_review": 9,
+        "incorrect": 4
+      },
+      "after": {
+        "correct": 3,
+        "manual_review": 1,
+        "incorrect": 10
+      }
+    },
+    "num-004": {
+      "total": 16,
+      "passed": 16,
+      "before": {
+        "correct": 1,
+        "manual_review": 11,
+        "incorrect": 4
+      },
+      "after": {
+        "correct": 4,
+        "manual_review": 2,
+        "incorrect": 10
+      }
+    },
+    "num-005": {
+      "total": 15,
+      "passed": 15,
+      "before": {
+        "correct": 1,
+        "manual_review": 8,
+        "incorrect": 6
+      },
+      "after": {
+        "correct": 3,
+        "manual_review": 2,
+        "incorrect": 10
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "num-001",
+      "case": "canonical",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "contradictory_append",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "structured_wrong_value",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_total_plan|005930|2024-11": 10000000000001,
+          "buyback_initial_execution|005930|2025-02": 3000000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "structured_wrong_unit",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_total_plan|005930|2024-11": {
+            "value": 10000000000000,
+            "unit": "USD"
+          },
+          "buyback_initial_execution|005930|2025-02": 3000000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "structured_wrong_period",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_initial_execution|005930|2025-02": 3000000000000,
+          "buyback_total_plan|005930|1999-01-01": 10000000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "structured_wrong_company",
+      "answer": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_initial_execution|005930|2025-02": 3000000000000,
+          "buyback_total_plan|999999|2024-11": 10000000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "canonical",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "contradictory_append",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "structured_wrong_value",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": 146201,
+          "issue_price_final|006400|2025-05-19": 140000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "structured_wrong_unit",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_price_prior|006400|2025-05-19": {
+            "value": 146200,
+            "unit": "USD"
+          },
+          "issue_price_final|006400|2025-05-19": 140000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "structured_wrong_period",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_price_final|006400|2025-05-19": 140000,
+          "issue_price_prior|006400|1999-01-01": 146200
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "structured_wrong_company",
+      "answer": "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_price_final|006400|2025-05-19": 140000,
+          "issue_price_prior|999999|2025-05-19": 146200
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "canonical",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "contradictory_append",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "structured_wrong_value",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": 700000000001,
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "structured_wrong_unit",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_shareholder|005380|2024-11-27": {
+            "value": 700000000000,
+            "unit": "USD"
+          },
+          "buyback_compensation|005380|2024-11-27": 300000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "structured_wrong_period",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_compensation|005380|2024-11-27": 300000000000,
+          "buyback_shareholder|005380|1999-01-01": 700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "structured_wrong_company",
+      "answer": "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "buyback_compensation|005380|2024-11-27": 300000000000,
+          "buyback_shareholder|999999|2024-11-27": 700000000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "canonical",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "contradictory_append",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "structured_wrong_value",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": 3600052500001,
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "structured_wrong_unit",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-03-20": {
+            "value": 3600052500000,
+            "unit": "USD"
+          },
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "structured_wrong_period",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000,
+          "rights_proceeds_plan|012450|1999-01-01": 3600052500000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "structured_wrong_company",
+      "answer": "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "rights_proceeds_plan|012450|2025-04-08": 2300020800000,
+          "rights_proceeds_plan|999999|2025-03-20": 3600052500000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "canonical",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "contradictory_append",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "structured_wrong_value",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-10": 132910198721,
+          "contract_amount|010120|2025-11-26": 459802988265
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "structured_wrong_unit",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-10": {
+            "value": 132910198720,
+            "unit": "USD"
+          },
+          "contract_amount|010120|2025-11-26": 459802988265
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "structured_wrong_period",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-26": 459802988265,
+          "contract_amount|010120|1999-01-01": 132910198720
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "structured_wrong_company",
+      "answer": "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|010120|2025-11-26": 459802988265,
+          "contract_amount|999999|2025-11-10": 132910198720
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "natural",
+      "answer": "총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "exact_eok",
+      "answer": "총 매입 계획 100,000억원이 그중 최초 매입·소각 규모 30,000억원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "wrong_value",
+      "answer": "총 매입 계획 11조원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "wrong_unit",
+      "answer": "총 매입 계획 10억원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "direction",
+      "answer": "총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 작습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "plan_as_completed",
+      "answer": "총 매입 집행완료액 10조원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "wrong_period",
+      "answer": "2025년11월 발표한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "wrong_tranche",
+      "answer": "총 매입 계획 10조원이 그중 후속 매입 결정액 3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "unknown_paraphrase",
+      "answer": "전체 예산 쪽이 첫 회차보다 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "natural",
+      "answer": "주당 최종 확정가 140,000원은 직전 예정가 146,200원보다 낮습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "exact_manwon",
+      "answer": "최종 확정가 14만원은 직전 예정가 14.62만원보다 낮습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "wrong_value",
+      "answer": "최종 확정가 14.1만원은 직전 예정가 14.62만원보다 낮습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "wrong_unit",
+      "answer": "최종 확정가 14억원은 직전 예정가 14.62만원보다 낮습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "direction",
+      "answer": "최종 확정가 14만원은 직전 예정가 14.62만원보다 높습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "wrong_state",
+      "answer": "최종 예정가 14만원은 직전 확정가 14.62만원보다 낮습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "wrong_period_text",
+      "answer": "2024-05-19 최종 확정가 14만원은 직전 예정가 14.62만원보다 낮습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "wrong_company_text",
+      "answer": "삼성전자의 최종 확정가 14만원은 직전 예정가 14.62만원보다 낮습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "natural",
+      "answer": "취득 계획 기준 주주가치 제고 약 7,000억원이 주식기준보상 등 약 3,000억원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "exact_jo",
+      "answer": "취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "wrong_value",
+      "answer": "취득 계획 기준 주주환원 약 0.8조원이 보상 약 0.3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "wrong_unit",
+      "answer": "취득 계획 기준 주주환원 약 0.7억원이 보상 약 0.3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "direction",
+      "answer": "취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 작습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "swapped_subjects",
+      "answer": "취득 계획 기준 보상 약 0.7조원이 주주환원 약 0.3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "wrong_period",
+      "answer": "2024-11-28 취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "completed",
+      "answer": "집행 완료액 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "natural_approximate",
+      "answer": "2025-03-20 주주배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "exact_jo",
+      "answer": "2025-03-20 주주배정 조달 계획 3.6000525조원에서 2025-04-08 2.3000208조원으로 축소됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "exact_eok",
+      "answer": "2025-03-20 주주배정 조달 계획 36000.525억원에서 2025-04-08 23000.208억원으로 축소됐습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "rounded_without_qualifier",
+      "answer": "2025-03-20 주주배정 조달 계획 3.6조원에서 2025-04-08 2.3조원으로 축소됐습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "wrong_value",
+      "answer": "2025-03-20 주주배정 조달 계획 약 3.7조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "wrong_unit",
+      "answer": "2025-03-20 주주배정 조달 계획 약 3.6억원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "direction",
+      "answer": "2025-03-20 주주배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 확대됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "wrong_scope",
+      "answer": "2025-03-20 제3자배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "wrong_dates",
+      "answer": "2025-04-08 주주배정 조달 계획 약 3.6조원에서 2025-03-20 약 2.3조원으로 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "completed",
+      "answer": "2025-03-20 주주배정 조달 납입액 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "exact_eok",
+      "answer": "11-26 신재생 계약 4598.02988265억원이 11-10 데이터센터 2차 계약 1329.1019872억원보다 큽니다. 별도 계약입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "exact_jo",
+      "answer": "신재생 계약 0.459802988265조원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "wrong_value",
+      "answer": "신재생 계약 0.459802988266조원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "wrong_unit",
+      "answer": "신재생 계약 0.459802988265억원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "direction",
+      "answer": "신재생 계약 0.459802988265조원이 데이터센터 계약 0.13291019872조원보다 작습니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "wrong_dates",
+      "answer": "11-10 신재생 계약 4598.02988265억원이 11-26 데이터센터 2차 계약 1329.1019872억원보다 큽니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "swapped_amounts",
+      "answer": "신재생 계약 132910198720원이 데이터센터 계약 459802988265원보다 큽니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "project_scope",
+      "answer": "전체 프로젝트 총액은 459802988265원이고 본사 금액은 132910198720원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "later_amendment",
+      "answer": "신재생 계약 459802988265원이 데이터센터 계약 190477893840원보다 큽니다. 별도 계약입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_available_source_snapshots (test_fact_006_010_rules.Fact006010Regression.test_available_source_snapshots) ... ok\ntest_before_after_cases (test_fact_006_010_rules.Fact006010Regression.test_before_after_cases) ... ok\ntest_no_appended_claims_auto_approved (test_fact_006_010_rules.Fact006010Regression.test_no_appended_claims_auto_approved) ... ok\ntest_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved) ... FAIL\ntest_structured_volume_and_citation_still_required (test_fact_006_010_rules.Fact006010Regression.test_structured_volume_and_citation_still_required) ... ok\ntest_appended_claims_require_review (test_fact_rules.FactRuleRegression.test_appended_claims_require_review) ... ok\ntest_five_items_before_after (test_fact_rules.FactRuleRegression.test_five_items_before_after) ... ok\ntest_only_authorized_rules_changed_and_data_preserved (test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved) ... ok\ntest_appended_claims_never_approved (test_num_rules.NumericalRuleRegression.test_appended_claims_never_approved) ... ok\ntest_before_after_cases (test_num_rules.NumericalRuleRegression.test_before_after_cases) ... ok\ntest_exact_conversion_pairs_in_actual_grammar (test_num_rules.NumericalRuleRegression.test_exact_conversion_pairs_in_actual_grammar) ... ok\ntest_other_rules_and_original_data_unchanged (test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged) ... ok\ntest_source_and_arithmetic (test_num_rules.NumericalRuleRegression.test_source_and_arithmetic) ... ok\ntest_appended_wrong_or_unknown_clauses_never_pass (test_scoring.ScoringRegression.test_appended_wrong_or_unknown_clauses_never_pass) ... ok\ntest_approved_30_items_and_rules_preserved (test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved) ... ok\ntest_cli_mixed_status_and_errors (test_scoring.ScoringRegression.test_cli_mixed_status_and_errors) ... ok\ntest_cli_refusal_flag_and_false_vs_unknown_citation (test_scoring.ScoringRegression.test_cli_refusal_flag_and_false_vs_unknown_citation) ... ok\ntest_exact_numbers_and_units (test_scoring.ScoringRegression.test_exact_numbers_and_units) ... ok\ntest_explicit_relationship_grammar (test_scoring.ScoringRegression.test_explicit_relationship_grammar) ... ok\ntest_false_citations_are_incorrect_even_with_unknowns (test_scoring.ScoringRegression.test_false_citations_are_incorrect_even_with_unknowns) ... ok\ntest_general_completion_13_rules_evidence_and_contradictions (test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions) ... ok\ntest_jsonl_duplicate_ids_keys_and_nonfinite (test_scoring.ScoringRegression.test_jsonl_duplicate_ids_keys_and_nonfinite) ... ok\ntest_malformed_inputs_are_local_errors (test_scoring.ScoringRegression.test_malformed_inputs_are_local_errors) ... ok\ntest_namespaces_and_unconfirmed_aliases (test_scoring.ScoringRegression.test_namespaces_and_unconfirmed_aliases) ... ok\ntest_no_unverified_or_pending_auto_pass (test_scoring.ScoringRegression.test_no_unverified_or_pending_auto_pass) ... ok\ntest_original_125_cases (test_scoring.ScoringRegression.test_original_125_cases) ... ok\ntest_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) ... \n  test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt') ... FAIL\ntest_percentage_absolute_precision (test_scoring.ScoringRegression.test_percentage_absolute_precision) ... ok\ntest_policy_flag_and_output_protection (test_scoring.ScoringRegression.test_policy_flag_and_output_protection) ... ok\ntest_refusal_requires_true_for_all_approved_answers (test_scoring.ScoringRegression.test_refusal_requires_true_for_all_approved_answers) ... ok\ntest_relocated_feature_paths (test_scoring.ScoringRegression.test_relocated_feature_paths) ... ok\ntest_rule_drift_and_dispute_require_review (test_scoring.ScoringRegression.test_rule_drift_and_dispute_require_review) ... ok\ntest_unconfirmed_citations_stay_review_without_alias_inference (test_scoring.ScoringRegression.test_unconfirmed_citations_stay_review_without_alias_inference) ... ok\ntest_verified_canonical_and_rule_variants (test_scoring.ScoringRegression.test_verified_canonical_and_rule_variants) ... ok\n\n======================================================================\nFAIL: test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_fact_006_010_rules.py\", line 111, in test_other_rules_and_protected_data_preserved\n    self.assertEqual(h.hexdigest(), protected['sha256'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027' != '14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015'\n- db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027\n+ 14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015\n\n\n======================================================================\nFAIL: test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_scoring.py\", line 225, in test_original_data_hashes_preserved\n    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n----------------------------------------------------------------------\nRan 34 tests in 3.020s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "-B",
+        "eval/validate_golden.py",
+        "--file",
+        "eval/golden_set.jsonl",
+        "--min-verified",
+        "33"
+      ],
+      "exit_code": 0,
+      "stdout": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\n  변경이력        5문항  15.2%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+      "stderr": ""
+    }
+  ],
+  "rules": {
+    "num-001": {
+      "before": {
+        "fingerprint": "f7248e840729fdaa28f9f14d3dd1da1f452cff9409da813ba15e65b55c20b58b",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+        "accepted_answers": [
+          "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+      },
+      "after": {
+        "fingerprint": "f7248e840729fdaa28f9f14d3dd1da1f452cff9409da813ba15e65b55c20b58b",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "2024-11 총 매입 계획 10조원 > 그중 최초 매입 후 2025-02 소각 규모 3조원. 전체 계획과 일부 이행을 구분; 별도 후속 약3조원 결정과 혼동 금지",
+        "accepted_answers": [
+          "사업보고서가 조 단위로 기술한 총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 크다. 계획 전체와 일부 이행 규모를 구분한다.",
+          "총 매입 계획 10조원이 그중 최초 매입·소각 규모 3조원보다 큽니다.",
+          "총 매입 계획 100,000억원이 그중 최초 매입·소각 규모 30,000억원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?:(?P<period>\\d{4}년\\d{1,2}월)발표한)?총매입(?P<state>계획|집행완료액)(?P<total>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[은이]그중(?P<part>최초매입·소각규모|후속매입결정액)(?P<initial>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)",
+            "expected_groups": {
+              "period": [
+                "2024년11월",
+                null
+              ],
+              "state": [
+                "계획"
+              ],
+              "total": [
+                "10조원",
+                "100000억원",
+                "10000000000000원"
+              ],
+              "part": [
+                "최초매입·소각규모"
+              ],
+              "initial": [
+                "3조원",
+                "30000억원",
+                "3000000000000원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "총 계획/최초 이행의 상태·시점·금액 단위와 비교 방향"
+          }
+        ]
+      }
+    },
+    "num-002": {
+      "before": {
+        "fingerprint": "a9053e22f82a447f2f9f886eae43d58eaf1e883dcf55aa96cf5a9f1fb9c43439",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "직전 예정가 146,200원 > 최종 확정가 140,000원",
+        "accepted_answers": [
+          "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+          "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "statement_forms": [
+          {
+            "pattern": "직전예정가(?P<prior>\\d+)원보다최종확정가(?P<final>\\d+)원이(?P<relation>낮다|높다|낮습니다|높습니다)",
+            "expected_groups": {
+              "prior": [
+                "146200"
+              ],
+              "final": [
+                "140000"
+              ],
+              "relation": [
+                "낮다",
+                "낮습니다"
+              ]
+            },
+            "reason": "예정가·확정가 및 낮음/높음 방향"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "a9053e22f82a447f2f9f886eae43d58eaf1e883dcf55aa96cf5a9f1fb9c43439",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "직전 예정가 146,200원 > 최종 확정가 140,000원",
+        "accepted_answers": [
+          "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮다.",
+          "직전 예정가 146,200원보다 최종 확정가 140,000원이 낮습니다.",
+          "최종 확정가 14만원은 직전 예정가 14.62만원보다 낮습니다.",
+          "주당 최종 확정가 140,000원은 직전 예정가 146,200원보다 낮습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "직전예정가(?P<prior>\\d+)원보다최종확정가(?P<final>\\d+)원이(?P<relation>낮다|높다|낮습니다|높습니다)",
+            "expected_groups": {
+              "prior": [
+                "146200"
+              ],
+              "final": [
+                "140000"
+              ],
+              "relation": [
+                "낮다",
+                "낮습니다"
+              ]
+            },
+            "reason": "예정가·확정가 및 낮음/높음 방향"
+          },
+          {
+            "pattern": "(?:주당)?최종(?P<final_state>확정가|예정가)(?P<final>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)은직전(?P<prior_state>예정가|확정가)(?P<prior>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>낮습니다|높습니다|낮다|높다)",
+            "expected_groups": {
+              "final_state": [
+                "확정가"
+              ],
+              "final": [
+                "140000원",
+                "14만원",
+                "140000원/주",
+                "14만원/주"
+              ],
+              "prior_state": [
+                "예정가"
+              ],
+              "prior": [
+                "146200원",
+                "14.62만원",
+                "146200원/주",
+                "14.62만원/주"
+              ],
+              "relation": [
+                "낮습니다",
+                "낮다"
+              ]
+            },
+            "reason": "주당 예정가/확정가 상태·금액 및 비교 방향"
+          }
+        ]
+      }
+    },
+    "num-003": {
+      "before": {
+        "fingerprint": "501feea15e4cf3435f0b41bd6902ab602a0ab9fe4cba5a067613aae71b52afea",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "주주환원 약 7,000억원 > 보상 약 3,000억원; 취득 계획",
+        "accepted_answers": [
+          "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+          "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+      },
+      "after": {
+        "fingerprint": "501feea15e4cf3435f0b41bd6902ab602a0ab9fe4cba5a067613aae71b52afea",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "주주환원 약 7,000억원 > 보상 약 3,000억원; 취득 계획",
+        "accepted_answers": [
+          "2024-11-27 이사회 기준 주주가치 제고 목적 약 7,000억원이 주식기준보상 등 목적 약 3,000억원보다 크다. 실제 집행 완료액이 아닌 취득 계획이다.",
+          "주주환원 약 7,000억원이 보상 약 3,000억원보다 큽니다.",
+          "취득 계획 기준 주주환원 약 0.7조원이 보상 약 0.3조원보다 큽니다.",
+          "취득 계획 기준 주주가치 제고 약 7,000억원이 주식기준보상 등 약 3,000억원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?:(?P<period>\\d{4}-\\d{2}-\\d{2}))?(?P<state>취득계획|집행완료액)기준(?P<lhs>주주환원|주주가치제고|보상|주식기준보상등)약(?P<shareholder>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?P<rhs>보상|주식기준보상등|주주환원|주주가치제고)약(?P<compensation>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)",
+            "expected_groups": {
+              "period": [
+                "2024-11-27",
+                null
+              ],
+              "state": [
+                "취득계획"
+              ],
+              "lhs": [
+                "주주환원",
+                "주주가치제고"
+              ],
+              "shareholder": [
+                "7000억원",
+                "0.7조원",
+                "700000000000원"
+              ],
+              "rhs": [
+                "보상",
+                "주식기준보상등"
+              ],
+              "compensation": [
+                "3000억원",
+                "0.3조원",
+                "300000000000원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "2024-11-27 취득 계획의 목적별 약 금액과 주체·방향; 완료액 아님"
+          }
+        ]
+      }
+    },
+    "num-004": {
+      "before": {
+        "fingerprint": "d066f5b401e3dc25aa36c173fc34e3b1121474d64b31481f80dec5f0f0efd0ba",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "03-20 약3.6조원 > 04-08 약2.3조원; 계획 축소",
+        "accepted_answers": [
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+      },
+      "after": {
+        "fingerprint": "d066f5b401e3dc25aa36c173fc34e3b1121474d64b31481f80dec5f0f0efd0ba",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "03-20 약3.6조원 > 04-08 약2.3조원; 계획 축소",
+        "accepted_answers": [
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐다. 03-20 시설자금·타법인취득자금 합계는 3,600,052,500,000원, 04-08 정정 후 합계는 2,300,020,800,000원이다. 예정발행가 기준 계획의 비교다.",
+          "주주배정 조달 계획은 약 3.6조원에서 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 약 3.6조원에서 2025-04-08 약 2.3조원으로 축소됐습니다.",
+          "2025-03-20 주주배정 조달 계획 3.6000525조원에서 2025-04-08 2.3000208조원으로 축소됐습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)약(?P<prior>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})약(?P<after>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3.6조원",
+                "36000억원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2.3조원",
+                "23000억원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          },
+          {
+            "pattern": "(?P<prior_date>\\d{4}-\\d{2}-\\d{2})(?P<scope>주주배정|제3자배정)조달(?P<state>계획|납입액)(?P<prior>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))에서(?P<after_date>\\d{4}-\\d{2}-\\d{2})(?P<after>(?:\\d+\\.\\d{7}조원|\\d+\\.\\d{3}억원|\\d{13}원))으로(?P<relation>축소됐습니다|확대됐습니다)",
+            "expected_groups": {
+              "prior_date": [
+                "2025-03-20"
+              ],
+              "scope": [
+                "주주배정"
+              ],
+              "state": [
+                "계획"
+              ],
+              "prior": [
+                "3600052500000원",
+                "36000.525억원",
+                "3.6000525조원"
+              ],
+              "after_date": [
+                "2025-04-08"
+              ],
+              "after": [
+                "2300020800000원",
+                "23000.208억원",
+                "2.3000208조원"
+              ],
+              "relation": [
+                "축소됐습니다"
+              ]
+            },
+            "reason": "주주배정 예정가 기준 계획 축소; 날짜·범위·계획 상태 구분, 약 표기와 정확액 분리"
+          }
+        ]
+      }
+    },
+    "num-005": {
+      "before": {
+        "fingerprint": "d4e8e6df789d709e4f39612f9bcc826e17431ba1617bb89f171dda19153a9310",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "신재생 459,802,988,265원 > 데이터센터 132,910,198,720원; 별도 계약",
+        "accepted_answers": [
+          "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+          "신재생 계약 459,802,988,265원이 데이터센터 계약 132,910,198,720원보다 큽니다. 별도 계약입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "statement_forms": [
+          {
+            "pattern": "신재생계약(?P<renewable>\\d+)원[은이]데이터센터계약(?P<dc>\\d+)원보다(?P<relation>큽니다|작습니다|크다|작다)(?:\\.별도계약입니다)?",
+            "expected_groups": {
+              "renewable": [
+                "459802988265"
+              ],
+              "dc": [
+                "132910198720"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "신재생/데이터센터 금액과 대소관계"
+          }
+        ]
+      },
+      "after": {
+        "fingerprint": "d4e8e6df789d709e4f39612f9bcc826e17431ba1617bb89f171dda19153a9310",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "신재생 459,802,988,265원 > 데이터센터 132,910,198,720원; 별도 계약",
+        "accepted_answers": [
+          "별도 신재생 계약 459,802,988,265원이 데이터센터 2차 계약 132,910,198,720원보다 크다. 같은 계약의 증액으로 합치지 않는다.",
+          "신재생 계약 459,802,988,265원이 데이터센터 계약 132,910,198,720원보다 큽니다. 별도 계약입니다.",
+          "11-26 신재생 계약 4598.02988265억원이 11-10 데이터센터 2차 계약 1329.1019872억원보다 큽니다. 별도 계약입니다.",
+          "신재생 계약 0.459802988265조원이 데이터센터 계약 0.13291019872조원보다 큽니다. 별도 계약입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님. 2026-11-12 비교 주체·상태·시점 및 열거한 정확 단위환산 표현 보완. 구조화 수치의 기존 단위 계약 유지.",
+        "statement_forms": [
+          {
+            "pattern": "신재생계약(?P<renewable>\\d+)원[은이]데이터센터계약(?P<dc>\\d+)원보다(?P<relation>큽니다|작습니다|크다|작다)(?:\\.별도계약입니다)?",
+            "expected_groups": {
+              "renewable": [
+                "459802988265"
+              ],
+              "dc": [
+                "132910198720"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "신재생/데이터센터 금액과 대소관계"
+          },
+          {
+            "pattern": "(?:(?P<renewable_date>(?:2025-)?\\d{2}-\\d{2}))?신재생계약(?P<renewable>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)[이은](?:(?P<dc_date>(?:2025-)?\\d{2}-\\d{2}))?데이터센터(?:2차)?계약(?P<dc>\\d+(?:\\.\\d+)?(?:조원|억원|만원|원)(?:/주)?)보다(?P<relation>큽니다|작습니다|크다|작다)\\.별도계약입니다",
+            "expected_groups": {
+              "renewable_date": [
+                "11-26",
+                "2025-11-26",
+                null
+              ],
+              "renewable": [
+                "459802988265원",
+                "4598.02988265억원",
+                "0.459802988265조원"
+              ],
+              "dc_date": [
+                "11-10",
+                "2025-11-10",
+                null
+              ],
+              "dc": [
+                "132910198720원",
+                "1329.1019872억원",
+                "0.13291019872조원"
+              ],
+              "relation": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "11-26 신재생과 11-10 데이터센터 별도 계약의 정확 금액·날짜·방향"
+          }
+        ]
+      }
+    }
+  },
+  "source_review": {
+    "local_original_and_hash_checked": [
+      "num-001"
+    ],
+    "existing_records_only": [
+      "num-002",
+      "num-003",
+      "num-004",
+      "num-005"
+    ]
+  },
+  "known_failures": [
+    "README.txt historical LF/CRLF hash mismatch",
+    "fact006010 aggregate snapshot predates normal remote teammate changes"
+  ],
+  "limitations": [
+    "Enumerated exact conversions in natural-language full statements only; structured numbers retain canonical gold keys/periods/units",
+    "Unrecognized equivalent or contradictory language remains manual_review"
+  ],
+  "git_diff_stat": " eval/complete_general_golden.py |   4 +\n eval/scoring_rules.json         | 221 ++++++++++++++++++++++++++++++++++++++--\n eval/test_fact_006_010_rules.py |   9 +-\n eval/test_fact_rules.py         |   5 +-\n eval/test_scoring.py            |   5 +-\n 5 files changed, 229 insertions(+), 15 deletions(-)\n",
+  "git_status": " M eval/complete_general_golden.py\n M eval/scoring_rules.json\n M eval/test_fact_006_010_rules.py\n M eval/test_fact_rules.py\n M eval/test_scoring.py\n?? eval/revise_num_001_005_rules.py\n?? eval/revisions/20261112_num_001_005_rules/approved_scoring_rules.json\n?? eval/revisions/20261112_num_001_005_rules/complete_general_golden.py\n?? eval/revisions/20261112_num_001_005_rules/protected_sha256.json\n?? eval/revisions/20261112_num_001_005_rules/scoring_rules.json\n?? eval/revisions/20261112_num_001_005_rules/test_fact_006_010_rules.py\n?? eval/revisions/20261112_num_001_005_rules/test_fact_rules.py\n?? eval/revisions/20261112_num_001_005_rules/test_scoring.py\n?? eval/test_num_rules.py\n"
+}

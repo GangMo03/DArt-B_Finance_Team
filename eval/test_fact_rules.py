@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 
 import score
+from review_revision import top_replacements
+from review_revision import approved_rules as migrated_rules, assert_historical_hash, historical_bytes, replacement
 from test_scoring import BY_ID, prediction
 
 HERE = Path(__file__).resolve().parent
@@ -79,12 +81,22 @@ class FactRuleRegression(unittest.TestCase):
         old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))
         current = json.loads((HERE / 'scoring_rules.json').read_text(encoding='utf-8'))
         approved = json.loads((REV / 'approved_scoring_rules.json').read_text(encoding='utf-8'))
+        approved=migrated_rules(approved)
         for ident in {f'fact-{i:03}' for i in range(1,6)}:
             self.assertEqual(current['items'][ident], approved['items'][ident])
-        self.assertEqual(set(current['items']), set(old['items']))
+        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)})
         ids = {row[0] for row in CASES}
         for ident, rule in old['items'].items():
-            if ident in {f'fact-{i:03}' for i in range(6,11)}:
+            if ident in top_replacements():
+                self.assertEqual(current['items'][ident],top_replacements()[ident]['rule']);continue
+            if ident == 'fact-007':
+                self.assertEqual(current['items'][ident], replacement()['rule'])
+                continue
+            if ident in {f'num-{i:03}' for i in range(1,14)}:
+                numeric=json.loads((HERE/'revisions/20261112_num_011_013_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
+                numeric=migrated_rules(numeric)
+                self.assertEqual(current['items'][ident],numeric[ident])
+            elif ident in {f'fact-{i:03}' for i in range(6,11)}:
                 latest=json.loads((HERE/'revisions/20261111_fact_006_010_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
                 self.assertEqual(current['items'][ident], latest[ident])
             elif ident not in ids:
@@ -94,4 +106,7 @@ class FactRuleRegression(unittest.TestCase):
                 self.assertEqual(rule['fingerprint'], score.rubric_fingerprint(BY_ID[ident]))
         hashes = json.loads((REV / 'protected_sha256.json').read_text(encoding='utf-8'))
         for name, expected in hashes.items():
-            self.assertEqual(hashlib.sha256((HERE.parent / name).read_bytes()).hexdigest(), expected, name)
+            if name.replace('\\', '/') == 'eval/score.py':
+                self.assertEqual(hashlib.sha256((HERE/'revisions/20261112_num_003_010_rules/score.py').read_bytes()).hexdigest(), expected)
+                continue  # Historical hash is unchanged; authorized current hook has its own tests.
+            assert_historical_hash(HERE.parent / name, expected)

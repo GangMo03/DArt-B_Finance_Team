@@ -1,0 +1,5 @@
+﻿information_id,event_id,publication_date,occurrence_date,stage,url,company,published_date,source_url,source_status
+EV21-I01,EV21,2024-10-23,2024-10-23,POLICY_ANNOUNCEMENT,https://www.korea.kr/news/policyNewsView.do?newsId=148935391,,,,
+EV21-I02,EV21,,2024-10-24,EFFECTIVE_DATE_NOT_PUBLICATION,https://www.korea.kr/news/policyNewsView.do?newsId=148935391,,,,
+EV22-I01,EV22,2024-04-24,2024-04-24,CONSTRUCTION_DECISION,https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm,SK하이닉스,2024-04-24,https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm,OFFICIAL_ORIGINAL_CHECKED
+EV22-I02,EV22,2024-04-24,2024-04-24,LONG_TERM_PLAN,https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/,SK하이닉스,2024-04-24,https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/,OFFICIAL_ORIGINAL_CHECKED

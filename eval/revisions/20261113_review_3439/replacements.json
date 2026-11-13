@@ -1,0 +1,1204 @@
+{
+  "resp-001": {
+    "golden": {
+      "id": "resp-001",
+      "type": "변경이력",
+      "question": "KF-21 최초 양산계약의 금액과 계약기간은 얼마이며, 개발계획 승인 단계와 실제 양산계약 체결 단계에서 새롭게 확정된 사항은 무엇인가?",
+      "answer": "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다.",
+      "answer_key": [
+        "2024-03-22",
+        "2024-06-25",
+        "1,961,000,000,000",
+        "2027-08-31",
+        "포함"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20240625800059"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against saved official documents",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV34"
+      ],
+      "group_ids": [
+        "EV34"
+      ],
+      "information_ids": [
+        "EV34-I01",
+        "EV34-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-07-10",
+      "evidence": [
+        {
+          "event_id": "EV34",
+          "information_id": "EV34-I01",
+          "company": "한국항공우주",
+          "published_date": "2024-06-25",
+          "title": "kai",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240625800059&dcmNo=9999228&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240625800059",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240625800059",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 1,961,000,000,000,2027-08-31,4,081",
+          "checked_finding": "1,961,000,000,000; 2027-08-31; 4,081",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/kai.html",
+          "source_sha256": "744d070604cd3ad767f43b688cf232c6703e627ac5978a712a891db8f3ef5746"
+        },
+        {
+          "event_id": "EV34",
+          "information_id": "EV34-I02",
+          "company": "한국항공우주",
+          "published_date": "2024-07-10",
+          "title": "kai_government",
+          "url": "https://dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=19484&menuSeq=3069",
+          "document_id": null,
+          "citation_namespace": "GOVERNMENT_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 2024년 3월 22일,6월 25일",
+          "checked_finding": "2024년 3월 22일; 6월 25일",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/kai_government.html",
+          "source_sha256": "2cd443a7fa465649b48a908d6d5f88fb85baf8dd55d6d644c9ab93e070e12ac7"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240625800059&dcmNo=9999228&eleId=0&offset=0&length=0&dtd=HTML",
+        "https://dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=19484&menuSeq=3069"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "원문은최초양산계획승인으로표현:질문의개발계획승인은답변에서정확한계획명으로구분.20대는확보KAI공시본문에명시되지않아정답필수요소로추가하지않음.07-10정부회고자료로03-22승인확인하여as_of07-10.당시기사·최초시각및조정종가기준미확인.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "904f2bfd19af198d901d2d9bae98ac3eac45a3119a6f92a78287c8601a2400ef",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다.",
+      "accepted_answers": [
+        "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "kf\\-21계약금액1조9610억원에개발단계업체투자금4081억원을추가합산한다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2024\\-03\\-22승인된것은kf\\-21최초양산계획이며실제계약체결과다르다\\.2024\\-06\\-25한국항공우주와방위사업청은kf\\-21최초양산항공기납품및후속군수지원계약을체결했다\\.금액은1961000000000원이고계약기간은2024\\-06\\-25부터2027\\-08\\-31까지다\\.이금액에는개발단계업체투자금약4081억원이포함되어있어별도로더하지않는다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-001",
+      "type": "이벤트반응",
+      "question": "HD현대중공업 2024-01-31 계약 공시 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [
+        "20240131001352"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV01"
+      ],
+      "group_ids": [
+        "EV01"
+      ],
+      "information_ids": [
+        "EV01-I03"
+      ],
+      "as_of": "2024-01-31",
+      "evidence": [
+        {
+          "information_id": "EV01-I03",
+          "event_id": "EV01",
+          "company": "HD현대중공업",
+          "published_date": "2024-01-31",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약내역 2, 계약기간 5, 기타사항 9",
+          "checked_finding": "상부 구조물 1기; 1,533,700,000,000원; 16.96%; 종료 2028-04-15; 최근매출액은 2022년 연결 기준",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document"
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV01-I03-F01",
+        "EV01-I03-F02",
+        "EV01-I03-F03"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "KF-21 계약금액 1조9,610억원에 개발단계 업체투자금 4,081억원을 추가 합산한다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2024-03-22 승인된 것은 KF-21 최초 양산계획이며 실제 계약 체결과 다르다. 2024-06-25 한국항공우주와 방위사업청은 KF-21 최초양산 항공기 납품 및 후속군수지원 계약을 체결했다. 금액은 1,961,000,000,000원이고 계약기간은 2024-06-25부터 2027-08-31까지다. 이 금액에는 개발단계 업체투자금 약 4,081억원이 포함되어 있어 별도로 더하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  },
+  "resp-002": {
+    "golden": {
+      "id": "resp-002",
+      "type": "변경이력",
+      "question": "알테오젠의 2024년 MSD 기술수출 변경계약에서 사용권의 범위, 추가 계약금, 마일스톤 및 로열티 조건은 기존 계약과 어떻게 달라졌는가?",
+      "answer": "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다.",
+      "answer_key": [
+        "비독점",
+        "제품군",
+        "독점",
+        "2,000만",
+        "최대",
+        "4억3,200만",
+        "종료 후",
+        "공개되지"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20240222900249"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against saved official documents",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV35"
+      ],
+      "group_ids": [
+        "EV35"
+      ],
+      "information_ids": [
+        "EV35-I01",
+        "EV35-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-02-22",
+      "evidence": [
+        {
+          "event_id": "EV35",
+          "information_id": "EV35-I01",
+          "company": "알테오젠",
+          "published_date": "2024-02-22",
+          "title": "alteogen",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240222900249&dcmNo=9639657&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240222900249",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240222900249",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 2020년 6월 24일,20,000,000,432,000,000,최종 누적순매출,특허유효기간",
+          "checked_finding": "2020년 6월 24일; 20,000,000; 432,000,000; 최종 누적순매출; 특허유효기간",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/alteogen.html",
+          "source_sha256": "97380b7e7f33a7bee84f995e58d3e6c0f9a3e4028692f71a4a4b33cd18ad32fd"
+        },
+        {
+          "event_id": "EV35",
+          "information_id": "EV35-I02",
+          "company": "알테오젠",
+          "published_date": "2024-02-22",
+          "title": "alteogen_company",
+          "url": "https://www.alteogen.com/en/sub/ir/news.php?bid=13&idx=163&mode=view",
+          "document_id": null,
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: $20 million,$432 million,royalties",
+          "checked_finding": "$20 million; $432 million; royalties",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/alteogen_company.html",
+          "source_sha256": "3bc800203869a57c84ed1b64184a8b6284b32e21abac6a3c0c01fb7df369ec10"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240222900249&dcmNo=9639657&eleId=0&offset=0&length=0&dtd=HTML",
+        "https://www.alteogen.com/en/sub/ir/news.php?bid=13&idx=163&mode=view"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "DART본문으로전체정답직접대조.계약금은인보이스발행30일이내수취예정이지02-22입금완료아님.정확공시시각미확인.코스피가아닌코스닥대비;기존주가조정여부미확인.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "efcc0da184755ada616a4bcf4b0f0ac095cec6150a4f1d5b6edfeef9c416ccda",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다.",
+      "accepted_answers": [
+        "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "msd의모든제품에독점권을부여했고추가마일스톤4억3200만달러도이미확정지급되었다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2020\\-06\\-24msd와체결한비독점alt\\-b4계약을2024\\-02\\-22변경해pembrolizumab\\(키트루다\\)제품군에한정된독점사용권을부여하고다른개발품목은원계약조건을유지했다\\.원계약과별도의변경계약signingfee2000만달러를수취하기로했으며품목허가·특허연장·누적순매출조건에따른추가마일스톤은최대4억3200만달러다\\.최종누적순매출마일스톤대금수취종료후특허유효기간동안매년순매출의일정비율을로열티로받는조건이추가됐다\\.로열티율은공개되지않았고마일스톤·로열티는확정수취금액이아니다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-002",
+      "type": "이벤트반응",
+      "question": "삼성전자 2024-11-15 매입 발표 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV03"
+      ],
+      "group_ids": [
+        "EV03"
+      ],
+      "information_ids": [
+        "EV03-I01"
+      ],
+      "as_of": "2024-11-15",
+      "evidence": [
+        {
+          "information_id": "EV03-I01",
+          "event_id": "EV03",
+          "company": "삼성전자",
+          "published_date": "2024-11-15",
+          "title": "매입 발표",
+          "url": null,
+          "original_checked": false,
+          "checked_date": null,
+          "checked_by": null,
+          "locator": null,
+          "checked_finding": null,
+          "source_status": "기존 조사 / 직접 URL 재확인 필요",
+          "citation_namespace": null
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV03-I01-F01",
+        "EV03-I01-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "MSD의 모든 제품에 독점권을 부여했고 추가 마일스톤 4억3,200만 달러도 이미 확정 지급되었다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2020-06-24 MSD와 체결한 비독점 ALT-B4 계약을 2024-02-22 변경해 Pembrolizumab(키트루다) 제품군에 한정된 독점 사용권을 부여하고 다른 개발품목은 원계약 조건을 유지했다. 원계약과 별도의 변경계약 signing fee 2,000만 달러를 수취하기로 했으며, 품목허가·특허연장·누적순매출 조건에 따른 추가 마일스톤은 최대 4억3,200만 달러다. 최종 누적순매출 마일스톤 대금 수취 종료 후 특허유효기간 동안 매년 순매출의 일정 비율을 로열티로 받는 조건이 추가됐다. 로열티율은 공개되지 않았고 마일스톤·로열티는 확정 수취금액이 아니다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  },
+  "resp-003": {
+    "golden": {
+      "id": "resp-003",
+      "type": "변경이력",
+      "question": "현대제철이 2025년 3월 미국 제철소 투자계획을 발표할 당시 확정된 총 사업비와 미확정이었던 자체 출자금액은 무엇이며, 이후 출자 결정에서 어떤 정보가 구체화됐는가?",
+      "answer": "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다.",
+      "answer_key": [
+        "58억",
+        "검토 중",
+        "2025-12-16",
+        "14억6,000만",
+        "2,152,186,000,000",
+        "분할",
+        "소급"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250324003805",
+        "20251216802003"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against saved official documents",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV36"
+      ],
+      "group_ids": [
+        "EV36"
+      ],
+      "information_ids": [
+        "EV36-I01",
+        "EV36-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-12-16",
+      "evidence": [
+        {
+          "event_id": "EV36",
+          "information_id": "EV36-I01",
+          "company": "현대제철",
+          "published_date": "2025-03-25",
+          "title": "steel_initial",
+          "url": "https://kind.krx.co.kr/external/2025/03/25/000001/20250324003805/92008.htm",
+          "document_id": "20250324003805",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 58억,270만톤,투자금액, 지분율, 일정,검토 중",
+          "checked_finding": "58억; 270만톤; 투자금액, 지분율, 일정; 검토 중",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/steel_initial.html",
+          "source_sha256": "320595ca6223a52eecd0e8313c0d4a1bb34f80bb50afd533f6a86435c6af8c84"
+        },
+        {
+          "event_id": "EV36",
+          "information_id": "EV36-I02",
+          "company": "현대제철",
+          "published_date": "2025-12-16",
+          "title": "steel_final",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251216802003&dcmNo=10928276&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20251216802003",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20251216802003",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 14.6억,2,152,186,000,000,분할,2025-03-25",
+          "checked_finding": "14.6억; 2,152,186,000,000; 분할; 2025-03-25",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/steel_final.html",
+          "source_sha256": "1bb933cc3784b91857430553ab8526614da35329568845ef2cdfcd1df33e8392"
+        }
+      ],
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/03/25/000001/20250324003805/92008.htm",
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20251216802003&dcmNo=10928276&eleId=0&offset=0&length=0&dtd=HTML"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "03-25KIND와12-16DART가동일미국제철소및01-08해명관련공시연결.후속현지SPC지분100%와운영법인지분50%혼동금지.자체출자금전체를이미납입한것아님.현대제철주가시계열로컬미확보.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "6f6421ebc78c33543354dfb9de6d5321e8d21baab4f3b912f6f9b31df5a3ea47",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다.",
+      "accepted_answers": [
+        "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "현대제철자체출자금은2025년3월이미58억달러로확정되어전액집행되었다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2025\\-03\\-24이사회결정후03\\-25공개한미국루이지애나제철소건설추진계획의총사업비는58억달러였으며현대제철자체투자금액·지분율·일정은검토중이었다\\.2025\\-12\\-16에는hyundaisteelusa에14억6000만달러를출자할계획을구체화했고원화공시금액은2152186000000원이다\\.해당미국법인이제철소운영법인에재출자하며건설기간중분할집행할예정이다\\.전체프로젝트총액과현대제철출자액은다른범위이고후속출자계획을3월당시확정정보로소급하거나집행완료로취급하지않는다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-003",
+      "type": "이벤트반응",
+      "question": "삼성바이오로직스 2026-09-10 CMO 계약 공시 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV05"
+      ],
+      "group_ids": [
+        "EV05"
+      ],
+      "information_ids": [
+        "EV05-I01"
+      ],
+      "as_of": "2026-09-10",
+      "evidence": [
+        {
+          "information_id": "EV05-I01",
+          "event_id": "EV05",
+          "company": "삼성바이오로직스",
+          "published_date": "2026-09-10",
+          "title": "CMO 계약 공시",
+          "url": "https://www.bosoop.com/disclosures/20260910800388/",
+          "original_checked": false,
+          "checked_date": null,
+          "checked_by": null,
+          "locator": null,
+          "checked_finding": null,
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": null
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV05-I01-F01",
+        "EV05-I01-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "현대제철 자체 출자금은 2025년 3월 이미 58억 달러로 확정되어 전액 집행되었다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2025-03-24 이사회 결정 후 03-25 공개한 미국 루이지애나 제철소 건설 추진 계획의 총 사업비는 58억 달러였으며, 현대제철 자체 투자금액·지분율·일정은 검토 중이었다. 2025-12-16에는 Hyundai Steel USA에 14억6,000만 달러를 출자할 계획을 구체화했고, 원화 공시금액은 2,152,186,000,000원이다. 해당 미국 법인이 제철소 운영법인에 재출자하며 건설기간 중 분할 집행할 예정이다. 전체 프로젝트 총액과 현대제철 출자액은 다른 범위이고, 후속 출자계획을 3월 당시 확정 정보로 소급하거나 집행 완료로 취급하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  },
+  "resp-004": {
+    "golden": {
+      "id": "resp-004",
+      "type": "변경이력",
+      "question": "현대로템의 폴란드 K2 전차 2차 이행계약은 2025년 7월 협상 완료와 8월 본계약 체결 사이에 어떤 정보가 확정됐으며, 계약금액과 기간은 얼마인가?",
+      "answer": "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다.",
+      "answer_key": [
+        "협상 완료",
+        "65억",
+        "2025-08-01",
+        "08-04",
+        "8,981,406,673,148",
+        "2033-12-31",
+        "환율"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250703000029",
+        "20250804000014"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against saved official documents",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV37"
+      ],
+      "group_ids": [
+        "EV37"
+      ],
+      "information_ids": [
+        "EV37-I01",
+        "EV37-I02",
+        "EV37-I03"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-08-04",
+      "evidence": [
+        {
+          "event_id": "EV37",
+          "information_id": "EV37-I01",
+          "company": "현대로템",
+          "published_date": "2025-07-02",
+          "title": "rotem_government",
+          "url": "https://www.dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=21346&menuSeq=3069",
+          "document_id": null,
+          "citation_namespace": "GOVERNMENT_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 7월 2일,협상,예정",
+          "checked_finding": "7월 2일; 협상; 예정",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/rotem_government.html",
+          "source_sha256": "da5e5384b0973761764cf2423460735a488ebda295f9c5b9ea8aa4dc9cd02346"
+        },
+        {
+          "event_id": "EV37",
+          "information_id": "EV37-I02",
+          "company": "현대로템",
+          "published_date": "2025-07-03",
+          "title": "rotem_prior",
+          "url": "https://kind.krx.co.kr/external/2025/07/03/000022/20250703000029/91960.htm",
+          "document_id": "20250703000029",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: USD 65억,최종계약 체결시",
+          "checked_finding": "USD 65억; 최종계약 체결시",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/rotem_prior.html",
+          "source_sha256": "f9226c0ca2f2a3ef8f68512840fb1886a3d0051c24216f90a5d43e5eecfa9008"
+        },
+        {
+          "event_id": "EV37",
+          "information_id": "EV37-I03",
+          "company": "현대로템",
+          "published_date": "2025-08-04",
+          "title": "rotem_final",
+          "url": "https://kind.krx.co.kr/external/2025/08/04/000039/20250804000014/91370.htm",
+          "document_id": "20250804000014",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 8,981,406,673,148,205.2,2033-12-31,6,459,584,776.43",
+          "checked_finding": "8,981,406,673,148; 205.2; 2033-12-31; 6,459,584,776.43",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/rotem_final.html",
+          "source_sha256": "7e249ecc73464e79270246dfaaaefcdcaa0bf26de9dfab5cf516f6916638e819"
+        }
+      ],
+      "source_urls": [
+        "https://www.dapa.go.kr/dapa/doc/selectDoc.do?bbsSeq=326&docSeq=21346&menuSeq=3069",
+        "https://kind.krx.co.kr/external/2025/07/03/000022/20250703000029/91960.htm",
+        "https://kind.krx.co.kr/external/2025/08/04/000039/20250804000014/91370.htm"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "07-02정부·07-03해명·08-04KIND원문모두대조.65억은당시반올림규모이며최종64.5958억과차이를곧바로동일조건감액정정으로단정못함.정확공시시각·주가원천미확보.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "660f4b64a7ff1c647ba2031e972fa813971380ffa687de3c9d8a5cca373092be",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다.",
+      "accepted_answers": [
+        "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "7월에는계약정보가전혀없었고8월4일에계약을처음체결해8조9814억원이즉시매출로실현됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2025\\-07\\-02방위사업청발표와07\\-03회사해명공시단계에서는협상완료및약65억달러규모와향후계약체결예정이공개됐다\\.2025\\-08\\-01폴란드군비청과본계약을체결했고08\\-04공급계약공시에서8981406673148원\\(usd6459584776\\.43\\)계약기간2025\\-08\\-01\\~2033\\-12\\-31이구체화됐다\\.원화금액은계약일환율1달러=1390\\.40원환산값이다\\.기존수주기대를8월최초정보로보거나장기계약총액을즉시실현매출로해석하면안된다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-004",
+      "type": "이벤트반응",
+      "question": "한화에어로스페이스 2025-03-20 최초 증자 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV07"
+      ],
+      "group_ids": [
+        "EV07"
+      ],
+      "information_ids": [
+        "EV07-I01"
+      ],
+      "as_of": "2025-03-20",
+      "evidence": [
+        {
+          "information_id": "EV07-I01",
+          "event_id": "EV07",
+          "company": "한화에어로스페이스",
+          "published_date": "2025-03-20",
+          "title": "최초 증자",
+          "url": null,
+          "original_checked": false,
+          "checked_date": null,
+          "checked_by": null,
+          "locator": null,
+          "checked_finding": null,
+          "source_status": "기존 조사 / 직접 URL 재확인 필요",
+          "citation_namespace": null
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV07-I01-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "7월에는 계약 정보가 전혀 없었고 8월 4일에 계약을 처음 체결해 8조9814억원이 즉시 매출로 실현됐다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2025-07-02 방위사업청 발표와 07-03 회사 해명공시 단계에서는 협상 완료 및 약 65억 달러 규모와 향후 계약 체결 예정이 공개됐다. 2025-08-01 폴란드 군비청과 본계약을 체결했고 08-04 공급계약 공시에서 8,981,406,673,148원(USD 6,459,584,776.43), 계약기간 2025-08-01~2033-12-31이 구체화됐다. 원화금액은 계약일 환율 1달러=1,390.40원 환산값이다. 기존 수주 기대를 8월 최초 정보로 보거나 장기 계약총액을 즉시 실현 매출로 해석하면 안 된다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  },
+  "resp-005": {
+    "golden": {
+      "id": "resp-005",
+      "type": "변경이력",
+      "question": "LG디스플레이의 광저우 LCD 공장 매각은 2024년 최초 계약부터 2025년 최종 정산까지 어떤 과정을 거쳤으며, 최초 매각대금과 최종 매각대금은 왜 달라졌는가?",
+      "answer": "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다.",
+      "answer_key": [
+        "2024-09-26",
+        "2,025,648,000,000",
+        "2,098,242,840,668",
+        "187.56",
+        "200.82",
+        "2,246,583,105,475",
+        "중복",
+        "변동"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250411800016",
+        "20250411800003"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against saved official documents",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV38"
+      ],
+      "group_ids": [
+        "EV38"
+      ],
+      "information_ids": [
+        "EV38-I01",
+        "EV38-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-04-11",
+      "evidence": [
+        {
+          "event_id": "EV38",
+          "information_id": "EV38-I01",
+          "company": "LG디스플레이",
+          "published_date": "2025-04-11",
+          "title": "lgd_panel",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250411800016&dcmNo=10581555&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20250411800016",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20250411800016",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 2024-09-26,2,025,648,000,000,2,098,242,840,668,2,246,583,105,475,187.56,200.82",
+          "checked_finding": "2024-09-26; 2,025,648,000,000; 2,098,242,840,668; 2,246,583,105,475; 187.56; 200.82",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/lgd_panel.html",
+          "source_sha256": "72ef5495f035c11a79a3c79609ed9a62b4f85ea25d56c659719d0c2ce3a4f9e8"
+        },
+        {
+          "event_id": "EV38",
+          "information_id": "EV38-I02",
+          "company": "LG디스플레이",
+          "published_date": "2025-04-11",
+          "title": "lgd_module",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250411800003&dcmNo=10581541&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20250411800003",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20250411800003",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: 644,484,574,590,690,047,943,427,20.5%,일부 변동",
+          "checked_finding": "644,484,574,590; 690,047,943,427; 20.5%; 일부 변동",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/lgd_module.html",
+          "source_sha256": "c154821a4c46f762f7cdc51dd7db2dec176fb8fcda107f47e0e514b204ce3663"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250411800016&dcmNo=10581555&eleId=0&offset=0&length=0&dtd=HTML",
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250411800003&dcmNo=10581541&eleId=0&offset=0&length=0&dtd=HTML"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "04-11두DART정정표가09-26최초제출일·전후금액·범위·환율을직접표시.최초당시본문전문을새로열었다고주장하지않음.2024사업실적반영분의정량분해는공시본문만으로미확인.환산법인별표합계와기재총액1원차이원인미확인;원문숫자그대로보존.가격시계열미확보.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "387d5ff5594d1ccf8ddc14ad7b612fb029748f289f6c37fe78b23ab46c35aed4",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다.",
+      "accepted_answers": [
+        "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "약2조982억원과2조2466억원은서로다른신규매각계약이므로합산해총매각대금으로처리한다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2024\\-09\\-26처분결정의최초총액은2025648000000원이었다\\.2025\\-04\\-10종결매각대금에합의하고04\\-11정정공시에서기존환율1위안=187\\.56원기준총액을2098242840668원으로변경했다\\.같은종결대금을합의일환율200\\.82원으로환산한총액은2246583105475원이다\\.종결대금합의에따른금액변경과환율환산차이를구분하며두정산금액을별도추가계약으로더하지않는다\\.본사보유ca지분51%gt보유ca지분8\\.5%본사보유gz지분100%를구분하고gz에포함된ca지분가치를중복합산하지않는다\\.공시는후속매수인정산절차에따라일부변동가능성을남겼으므로완전히불변인최종실현액으로단정하지않는다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-005",
+      "type": "이벤트반응",
+      "question": "KT 2026-02-10 취득 결정 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [
+        "20260210001410"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV10"
+      ],
+      "group_ids": [
+        "EV10"
+      ],
+      "information_ids": [
+        "EV10-I02"
+      ],
+      "as_of": "2026-02-10",
+      "evidence": [
+        {
+          "information_id": "EV10-I02",
+          "event_id": "EV10",
+          "company": "KT",
+          "published_date": "2026-02-10",
+          "title": "주요사항보고서(자기주식취득 신탁계약 체결 결정)",
+          "url": "https://kind.krx.co.kr/external/2026/02/10/000425/20260210001410/11334.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "본문 1·2·3·7",
+          "checked_finding": "250,000,000,000원; 2026-02-10 결의; 2026-03-10~2026-09-09 계약기간; 취득분 전량 소각 목적",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document"
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV10-I02-F01",
+        "EV10-I02-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "약 2조982억원과 2조2466억원은 서로 다른 신규 매각계약이므로 합산해 총매각대금으로 처리한다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2024-09-26 처분 결정의 최초 총액은 2,025,648,000,000원이었다. 2025-04-10 종결 매각대금에 합의하고 04-11 정정공시에서 기존 환율 1위안=187.56원 기준 총액을 2,098,242,840,668원으로 변경했다. 같은 종결대금을 합의일 환율 200.82원으로 환산한 총액은 2,246,583,105,475원이다. 종결대금 합의에 따른 금액 변경과 환율 환산 차이를 구분하며 두 정산금액을 별도 추가 계약으로 더하지 않는다. 본사 보유 CA 지분 51%, GT 보유 CA 지분 8.5%, 본사 보유 GZ 지분 100%를 구분하고 GZ에 포함된 CA 지분 가치를 중복 합산하지 않는다. 공시는 후속 매수인 정산 절차에 따라 일부 변동 가능성을 남겼으므로 완전히 불변인 최종 실현액으로 단정하지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  },
+  "resp-006": {
+    "golden": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "question": "삼성중공업이 2026년 9월 14일 공시한 LNG운반선 계약의 금액·계약기간·수금방식은 무엇이며, 같은 날 발표된 선박 6척 전체 수주액과 어떤 관계인가?",
+      "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+      "answer_key": [
+        "2026-09-11",
+        "09-14",
+        "4척",
+        "1,407,800,000,000",
+        "2029-09-28",
+        "공사진척",
+        "6척",
+        "1조6,476억",
+        "포함"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20260914800075"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV39"
+      ],
+      "group_ids": [
+        "EV39"
+      ],
+      "information_ids": [
+        "EV39-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-09-14",
+      "evidence": [
+        {
+          "event_id": "EV39",
+          "information_id": "EV39-I01",
+          "company": "삼성중공업",
+          "published_date": "2026-09-14",
+          "title": "shi",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260914800075",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260914800075",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly compared",
+          "locator": "본문·정정표: LNG운반선 4척,1,407,800,000,000,13.2,2029-09-28,공사진척",
+          "checked_finding": "LNG운반선 4척; 1,407,800,000,000; 13.2; 2029-09-28; 공사진척",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/shi.html",
+          "source_sha256": "34e2d60b498861b8c3ab4cb77ca9544e31beab50743873f221c50d034c61629c"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML"
+      ],
+      "verification_reason": "DART계약본문에서4척·금액·13.2%·체결/공개일·기간·수금조건직접확인.6척전체16476억원은언론보도에서확인되나대응회사공식발표본문미확보로정답전체verified=false.선행보도부재및최초공개시각미확인.",
+      "unresolved_issues": "DART계약본문에서4척·금액·13.2%·체결/공개일·기간·수금조건직접확인.6척전체16476억원은언론보도에서확인되나대응회사공식발표본문미확보로정답전체verified=false.선행보도부재및최초공개시각미확인.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+        "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+      },
+      "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+    },
+    "rule": {
+      "fingerprint": "30a76606809c98cd835ac5cdb58aa64f5cbd6d7895ad179fb3576ef3f888450c",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+      "accepted_answers": [
+        "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+      "statement_forms": [
+        {
+          "pattern": "lng선4척의1조4078억원과전체6척의1조6476억원을합산한금액이이번전체수주액이다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "2026\\-09\\-11체결하고09\\-14공시한오세아니아선주대상lng운반선4척계약은1407800000000원이며기간은2026\\-09\\-11\\~2029\\-09\\-28이고공사진척에따라수금한다\\.같은날발표된원유운반선2척포함6척전체수주액약1조6476억원에는lng선4척금액이포함되므로두금액을더하지않는다\\.계약총액을즉시실현매출이나확정이익으로보지않는다\\.주가변동은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        },
+        {
+          "pattern": "car와반응방향을확인할수없다",
+          "reject": true,
+          "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-006",
+      "type": "이벤트반응",
+      "question": "KT&G 2024-11-07 가치제고 계획 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV15"
+      ],
+      "group_ids": [
+        "EV15"
+      ],
+      "information_ids": [
+        "EV15-I03"
+      ],
+      "as_of": "2024-11-07",
+      "evidence": [
+        {
+          "information_id": "EV15-I03",
+          "event_id": "EV15",
+          "company": "KT&G",
+          "published_date": "2024-11-07",
+          "title": "가치제고 계획",
+          "url": null,
+          "original_checked": false,
+          "checked_date": null,
+          "checked_by": null,
+          "locator": null,
+          "checked_finding": null,
+          "source_status": "기존 조사 / 직접 URL 재확인 필요",
+          "citation_namespace": null
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV15-I03-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "LNG선 4척의 1조4078억원과 전체 6척의 1조6476억원을 합산한 금액이 이번 전체 수주액이다.",
+      "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다. 주가 변동은 이 공시만의 인과효과로 입증됐다.",
+      "CAR와 반응 방향을 확인할 수 없다."
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "version": "20261112_fact008_010",
+  "directory": "updates_20261112_fact008_010",
+  "event_count": 10,
+  "active_event_count": 20,
+  "previous_version": "updates_20261112",
+  "human_approval_scope": "MATERIALITY_ONLY"
+}

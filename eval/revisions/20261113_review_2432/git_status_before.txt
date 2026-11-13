@@ -1,0 +1,47 @@
+ M eval/complete_general_golden.py
+ M eval/golden_set.jsonl
+ M eval/golden_set_report.md
+ M eval/score.py
+ M eval/scoring_rules.json
+ M eval/test_fact_006_010_rules.py
+ M eval/test_fact_rules.py
+ M eval/test_scoring.py
+?? eval/append_market_review_008_010.py
+?? eval/apply_review_1117.py
+?? eval/apply_review_update.py
+?? eval/num_001_005_validation_20261112.json
+?? eval/num_001_005_validation_20261112.md
+?? eval/num_003_010_validation_20261112.json
+?? eval/num_003_010_validation_20261112.md
+?? eval/num_011_013_validation_20261112.json
+?? eval/num_011_013_validation_20261112.md
+?? eval/record_market_review_008_010.py
+?? eval/record_review_1117.py
+?? eval/record_review_update_validation.py
+?? eval/review_1823.py
+?? eval/review_revision.py
+?? eval/revise_num_001_005_rules.py
+?? eval/revise_num_003_010_rules.py
+?? eval/revise_num_011_013_rules.py
+?? eval/revisions/20261112_num_001_005_rules/
+?? eval/revisions/20261112_num_003_010_rules/
+?? eval/revisions/20261112_num_011_013_rules/
+?? eval/revisions/20261112_review_1117/
+?? eval/revisions/20261112_review_update/
+?? eval/revisions/20261113_review_1823/
+?? eval/revisions/20261113_review_2432/
+?? eval/test_event_market_review.py
+?? eval/test_market_review_008_010.py
+?? eval/test_num_003_010_rules.py
+?? eval/test_num_011_013_rules.py
+?? eval/test_num_rules.py
+?? eval/test_review_1117.py
+?? eval/test_review_1823.py
+?? eval/test_review_update.py
+?? eval/validate_market_review_008_010.py
+?? eval/validate_num_003_010_rules.py
+?? eval/validate_num_011_013_rules.py
+?? eval/validate_review_1117.py
+?? eval/validate_review_1823.py
+?? eval/validate_review_update.py
+?? research/disclosure_features/event_market_review/

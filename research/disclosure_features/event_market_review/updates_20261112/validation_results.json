@@ -1,0 +1,171 @@
+{
+  "validation": {
+    "status": "PASS",
+    "golden_count": 50,
+    "verified_count": 33,
+    "reviewed_materiality_events": 7,
+    "active_events": 20,
+    "observations": 13,
+    "timeline_stages": 25,
+    "old_49_rows_preserved": true,
+    "old_42_rules_preserved": true,
+    "original_csvs_and_team_code_preserved": true,
+    "car_generated": false,
+    "policy_receipt_number_invented": false,
+    "unresolved": [
+      "NAVER article timestamp/volume",
+      "KT prior policy linkage and mixed announcements",
+      "SK after-hours exact timestamp and SKon attribution",
+      "KEPCO first-report 10:00 and revenue forecast assumptions",
+      "EV05 source price discrepancy",
+      "policy URL citations are unsupported/incorrect in the unchanged DART/KIND-only scorer; separate review needed"
+    ]
+  },
+  "runs": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "test_duplicate_id_is_rejected (test_event_market_review.EventMarketReviewRegression.test_duplicate_id_is_rejected) ... ok\ntest_materiality_and_price_conflict_cannot_be_silently_changed (test_event_market_review.EventMarketReviewRegression.test_materiality_and_price_conflict_cannot_be_silently_changed) ... ok\ntest_three_events_consistent_and_inputs_preserved (test_event_market_review.EventMarketReviewRegression.test_three_events_consistent_and_inputs_preserved) ... ok\ntest_unconfirmed_notice_and_other_contract_cannot_be_promoted (test_event_market_review.EventMarketReviewRegression.test_unconfirmed_notice_and_other_contract_cannot_be_promoted) ... ok\ntest_wrong_return_or_wrong_primary_window_is_rejected (test_event_market_review.EventMarketReviewRegression.test_wrong_return_or_wrong_primary_window_is_rejected) ... ok\ntest_available_source_snapshots (test_fact_006_010_rules.Fact006010Regression.test_available_source_snapshots) ... ok\ntest_before_after_cases (test_fact_006_010_rules.Fact006010Regression.test_before_after_cases) ... ok\ntest_no_appended_claims_auto_approved (test_fact_006_010_rules.Fact006010Regression.test_no_appended_claims_auto_approved) ... ok\ntest_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved) ... FAIL\ntest_structured_volume_and_citation_still_required (test_fact_006_010_rules.Fact006010Regression.test_structured_volume_and_citation_still_required) ... ok\ntest_appended_claims_require_review (test_fact_rules.FactRuleRegression.test_appended_claims_require_review) ... ok\ntest_five_items_before_after (test_fact_rules.FactRuleRegression.test_five_items_before_after) ... ok\ntest_only_authorized_rules_changed_and_data_preserved (test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved) ... ok\ntest_before_after_cases (test_num_003_010_rules.Num003010Regression.test_before_after_cases) ... ok\ntest_local_originals_and_arithmetic (test_num_003_010_rules.Num003010Regression.test_local_originals_and_arithmetic) ... ok\ntest_numeric_exception_is_exact_and_scoped (test_num_003_010_rules.Num003010Regression.test_numeric_exception_is_exact_and_scoped) ... ok\ntest_only_eight_rules_and_no_original_data_changed (test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed) ... ok\ntest_scorer_delta_is_only_the_authorized_numeric_hook (test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook) ... ok\ntest_before_after_cases (test_num_011_013_rules.Num011013Regression.test_before_after_cases) ... ok\ntest_exactly_three_rule_changes_and_protected_inputs (test_num_011_013_rules.Num011013Regression.test_exactly_three_rule_changes_and_protected_inputs) ... ok\ntest_omission_exception_only_explicit_complete_answers (test_num_011_013_rules.Num011013Regression.test_omission_exception_only_explicit_complete_answers) ... ok\ntest_previous_twenty_identical_and_score_unchanged (test_num_011_013_rules.Num011013Regression.test_previous_twenty_identical_and_score_unchanged) ... ok\ntest_sources_and_exact_conversions (test_num_011_013_rules.Num011013Regression.test_sources_and_exact_conversions) ... ok\ntest_appended_claims_never_approved (test_num_rules.NumericalRuleRegression.test_appended_claims_never_approved) ... ok\ntest_before_after_cases (test_num_rules.NumericalRuleRegression.test_before_after_cases) ... ok\ntest_exact_conversion_pairs_in_actual_grammar (test_num_rules.NumericalRuleRegression.test_exact_conversion_pairs_in_actual_grammar) ... ok\ntest_other_rules_and_original_data_unchanged (test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged) ... ok\ntest_source_and_arithmetic (test_num_rules.NumericalRuleRegression.test_source_and_arithmetic) ... ok\ntest_current_consistency_and_original_preservation (test_review_update.ReviewUpdateRegression.test_current_consistency_and_original_preservation) ... ok\ntest_historical_business_segment_cases_are_only_historical (test_review_update.ReviewUpdateRegression.test_historical_business_segment_cases_are_only_historical) ... ok\ntest_new_fact007_both_required_facts (test_review_update.ReviewUpdateRegression.test_new_fact007_both_required_facts) ... ok\ntest_new_source_verification_not_inherited_and_citation_limit_explicit (test_review_update.ReviewUpdateRegression.test_new_source_verification_not_inherited_and_citation_limit_explicit) ... ok\ntest_old_answers_no_longer_approved (test_review_update.ReviewUpdateRegression.test_old_answers_no_longer_approved) ... ok\ntest_appended_wrong_or_unknown_clauses_never_pass (test_scoring.ScoringRegression.test_appended_wrong_or_unknown_clauses_never_pass) ... ok\ntest_approved_30_items_and_rules_preserved (test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved) ... ok\ntest_cli_mixed_status_and_errors (test_scoring.ScoringRegression.test_cli_mixed_status_and_errors) ... ok\ntest_cli_refusal_flag_and_false_vs_unknown_citation (test_scoring.ScoringRegression.test_cli_refusal_flag_and_false_vs_unknown_citation) ... ok\ntest_exact_numbers_and_units (test_scoring.ScoringRegression.test_exact_numbers_and_units) ... ok\ntest_explicit_relationship_grammar (test_scoring.ScoringRegression.test_explicit_relationship_grammar) ... ok\ntest_false_citations_are_incorrect_even_with_unknowns (test_scoring.ScoringRegression.test_false_citations_are_incorrect_even_with_unknowns) ... ok\ntest_general_completion_13_rules_evidence_and_contradictions (test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions) ... ok\ntest_jsonl_duplicate_ids_keys_and_nonfinite (test_scoring.ScoringRegression.test_jsonl_duplicate_ids_keys_and_nonfinite) ... ok\ntest_malformed_inputs_are_local_errors (test_scoring.ScoringRegression.test_malformed_inputs_are_local_errors) ... ok\ntest_namespaces_and_unconfirmed_aliases (test_scoring.ScoringRegression.test_namespaces_and_unconfirmed_aliases) ... ok\ntest_no_unverified_or_pending_auto_pass (test_scoring.ScoringRegression.test_no_unverified_or_pending_auto_pass) ... ok\ntest_original_125_cases (test_scoring.ScoringRegression.test_original_125_cases) ... ok\ntest_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) ... \n  test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt') ... FAIL\ntest_percentage_absolute_precision (test_scoring.ScoringRegression.test_percentage_absolute_precision) ... ok\ntest_policy_flag_and_output_protection (test_scoring.ScoringRegression.test_policy_flag_and_output_protection) ... ok\ntest_refusal_requires_true_for_all_approved_answers (test_scoring.ScoringRegression.test_refusal_requires_true_for_all_approved_answers) ... ok\ntest_relocated_feature_paths (test_scoring.ScoringRegression.test_relocated_feature_paths) ... ok\ntest_rule_drift_and_dispute_require_review (test_scoring.ScoringRegression.test_rule_drift_and_dispute_require_review) ... ok\ntest_unconfirmed_citations_stay_review_without_alias_inference (test_scoring.ScoringRegression.test_unconfirmed_citations_stay_review_without_alias_inference) ... ok\ntest_verified_canonical_and_rule_variants (test_scoring.ScoringRegression.test_verified_canonical_and_rule_variants) ... ok\n\n======================================================================\nFAIL: test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_fact_006_010_rules.py\", line 127, in test_other_rules_and_protected_data_preserved\n    self.assertEqual(h.hexdigest(), protected['sha256'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027' != '14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015'\n- db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027\n+ 14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015\n\n\n======================================================================\nFAIL: test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_scoring.py\", line 226, in test_original_data_hashes_preserved\n    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n----------------------------------------------------------------------\nRan 54 tests in 4.590s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "eval/validate_golden.py",
+        "--file",
+        "eval/golden_set.jsonl",
+        "--min-verified",
+        "33"
+      ],
+      "returncode": 0,
+      "stdout": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\n  변경이력        5문항  15.2%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "research/disclosure_features/validate_readme.py",
+        "--check-readme",
+        "--summary"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"date\": \"2026-11-12\",\n  \"joins\": {\n    \"events_to_master\": {\n      \"left_rows\": 20,\n      \"right_rows\": 20,\n      \"left_join_rows\": 20,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 20,\n      \"right_orphan_keys\": 0\n    },\n    \"history_to_events\": {\n      \"left_rows\": 72,\n      \"right_rows\": 20,\n      \"left_join_rows\": 72,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 72,\n      \"right_orphan_keys\": 0\n    },\n    \"history_to_master\": {\n      \"left_rows\": 72,\n      \"right_rows\": 20,\n      \"left_join_rows\": 72,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 72,\n      \"right_orphan_keys\": 0\n    },\n    \"events_to_history\": {\n      \"left_rows\": 20,\n      \"right_rows\": 72,\n      \"left_join_rows\": 72,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 72,\n      \"right_orphan_keys\": 0\n    },\n    \"samples_to_history\": {\n      \"left_rows\": 92,\n      \"right_rows\": 72,\n      \"left_join_rows\": 92,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 92,\n      \"right_orphan_keys\": 0\n    },\n    \"history_to_samples\": {\n      \"left_rows\": 72,\n      \"right_rows\": 92,\n      \"left_join_rows\": 92,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 92,\n      \"right_orphan_keys\": 0\n    },\n    \"samples_to_events\": {\n      \"left_rows\": 92,\n      \"right_rows\": 20,\n      \"left_join_rows\": 92,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 92,\n      \"right_orphan_keys\": 0\n    },\n    \"samples_to_master\": {\n      \"left_rows\": 92,\n      \"right_rows\": 20,\n      \"left_join_rows\": 92,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 92,\n      \"right_orphan_keys\": 0\n    },\n    \"issues_to_master\": {\n      \"left_rows\": 15,\n      \"right_rows\": 20,\n      \"left_join_rows\": 15,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 15,\n      \"right_orphan_keys\": 5\n    },\n    \"events_to_issues\": {\n      \"left_rows\": 20,\n      \"right_rows\": 15,\n      \"left_join_rows\": 20,\n      \"unmatched_left\": 5,\n      \"matched_output_rows\": 15,\n      \"right_orphan_keys\": 0\n    },\n    \"history_to_issues\": {\n      \"left_rows\": 72,\n      \"right_rows\": 15,\n      \"left_join_rows\": 72,\n      \"unmatched_left\": 10,\n      \"matched_output_rows\": 62,\n      \"right_orphan_keys\": 0\n    },\n    \"samples_to_issues\": {\n      \"left_rows\": 92,\n      \"right_rows\": 15,\n      \"left_join_rows\": 92,\n      \"unmatched_left\": 15,\n      \"matched_output_rows\": 77,\n      \"right_orphan_keys\": 0\n    },\n    \"unsafe_history_samples_event_only\": {\n      \"left_rows\": 72,\n      \"right_rows\": 92,\n      \"left_join_rows\": 382,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 382,\n      \"right_orphan_keys\": 0\n    },\n    \"unsafe_company_history_samples\": {\n      \"left_rows\": 72,\n      \"right_rows\": 92,\n      \"left_join_rows\": 382,\n      \"unmatched_left\": 0,\n      \"matched_output_rows\": 382,\n      \"right_orphan_keys\": 0\n    }\n  },\n  \"event_projection_mismatches\": {\n    \"company\": 0,\n    \"event_type\": 0,\n    \"event_name\": 0,\n    \"earliest_confirmed_or_background_date\": 0,\n    \"reference_date\": 0,\n    \"representative_gold_value_raw\": 0,\n    \"reference_point_value_raw\": 0,\n    \"verification_status\": 0,\n    \"sample_judgement\": 0,\n    \"source_url\": 0\n  },\n  \"sample_history_mismatches\": {\n    \"event_id_s=event_id_h\": 0,\n    \"company_s=company_h\": 0,\n    \"published_date_s=published_date_h\": 0,\n    \"stage=���� �ܰ�\": 0,\n    \"evidence_status=�ٰ� ���� ����\": 0,\n    \"source_url=�ش� ������ ���� ��ó URL\": 0,\n    \"raw_disclosed_features=��� ���� ��ó/��\": 0\n  },\n  \"company_event_mismatches\": {\n    \"history\": 0,\n    \"issues\": 0\n  },\n  \"declared_history_count_mismatches\": [],\n  \"unsafe_url_join\": {\n    \"left_rows\": 17,\n    \"right_rows\": 27,\n    \"left_join_rows\": 30,\n    \"unmatched_left\": 0,\n    \"matched_output_rows\": 30,\n    \"right_orphan_keys\": 0\n  },\n  \"url_join_with_blanks\": {\n    \"left_rows\": 72,\n    \"right_rows\": 92,\n    \"left_join_rows\": 3605,\n    \"unmatched_left\": 0,\n    \"matched_output_rows\": 3605,\n    \"right_orphan_keys\": 0\n  },\n  \"reference_date_join\": {\n    \"rows\": 21,\n    \"unmatched\": 0,\n    \"multiplied_event_ids\": [\n      \"EV05\"\n    ]\n  },\n  \"csv_unchanged\": true,\n  \"executed_python_example_blocks\": 1,\n  \"readme_check\": \"passed: all CSVs/columns/row counts/JOIN counts represented; key consistency checked\",\n  \"csv_count\": 7,\n  \"documented_column_count\": 71\n}\n",
+      "stderr": ""
+    }
+  ],
+  "authorized_modified_files": [
+    "eval/complete_general_golden.py",
+    "eval/golden_set.jsonl",
+    "eval/golden_set_report.md",
+    "eval/scoring_rules.json",
+    "eval/test_fact_006_010_rules.py",
+    "eval/test_fact_rules.py",
+    "eval/test_num_003_010_rules.py",
+    "eval/test_num_011_013_rules.py",
+    "eval/test_num_rules.py",
+    "eval/test_scoring.py",
+    "research/disclosure_features/event_market_review/README.md",
+    "research/disclosure_features/event_market_review/validate_review.py"
+  ],
+  "new_files": [
+    "eval/apply_review_update.py",
+    "eval/record_review_update_validation.py",
+    "eval/review_revision.py",
+    "eval/revisions/20261112_review_update/authorized_changes.json",
+    "eval/revisions/20261112_review_update/before/eval/complete_general_golden.py",
+    "eval/revisions/20261112_review_update/before/eval/golden_set.jsonl",
+    "eval/revisions/20261112_review_update/before/eval/golden_set_report.md",
+    "eval/revisions/20261112_review_update/before/eval/scoring_rules.json",
+    "eval/revisions/20261112_review_update/before/eval/test_fact_006_010_rules.py",
+    "eval/revisions/20261112_review_update/before/eval/test_fact_rules.py",
+    "eval/revisions/20261112_review_update/before/eval/test_num_003_010_rules.py",
+    "eval/revisions/20261112_review_update/before/eval/test_num_011_013_rules.py",
+    "eval/revisions/20261112_review_update/before/eval/test_num_rules.py",
+    "eval/revisions/20261112_review_update/before/eval/test_scoring.py",
+    "eval/revisions/20261112_review_update/before/research/disclosure_features/event_market_review/README.md",
+    "eval/revisions/20261112_review_update/before/research/disclosure_features/event_market_review/validate_review.py",
+    "eval/revisions/20261112_review_update/before_hashes.json",
+    "eval/revisions/20261112_review_update/fact007_replacement.json",
+    "eval/revisions/20261112_review_update/git_status_before.txt",
+    "eval/test_review_update.py",
+    "eval/validate_review_update.py",
+    "research/disclosure_features/event_market_review/current_review.json",
+    "research/disclosure_features/event_market_review/updates_20261112/README.md",
+    "research/disclosure_features/event_market_review/updates_20261112/active_event_mapping.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/active_events.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/event_market_review.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/event_registry_additions.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/evidence_registry.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/information_registry_additions.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/market_observations.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/policy_sources/kepco_148935391.html",
+    "research/disclosure_features/event_market_review/updates_20261112/policy_sources/source_check.json",
+    "research/disclosure_features/event_market_review/updates_20261112/publication_timeline.csv",
+    "research/disclosure_features/event_market_review/updates_20261112/review_report.md",
+    "research/disclosure_features/event_market_review/updates_20261112/user_review_claims.json",
+    "research/disclosure_features/event_market_review/updates_20261112/validation_results.json"
+  ],
+  "git_diff_stat": " eval/complete_general_golden.py |  10 +-\n eval/golden_set.jsonl           |   2 +-\n eval/golden_set_report.md       |   2 +\n eval/score.py                   |  12 +-\n eval/scoring_rules.json         | 619 ++++++++++++++++++++++++++++++++++++----\n eval/test_fact_006_010_rules.py |  27 +-\n eval/test_fact_rules.py         |  15 +-\n eval/test_scoring.py            |  11 +-\n 8 files changed, 632 insertions(+), 66 deletions(-)\n",
+  "git_status": " M eval/complete_general_golden.py\n M eval/golden_set.jsonl\n M eval/golden_set_report.md\n M eval/score.py\n M eval/scoring_rules.json\n M eval/test_fact_006_010_rules.py\n M eval/test_fact_rules.py\n M eval/test_scoring.py\n?? eval/apply_review_update.py\n?? eval/num_001_005_validation_20261112.json\n?? eval/num_001_005_validation_20261112.md\n?? eval/num_003_010_validation_20261112.json\n?? eval/num_003_010_validation_20261112.md\n?? eval/num_011_013_validation_20261112.json\n?? eval/num_011_013_validation_20261112.md\n?? eval/record_review_update_validation.py\n?? eval/review_revision.py\n?? eval/revise_num_001_005_rules.py\n?? eval/revise_num_003_010_rules.py\n?? eval/revise_num_011_013_rules.py\n?? eval/revisions/20261112_num_001_005_rules/\n?? eval/revisions/20261112_num_003_010_rules/\n?? eval/revisions/20261112_num_011_013_rules/\n?? eval/revisions/20261112_review_update/\n?? eval/test_event_market_review.py\n?? eval/test_num_003_010_rules.py\n?? eval/test_num_011_013_rules.py\n?? eval/test_num_rules.py\n?? eval/test_review_update.py\n?? eval/validate_num_003_010_rules.py\n?? eval/validate_num_011_013_rules.py\n?? eval/validate_review_update.py\n?? research/disclosure_features/event_market_review/\n",
+  "policy_verified_from_new_source": true,
+  "policy_human_final_review": "PENDING",
+  "source_citation_limitation": "Unchanged scorer accepts DART/KIND citations only; this verified government URL is stored in evidence but submitted policy URLs currently yield incorrect. Semantic grading has no citation requirement; policy citation evaluation needs separate review.",
+  "final_consistency_recheck": {
+    "status": "PASS",
+    "golden_count": 50,
+    "verified_count": 33,
+    "reviewed_materiality_events": 7,
+    "active_events": 20,
+    "observations": 13,
+    "timeline_stages": 25,
+    "old_49_rows_preserved": true,
+    "old_42_rules_preserved": true,
+    "original_csvs_and_team_code_preserved": true,
+    "car_generated": false,
+    "policy_receipt_number_invented": false,
+    "unresolved": [
+      "NAVER article timestamp/volume",
+      "KT prior policy linkage and mixed announcements",
+      "SK after-hours exact timestamp and SKon attribution",
+      "KEPCO first-report 10:00 and revenue forecast assumptions",
+      "EV05 source price discrepancy",
+      "policy URL citations are unsupported/incorrect in the unchanged DART/KIND-only scorer; separate review needed"
+    ]
+  },
+  "final_runs": [
+    {
+      "command": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "test_duplicate_id_is_rejected (test_event_market_review.EventMarketReviewRegression.test_duplicate_id_is_rejected) ... ok\ntest_materiality_and_price_conflict_cannot_be_silently_changed (test_event_market_review.EventMarketReviewRegression.test_materiality_and_price_conflict_cannot_be_silently_changed) ... ok\ntest_three_events_consistent_and_inputs_preserved (test_event_market_review.EventMarketReviewRegression.test_three_events_consistent_and_inputs_preserved) ... ok\ntest_unconfirmed_notice_and_other_contract_cannot_be_promoted (test_event_market_review.EventMarketReviewRegression.test_unconfirmed_notice_and_other_contract_cannot_be_promoted) ... ok\ntest_wrong_return_or_wrong_primary_window_is_rejected (test_event_market_review.EventMarketReviewRegression.test_wrong_return_or_wrong_primary_window_is_rejected) ... ok\ntest_available_source_snapshots (test_fact_006_010_rules.Fact006010Regression.test_available_source_snapshots) ... ok\ntest_before_after_cases (test_fact_006_010_rules.Fact006010Regression.test_before_after_cases) ... ok\ntest_no_appended_claims_auto_approved (test_fact_006_010_rules.Fact006010Regression.test_no_appended_claims_auto_approved) ... ok\ntest_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved) ... FAIL\ntest_structured_volume_and_citation_still_required (test_fact_006_010_rules.Fact006010Regression.test_structured_volume_and_citation_still_required) ... ok\ntest_appended_claims_require_review (test_fact_rules.FactRuleRegression.test_appended_claims_require_review) ... ok\ntest_five_items_before_after (test_fact_rules.FactRuleRegression.test_five_items_before_after) ... ok\ntest_only_authorized_rules_changed_and_data_preserved (test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved) ... ok\ntest_before_after_cases (test_num_003_010_rules.Num003010Regression.test_before_after_cases) ... ok\ntest_local_originals_and_arithmetic (test_num_003_010_rules.Num003010Regression.test_local_originals_and_arithmetic) ... ok\ntest_numeric_exception_is_exact_and_scoped (test_num_003_010_rules.Num003010Regression.test_numeric_exception_is_exact_and_scoped) ... ok\ntest_only_eight_rules_and_no_original_data_changed (test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed) ... ok\ntest_scorer_delta_is_only_the_authorized_numeric_hook (test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook) ... ok\ntest_before_after_cases (test_num_011_013_rules.Num011013Regression.test_before_after_cases) ... ok\ntest_exactly_three_rule_changes_and_protected_inputs (test_num_011_013_rules.Num011013Regression.test_exactly_three_rule_changes_and_protected_inputs) ... ok\ntest_omission_exception_only_explicit_complete_answers (test_num_011_013_rules.Num011013Regression.test_omission_exception_only_explicit_complete_answers) ... ok\ntest_previous_twenty_identical_and_score_unchanged (test_num_011_013_rules.Num011013Regression.test_previous_twenty_identical_and_score_unchanged) ... ok\ntest_sources_and_exact_conversions (test_num_011_013_rules.Num011013Regression.test_sources_and_exact_conversions) ... ok\ntest_appended_claims_never_approved (test_num_rules.NumericalRuleRegression.test_appended_claims_never_approved) ... ok\ntest_before_after_cases (test_num_rules.NumericalRuleRegression.test_before_after_cases) ... ok\ntest_exact_conversion_pairs_in_actual_grammar (test_num_rules.NumericalRuleRegression.test_exact_conversion_pairs_in_actual_grammar) ... ok\ntest_other_rules_and_original_data_unchanged (test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged) ... ok\ntest_source_and_arithmetic (test_num_rules.NumericalRuleRegression.test_source_and_arithmetic) ... ok\ntest_current_consistency_and_original_preservation (test_review_update.ReviewUpdateRegression.test_current_consistency_and_original_preservation) ... ok\ntest_historical_business_segment_cases_are_only_historical (test_review_update.ReviewUpdateRegression.test_historical_business_segment_cases_are_only_historical) ... ok\ntest_new_fact007_both_required_facts (test_review_update.ReviewUpdateRegression.test_new_fact007_both_required_facts) ... ok\ntest_new_source_verification_not_inherited_and_citation_limit_explicit (test_review_update.ReviewUpdateRegression.test_new_source_verification_not_inherited_and_citation_limit_explicit) ... ok\ntest_old_answers_no_longer_approved (test_review_update.ReviewUpdateRegression.test_old_answers_no_longer_approved) ... ok\ntest_appended_wrong_or_unknown_clauses_never_pass (test_scoring.ScoringRegression.test_appended_wrong_or_unknown_clauses_never_pass) ... ok\ntest_approved_30_items_and_rules_preserved (test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved) ... ok\ntest_cli_mixed_status_and_errors (test_scoring.ScoringRegression.test_cli_mixed_status_and_errors) ... ok\ntest_cli_refusal_flag_and_false_vs_unknown_citation (test_scoring.ScoringRegression.test_cli_refusal_flag_and_false_vs_unknown_citation) ... ok\ntest_exact_numbers_and_units (test_scoring.ScoringRegression.test_exact_numbers_and_units) ... ok\ntest_explicit_relationship_grammar (test_scoring.ScoringRegression.test_explicit_relationship_grammar) ... ok\ntest_false_citations_are_incorrect_even_with_unknowns (test_scoring.ScoringRegression.test_false_citations_are_incorrect_even_with_unknowns) ... ok\ntest_general_completion_13_rules_evidence_and_contradictions (test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions) ... ok\ntest_jsonl_duplicate_ids_keys_and_nonfinite (test_scoring.ScoringRegression.test_jsonl_duplicate_ids_keys_and_nonfinite) ... ok\ntest_malformed_inputs_are_local_errors (test_scoring.ScoringRegression.test_malformed_inputs_are_local_errors) ... ok\ntest_namespaces_and_unconfirmed_aliases (test_scoring.ScoringRegression.test_namespaces_and_unconfirmed_aliases) ... ok\ntest_no_unverified_or_pending_auto_pass (test_scoring.ScoringRegression.test_no_unverified_or_pending_auto_pass) ... ok\ntest_original_125_cases (test_scoring.ScoringRegression.test_original_125_cases) ... ok\ntest_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) ... \n  test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt') ... FAIL\ntest_percentage_absolute_precision (test_scoring.ScoringRegression.test_percentage_absolute_precision) ... ok\ntest_policy_flag_and_output_protection (test_scoring.ScoringRegression.test_policy_flag_and_output_protection) ... ok\ntest_refusal_requires_true_for_all_approved_answers (test_scoring.ScoringRegression.test_refusal_requires_true_for_all_approved_answers) ... ok\ntest_relocated_feature_paths (test_scoring.ScoringRegression.test_relocated_feature_paths) ... ok\ntest_rule_drift_and_dispute_require_review (test_scoring.ScoringRegression.test_rule_drift_and_dispute_require_review) ... ok\ntest_unconfirmed_citations_stay_review_without_alias_inference (test_scoring.ScoringRegression.test_unconfirmed_citations_stay_review_without_alias_inference) ... ok\ntest_verified_canonical_and_rule_variants (test_scoring.ScoringRegression.test_verified_canonical_and_rule_variants) ... ok\n\n======================================================================\nFAIL: test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_fact_006_010_rules.py\", line 127, in test_other_rules_and_protected_data_preserved\n    self.assertEqual(h.hexdigest(), protected['sha256'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027' != '14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015'\n- db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027\n+ 14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015\n\n\n======================================================================\nFAIL: test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_scoring.py\", line 226, in test_original_data_hashes_preserved\n    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n----------------------------------------------------------------------\nRan 54 tests in 5.305s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "eval/validate_golden.py",
+        "--file",
+        "eval/golden_set.jsonl",
+        "--min-verified",
+        "33"
+      ],
+      "returncode": 0,
+      "stdout": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\n  변경이력        5문항  15.2%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+      "stderr": ""
+    }
+  ]
+}

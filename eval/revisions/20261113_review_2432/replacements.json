@@ -1,0 +1,1844 @@
+{
+  "list-001": {
+    "golden": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "question": "카카오의 2023년 SM엔터테인먼트 인수 과정에서 최초 지분 취득 계획, 법원 결정, 공개매수 발표, 최종 취득 결과가 어떻게 변화했는지 날짜순으로 설명하시오.",
+      "answer": "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+      "answer_key": [
+        "2023-02-07",
+        "9.05%",
+        "2023-03-03",
+        "2023-03-07",
+        "150,000",
+        "35%",
+        "2023-03-12",
+        "2023-03-28",
+        "39.87%"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20230307000009"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV26"
+      ],
+      "group_ids": [
+        "EV26"
+      ],
+      "information_ids": [
+        "EV26-I01",
+        "EV26-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2023-03-28",
+      "evidence": [
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I01",
+          "company": "카카오",
+          "published_date": "2023-02-07",
+          "title": "kakao_initial",
+          "url": "https://www.kakaocorp.com/page/detail/9883",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 9.05%, 1,230,000",
+          "checked_finding": "9.05%; 1,230,000",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_initial.html",
+          "source_sha256": "428aace2d48d26a68a5734a43a5d73a15d456392149e3d5feba4e44379ecabee",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I02",
+          "company": "카카오",
+          "published_date": "2023-03-07",
+          "title": "kakao_offer",
+          "url": "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20230307000009",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2023.03.03, 150,000, 35.0%",
+          "checked_finding": "2023.03.03; 150,000; 35.0%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_offer.html",
+          "source_sha256": "5d395f9cd587b34cf8d9dfa565172e7e6c7d9c47c2d2055edb6f1a2fecaaeaa9",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "03-03 가처분과03-07 공개매수는공식신고서 확인.03-12 하이브발표 및03-28결과·합산39.87%의공식본문추가확보필요. 최초9.05%계획을취득완료로해석하지않음.",
+      "unresolved_issues": "03-03 가처분과03-07 공개매수는공식신고서 확인.03-12 하이브발표 및03-28결과·합산39.87%의공식본문추가확보필요. 최초9.05%계획을취득완료로해석하지않음.",
+      "source_urls": [
+        "https://www.kakaocorp.com/page/detail/9883",
+        "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "cb5f8639a3fa1534086613b9d59a0cd2da9c68fa1a5b8762467b5eefcaff96d6",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+      "accepted_answers": [
+        "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2023\\-02\\-07신주와전환사채를통한지분9\\.05%확보계획→2023\\-03\\-03신주·전환사채발행금지가처분인용→2023\\-03\\-07카카오와카카오엔터테인먼트가주당150000원에최대35%공개매수발표→2023\\-03\\-12하이브의경영권인수경쟁중단발표→2023\\-03\\-28카카오측합산지분39\\.87%확보다\\.최초계획과최종취득을구분한다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-03\\-14최초제출2025\\-03\\-24일정변경2025\\-04\\-091차발행가확정2025\\-04\\-30특수관계인참여2025\\-05\\-19최종발행가확정\\.05\\-19원문의이력표기준이며과거시점에소급하지않는다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "question": "삼성SDI 2025-05-19 정정 공시의 제출이력 표에 기재된 5차례 제출일과 사유를 순서대로 나열해 줘.",
+      "answer_key": [
+        "2025년 03월 14일",
+        "2025년 03월 24일",
+        "2025년 04월 09일",
+        "2025년 04월 30일",
+        "2025년 05월 19일"
+      ],
+      "answer": "2025년 03월 14일 최초 제출, 2025년 03월 24일 일정 변경, 2025년 04월 09일 1차 발행가 확정, 2025년 04월 30일 특수관계인 참여, 2025년 05월 19일 최종 발행가 확정. 05-19 원문의 이력표 기준이며 과거 시점에 소급하지 않는다.",
+      "numbers": [],
+      "must_cite": [
+        "20250519000446"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV04"
+      ],
+      "group_ids": [
+        "EV04"
+      ],
+      "information_ids": [
+        "EV04-I05"
+      ],
+      "as_of": "2025-05-19",
+      "evidence": [
+        {
+          "information_id": "EV04-I05",
+          "event_id": "EV04",
+          "company": "삼성SDI",
+          "published_date": "2025-05-19",
+          "title": "[정정]주요사항보고서(유상증자결정)",
+          "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+          "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250519000446",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV04-I05-F01",
+        "EV04-I05-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "9e14ed25e9e079ef87cc6218b9b550d039e9352f804ed85a254e0191f33e06e5",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "5개 날짜와 각각의 사유·순서가 모두 일치",
+      "accepted_answers": [
+        "2025년 03월 14일 최초 제출, 2025년 03월 24일 일정 변경, 2025년 04월 09일 1차 발행가 확정, 2025년 04월 30일 특수관계인 참여, 2025년 05월 19일 최종 발행가 확정. 05-19 원문의 이력표 기준이며 과거 시점에 소급하지 않는다.",
+        "2025-03-14 최초 제출, 2025-03-24 일정 변경, 2025-04-09 1차 발행가 확정, 2025-04-30 특수관계인 참여, 2025-05-19 최종 발행가 확정."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "(?:\\d{4}-\\d{2}-\\d{2}){5}",
+          "reject": true,
+          "reason": "제출일만 열거: 질문이 요구한 5개 사유 누락"
+        }
+      ]
+    },
+    "wrong_state_answer": "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "list-002": {
+    "golden": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "question": "삼성물산의 2023년 자기주식 소각 정책 발표부터 2024년 구체적인 소각 결정까지 정보가 어떻게 변화했으며, 이후 소각 계획과 당시 확정된 소각은 어떻게 구분되는가?",
+      "answer": "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "answer_key": [
+        "2023",
+        "7,807,563",
+        "159,835",
+        "2025-01-22",
+        "2026-01-28",
+        "기존",
+        "결정"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV27"
+      ],
+      "group_ids": [
+        "EV27"
+      ],
+      "information_ids": [
+        "EV27-I01",
+        "EV27-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-28",
+      "evidence": [
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I01",
+          "company": "삼성물산",
+          "published_date": "2024-01-31",
+          "title": "cnt2024",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 7,807,563, 159,835",
+          "checked_finding": "7,807,563; 159,835",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2024.html",
+          "source_sha256": "019d4771ef3e30156ba6954e5658e34d451b767595a954fa049c7df0f5721508",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I02",
+          "company": "삼성물산",
+          "published_date": "2026-01-28",
+          "title": "cnt2026",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2026",
+          "checked_finding": "2026",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2026.html",
+          "source_sha256": "1ea67cb308e23f928a360cf4712fa03ffee15b543a03d9269f50d75c0e98d3b5",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "2024회사발표에서보통주7807563·우선주159835 확인.2023최초2472만주기준과정책수정이력,2025결정원문,연도별자본감소/이익소각방식및완료일추가확보필요.후속2026발표에수량이있어도과거일자로소급하지않음.",
+      "unresolved_issues": "2024회사발표에서보통주7807563·우선주159835 확인.2023최초2472만주기준과정책수정이력,2025결정원문,연도별자본감소/이익소각방식및완료일추가확보필요.후속2026발표에수량이있어도과거일자로소급하지않음.",
+      "source_urls": [
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "9d16f360bb3d53a3a7f1ea2db32a8462c2184d591d873b69f02f07e904606628",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "accepted_answers": [
+        "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2023년2월기존보유자기주식약2472만주의분할소각정책을발표했다\\.2024\\-01\\-31보통주7807563주와우선주159835주의소각을결정했다\\.2025\\-01\\-22와2026\\-01\\-28에후속소각결정이이어졌다\\.보통주·우선주와소각방식을구분하며각결정일을실제소각완료일로간주하지않는다\\.기존보유분소각은신규현금매입이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "두공시는단일판매ᆞ공급계약체결이다\\.11\\-10은bigtechdatacenterpjt\\(2차\\)11\\-26은북미신재생에너지pjt이고상대방은모두lselectricamericainc\\.다\\.별도계약으로나열한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "question": "기존 조사 중 LS ELECTRIC의 2025-11-10과 11-26 두 계약의 공시명·프로젝트·상대방을 각각 나열해 줘.",
+      "answer_key": [
+        "Big Tech Data Center",
+        "북미 신재생에너지",
+        "LS ELECTRIC AMERICA"
+      ],
+      "answer": "두 공시는 단일판매ㆍ공급계약 체결이다. 11-10은 Big Tech Data Center PJT(2차), 11-26은 북미 신재생에너지 PJT이고 상대방은 모두 LS ELECTRIC AMERICA Inc.다. 별도 계약으로 나열한다.",
+      "numbers": [],
+      "must_cite": [
+        "20251110000230",
+        "20251126000311"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV08"
+      ],
+      "group_ids": [
+        "EV08"
+      ],
+      "information_ids": [
+        "EV08-I02",
+        "EV08-I03"
+      ],
+      "as_of": "2025-11-26",
+      "evidence": [
+        {
+          "information_id": "EV08-I02",
+          "event_id": "EV08",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-11-10",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약명, 계약내역 2, 기타사항 9",
+          "checked_finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20251110000230",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV08-I03",
+          "event_id": "EV08",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-11-26",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/11/26/000110/20251126000311/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약명, 계약내역 2, 기타사항 9",
+          "checked_finding": "북미 신재생에너지 PJT; 459,802,988,265원; 10.10%; 데이터센터와 별도 계약",
+          "source_status": "공식 원문",
+          "citation_namespace": "KIND_document",
+          "document_id": "20251126000311",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV08-I02-F01",
+        "EV08-I03-F01",
+        "EV08-I03-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "a027108112d00aaeaef13d6b9f9da158f8bb12fff037d64e77f602d051b43a5d",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "11-10=데이터센터2차; 11-26=신재생; 공시명과 공통 상대방 포함",
+      "accepted_answers": [
+        "두 공시는 단일판매ㆍ공급계약 체결이다. 11-10은 Big Tech Data Center PJT(2차), 11-26은 북미 신재생에너지 PJT이고 상대방은 모두 LS ELECTRIC AMERICA Inc.다. 별도 계약으로 나열한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+      "statement_forms": [
+        {
+          "pattern": "공시명은단일판매ᆞ공급계약체결\\.11\\-10은(?P<first>북미신재생에너지|bigtechdatacenter)11\\-26은(?P<second>북미신재생에너지|bigtechdatacenter)이며계약상대는lselectricamerica입니다",
+          "expected_groups": {
+            "first": [
+              "bigtechdatacenter"
+            ],
+            "second": [
+              "북미신재생에너지"
+            ]
+          },
+          "reason": "11-10 데이터센터/11-26 신재생의 날짜 대응"
+        }
+      ]
+    },
+    "wrong_state_answer": "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "list-004": {
+    "golden": {
+      "id": "list-004",
+      "type": "이벤트목록",
+      "question": "SK텔레콤의 2025년 유심 정보유출 사고에서 최초 사고 공개, 전 고객 유심 무료 교체 발표, 실제 교체 서비스 개시는 각각 언제이며, 공개 단계별로 어떤 대책과 부담이 추가되었는가?",
+      "answer": "2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다.",
+      "answer_key": [
+        "2025-04-19",
+        "2025-04-22",
+        "2025-04-25",
+        "2025-04-28",
+        "무료",
+        "재고"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against official saved sources",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV28"
+      ],
+      "group_ids": [
+        "EV28"
+      ],
+      "information_ids": [
+        "EV28-I01",
+        "EV28-I02",
+        "EV28-I03"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-04-29",
+      "evidence": [
+        {
+          "event_id": "EV28",
+          "information_id": "EV28-I01",
+          "company": "SK텔레콤",
+          "published_date": "2025-04-22",
+          "title": "skt_initial",
+          "url": "https://news.sktelecom.com/211423",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: browser extracted official page, HTTP download 403 retained",
+          "locator": "브라우저 원문 발췌의 해당 URL/날짜/행 번호",
+          "checked_finding": "인지/공개/무료교체예고/실행·재고제약을구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/skt_browser_extract.txt",
+          "source_sha256": "fb43a0baf2a5debabda1246cdca6eb65054eec01d16d73c616845a280fd0f380",
+          "verification_scope": "OFFICIAL_BROWSER_EXTRACT_NOT_RAW_HTML"
+        },
+        {
+          "event_id": "EV28",
+          "information_id": "EV28-I02",
+          "company": "SK텔레콤",
+          "published_date": "2025-04-25",
+          "title": "skt_plan",
+          "url": "https://news.sktelecom.com/211563",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: browser extracted official page, HTTP download 403 retained",
+          "locator": "브라우저 원문 발췌의 해당 URL/날짜/행 번호",
+          "checked_finding": "인지/공개/무료교체예고/실행·재고제약을구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/skt_browser_extract.txt",
+          "source_sha256": "fb43a0baf2a5debabda1246cdca6eb65054eec01d16d73c616845a280fd0f380",
+          "verification_scope": "OFFICIAL_BROWSER_EXTRACT_NOT_RAW_HTML"
+        },
+        {
+          "event_id": "EV28",
+          "information_id": "EV28-I03",
+          "company": "SK텔레콤",
+          "published_date": "2025-04-29",
+          "title": "skt_execution",
+          "url": "https://news.sktelecom.com/211792",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: browser extracted official page, HTTP download 403 retained",
+          "locator": "브라우저 원문 발췌의 해당 URL/날짜/행 번호",
+          "checked_finding": "인지/공개/무료교체예고/실행·재고제약을구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/skt_browser_extract.txt",
+          "source_sha256": "fb43a0baf2a5debabda1246cdca6eb65054eec01d16d73c616845a280fd0f380",
+          "verification_scope": "OFFICIAL_BROWSER_EXTRACT_NOT_RAW_HTML"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "회사공식04-22/25/29원문을브라우저로확인.04-28실행확인은04-29회고자료이므로as_of04-29.정확최초대외시각미확인;고객이탈비용은추정위험이지확정손실아님.",
+      "source_urls": [
+        "https://news.sktelecom.com/211423",
+        "https://news.sktelecom.com/211563",
+        "https://news.sktelecom.com/211792"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "26d2dec13c2e1a2755d8f62efe78a1388d30349b19f6bbc6bce2203a53e518a6",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다.",
+      "accepted_answers": [
+        "2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2025\\-04\\-19회사가유심관련정보유출의심정황을인지했고2025\\-04\\-22이를외부에공개하며악성코드삭제·장비격리·비정상인증차단과무료유심보호서비스를안내했다\\.2025\\-04\\-25희망고객에대한유심무료교체를발표했고2025\\-04\\-28교체서비스를시작했다\\.대상은4월18일24시기준가입자등공지조건을따르며일부기기는제외된다\\.무료교체운영부담과재고·처리용량제약이추가됐으며고객이탈·향후보안비용은당시확정손실액과구분한다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-09\\-30지분처분결정\\(금액·가격범위미확정\\)2025\\-10\\-01가격범위와처분예정일확정정정2025\\-10\\-14kind게재된처분완료정정순이다\\.마지막문서본문정정일은10\\-13으로공개경로의10\\-14와구분한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "list-004",
+      "type": "이벤트목록",
+      "question": "LG전자 인도법인 IPO 지분처분의 2025-09-30 결정부터 10-01 조건 확정, 10-14 KIND 게재 정정까지 공개 단계와 날짜를 순서대로 나열해 줘. 마지막 문서의 본문 정정일도 구분해 줘.",
+      "answer_key": [
+        "2025-09-30",
+        "2025-10-01",
+        "2025-10-14",
+        "10-13",
+        "처분완료"
+      ],
+      "answer": "2025-09-30 지분처분 결정(금액·가격범위 미확정), 2025-10-01 가격범위와 처분예정일 확정 정정, 2025-10-14 KIND 게재된 처분완료 정정 순이다. 마지막 문서 본문 정정일은 10-13으로 공개경로의 10-14와 구분한다.",
+      "numbers": [],
+      "must_cite": [
+        "20250915000653",
+        "20251001000165",
+        "20251013000180"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 공식 원문 전체 정답 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV17"
+      ],
+      "group_ids": [
+        "EV17"
+      ],
+      "information_ids": [
+        "EV17-I04",
+        "EV17-GS-20251001",
+        "EV17-GS-20251014"
+      ],
+      "as_of": "2025-10-14",
+      "evidence": [
+        {
+          "information_id": "EV17-I04",
+          "company": "LG전자",
+          "published_date": "2025-09-30",
+          "document_id": "20250915000653",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+          "title": "타법인 주식 및 출자증권 처분결정",
+          "url": "https://kind.krx.co.kr/external/2025/09/30/000083/20250915000653/61382.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 직접 대조)",
+          "locator": "본문 1~3,6 및 9 기타사항 4,6; 10-01 정정표의 원공시일",
+          "checked_finding": "결정일 09-30. 인도법인 구주 101,815,859주 처분, 처분 후 지분 85%. 금액은 가격범위 확정 전이라 미기재. 15%는 100%-85%로 구분.",
+          "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+          "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+          "url_document_date": "20250915",
+          "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+          "event_id": "EV17"
+        },
+        {
+          "information_id": "EV17-GS-20251001",
+          "event_id": "EV17",
+          "company": "LG전자",
+          "published_date": "2025-10-01",
+          "title": "[정정]타법인 주식 및 출자증권 처분결정",
+          "url": "https://kind.krx.co.kr/external/2025/10/01/000093/20251001000165/61382.htm",
+          "body_url": "https://kind.krx.co.kr/external/2025/10/01/000093/20251001000165/61382.htm",
+          "document_id": "20251001000165",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "정정일/정정사유/기타사항4",
+          "checked_finding": "09-30원공시의 가격범위·처분예정일 미확정에서10-01가격범위와처분예정일 확정으로 정정.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/7db03fa65a4bbddf.html",
+          "source_sha256": "33b30150af48c7acac9d7b4d6046cf71270cf944f8af0567a2ee09a825e7e61f",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "information_id": "EV17-GS-20251014",
+          "event_id": "EV17",
+          "company": "LG전자",
+          "published_date": "2025-10-14",
+          "title": "[정정]타법인 주식 및 출자증권 처분결정",
+          "url": "https://kind.krx.co.kr/external/2025/10/14/000001/20251013000180/61382.htm",
+          "body_url": "https://kind.krx.co.kr/external/2025/10/14/000001/20251013000180/61382.htm",
+          "document_id": "20251013000180",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "상단 정정일/정정사유 및 본문 처분금액",
+          "checked_finding": "KIND10-14게재경로의 정정문은 정정일10-13, 처분완료 사유. 처분금액1,856,757,000,000원.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/11225d0c97fa2ab3.html",
+          "source_sha256": "3423fdda9a391a3ef0303377f46e727e395c9b7ad673e4e88ecd72c135a75bde",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [],
+      "note": "KIND/DART namespace를 구분한다. 신규 GS 정보 ID는 골든셋 보조 근거 ID이며 원본 CSV 행을 생성·수정한 것이 아니다.",
+      "supersedes_sample_ids": [
+        "EV17-I01-F01",
+        "EV17-I03-F01",
+        "EV17-I04-F01",
+        "EV17-I04-F02",
+        "EV17-I05-F01"
+      ],
+      "revision": {
+        "date": "2026-11-09",
+        "kind": "verified_replacement",
+        "original_id": "list-004",
+        "original_backup": "revisions/20261109_general_completion/golden_set.jsonl",
+        "reason": "2024검토보도/DRHP/상장일의 전체 원문은 미확보. 동일 IPO의 공개 단계 목록 목적을 유지하되 DART/KIND에서 직접 확인 가능한 지분처분 결정→조건 확정→완료 정정으로 범위를 좁힘. fact-008의 단일 시점 질문과 다름.",
+        "evaluation_purpose_preserved": true,
+        "prior_question": "기존 LG전자 인도법인 IPO 조사에서 검토 보도·DRHP·처분결정·상장 단계를 날짜와 함께 나열해 줘.",
+        "prior_as_of": "2025-10-14"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "ff9736d0e87062131b68a855dd3053d06f0f73e75a0c3120c386870deb135456",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-09-30 지분처분 결정(금액·가격범위 미확정), 2025-10-01 가격범위와 처분예정일 확정 정정, 2025-10-14 KIND 게재된 처분완료 정정 순이다. 마지막 문서 본문 정정일은 10-13으로 공개경로의 10-14와 구분한다.",
+      "accepted_answers": [
+        "2025-09-30 지분처분 결정(금액·가격범위 미확정), 2025-10-01 가격범위와 처분예정일 확정 정정, 2025-10-14 KIND 게재된 처분완료 정정 순이다. 마지막 문서 본문 정정일은 10-13으로 공개경로의 10-14와 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+    },
+    "wrong_state_answer": "2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "list-005": {
+    "golden": {
+      "id": "list-005",
+      "type": "이벤트목록",
+      "question": "삼성화재가 2025년 1월 발표한 기업가치 제고 계획에서 자본건전성, 수익성, 주주환원, 자기주식 관리 목표를 각각 어떻게 설정했는지 나열하시오.",
+      "answer": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+      "answer_key": [
+        "220%",
+        "11~13%",
+        "2028",
+        "50%",
+        "15.9%",
+        "5%",
+        "목표"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250124002762"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV29"
+      ],
+      "group_ids": [
+        "EV29"
+      ],
+      "information_ids": [
+        "EV29-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-01-31",
+      "evidence": [
+        {
+          "event_id": "EV29",
+          "information_id": "EV29-I01",
+          "company": "삼성화재",
+          "published_date": "2025-01-31",
+          "title": "fire",
+          "url": "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250124002762",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 220%, 11~13%, 2028, 50%",
+          "checked_finding": "220%; 11~13%; 2028; 50%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/fire.html",
+          "source_sha256": "58c78cbb8c7446d457e00a388f19c83bbdd789837f1e58974c392b0dfa1927b3",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "KIND본문은K-ICS중장기220%↑·지속가능ROE11~13·2028환원50및보유자사주소각만명시.15.9→5미만의정확목표·기한은첨부계획서미확보로정답전체미검증.",
+      "unresolved_issues": "KIND본문은K-ICS중장기220%↑·지속가능ROE11~13·2028환원50및보유자사주소각만명시.15.9→5미만의정확목표·기한은첨부계획서미확보로정답전체미검증.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "72f49c4203dc82f0ce76a2ebc64cad649b5c4b909e0bc274304de8d4bb5e4a16",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+      "accepted_answers": [
+        "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "k\\-ics비율은중장기220%이상지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.자기주식비중은약15\\.9%에서5%미만으로축소하는목표다\\.이들은계획이며이미달성한환원율이나소각완료를뜻하지않는다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2024\\-02\\-05조회공시요구및같은날답변\\(미확정\\)2024\\-03\\-04답변\\(미확정\\)이열거되어있다\\.해당과거원문의전문을확인했다는의미는아니다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "list-005",
+      "type": "이벤트목록",
+      "question": "LG에너지솔루션 2024-05-17 ESS 공급 공시 말미에 열거된 관련공시의 날짜와 상태를 나열해 줘.",
+      "answer_key": [
+        "2024-02-05",
+        "2024-03-04",
+        "미확정"
+      ],
+      "answer": "2024-02-05 조회공시 요구 및 같은 날 답변(미확정), 2024-03-04 답변(미확정)이 열거되어 있다. 해당 과거 원문의 전문을 확인했다는 의미는 아니다.",
+      "numbers": [],
+      "must_cite": [
+        "20240514000918"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV19"
+      ],
+      "group_ids": [
+        "EV19"
+      ],
+      "information_ids": [
+        "EV19-I05"
+      ],
+      "as_of": "2024-05-17",
+      "evidence": [
+        {
+          "information_id": "EV19-I05",
+          "event_id": "EV19",
+          "company": "LG에너지솔루션",
+          "published_date": "2024-05-17",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2024/05/17/000071/20240514000918/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약내역 2, 유보내용 8, 기타사항 가·라·마 및 관련공시",
+          "checked_finding": "4.8GWh ESS; Hanwha Q CELLS USA Corp.; 금액 경영상 비밀로 유보; 2026-10-01 유보기한",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20240514000918",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV19-I05-F01",
+        "EV19-I05-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "516708e08ba4026883e42a2bd64c038cce0dca5fd9ab2a27f4fe94117703c620",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "02-05 요구 및 미확정 답변; 03-04 미확정 답변",
+      "accepted_answers": [
+        "2024-02-05 조회공시 요구 및 같은 날 답변(미확정), 2024-03-04 답변(미확정)이 열거되어 있다. 해당 과거 원문의 전문을 확인했다는 의미는 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "wrong_state_answer": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "chg-001": {
+    "golden": {
+      "id": "chg-001",
+      "type": "변경이력",
+      "question": "기아의 2025년과 2026년 중장기 경영계획에서 5개년 투자계획, 2030년 전체 판매목표, EV 판매목표, 영업이익 목표는 어떻게 달라졌으며 두 투자계획의 대상기간은 어떻게 다른가?",
+      "answer": "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+      "answer_key": [
+        "2025~2029",
+        "42조",
+        "419만",
+        "125.9만",
+        "18조",
+        "2026~2030",
+        "49조",
+        "413만",
+        "100만",
+        "17조",
+        "계획"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV30"
+      ],
+      "group_ids": [
+        "EV30"
+      ],
+      "information_ids": [
+        "EV30-I01",
+        "EV30-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-04-09",
+      "evidence": [
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I01",
+          "company": "기아",
+          "published_date": "2025-04-09",
+          "title": "kia2025",
+          "url": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2025~2029, 42조, 419만, 125.9만",
+          "checked_finding": "2025~2029; 42조; 419만; 125.9만",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2025.html",
+          "source_sha256": "27da19af9f41e2a2d5bdb9bee61627cc368107f69aa285d9467106bd954373e8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I02",
+          "company": "기아",
+          "published_date": "2026-04-09",
+          "title": "kia2026",
+          "url": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 49조, 413만, 100만, 17조",
+          "checked_finding": "49조; 413만; 100만; 17조",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2026.html",
+          "source_sha256": "87290f64696d28767a837b502196308c50693b50e95e7d58498a01062265233e",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "공식2025/2026본문에서기간·42/49조·419/413만·EV125.9/100만및2026영업이익17조확인.2025영업이익18조는확보본문에없어IR자료추가확보필요.126만은반올림표현.동일기간7조증액아님.",
+      "unresolved_issues": "공식2025/2026본문에서기간·42/49조·419/413만·EV125.9/100만및2026영업이익17조확인.2025영업이익18조는확보본문에없어IR자료추가확보필요.126만은반올림표현.동일기간7조증액아님.",
+      "source_urls": [
+        "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+        "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "59d6f6e2e865d2d24db661664017480335817828f0ec2090f75cd6872f985c2b",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+      "accepted_answers": [
+        "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2025\\-04\\-09계획은2025\\~2029년투자42조원2030년판매419만대ev약126만대\\(정확히125\\.9만대\\)영업이익18조원목표다\\.2026\\-04\\-09계획은2026\\~2030년투자49조원2030년판매413만대ev100만대영업이익17조원목표다\\.투자대상기간이달라동일기간투자액이7조원증가했다고단정할수없고모두계획으로실제실적이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2023\\-08\\-23예정발행가22350원→2023\\-09\\-21공시의1차발행가액21850원→2023\\-11\\-06정정공시의최종확정발행가16730원이다\\.11\\-03산정일과11\\-06공개일을구분한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "chg-001",
+      "type": "변경이력",
+      "question": "한화오션 2023년 증자의 예정·중간·최종 발행가 변화와 각 공개일을 설명해 줘.",
+      "answer_key": [
+        "2023-08-23",
+        "22,350",
+        "2023-09-21",
+        "21,850",
+        "2023-11-06",
+        "16,730"
+      ],
+      "answer": "2023-08-23 예정발행가 22,350원 → 2023-09-21 공시의 1차 발행가액 21,850원 → 2023-11-06 정정 공시의 최종 확정발행가 16,730원이다. 11-03 산정일과 11-06 공개일을 구분한다.",
+      "numbers": [],
+      "must_cite": [
+        "20230823000965",
+        "20230921000071",
+        "20231106000016"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 공식 KIND 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV02"
+      ],
+      "group_ids": [
+        "EV02"
+      ],
+      "information_ids": [
+        "EV02-I03",
+        "EV02-I04",
+        "EV02-I05"
+      ],
+      "as_of": "2023-11-06",
+      "evidence": [
+        {
+          "information_id": "EV02-I03",
+          "event_id": "EV02",
+          "company": "한화오션",
+          "published_date": "2023-08-23",
+          "title": "증권신고서(지분증권)",
+          "url": "https://kind.krx.co.kr/external/2023/08/23/000283/20230823000965/10001.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "제1부 I.1 공모개요 및 주2",
+          "checked_finding": "89,485,500주; 예정가 22,350원; 예정 모집총액 2,000,000,925,000원; 확정금액 아님",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20230823000965",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV02-I04",
+          "company": "한화오션",
+          "published_date": "2023-09-21",
+          "document_id": "20230921000071",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+          "title": "[발행조건확정]증권신고서(지분증권)",
+          "url": "https://kind.krx.co.kr/external/2023/09/21/000043/20230921000071/10001.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 직접 대조)",
+          "locator": "표지·제출이력 및 제1부 I.1 공모개요 주2",
+          "checked_finding": "2023-09-21 1차 발행가액 확정 공시. 89,485,500주, 21,850원. 최종 확정가가 아닌 1차 발행가액 기준 예정금액.",
+          "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+          "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+          "url_document_date": "20230921",
+          "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+          "event_id": "EV02"
+        },
+        {
+          "information_id": "EV02-I05",
+          "company": "한화오션",
+          "published_date": "2023-11-06",
+          "document_id": "20231106000016",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+          "title": "[정정]주요사항보고서(유상증자결정)",
+          "url": "https://kind.krx.co.kr/external/2023/11/06/000012/20231106000016/11306.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 직접 대조)",
+          "locator": "상단 정정일·정정사항 6·본문 1,6",
+          "checked_finding": "정정일 2023-11-06. 정정 전 21,850원에서 최종 확정발행가 16,730원. 본문 최초 제출일 08-23과 정정일을 구분.",
+          "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+          "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+          "url_document_date": "20231106",
+          "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+          "event_id": "EV02"
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV02-I03-F01",
+        "EV02-I03-F02",
+        "EV02-I04-F01",
+        "EV02-I05-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "additional_verification": {
+        "date": "2026-11-09",
+        "status": "complete",
+        "scope": "질문·답변 전체·수치·기준일·KIND 문서 식별자"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "10c0c4cb9f3a4d50abfd1d987d8360bb3d6eaae6959526ce455d3f07a60eab0a",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "08-23예정22,350 → 09-21일차21,850 → 11-06최종16,730; 공개일 구분",
+      "accepted_answers": [
+        "2023-08-23 예정발행가 22,350원 → 2023-09-21 공시의 1차 발행가액 21,850원 → 2023-11-06 정정 공시의 최종 확정발행가 16,730원이다. 11-03 산정일과 11-06 공개일을 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "wrong_state_answer": "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "chg-002": {
+    "golden": {
+      "id": "chg-002",
+      "type": "변경이력",
+      "question": "두산에너빌리티의 2024년 지배구조 개편에서 최초 분할합병 결정, 포괄적 주식교환 철회, 분할합병 조건 변경, 최종 계약 해제는 각각 언제이며 각 단계에서 무엇이 달라졌는가?",
+      "answer": "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+      "answer_key": [
+        "2024-07-11",
+        "2024-08-29",
+        "주식교환",
+        "유지",
+        "2024-10-21",
+        "2024-12-10",
+        "해제"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20241210001072"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV31"
+      ],
+      "group_ids": [
+        "EV31"
+      ],
+      "information_ids": [
+        "EV31-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-12-10",
+      "evidence": [
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-I01",
+          "company": "두산에너빌리티",
+          "published_date": "2024-12-10",
+          "title": "doosan_final",
+          "url": "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20241210001072",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2024년 7월 11일, 2024년 10월 21일, 2024년 12월 10일",
+          "checked_finding": "2024년 7월 11일; 2024년 10월 21일; 2024년 12월 10일",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/doosan_final.html",
+          "source_sha256": "e98254315ead8ec256cd386efbaf26cc8da568a7a94075f56fcf6f69b5298dc2",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "최종공식정정본문에서07-11최초계약·10-21변경및12-10해제확인.08-29포괄적주식교환철회당시원문및정확비율변경·공시시각추가확보필요.12-10조회요구10:37을회사공시시각으로사용하지않음.",
+      "unresolved_issues": "최종공식정정본문에서07-11최초계약·10-21변경및12-10해제확인.08-29포괄적주식교환철회당시원문및정확비율변경·공시시각추가확보필요.12-10조회요구10:37을회사공시시각으로사용하지않음.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "5947a6ec16c094395a6b7db50b53ee148a3ad138fb27f10d48b9bda271f94009",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+      "accepted_answers": [
+        "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2024\\-07\\-11분할합병을추진하기로했다\\.2024\\-08\\-29두산밥캣관련포괄적주식교환은철회했지만분할합병추진은유지했다\\.2024\\-10\\-21분할합병조건·비율을변경했고2024\\-12\\-10남아있던분할합병계약을최종해제했다\\.8월의일부철회를전체개편취소로해석하면안된다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "정정전예정발행가146200원에서정정후최종확정발행가140000원으로바뀌었다\\.사유는최종발행가액확정이다\\.전후값이모두같은정정표에있어이문서하나로대조했다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "chg-002",
+      "type": "변경이력",
+      "question": "삼성SDI 2025-05-19 정정표에서 발행가의 전후 값과 정정 사유는?",
+      "answer_key": [
+        "146,200",
+        "140,000",
+        "최종"
+      ],
+      "answer": "정정 전 예정발행가 146,200원에서 정정 후 최종 확정발행가 140,000원으로 바뀌었다. 사유는 최종 발행가액 확정이다. 전후 값이 모두 같은 정정표에 있어 이 문서 하나로 대조했다.",
+      "numbers": [],
+      "must_cite": [
+        "20250519000446"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV04"
+      ],
+      "group_ids": [
+        "EV04"
+      ],
+      "information_ids": [
+        "EV04-I05"
+      ],
+      "as_of": "2025-05-19",
+      "evidence": [
+        {
+          "information_id": "EV04-I05",
+          "event_id": "EV04",
+          "company": "삼성SDI",
+          "published_date": "2025-05-19",
+          "title": "[정정]주요사항보고서(유상증자결정)",
+          "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+          "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250519000446",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV04-I05-F01",
+        "EV04-I05-F02"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "recheck": {
+        "date": "2026-11-09",
+        "status": "본문 정답·KIND 문서 식별자 재대조 일치",
+        "dart_mapping_status": "미확인; DART 접수번호로 승격하지 않음"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "0226b70559525013771ae8b85ed4aae7e40ffa4a13d7e31aec09a7c7edbea3cb",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "146,200 → 140,000; 최종 발행가액 확정 사유",
+      "accepted_answers": [
+        "정정 전 예정발행가 146,200원에서 정정 후 최종 확정발행가 140,000원으로 바뀌었다. 사유는 최종 발행가액 확정이다. 전후 값이 모두 같은 정정표에 있어 이 문서 하나로 대조했다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "wrong_state_answer": "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "chg-003": {
+    "golden": {
+      "id": "chg-003",
+      "type": "변경이력",
+      "question": "신한지주의 2025년 7월 25일 자기주식 취득계획과 2026년 1월 30일 실제 취득 결과에서 예정 주식 수, 실제 취득 주식 수, 취득금액은 어떻게 달라졌는가?",
+      "answer": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+      "answer_key": [
+        "800,000,000,000",
+        "11,544,011",
+        "10,840,573",
+        "799,999,984,300",
+        "예정"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250725000569",
+        "20260130003317"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV32"
+      ],
+      "group_ids": [
+        "EV32"
+      ],
+      "information_ids": [
+        "EV32-I01",
+        "EV32-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-30",
+      "evidence": [
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I01",
+          "company": "신한지주",
+          "published_date": "2025-07-25",
+          "title": "shinhan_plan",
+          "url": "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250725000569",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 800,000,000,000, 11,544,011",
+          "checked_finding": "800,000,000,000; 11,544,011",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_plan.html",
+          "source_sha256": "c5445d8caa0675de2a3da6c80845b2b09874e9d48a301b9ca0c128b0e1bed15d",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I02",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "shinhan_final",
+          "url": "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20260130003317",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 10,840,573, 799,999,984,300, 장부가액",
+          "checked_finding": "10,840,573; 799,999,984,300; 장부가액",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_final.html",
+          "source_sha256": "b575d6e318e4d9a91f487abbd585542d03ac5737b7000bfec7aa735bc9fec1c8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "최초8000억·11544011주와후속10840573주확인.후속소각공시의799999984300원은소각주식장부가액으로설명되므로실제매입대금동일여부는신탁해지결과보고서대조전미검증.02-06소각예정이지완료아님.",
+      "unresolved_issues": "최초8000억·11544011주와후속10840573주확인.후속소각공시의799999984300원은소각주식장부가액으로설명되므로실제매입대금동일여부는신탁해지결과보고서대조전미검증.02-06소각예정이지완료아님.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+        "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "054465a693559d2c54cbcd4e55e93dd16c5fff3ac550be680a2f69412ed27e24",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+      "accepted_answers": [
+        "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.후속공시의실제취득수량은10840573주금액은799999984300원이다\\.수량감소만으로계획금액축소라고단정할수없다\\.2026\\-02\\-06은소각예정일이지1월30일현재완료일이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-04\\-30신고서에는04\\-18제3자배정진행결정과04\\-28납입완료가기재되어있다\\.04\\-08예정가산정시점의발행주식총수는45581161주였고납입후47296201주로변경됐다\\.이정보의질문기준일은04\\-30이다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "chg-003",
+      "type": "변경이력",
+      "question": "한화에어로스페이스의 2025-04-30 증권신고서가 기록한 제3자배정 결정·납입 완료일과 그 전후 발행주식총수 변화를 설명해 줘.",
+      "answer_key": [
+        "04-18",
+        "04-28",
+        "45,581,161",
+        "47,296,201"
+      ],
+      "answer": "2025-04-30 신고서에는 04-18 제3자배정 진행 결정과 04-28 납입 완료가 기재되어 있다. 04-08 예정가 산정 시점의 발행주식총수는 45,581,161주였고 납입 후 47,296,201주로 변경됐다. 이 정보의 질문 기준일은 04-30이다.",
+      "numbers": [],
+      "must_cite": [
+        "20250430002606"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 공식 원문 전체 정답 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV07"
+      ],
+      "group_ids": [
+        "EV07"
+      ],
+      "information_ids": [
+        "EV07-GS-20250430"
+      ],
+      "as_of": "2025-04-30",
+      "evidence": [
+        {
+          "information_id": "EV07-GS-20250430",
+          "event_id": "EV07",
+          "company": "한화에어로스페이스",
+          "published_date": "2025-04-30",
+          "title": "[정정]증권신고서(지분증권)",
+          "url": "https://kind.krx.co.kr/external/2025/04/30/001099/20250430002606/10001.htm",
+          "body_url": "https://kind.krx.co.kr/external/2025/04/30/001099/20250430002606/10001.htm",
+          "document_id": "20250430002606",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "모집·매출 일반사항/예정발행가액 산정 표 주석",
+          "checked_finding": "04-18 제3자배정 결정,04-28납입완료.04-08시점발행주식총수45,581,161주에서납입후47,296,201주로 변경.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/6373a4c7bfdd669d.html",
+          "source_sha256": "2a6101167095d2f4949bdfc40b6f87dc88dc6acd387d955879c6fa7d5a360839",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [],
+      "note": "KIND/DART namespace를 구분한다. 신규 GS 정보 ID는 골든셋 보조 근거 ID이며 원본 CSV 행을 생성·수정한 것이 아니다.",
+      "supersedes_sample_ids": [
+        "EV07-I02-F01",
+        "EV07-I03-F01",
+        "EV07-I04-F01"
+      ],
+      "revision": {
+        "date": "2026-11-09",
+        "kind": "verified_replacement",
+        "original_id": "chg-003",
+        "original_backup": "revisions/20261109_general_completion/golden_set.jsonl",
+        "reason": "04-08 제3자배정 검토의 당일 공개근거 미완료. 동일 사건의 결정→납입 및 자본구조 변화 이력을 직접 확인한04-30공식 신고서 기준으로 대체하여 소급 입력을 방지.",
+        "evaluation_purpose_preserved": true,
+        "prior_question": "한화에어로스페이스 제3자배정의 2025-04-08·04-18·04-28 상태 변화는?",
+        "prior_as_of": "2025-04-28"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "8a2771e534e9dfb790b155b70aed8534681d45b02e01fb4f96c6a9a01545aa38",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-04-30 신고서에는 04-18 제3자배정 진행 결정과 04-28 납입 완료가 기재되어 있다. 04-08 예정가 산정 시점의 발행주식총수는 45,581,161주였고 납입 후 47,296,201주로 변경됐다. 이 정보의 질문 기준일은 04-30이다.",
+      "accepted_answers": [
+        "2025-04-30 신고서에는 04-18 제3자배정 진행 결정과 04-28 납입 완료가 기재되어 있다. 04-08 예정가 산정 시점의 발행주식총수는 45,581,161주였고 납입 후 47,296,201주로 변경됐다. 이 정보의 질문 기준일은 04-30이다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+    },
+    "wrong_state_answer": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  },
+  "chg-004": {
+    "golden": {
+      "id": "chg-004",
+      "type": "변경이력",
+      "question": "LG화학과 GM의 2022년 포괄적 양극재 공급합의와 2024년 본계약에서 공급물량, 계약기간, 계약금액의 확정 상태는 어떻게 달라졌는가?",
+      "answer": "2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다.",
+      "answer_key": [
+        "2022-07-27",
+        "2030",
+        "95만톤",
+        "포괄",
+        "2024-02-07",
+        "2035",
+        "50만톤",
+        "24조",
+        "2026",
+        "일부"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: complete answer checked against official saved sources",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV33"
+      ],
+      "group_ids": [
+        "EV33"
+      ],
+      "information_ids": [
+        "EV33-I01",
+        "EV33-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-02-07",
+      "evidence": [
+        {
+          "event_id": "EV33",
+          "information_id": "EV33-I01",
+          "company": "LG화학",
+          "published_date": "2022-07-27",
+          "title": "lg2022",
+          "url": "https://www.lg.co.kr/media/release/25114",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2030, 95만톤",
+          "checked_finding": "2030; 95만톤",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/lg2022.html",
+          "source_sha256": "a3252cf402a875d618c9aab87853e7ccc5d895adcba57fe3d7551a4f4627d9cb",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV33",
+          "information_id": "EV33-I02",
+          "company": "LG화학",
+          "published_date": "2024-02-07",
+          "title": "lg2024",
+          "url": "https://www.lg.co.kr/media/release/27323",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2035, 50만톤, 24조 7,500억원, 2026, 합의 물량 일부",
+          "checked_finding": "2035; 50만톤; 24조 7,500억원; 2026; 합의 물량 일부",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/lg2024.html",
+          "source_sha256": "b5f999064b70f8b85ebe08882b07f14b8b1813cf6cb5ca32089f490f604b6379",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "양연도LG그룹공식LG화학발표전문확인.최초공개정확시각은공식본문미기재.동시대전자신문16:02기사확인으로장후보도존재확인하나그보다이른공개부재는입증못함.따라서02-08을확정최초반응일로단정안함.2022주가는로컬범위밖.",
+      "source_urls": [
+        "https://www.lg.co.kr/media/release/25114",
+        "https://www.lg.co.kr/media/release/27323"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "rule": {
+      "fingerprint": "543a4ef5d520537dd0e1238afbe79015637864053b86dd36f8156b900030cf0d",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다.",
+      "accepted_answers": [
+        "2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2022\\-07\\-27에는2022년하반기부터2030년까지양극재95만톤이상을공급하는포괄적합의였으며확정본계약금액과구분한다\\.2024\\-02\\-07본계약은2035년까지50만톤이상최소24조7500억원규모이며2026년부터공급할예정이다\\.기존합의물량일부를구체화한것이므로95만톤에서50만톤으로단순축소됐다고할수없다\\.장기계약금액은당기매출이나확정이익이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "11\\-10데이터센터2차계약132910198720원이12\\-01정정에서190477893840원으로증액됐다\\.매출비는2\\.92%에서4\\.18%로변경됐다\\.11\\-26북미신재생에너지계약459802988265원은별도계약이다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "chg-004",
+      "type": "변경이력",
+      "question": "LS ELECTRIC 2025-11-10 데이터센터 계약과 12-01 변경, 11-26 신재생 계약의 관계를 설명해 줘.",
+      "answer_key": [
+        "11-10",
+        "12-01",
+        "11-26",
+        "별도",
+        "190,477,893,840"
+      ],
+      "answer": "11-10 데이터센터 2차 계약 132,910,198,720원이 12-01 정정에서 190,477,893,840원으로 증액됐다. 매출비는 2.92%에서 4.18%로 변경됐다. 11-26 북미 신재생에너지 계약 459,802,988,265원은 별도 계약이다.",
+      "numbers": [],
+      "must_cite": [
+        "20251110000230",
+        "20251126000311",
+        "20251127000806"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex (AI 공식 KIND 원문 직접 대조)",
+      "verified_date": "2026-11-09",
+      "disputed": false,
+      "event_ids": [
+        "EV08"
+      ],
+      "group_ids": [
+        "EV08"
+      ],
+      "information_ids": [
+        "EV08-I02",
+        "EV08-I03",
+        "EV08-I04"
+      ],
+      "as_of": "2025-12-01",
+      "evidence": [
+        {
+          "information_id": "EV08-I02",
+          "event_id": "EV08",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-11-10",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약명, 계약내역 2, 기타사항 9",
+          "checked_finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+          "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+          "citation_namespace": "KIND_document",
+          "document_id": "20251110000230",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV08-I03",
+          "event_id": "EV08",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-11-26",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/11/26/000110/20251126000311/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+          "locator": "계약명, 계약내역 2, 기타사항 9",
+          "checked_finding": "북미 신재생에너지 PJT; 459,802,988,265원; 10.10%; 데이터센터와 별도 계약",
+          "source_status": "공식 원문",
+          "citation_namespace": "KIND_document",
+          "document_id": "20251126000311",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+          "rechecked_date": "2026-11-09",
+          "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조."
+        },
+        {
+          "information_id": "EV08-I04",
+          "company": "LS ELECTRIC",
+          "published_date": "2025-12-01",
+          "document_id": "20251127000806",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "미확인; KIND 번호를 DART 번호로 간주하지 않음",
+          "title": "[정정]단일판매ㆍ공급계약 체결",
+          "url": "https://kind.krx.co.kr/external/2025/12/01/000009/20251127000806/91370.htm",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 원문 직접 대조)",
+          "locator": "정정일·정정대상 2025-11-10·정정표 2 및 본문 계약명",
+          "checked_finding": "12-01 계약금액 변경. 132,910,198,720→190,477,893,840원, 매출비 2.92→4.18%. Big Tech Data Center PJT(2차). 11-26 신재생 계약과 별개.",
+          "source_status": "이번 작업에서 공식 KIND 본문 직접 확인",
+          "publication_date_basis": "KIND 공개 경로의 연월일 및 본문 결정일/정정일/후속 정정표 대조",
+          "url_document_date": "20251127",
+          "date_note": "문서번호 앞 8자리와 공개일이 다를 수 있음. 번호를 날짜로 해석하지 않음.",
+          "event_id": "EV08"
+        }
+      ],
+      "verification_reason": null,
+      "sample_ids": [
+        "EV08-I02-F01",
+        "EV08-I03-F01",
+        "EV08-I03-F02",
+        "EV08-I04-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+      "additional_verification": {
+        "date": "2026-11-09",
+        "status": "complete",
+        "scope": "질문·답변 전체·수치·기준일·KIND 문서 식별자"
+      }
+    },
+    "prior_rule": {
+      "fingerprint": "b2760688e03a37b2485f703e5e6ac22de00403f667056fd05af467c3b59320e3",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "11-10원계약 → 12-01증액; 11-26신재생은 별도 계약",
+      "accepted_answers": [
+        "11-10 데이터센터 2차 계약 132,910,198,720원이 12-01 정정에서 190,477,893,840원으로 증액됐다. 매출비는 2.92%에서 4.18%로 변경됐다. 11-26 북미 신재생에너지 계약 459,802,988,265원은 별도 계약이다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+    },
+    "wrong_state_answer": "2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다. 위 내용은 계획이 아니라 모두 이미 완료된 실적이다."
+  }
+}

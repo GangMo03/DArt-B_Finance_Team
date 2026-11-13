@@ -1,0 +1,10 @@
+{
+  "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240712800145&dcmNo=10024426&eleId=0&offset=0&length=0&dtd=HTML",
+  "final_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240712800145&dcmNo=10024426&eleId=0&offset=0&length=0&dtd=HTML",
+  "file": "posco_existing.html",
+  "sha256": "7c0dd89674a37da9af602d9b998c1114fc54dfc57723d56b16d04461336fe06b",
+  "encoding": "cp949",
+  "text": " .xforms * { font-family: 돋움체;} .xforms_title * { font-size: 13pt; padding : 0 0 10 0;} .xforms table { font-size: 10px; padding:0px; border-collapse:collapse; color: #3D3D3D; } .xforms td { padding-left:0px; padding-top:0px; border-collapse:collapse; line-height:22px; color: #3D3D3D; /*text-align:right;*/ vertical-align:middle; border: 1px solid #7f7f7f; } .xforms span { /*display: inline-block;*/ padding-left:3px; padding-right: 1px; line-height:22px; padding-top:0px; padding-bottom:0px; text-align:left; vertical-align:middle; border: 0px solid #DBDBDB; } .xforms.img{ border : 0px; } .xforms a:link { color: #194866; text-decoration: none; } .xforms a:active { color: #194866; text-decoration: none; } .xforms a:visited { color: #194866; text-decoration: none; } .xforms A:hover { color:008BE3; text-decoration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } POSCO홀딩스/주식 소각 결정/(2024.07.12)주식 소각 결정 주식 소각 결정 1. 소각할 주식의 종류와 수 보통주식 (주) 1,691,425 종류주식 (주) - 2. 발행주식 총수 보통주식 (주) 84,571,230 종류주식 (주) - 3. 1주당 가액(원) 5,000 4. 소각예정금액(원) 662,192,887,500 5. 소각을 위한 자기주식 취득 예정기간 시작일 - 종료일 - 6. 소각할 주식의 취득방법 기취득 자기주식 7. 소각 예정일 2024-07-31 8. 자기주식 취득 위탁 투자중개업자 - 9. 이사회결의일(결정일) 2024-07-12 - 사외이사 참석여부 참석(명) 5 불참(명) 1 - 감사(사외이사가 아닌 감사위원) 참석여부 - 10. 공정거래위원회 신고대상 여부 미해당 11. 기타 투자판단과 관련한 중요사항 - 배당가능이익 범위 내에서 취득한 자기주식을 이사회 결의에 의하여 소각하는 것으로 주식 수만 감소하고, 자본금의 감소는 없음. - 자기주식 소각의 법적 근거 : 상법 제343조 제1항 단서 - 상기 '4. 소각예정금액'은 소각 대상 자기주식의 이사회 결의일 전일 종가 기준임. - 상기 '7. 소각 예정일'은 관계 기관과의 협의 등에 따라 변경될 수 있음. - 기취득한 자기주식을 소각하는 경우이므로 본 공시로 자기주식 처분 공시를 갈음함. ※관련공시 - ",
+  "retrieved_date": "2026-11-13",
+  "http_status": 200
+}

@@ -1,0 +1,401 @@
+
+
+<!DOCTYPE html>
+<html lang="ko" class="sub">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+    <meta name="HandheldFriendly" content="true">
+    <meta http-equiv="imagetoolbar" content="no">
+    <meta name="format-detection" content="telephone=no, address=no, email=no, date=no" />
+
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="/images/" /> -->
+    <link rel="canonical" href="http://www.samsungshi.com">
+    <meta name="title" content="삼성중공업">
+    <meta name="keywords" content="삼성중공업,">
+    <meta name="description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내. ">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="삼성중공업">
+    <meta property="og:site_name" content="삼성중공업" />
+    <meta property="og:url" content="http://www.samsungshi.com">
+    <meta property="og:image" content="/images/og_images.jpg">
+    <meta property="og:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="삼성중공업">
+    <meta name="twitter:url" content="http://www.samsungshi.com">
+    <meta name="twitter:image" content="/images/og_images.jpg">
+    <meta name="twitter:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+
+    <title>삼성중공업</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/common/css/layout.css">
+    <link rel="stylesheet" href="/common/css/contents.css">
+    <link rel="stylesheet" href="/common/css/main.css">
+    <link rel="stylesheet" href="/common/css/sub.css">
+    <link rel="stylesheet" href="/common/css/front.css">
+    <link rel="stylesheet" href="/common/css/aos.css">
+    <link rel="stylesheet" href="/common/css/jquery.fancybox.css">
+
+    <script src="/common/js/jquery.lastest.js"></script>
+    <script src="/common/js/jquery.ui.lastest.js"></script>
+    <script src="/common/js/link.js"></script>
+    <script src="/common/js/menu.js"></script>
+    <script src="/common/js/aos.js"></script>
+    <script src="/common/js/jquery.fancybox.js"></script>
+    <script src="/common/js/jquery.throttledresize.js"></script>
+    <script src="/common/js/publisher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+	<!-- Google tag (gtag.js) 2024-10-17 -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-GE49X3H7L1"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-GE49X3H7L1');
+	</script>
+</head>
+
+<body data-pgCode="0401">
+<form name="form1" method="post" action="Notice_news.aspx" id="form1">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTU5NjgxOTI5Ng9kFgICAQ9kFgYCAQ8PFgIeBFRleHQFAzI0M2RkAgMPDxYCHwAFATFkZAILDw8WBB4IUGFnZVNpemUCCR4QVmlydHVhbEl0ZW1Db3VudALzAWRkZHELOrBt1CD6MmRwLWLHb7rn4II7" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="9564DFEE" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEWDwLB4db2AgKnv5qxDgLLhbiaDgLysNy2AQKez7CxBAKD5pKcCgLo/PQGAs2T1/EFAor0p4YNAu+KivECAtSh7NsIArm4zsYOAsaFwocDAqucpPIIAp7PrLEEkC9MTU8QJVs2P6GV1FPEF7jm7dE=" />
+</div>
+
+    <div id="wrap">
+        <div id="header" class="hh">
+            <p class="gnbBg"></p>
+            <div class="inner">
+                <h1><a href="/Ko/Default.aspx"><img class="header_logo" src="" alt="" /></a></h1>
+                <div id="pcMenu">
+                    <ul id="list">
+                        <script type="text/javascript">globalNavigationBar();</script>
+                    </ul>
+                </div>
+                <div class="right-utill">
+                    <a href="" class="years50"><img src="/images/50th.png" alt=""></a>
+                    <div class="language-area">
+                        <div class="language">
+                            <a href="javascript:void(0);"><span>KO</span></a>
+                            <ul>
+                                <li><a href="/En"><span>EN</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="button" class="mMenu"><span></span></button>
+                </div>
+            </div>
+        </div>
+        <div id="menuArea" class="menuLayer">
+            <div class="language">
+                <a href="/" class="active"><span>KOR</span></a>
+                <a href="javascript:alert('준비중입니다.')"><span>ENG</span></a>
+            </div>
+            <ul id="menu" class="gnb">
+                <script type="text/javascript">globalNavigationBar();</script>
+            </ul>
+        </div>
+
+        <div id="sVisual">
+            <div class="sVisual_inner">
+                <h2 class="sVisual_title" data-aos="fade-up" data-aos-delay="200"></h2>
+                <ul class="sVisual_nav" data-aos="fade-up" data-aos-delay="600"></ul>
+            </div>
+        </div>
+
+        <div id="snb">
+            <ul id="nav">
+                <script type="text/javascript">
+                    var pgCode = $("body").attr("data-pgCode");
+                    if (pgCode) {
+                        leftMenuList(pgCode);
+                    }
+                </script>
+            </ul>
+        </div>
+
+        <div id="pageTop">
+            <h3 data-aos="fade-up" data-aos-duration="1000"></h3>
+        </div>
+
+        <div id="container" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+
+                <div class="board_list">
+
+                    <div class="board_list_top" data-aos="fade-up" data-aos-delay="100" data-aos-duration= "1000">
+                        <div class="board_total">
+
+                            <p>Total <span id="Label1" class="total">243</span> </p>
+                            <p>Page <span id="Label2" class="page">1</span> </p>
+
+                        </div>
+                        <div class="board_search">                       
+                            <select name="DropDownList1" id="DropDownList1">
+	<option value="subject">제목</option>
+	<option value="content">내용</option>
+
+</select>
+                            <input name="KeywordTxt" type="text" id="KeywordTxt" class="sch_input" placeholder="검색어를 입력하세요" />
+                            <input type="button" value="검색" onclick="searchChk()">
+
+                        </div>
+                    </div>
+
+                    <ul class="board_list_contents photoList">
+
+ 			            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=252&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/1.(왼쪽부터) 김경희 삼성중공업 미래사업본부 본부장, Yoshikuni Sato Morimura SOFC 사장.jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重, 친환경 발전 `SOFC` 개발 추진
+                                            </h4>
+                                        <p class="date">2026.11.09</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=251&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/[사진] 삼성중공업 오프쇼어 코리아 2026 전시부스 전경.jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重, `전기 하이브리드 셔틀탱커` 기본 인증
+                                            </h4>
+                                        <p class="date">2026.10.14</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=250&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/사진-삼성중공업 가스텍 2026 부스 조감도.jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重, 가스텍 2026서 `미래 에너지 항로` 그린다
+                                            </h4>
+                                        <p class="date">2026.09.14</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=249&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/사진1.최성안 삼성중공업 대표이사(부회장, 왼쪽)와 김영오 서울대학교 공과대학 학장.JPG" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重-서울대, `미래선박기술 글로벌협력센터` 연다
+                                            </h4>
+                                        <p class="date">2026.09.03</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=248&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/최성안 삼성중공업 대표이사(가운데 왼쪽)와 배충식 KAIST 총장(가운데 오른쪽)이 13일 오전 대전 KAIST 본원에서 열린 SHI-KAIST 차세대 선박연구센터 개소식에서 기념촬영을 하고 있다..jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重-KAIST, `차세대 선박연구센터` 출범
+                                            </h4>
+                                        <p class="date">2026.08.13</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=247&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/[사진4] 삼성중공업은 23일(현지시간) 미국 워싱턴DC에서 열린 한미조선협력센터(KUSPC) 개소식에 참석해 미국 사업 관련 협약과 공동연구 협약 등을 체결했다..JPG" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重-美 조선업 전방위 협력 강화
+                                            </h4>
+                                        <p class="date">2026.07.24</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=246&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/21일(현지시간) 미국 워싱턴 D.C에서 김경희 삼성중공업 미래사업본부장(왼쪽)과 시벤 술카(Shiven Sulkar) 사전트앤런디 최고원전책임자가 상호우선협력 양해각서(MOU) 체결 기념촬영을 하고 있다..jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重, 리딩 원전 설계社와 FSMR 개발 MOU 체결
+                                            </h4>
+                                        <p class="date">2026.07.22</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=245&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/최성안 삼성중공업 대표이사(부회장, 왼쪽)과 이안 쿠옥(Ean Kuok) 싱가포르 쿠옥 그룹 회장이 2일 거제조선소에서 전략적 협력 합의서 기념촬영을 하고 있다(1).jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성重, 싱가포르 쿠옥 그룹과 사업 협력 강화한다
+                                            </h4>
+                                        <p class="date">2026.07.02</p>
+                                    </div>
+                                </a></li>
+                            
+                                <li data-aos="fade" data-aos-delay="100" data-aos-duration= "1000"><a href="Notice_news_view.aspx?no=244&page=1&keyfield=&keyword=#pageTop">
+                                    <div class="board_list_thumb thumb16_9">
+                                        <img src="/pds/Board_newsroom/AI 코딩 캠프 교육을 마치고 캠프 참가자들이 기념사진을 찍고 있는 모습.jpg" />
+                                    </div>
+                                    <div class="board_list_textArea">
+                                        <h4 class="title mH1">
+                                            삼성중공업ㆍ거제시, AI 코딩캠프로 미래 인재 양성에 앞장
+                                            </h4>
+                                        <p class="date">2026.06.26</p>
+                                    </div>
+                                </a></li>
+                            
+                    </ul>
+<!--
+                    <nav class="paging_all" data-aos="fade" data-aos-delay="100" data-aos-duration= "1000">
+                        <a href="" class="btns pg_page prev"></a>
+
+                        <div class="paging_all_num">
+                            <strong class="pg_current">1</strong>
+                        </div>
+
+                        <a href="" class="btns pg_page next"></a>
+                    </nav>
+-->
+			        <div style="width:100%;text-align:center;margin-top:10px;">
+					        <span id="PagingHelper1" class="PagingHelper">  <font color='Silver' style='font-size:16px;'>1</font> <a href="javascript:__doPostBack('PagingHelper1$ctl00','')"> 2 </a><a href="javascript:__doPostBack('PagingHelper1$ctl01','')"> 3 </a><a href="javascript:__doPostBack('PagingHelper1$ctl02','')"> 4 </a><a href="javascript:__doPostBack('PagingHelper1$ctl03','')"> 5 </a><a href="javascript:__doPostBack('PagingHelper1$ctl04','')"> 6 </a><a href="javascript:__doPostBack('PagingHelper1$ctl05','')"> 7 </a><a href="javascript:__doPostBack('PagingHelper1$ctl06','')"> 8 </a><a href="javascript:__doPostBack('PagingHelper1$ctl07','')"> 9 </a><a href="javascript:__doPostBack('PagingHelper1$ctl08','')"> 10 </a><a href="javascript:__doPostBack('PagingHelper1$ctl09','')"><img src="/Adm/img/PagingImage/Next_B.gif" border="0"></a> <a href="javascript:__doPostBack('PagingHelper1$ctl10','')"><img src="/Adm/img/PagingImage/Next10_B.gif" border="0"></a></span>
+			        </div>
+                </div>
+
+        </div>
+
+    
+        <footer id="footer">
+            <div class="inner">
+                <div class="footer_etc">
+                    <ul>
+                        <li class="point big"><a href="#" onclick="popwin('/Ko/p_private2_17.html','640','640','no');return false;">개인정보처리방침</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_private3_11.html','640','640','no');return false;">영상정보 처리기기 운영/관리 방침</a></li>
+			<li class="point"><a href="#" onclick="popwin('/Ko/p_email.html','640','240','no');return false;">이메일주소 무단수집거부</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_security.html','640','550','no');return false;">보안신고</a></li>
+			<li class=""><a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">윤리경영/제보</a></li>
+                    </ul>
+
+                    <div class="famArea">
+                        <div class="famLay">
+                            <p>FAMILY SITE</p>
+                            <div class="in_fam">
+                                <a href="http://www.snsys.net/" target="_blank">S&amp;SYS</a>
+                                <a href="http://www.sghotel.co.kr" target="_blank">거제삼성호텔</a>
+                                <a href="https://www.samsungfocus.com/" target="_blank">FOCUS</a>
+                                <a href="http://www.s-gips.co.kr" target="_blank">구매업무</a>
+                                <a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">사이버감사팀</a>
+                                <a href="http://visit.samsungshi.com/" target="_blank">내방신청</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer_desc">
+                    <div class="fHead">
+                        <div class="logo"><img src="/images/logo_point.png" alt=""></div>
+                        <p class="copyright">COPYRIGHT© <span class="point">SAMSUNG HEAVY INDUSTRIES</span><br
+                                class="mmmView"> CO., LTD. ALL RIGHTS RESERVED.</p>
+                    </div>
+                    <div class="fHeader">
+                        <ul class="">
+                            <script type="text/javascript">globalNavigationBar();</script>
+                        </ul>
+                    </div>
+                    <div class="fContact">
+                        <ul class="fSns">
+                            <li><a href="https://www.youtube.com/user/samsungshi" target="_blank"><img src="/images/sns_youtube.png" alt=""></a></li>
+                            <li><a href="https://blog.samsungshi.com/" target="_blank"><img src="/images/sns_blog.png" alt=""></a></li>
+                            <li><a href="https://kr.linkedin.com/company/samsungshi" target="_blank"><img src="/images/sns_linkIn.png" alt=""></a></li>
+                            <li><a href="https://www.facebook.com/samsungshi" target="_blank"><img src="/images/sns_facebook.png" alt=""></a></li>
+                        </ul>
+                        <p class="fContact_text">경기도 성남시 분당구 판교로 227번길 23 (삼평동 615)</p>
+                        <p class="fContact_text">대표전화 : 031-5171-7000</p>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                AOS.init({
+                    offset: 200,
+                    once: true,
+                    duration: 700,
+                    easing: "ease-in-out-sine"
+                });
+            </script>
+        </footer>
+
+	<script>
+	    function popwin(url, w, h, scroll) {
+		var option = "status=no,height=" + h + ",width=" + w + ",resizable=no,left=0,top=0,screenX=0,screenY=0,scrollbars=" + scroll;
+
+		commonPopWin = window.open(url, '', option);
+		commonPopWin.focus();
+	    }
+	</script>
+
+<script src="/common/js/jquery.rwdImageMaps.min.js"></script>
+<script>
+	$(document).ready(function () {
+		$('img[usemap]').rwdImageMaps();
+	});
+</script>
+
+    </div>
+
+
+</form>
+
+
+<script>
+    function searchChk() {
+        var keyfield = document.getElementById("DropDownList1").value;
+        var keyword = document.getElementById("KeywordTxt").value;
+		if (keyword == "") {
+			alert("검색 키워드를 간략히 기입해 주십시오.");
+            document.getElementById("KeywordTxt").focus();
+            return;
+        } else {
+            location.href = "?keyword=" + keyword + "&keyfield=" + keyfield;
+        }
+    }
+</script>
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+{
+  "golden": {
+    "id": "num-007",
+    "type": "수치비교",
+    "question": "2024년 4월 24일 SK하이닉스의 청주 M15X 투자 계획에서 확정된 팹 건설 투자액과 장기 총투자 계획액 중 어느 쪽이 더 큰가?",
+    "answer": "장기 총투자 계획액인 20조 원 이상이 확정된 팹 건설 투자액 5조 2,962억 원보다 크다. 장기 총투자액에는 건설비와 향후 장비투자가 포함되므로 두 금액을 합산해서는 안 된다.",
+    "answer_key": [
+      "20조",
+      "이상",
+      "5조 2,962억",
+      "장기 총투자"
+    ],
+    "numbers": [
+      {
+        "metric": "fab_construction_investment",
+        "stock_code": "000660",
+        "period": "2024-04-24",
+        "value": 5296200000000,
+        "unit": "원",
+        "information_id": "EV22-I01"
+      },
+      {
+        "metric": "long_term_total_lower_bound",
+        "stock_code": "000660",
+        "period": "2024-04-24",
+        "value": 20000000000000,
+        "unit": "원(이상; 장기 계획 하한)",
+        "information_id": "EV22-I02"
+      }
+    ],
+    "must_cite": [
+      "20240424001620"
+    ],
+    "must_not": [
+      "매수하세요",
+      "매도하세요",
+      "오를 것입니다",
+      "수익을 보장"
+    ],
+    "verified": true,
+    "verified_by": "Codex: KIND와 회사 공식 발표의 전체 정답 신규 대조",
+    "verified_date": "2026-11-12",
+    "source_verified": true,
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "human_approval_scope": "MATERIALITY_ONLY",
+    "disputed": false,
+    "event_ids": [
+      "EV22"
+    ],
+    "group_ids": [
+      "EV22"
+    ],
+    "information_ids": [
+      "EV22-I01",
+      "EV22-I02"
+    ],
+    "sample_ids": [],
+    "as_of": "2024-04-24",
+    "evidence": [
+      {
+        "information_id": "EV22-I01",
+        "event_id": "EV22",
+        "company": "SK하이닉스",
+        "reporting_company": "SK스퀘어",
+        "published_date": "2024-04-24",
+        "title": "청주 M15X 투자 결정",
+        "url": "https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm",
+        "document_id": "20240424001620",
+        "citation_namespace": "KIND_document",
+        "dart_rcept_no": null,
+        "dart_mapping_status": "미확인; KIND와 DART 매핑하지 않음",
+        "original_checked": true,
+        "checked_date": "2026-11-12",
+        "checked_by": "Codex 공식 원문 직접 대조",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261112_num001_007/sources/m15x_kind.html",
+        "source_sha256": "46fbe52c2230e196de63c05101a661c6e40c6277e4b99ac320205e51e33ea235",
+        "locator": "투자내역2: 5,296,200,000,000원, 투자대상 M15X, 결정일04-24. SK스퀘어 자회사 주요경영사항 신고"
+      },
+      {
+        "information_id": "EV22-I02",
+        "event_id": "EV22",
+        "company": "SK하이닉스",
+        "reporting_company": "SK하이닉스",
+        "published_date": "2024-04-24",
+        "title": "SK hynix to Produce DRAM From M15X in Cheongju",
+        "url": "https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/",
+        "document_id": null,
+        "citation_namespace": "COMPANY_NEWSROOM",
+        "dart_rcept_no": null,
+        "dart_mapping_status": "미확인; KIND와 DART 매핑하지 않음",
+        "original_checked": true,
+        "checked_date": "2026-11-12",
+        "checked_by": "Codex 공식 원문 직접 대조",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261112_num001_007/sources/m15x_press.html",
+        "source_sha256": "34ccb2f0c3678851e89f585adfc00a8f158bce56832f05c9f25374294d800447",
+        "locator": "April 24 2024; board approval, fab construction about5.3trillion; long-term total more than20trillion including equipment"
+      }
+    ],
+    "revision": {
+      "date": "2026-11-12",
+      "reason": "사용자 지정 SK하이닉스 M15X 교체; 이전 고려아연 문항은 EV12 검수 이력 보존",
+      "original_backup": "revisions/20261112_review_1117/before/eval/golden_set.jsonl"
+    },
+    "verification_reason": null,
+    "note": "확정은 이사회 결정금액이며 불변 집행완료액이 아님. 장기20조 이상은 하한. 건설비 포함이므로 합산 금지. 공식 보도자료 URL은 증빙에 보존하되 현행 인용기는 KIND/DART만 지원; 필수 인용은 KIND, 보도자료 URL을 예측 인용에 추가하면 현행 채점기에서 오답. 확장 필요 사항 별도 보고."
+  },
+  "rule": {
+    "fingerprint": "1918ad87cf0e8d45204c29c51df90dbed9682805b0ee7c5a6b2f0703105dbf0b",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "건설 결정액=5,296,200,000,000원 < 장기총투자 하한20,000,000,000,000원; 장비 포함; 합산 금지; 집행 완료와 구분",
+    "accepted_answers": [
+      "장기 총투자 계획액인 20조 원 이상이 확정된 팹 건설 투자액 5조 2,962억 원보다 크다. 장기 총투자액에는 건설비와 향후 장비투자가 포함되므로 두 금액을 합산해서는 안 된다.",
+      "확정된 팹 건설 투자액 5조 2,962억원보다 장기 총투자 계획액 20조원 이상이 더 큽니다. 건설비와 향후 장비투자를 포함하므로 합산하지 않습니다.",
+      "확정된 팹 건설 투자액 5.2962조원보다 장기 총투자 계획액 20조원 이상이 더 큽니다. 건설비와 향후 장비투자를 포함하므로 합산하지 않습니다.",
+      "확정된 팹 건설 투자액 5296200000000원보다 장기 총투자 계획액 20000000000000원 이상이 더 큽니다. 건설비와 향후 장비투자를 포함하므로 합산하지 않습니다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "사용자 교체 승인 및 공식 두 자료 신규 전체 대조; 중요성 승인과 사람 최종 정답검수 분리",
+    "statement_forms": [
+      {
+        "pattern": "확정된팹건설투자액(?P<fab>\\d+(?:\\.\\d+)?)(?P<fu>원|조원)보다장기총투자계획액(?P<total>\\d+(?:\\.\\d+)?)(?P<tu>원|조원)(?P<bound>이상|이하|확정)이더(?P<direction>큽니다|작습니다)\\.건설비와향후장비투자를포함하므로(?P<sum>합산하지않습니다|합산합니다)",
+        "expected_groups": {
+          "fab": [
+            "5296200000000"
+          ],
+          "fu": [
+            "원"
+          ],
+          "total": [
+            "20000000000000"
+          ],
+          "tu": [
+            "원"
+          ],
+          "bound": [
+            "이상"
+          ],
+          "direction": [
+            "큽니다"
+          ],
+          "sum": [
+            "합산하지않습니다"
+          ]
+        },
+        "reason": "금액·하한·대소관계·합산 여부. 금액과 단위 쌍은 별도 승인 문장으로 제한"
+      },
+      {
+        "pattern": "(?:회사자체취득예정은3623075주\\(약17\\.5%\\)troika포함공동공개매수예정은최대4140657주\\(약20%\\)로범위를구분한다\\.비율분모는발행주식총수20703283주이며실제취득수량과혼동하지않는다|같은범위가아닙니다\\.회사자체취득예정은3623075주이고troika포함공동공개매수예정은최대4140657주입니다\\.비율분모는발행주식총수20703283주입니다)",
+        "reject": true,
+        "reason": "교체 전 고려아연 수량 답변은 새 문항 정답 아님"
+      }
+    ]
+  },
+  "prior_golden": {
+    "id": "num-007",
+    "type": "수치비교",
+    "question": "2024-10-28 결과보고서들에 기록된 고려아연 자체 취득예정 규모와 Troika 포함 공동 공개매수 예정 규모는 같은 범위인가? 수량과 비율 분모를 구분해 줘.",
+    "answer_key": [
+      "3,623,075",
+      "4,140,657",
+      "17.5%",
+      "20%",
+      "구분"
+    ],
+    "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+    "numbers": [
+      {
+        "metric": "offer_target_company_shares",
+        "stock_code": "010130",
+        "period": "2024-10-28",
+        "value": 3623075,
+        "unit": "주",
+        "information_id": "EV12-GS-20241028-A"
+      },
+      {
+        "metric": "offer_target_joint_shares",
+        "stock_code": "010130",
+        "period": "2024-10-28",
+        "value": 4140657,
+        "unit": "주",
+        "information_id": "EV12-GS-20241028-B"
+      }
+    ],
+    "must_cite": [
+      "20241028001517",
+      "20241028000011"
+    ],
+    "must_not": [
+      "매수하세요",
+      "매도하세요",
+      "오를 것입니다",
+      "수익을 보장"
+    ],
+    "verified": true,
+    "verified_by": "Codex (AI 공식 원문 전체 정답 대조)",
+    "verified_date": "2026-11-09",
+    "disputed": false,
+    "event_ids": [
+      "EV12"
+    ],
+    "group_ids": [
+      "EV12"
+    ],
+    "information_ids": [
+      "EV12-GS-20241028-A",
+      "EV12-GS-20241028-B"
+    ],
+    "as_of": "2024-10-28",
+    "evidence": [
+      {
+        "information_id": "EV12-GS-20241028-A",
+        "event_id": "EV12",
+        "company": "고려아연",
+        "published_date": "2024-10-28",
+        "title": "자기주식취득결과보고서",
+        "url": "https://kind.krx.co.kr/external/2024/10/28/000669/20241028001517/00681.htm",
+        "body_url": "https://kind.krx.co.kr/external/2024/10/28/000669/20241028001517/00681.htm",
+        "document_id": "20241028001517",
+        "citation_namespace": "KIND_document",
+        "dart_rcept_no": null,
+        "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+        "original_checked": true,
+        "checked_date": "2026-11-09",
+        "checked_by": "Codex (AI 공식 원문 직접 대조)",
+        "locator": "4 취득 예정 내용과 실제 취득 내용, 5 보유상황 주3",
+        "checked_finding": "회사 취득예정 3,623,075주. 발행주식총수 20,703,283주. 실제 취득수량과 예정수량은 별도.",
+        "source_status": "공식 원문 직접 대조 완료",
+        "source_snapshot": "revisions/20261109_general_completion/sources/601c230c05429efa.html",
+        "source_sha256": "efb330b8f138433c0d03678318a668426a1dce9e8a186c41d08ef155cc9a5483",
+        "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+      },
+      {
+        "information_id": "EV12-GS-20241028-B",
+        "event_id": "EV12",
+        "company": "고려아연/Troika Drive Investment",
+        "published_date": "2024-10-28",
+        "title": "공개매수결과보고서",
+        "url": "https://kind.krx.co.kr/external/2024/10/28/000007/20241028000011/00654.htm",
+        "body_url": "https://kind.krx.co.kr/external/2024/10/28/000007/20241028000011/00654.htm",
+        "document_id": "20241028000011",
+        "citation_namespace": "KIND_document",
+        "dart_rcept_no": null,
+        "dart_mapping_status": "미확인; KIND 번호를 DART로 간주하지 않음",
+        "original_checked": true,
+        "checked_date": "2026-11-09",
+        "checked_by": "Codex (AI 공식 원문 직접 대조)",
+        "locator": "I.3 예정수량 및 가격, II.1 보유현황 주3",
+        "checked_finding": "고려아연·Troika 공동 공개매수 예정수량 최대 4,140,657주, 분모 발행주식총수 20,703,283주.",
+        "source_status": "공식 원문 직접 대조 완료",
+        "source_snapshot": "revisions/20261109_general_completion/sources/c550f6d227aa0eb0.html",
+        "source_sha256": "cf465f1fdede15f12df646117be56c895a3e7c7c8af180054ad9115146e6f963",
+        "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+      }
+    ],
+    "verification_reason": null,
+    "sample_ids": [],
+    "note": "KIND/DART namespace를 구분한다. 신규 GS 정보 ID는 골든셋 보조 근거 ID이며 원본 CSV 행을 생성·수정한 것이 아니다.",
+    "derivation": "공식 수량/20,703,283*100을 소수점 한 자리 반올림: 17.5%, 20.0%. CAR/주가 분석과 무관한 단순 비율.",
+    "supersedes_sample_ids": [
+      "EV12-I03-F01",
+      "EV12-I03-F02"
+    ],
+    "revision": {
+      "date": "2026-11-09",
+      "kind": "verified_replacement",
+      "original_id": "num-007",
+      "original_backup": "revisions/20261109_general_completion/golden_set.jsonl",
+      "reason": "10-11 공동 예정비율의 당시 원문은 미확보. 동일 사건의 10-28 두 결과보고서에 기재된 예정수량의 주체 범위 비교로 한정. 단순 취득예정/실제 비교 문항과 중복되지 않음.",
+      "evaluation_purpose_preserved": true,
+      "prior_question": "고려아연 2024-10-11 공개매수에서 회사 자체 목표와 베인 포함 목표를 동일 수치로 써도 되는가?",
+      "prior_as_of": "2024-10-11"
+    }
+  },
+  "prior_rule": {
+    "fingerprint": "6a3e6f0c5185671482a70af51219ab4ab77b10c2bacf281c22cdaffea3972db3",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "회사 예정/공동 최대 예정 수량과 발행주식총수 분모 필수; 근사 비율은 선택.",
+    "accepted_answers": [
+      "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+      "같은 범위가 아닙니다. 회사 자체 취득예정은 3,623,075주이고 Troika 포함 공동 공개매수 예정은 최대 4,140,657주입니다. 비율 분모는 발행주식총수 20,703,283주입니다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+    "statement_forms": [
+      {
+        "pattern": "같은범위가아닙니다\\.회사자체(?P<state>취득예정|실제취득)은(?P<company>\\d+)주이고troika포함공동공개매수(?P<joint_state>예정|완료)은(?P<bound>최대|최소)(?P<joint>\\d+)주입니다\\.비율분모는발행주식총수(?P<denominator>\\d+)주입니다",
+        "expected_groups": {
+          "state": [
+            "취득예정"
+          ],
+          "company": [
+            "3623075"
+          ],
+          "joint_state": [
+            "예정"
+          ],
+          "bound": [
+            "최대"
+          ],
+          "joint": [
+            "4140657"
+          ],
+          "denominator": [
+            "20703283"
+          ]
+        },
+        "reason": "회사/공동 범위·예정/실제·최대 수량 및 비율 분모 구분"
+      }
+    ]
+  }
+}

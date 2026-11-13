@@ -1,0 +1,148 @@
+{
+  "golden": {
+    "id": "fact-007",
+    "type": "사실조회",
+    "question": "2024년 10월 23일 한국전력이 발표한 산업용 전기요금의 평균 인상률과 시행일은?",
+    "answer_key": [
+      "9.7%",
+      "2024-10-24"
+    ],
+    "answer": "산업용 전기요금을 평균 9.7% 인상하며, 2024년 10월 24일부터 적용한다.",
+    "numbers": [],
+    "must_cite": [],
+    "must_not": [
+      "매수하세요",
+      "매도하세요",
+      "오를 것입니다",
+      "수익을 보장"
+    ],
+    "verified": true,
+    "verified_by": "Codex (정부 정책브리핑 원문 신규 대조; 과거 verified 승계 아님)",
+    "verified_date": "2026-11-12",
+    "disputed": false,
+    "event_ids": [
+      "EV21"
+    ],
+    "group_ids": [
+      "EV21"
+    ],
+    "information_ids": [
+      "EV21-I01"
+    ],
+    "as_of": "2024-10-23",
+    "evidence": [
+      {
+        "information_id": "EV21-I01",
+        "event_id": "EV21",
+        "company": "한국전력",
+        "published_date": "2024-10-23",
+        "title": "주택용·일반용 전기요금 동결…물가, 서민경제 부담 등 종합 고려",
+        "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148935391",
+        "source_type": "GOVERNMENT_POLICY_NEWS_KEPCO_RELEASE",
+        "citation_namespace": "GOV_POLICY_URL",
+        "policy_news_id": "148935391",
+        "dart_rcept_no": null,
+        "kind_document_id": null,
+        "original_checked": true,
+        "checked_date": "2026-11-12",
+        "checked_by": "Codex (공식 정책브리핑 원문 신규 대조)",
+        "locator": "2024.10.23 한국전력 표기 및 산업용 고객 24일부터 평균 9.7% 인상 본문",
+        "checked_finding": "산업용 전기요금 평균 9.7% 인상; 2024-10-24부터 적용. 정부·한국전력 요금 정책 발표이며 DART/KIND 접수번호 없음.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261112/policy_sources/kepco_148935391.html",
+        "source_sha256": "5ea37a510dd6cf670c207854a7d0c1e15c32f96d4250d3e7d1a5e2a929c5ac0e",
+        "source_status": "이번 작업에서 공식 원문 전체 정답 확인"
+      }
+    ],
+    "verification_reason": null,
+    "sample_ids": [],
+    "note": "신규 산업용 요금 정책 사건 EV21. EV14 체코 원전 이력과 분리. 공식 발표 원문 검증과 사용자 중요성 승인을 별도 관리.",
+    "revision": {
+      "date": "2026-11-12",
+      "kind": "user_requested_event_replacement",
+      "original_id": "fact-007",
+      "original_backup": "revisions/20261112_review_update/before/eval/golden_set.jsonl",
+      "prior_question": "한국전력의 2025-05-15 분기보고서상 전기판매부문과 원자력발전사업부문의 대상회사는 각각 누구이며 같은 법인으로 기재해도 되는가?",
+      "prior_event_ids": [
+        "EV14"
+      ],
+      "prior_information_ids": [
+        "EV14-GS-20250515"
+      ],
+      "reason": "사용자 요청으로 사업부문 구분 질문을 산업용 요금 인상 사건으로 교체. 51번째 문항을 추가하지 않음."
+    },
+    "source_verified": true,
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "source_type": "GOVERNMENT_POLICY_ANNOUNCEMENT",
+    "official_source_urls": [
+      "https://www.korea.kr/news/policyNewsView.do?newsId=148935391"
+    ],
+    "citation_evaluation_limit": "Unchanged scorer accepts DART/KIND citations only; this verified government URL is stored in evidence but submitted policy URLs currently yield incorrect. Semantic grading has no citation requirement; policy citation evaluation needs separate review."
+  },
+  "rule": {
+    "fingerprint": "e98b3f540fc361b4f4ddf8177ba864a26d5d6bef5f39c4dcba8b24fcc96a4fd4",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "산업용 평균 9.7% 인상 AND 2024-10-24 적용. 두 요소 모두 필수. 발표일과 시행일 구분.",
+    "accepted_answers": [
+      "산업용 전기요금을 평균 9.7% 인상하며, 2024년 10월 24일부터 적용한다.",
+      "평균 9.7% 인상하며 2024년 10월 24일부터 시행합니다.",
+      "평균 인상률은 9.7%이고 시행일은 2024-10-24입니다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "2026-11-12 사용자 교체 지시 및 정책브리핑 공식 원문 신규 대조. 기존 법인 구분 답변 승인 제거.",
+    "statement_forms": [
+      {
+        "pattern": "(?:산업용전기요금을)?평균(?P<rate>\\d+(?:\\.\\d+)?)(?P<unit>%|퍼센트|%p)(?P<direction>인상하며|인하하며)(?P<date>\\d{4}-\\d{2}-\\d{2})부터(?P<action>적용한다|적용합니다|시행합니다)",
+        "expected_groups": {
+          "rate": [
+            "9.7"
+          ],
+          "unit": [
+            "%",
+            "퍼센트"
+          ],
+          "direction": [
+            "인상하며"
+          ],
+          "date": [
+            "2024-10-24"
+          ],
+          "action": [
+            "적용한다",
+            "적용합니다",
+            "시행합니다"
+          ]
+        },
+        "reason": "평균 인상률·퍼센트 단위·방향·시행일"
+      },
+      {
+        "pattern": "평균인상률은(?P<rate>\\d+(?:\\.\\d+)?)%이고시행일은(?P<date>\\d{4}-\\d{2}-\\d{2})입니다",
+        "expected_groups": {
+          "rate": [
+            "9.7"
+          ],
+          "date": [
+            "2024-10-24"
+          ]
+        },
+        "reason": "두 필수 사실과 날짜 대응"
+      },
+      {
+        "pattern": "전기판매부문은한국전력공사원자력발전사업부문은한국수력원자력이다\\.두대상회사를같은법인으로합쳐기재하면안된다",
+        "reject": true,
+        "reason": "The previous business-segment answer is not an answer to the replacement tariff question."
+      },
+      {
+        "pattern": "전기판매부문은한국전력공사이고원자력발전사업부문은한국수력원자력이며서로다른법인입니다",
+        "reject": true,
+        "reason": "The previous business-segment answer is not an answer to the replacement tariff question."
+      },
+      {
+        "pattern": "전기판매는한전원자력발전은한수원입니다\\.두회사는별도법인입니다",
+        "reject": true,
+        "reason": "The previous business-segment answer is not an answer to the replacement tariff question."
+      }
+    ]
+  }
+}

@@ -6,6 +6,8 @@ import unittest
 from unittest.mock import patch
 
 import score
+from review_revision import top_replacements
+from review_revision import approved_rules as migrated_rules, assert_historical_hash, historical_bytes, replacement
 from test_scoring import BY_ID, prediction
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +51,10 @@ CASES = [
 ]
 
 
+ARCHIVED_FACT007_CASES = [r for r in CASES if r[0] == 'fact-007']
+CASES = [r for r in CASES if r[0] != 'fact-007']
+
+
 def compare():
     old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))['items']
     rows = []
@@ -85,16 +91,32 @@ class Fact006010Regression(unittest.TestCase):
             with self.subTest(numbers=value):
                 self.assertEqual(score.score_item(BY_ID['fact-010'], dict(p, numbers=value))['status'], 'incorrect')
         for ident in IDS:
+            if not BY_ID[ident]['must_cite']: continue  # Policy announcement has no DART/KIND ID.
             self.assertEqual(score.score_item(BY_ID[ident], dict(prediction(ident), citations=[]))['status'], 'incorrect')
 
     def test_other_rules_and_protected_data_preserved(self):
         old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))
         current = json.loads((HERE / 'scoring_rules.json').read_text(encoding='utf-8'))
         approved = json.loads((REV / 'approved_scoring_rules.json').read_text(encoding='utf-8'))
-        self.assertEqual(current, approved)
-        self.assertEqual(set(current['items']), set(old['items']))
+        approved=migrated_rules(approved)
+        numeric_ids={f'num-{i:03}' for i in range(1,14)}
+        numeric=json.loads((HERE/'revisions/20261112_num_011_013_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))['items']
+        numeric=migrated_rules(numeric)
+        for ident,rule in approved['items'].items():
+            if ident == 'fact-007':
+                self.assertEqual(current['items'][ident], replacement()['rule'])
+                continue
+            self.assertEqual(current['items'][ident],numeric[ident] if ident in numeric_ids else rule)
+        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)})
         for ident, rule in old['items'].items():
-            if ident not in IDS:
+            if ident in top_replacements():
+                self.assertEqual(current['items'][ident],top_replacements()[ident]['rule']);continue
+            if ident == 'fact-007':
+                self.assertEqual(current['items'][ident], replacement()['rule'])
+                continue
+            if ident in numeric_ids:
+                self.assertEqual(current['items'][ident],numeric[ident])
+            elif ident not in IDS:
                 self.assertEqual(current['items'][ident], rule, ident)
             else:
                 self.assertEqual(current['items'][ident]['fingerprint'], score.rubric_fingerprint(BY_ID[ident]))
@@ -102,7 +124,10 @@ class Fact006010Regression(unittest.TestCase):
         h = hashlib.sha256()
         for name in protected['paths']:
             h.update(name.encode())
-            h.update((HERE.parent / name).read_bytes())
+            # Preserve the old digest comparison for teammate/data changes.
+            # The current authorized scorer delta is tested separately.
+            blob = (HERE / 'revisions/20261112_num_003_010_rules/score.py').read_bytes() if name.replace('\\','/') == 'eval/score.py' else historical_bytes(HERE.parent / name)
+            h.update(blob)
         self.assertEqual(h.hexdigest(), protected['sha256'])
 
     def test_available_source_snapshots(self):

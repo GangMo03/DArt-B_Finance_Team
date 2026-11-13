@@ -1,0 +1,8 @@
+{
+  "version": "20261112_fact001_007",
+  "directory": "updates_20261112",
+  "event_count": 7,
+  "active_event_count": 20,
+  "original_three_event_package": "historical baseline retained; no overwrites",
+  "human_approval_scope": "MATERIALITY_ONLY"
+}

@@ -1,0 +1,34 @@
+﻿event_id,company,stock_code,active,superseded_by,human_materiality_approved,reason,event_description,source_registry,importance_approved
+EV01,HD현대중공업,329180,YES,,YES,기존 사건 유지,,,
+EV02,한화오션,042660,YES,,YES,기존 사건 유지,,,
+EV03,삼성전자,005930,YES,,YES,기존 사건 유지,,,
+EV04,삼성SDI,006400,YES,,YES,기존 사건 유지,,,
+EV05,삼성바이오로직스,207940,YES,,YES,기존 사건 유지,,,
+EV06,현대차,005380,YES,,YES,기존 사건 유지,,,
+EV07,한화에어로스페이스,012450,YES,,YES,기존 사건 유지,,,
+EV08,LS ELECTRIC,010120,YES,,YES,기존 사건 유지,,,
+EV09,NAVER,035420,YES,,YES,기존 사건 유지,,,
+EV10,KT,030200,YES,,YES,기존 사건 유지,,,
+EV11,SK이노베이션,096770,YES,,YES,기존 사건 유지,,,
+EV12,고려아연,010130,YES,,YES,기존 사건 유지,,,
+EV13,HMM,011200,YES,,PENDING,기존 사건 유지,,,
+EV14,한국전력,015760,NO,EV21,PENDING,기존 체코 사건은 보존하되 분석 활성 표본에서 제외,,,
+EV15,KT&G,033780,YES,,PENDING,기존 사건 유지,,,
+EV16,삼성E&A,028050,YES,,PENDING,기존 사건 유지,,,
+EV17,LG전자,066570,YES,,YES,기존 사건 유지,,,
+EV18,SK,034730,YES,,YES,기존 사건 유지,,,
+EV19,LG에너지솔루션,373220,YES,,YES,기존 사건 유지,,,
+EV20,대한항공,003490,YES,,PENDING,기존 사건 유지,,,
+EV21,한국전력,015760,YES,,YES,한국전력 산업용 요금 인상 정책으로 활성 사례 교체; EV14 ID 불변,,,
+EV22,SK하이닉스,000660,YES,,YES,,2024-04 청주 M15X D램 생산시설 투자 결정,event_registry_additions.csv,
+EV23,KB금융,105560,YES,,PENDING,Independent user-requested replacement event; old events retained,CET1 초과자본 연계 주주환원 계획,event_registry_additions.csv,
+EV24,POSCO홀딩스,005490,YES,,PENDING,Independent user-requested replacement event; old events retained,기보유 소각과 신규 매입 후 소각 결정,event_registry_additions.csv,
+EV25,셀트리온,068270,YES,,PENDING,Independent user-requested replacement event; old events retained,미국 생산공장 인수 및 초기 운영투자,event_registry_additions.csv,
+EV26,카카오,035720,YES,,YES,New independent event; previous events retained,"카카오의 2023년 SM엔터테인먼트 인수 과정에서 최초 지분 취득 계획, 법원 결정, 공개매수 발표, 최종 취득 결과가 어떻게 변화했는지 날짜순으로 설명하시오.",event_registry_additions.csv,YES
+EV27,삼성물산,028260,YES,,YES,New independent event; previous events retained,"삼성물산의 2023년 자기주식 소각 정책 발표부터 2024년 구체적인 소각 결정까지 정보가 어떻게 변화했으며, 이후 소각 계획과 당시 확정된 소각은 어떻게 구분되는가?",event_registry_additions.csv,YES
+EV28,SK텔레콤,017670,YES,,YES,New independent event; previous events retained,"SK텔레콤의 2025년 유심 정보유출 사고에서 최초 사고 공개, 전 고객 유심 무료 교체 발표, 실제 교체 서비스 개시는 각각 언제이며, 공개 단계별로 어떤 대책과 부담이 추가되었는가?",event_registry_additions.csv,YES
+EV29,삼성화재,000810,YES,,YES,New independent event; previous events retained,"삼성화재가 2025년 1월 발표한 기업가치 제고 계획에서 자본건전성, 수익성, 주주환원, 자기주식 관리 목표를 각각 어떻게 설정했는지 나열하시오.",event_registry_additions.csv,YES
+EV30,기아,000270,YES,,YES,New independent event; previous events retained,"기아의 2025년과 2026년 중장기 경영계획에서 5개년 투자계획, 2030년 전체 판매목표, EV 판매목표, 영업이익 목표는 어떻게 달라졌으며 두 투자계획의 대상기간은 어떻게 다른가?",event_registry_additions.csv,YES
+EV31,두산에너빌리티,034020,YES,,YES,New independent event; previous events retained,"두산에너빌리티의 2024년 지배구조 개편에서 최초 분할합병 결정, 포괄적 주식교환 철회, 분할합병 조건 변경, 최종 계약 해제는 각각 언제이며 각 단계에서 무엇이 달라졌는가?",event_registry_additions.csv,YES
+EV32,신한지주,055550,YES,,YES,New independent event; previous events retained,"신한지주의 2025년 7월 25일 자기주식 취득계획과 2026년 1월 30일 실제 취득 결과에서 예정 주식 수, 실제 취득 주식 수, 취득금액은 어떻게 달라졌는가?",event_registry_additions.csv,YES
+EV33,LG화학,051910,YES,,YES,New independent event; previous events retained,"LG화학과 GM의 2022년 포괄적 양극재 공급합의와 2024년 본계약에서 공급물량, 계약기간, 계약금액의 확정 상태는 어떻게 달라졌는가?",event_registry_additions.csv,YES

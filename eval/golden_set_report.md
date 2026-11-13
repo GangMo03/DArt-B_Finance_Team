@@ -1,3 +1,5 @@
+> 2026-11-12: fact-007 was replaced by the EV21 industrial-tariff policy question. See `research/disclosure_features/event_market_review/updates_20261112/review_report.md`. The report below records the earlier construction history.
+
 # 일반 공시 13문항 보완·검증 결과
 
 이 문서가 답하는 질문: 원래 미검증 질문 중 무엇을 직접 검증했고 무엇을 대체했으며, 원래 확인하지 못한 사실은 무엇인가?

@@ -1,0 +1,49 @@
+[
+  {
+    "case": "canonical",
+    "answer": "장기 총투자 계획액인 20조 원 이상이 확정된 팹 건설 투자액 5조 2,962억 원보다 크다. 장기 총투자액에는 건설비와 향후 장비투자가 포함되므로 두 금액을 합산해서는 안 된다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct"
+  },
+  {
+    "case": "natural",
+    "answer": "확정된 팹 건설 투자액 5조 2,962억원보다 장기 총투자 계획액 20조원 이상이 더 큽니다. 건설비와 향후 장비투자를 포함하므로 합산하지 않습니다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct"
+  },
+  {
+    "case": "conversion",
+    "answer": "확정된 팹 건설 투자액 5.2962조원보다 장기 총투자 계획액 20조원 이상이 더 큽니다. 건설비와 향후 장비투자를 포함하므로 합산하지 않습니다.",
+    "before_on_new_question": "manual_review",
+    "after": "correct"
+  },
+  {
+    "case": "old_zinc",
+    "answer": "회사 자체 취득예정은 3,623,075주(약 17.5%), Troika 포함 공동 공개매수 예정은 최대 4,140,657주(약 20%)로 범위를 구분한다. 비율 분모는 발행주식총수 20,703,283주이며 실제 취득수량과 혼동하지 않는다.",
+    "before_on_new_question": "manual_review",
+    "after": "incorrect"
+  },
+  {
+    "case": "direction",
+    "answer": "??? ? ?? ??? 5296200000000??? ?? ??? ??? 20000000000000? ??? ? ????. ???? ?? ????? ????? ???? ????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review"
+  },
+  {
+    "case": "unknown",
+    "answer": "?? ???? ? ???.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review"
+  },
+  {
+    "case": "contradiction",
+    "answer": "장기 총투자 계획액인 20조 원 이상이 확정된 팹 건설 투자액 5조 2,962억 원보다 크다. 장기 총투자액에는 건설비와 향후 장비투자가 포함되므로 두 금액을 합산해서는 안 된다. ???? ?? ?? ??????.",
+    "before_on_new_question": "manual_review",
+    "after": "manual_review"
+  },
+  {
+    "case": "old_question_was_correct",
+    "before": "correct",
+    "after_on_replaced_question": "incorrect"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "url": "https://openapi.krx.co.kr/contents/OPP/MAIN/main/index.cmd",
+  "http_status": 403,
+  "sha256": "120f225f7f86042485433a7af2f941736eea2314f56b4417a3c4a219447955c4",
+  "text": "에러페이지 - 한국거래소 | 정보데이터시스템 서비스 제공 불가능 일시적 접근 불안정으로 인하여 서비스가 원활하지 않습니다. 이와 관련해서 문의사항이 있으시면 시스템 담당자에게 연락해 주시기 바랍니다. 메인으로",
+  "status": "PORTAL_INFORMATION_NOT_PRICE_RESPONSE"
+}

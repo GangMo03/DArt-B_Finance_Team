@@ -1,0 +1,246 @@
+
+
+<!DOCTYPE html>
+<html lang="ko" class="sub">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+    <meta name="HandheldFriendly" content="true">
+    <meta http-equiv="imagetoolbar" content="no">
+    <meta name="format-detection" content="telephone=no, address=no, email=no, date=no" />
+
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="/images/" /> -->
+    <link rel="canonical" href="http://www.samsungshi.com">
+    <meta name="title" content="삼성중공업">
+    <meta name="keywords" content="삼성중공업,">
+    <meta name="description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내. ">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="삼성중공업">
+    <meta property="og:site_name" content="삼성중공업" />
+    <meta property="og:url" content="http://www.samsungshi.com">
+    <meta property="og:image" content="/images/og_images.jpg">
+    <meta property="og:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="삼성중공업">
+    <meta name="twitter:url" content="http://www.samsungshi.com">
+    <meta name="twitter:image" content="/images/og_images.jpg">
+    <meta name="twitter:description" content="선박 및 해양플랜트 전문업체, 조선/해양, 기전, 채용, 투자정보 등 정보 안내.">
+
+    <title>삼성중공업</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="/common/css/layout.css">
+    <link rel="stylesheet" href="/common/css/contents.css">
+    <link rel="stylesheet" href="/common/css/main.css">
+    <link rel="stylesheet" href="/common/css/sub.css">
+    <link rel="stylesheet" href="/common/css/front.css">
+    <link rel="stylesheet" href="/common/css/aos.css">
+    <link rel="stylesheet" href="/common/css/jquery.fancybox.css">
+
+    <script src="/common/js/jquery.lastest.js"></script>
+    <script src="/common/js/jquery.ui.lastest.js"></script>
+    <script src="/common/js/link.js"></script>
+    <script src="/common/js/menu.js"></script>
+    <script src="/common/js/aos.js"></script>
+    <script src="/common/js/jquery.fancybox.js"></script>
+    <script src="/common/js/jquery.throttledresize.js"></script>
+    <script src="/common/js/publisher.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+	<!-- Google tag (gtag.js) 2024-10-17 -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-GE49X3H7L1"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'G-GE49X3H7L1');
+	</script>
+</head>
+
+<body data-pgCode="0401">
+
+    <div id="wrap">
+        <div id="header" class="hh">
+            <p class="gnbBg"></p>
+            <div class="inner">
+                <h1><a href="/Ko/Default.aspx"><img class="header_logo" src="" alt="" /></a></h1>
+                <div id="pcMenu">
+                    <ul id="list">
+                        <script type="text/javascript">globalNavigationBar();</script>
+                    </ul>
+                </div>
+                <div class="right-utill">
+                    <a href="" class="years50"><img src="/images/50th.png" alt=""></a>
+                    <div class="language-area">
+                        <div class="language">
+                            <a href="javascript:void(0);"><span>KO</span></a>
+                            <ul>
+                                <li><a href="/En"><span>EN</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button type="button" class="mMenu"><span></span></button>
+                </div>
+            </div>
+        </div>
+        <div id="menuArea" class="menuLayer">
+            <div class="language">
+                <a href="/" class="active"><span>KOR</span></a>
+                <a href="javascript:alert('준비중입니다.')"><span>ENG</span></a>
+            </div>
+            <ul id="menu" class="gnb">
+                <script type="text/javascript">globalNavigationBar();</script>
+            </ul>
+        </div>
+
+        <div id="sVisual">
+            <div class="sVisual_inner">
+                <h2 class="sVisual_title" data-aos="fade-up" data-aos-delay="200"></h2>
+                <ul class="sVisual_nav" data-aos="fade-up" data-aos-delay="600"></ul>
+            </div>
+        </div>
+
+        <div id="snb">
+            <ul id="nav">
+                <script type="text/javascript">
+                    var pgCode = $("body").attr("data-pgCode");
+                    if (pgCode) {
+                        leftMenuList(pgCode);
+                    }
+                </script>
+            </ul>
+        </div>
+
+        <div id="pageTop">
+            <h3 data-aos="fade-up" data-aos-duration="1000"></h3>
+        </div>
+
+        <div id="container" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1000">
+            <div class="board_view">
+                <div class="board_view_top">
+                    <h4 class="board_view_title"><span id="Label1">삼성重, 가스텍 2026서 `미래 에너지 항로` 그린다</span></h4>
+                    <p class="board_view_date"><span id="Label2">2026-09-14</span></p>
+                </div>
+                <div class="board_view_contents">
+                    <div class="board_view_filedownArr">
+
+                        <span id="Label4"><image border='0' src='/FileIcon/btn_jpg.gif' width='16' height='16' /> <a href="/include/download.aspx?tb=Board_newsroom&no=250&fname=사진-삼성중공업 가스텍 2026 부스 조감도.jpg">사진-삼성중공업 가스텍 2026 부스 조감도.jpg</a> (  527.0 KB  )</span>
+                        <span id="Label5"></span>
+                        <span id="Label6"></span>
+                    </div>
+
+                    <div class="board_view_contents_desc">
+                        <span id="Label7">
+<center><img src="/pds/Board_newsroom/사진-삼성중공업 가스텍 2026 부스 조감도.jpg" border="0" ><br>
+</center></span>
+
+                        <span id="Label3"><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px;">﻿</span><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px;"><br></span></p><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px;">﻿-&nbsp;</span><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">FLNG 기술 고도화 … 초격차 경쟁력 확보 속도</span></font></p><p><span style="letter-spacing: -0.56px; color: rgb(102, 102, 102); font-family: &quot;맑은 고딕&quot;; font-size: 14px;">&nbsp;·</span><span style="letter-spacing: -0.56px; color: rgb(102, 102, 102); font-family: &quot;맑은 고딕&quot;; font-size: 14px;"> </span><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">독자개발 액화시스템 `SENSE` FLNG 탑사이드 설계 인증</span></font></p><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px; letter-spacing: -0.56px;">﻿- </span><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">LNG 밸류체인 기술 경쟁력 입증, 美 사업 협력 강화 눈길</span></font></p><p><span style="letter-spacing: -0.56px; color: rgb(102, 102, 102); font-family: &quot;맑은 고딕&quot;; font-size: 14px;">&nbsp;·</span><span style="letter-spacing: -0.56px; color: rgb(102, 102, 102); font-family: &quot;맑은 고딕&quot;; font-size: 14px;"> </span><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">가스운반선 기술 다수 인증, 美 기업들과 LNG 사업 협력</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">삼성중공업이 가스텍에서 미래 에너지 기술 경쟁력과 사업 비전을 선보인다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">오늘부터 17일까지 태국 방콕에서 열리는 `가스텍(Gastech) 2026`에는 최성안 삼성중공업 대표이사(부회장), 이왕근 조선해양 부문장 등 주요 경영진이 총 출동해 `미래 에너지의 항로를 함께 그리다 (Charting the Voyage of Energy)`라는 슬로건을 내걸고 참가한다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;"><b>FLNG 초격차 확보 속도 … `SENSE` 설계 기술 인증 잇달아</b></span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">삼성중공업은 이번 가스텍에서 FLNG(Floating Liquefied Natural Gas, 부유식 액화천연가스 생산설비) 설계 능력을 인증 받아 초격차 경쟁력 확보에 속도를 낸다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">삼성중공업은 15일, 독자 개발한 천연가스 액화시스템 `SENSE`를 FLNG의 상부 설비(Top Side)에 적용한 개념 설계에 대해 미국선급(ABS)과 영국 로이드선급(LR)에서 기본 인증(AiP)을 받고 ABS로부터는 기본 설계 검증(BDR)도 획득한다. 국내 해양플랜트 엔지니어링 전문 기업인 가스엔텍과 `SENSE`의 첫 라이센싱 사업화를 위한 MOU도 체결한다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">LNG 설비의 액화시스템은 천연가스를 극저온으로 냉각해 저장과 운송을 가능하게 하는 핵심 설비로, 그동안 일부 해외 기업들이 관련 기술을 주도해왔다. 삼성중공업은 `SENSE`를 자체 개발하고 실증해 글로벌 선급과 발주처들로부터 기술력을 인정 받은 바 있으며, 이번 인증으로 FLNG적용 기반을 구축하게 되었다.</span></font></p><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px; letter-spacing: -0.56px;"><br></span></p><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px; letter-spacing: -0.56px;"><b>가스선 기술 다수 인증 받고, 美 사업 협력 강화 눈길</b></span></p><p><span style="font-family: &quot;맑은 고딕&quot;; font-size: 14px; letter-spacing: -0.56px;"><b><br></b></span></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">가스선 기술 인증도 다수 확보한다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">14일에는 한국선급(KR)에서 실제 운항 조건을 고려한 대형 Type-C 독립형 탱크의 ECA(공학적 한계 기법) 기반 구조 건전성 평가를, 16일에는 노르웨이선급(DNV)으로부터 초대형 가스·암모니아 운반선 저장 탱크용 복합 지지구조를 기본 인증 받을 예정이다. 이외에도 다수의 가스 운반선 기술을 확보해 LNG 밸류체인 전반에 걸친 경쟁력을 입증한다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">한편, 미국의 제라아메리카스(JERA Americas)사와 하와이 연안에서 진행되는 FSRU(Floating Storage and Regasification Unit, 부유식 LNG 저장· 재기화설비) 사업의 기술용역 계약(PSA)을 15일 체결하며 LNG 개발 기업 풀크럼 LNG(Fulcrum LNG)사와는 글로벌 5개 지역 FLNG 시장 공략을 위한 업무협약(MOU)을 16일 맺는 등 미국 기업과의 사업 협력도 활발히 추진한다.</span></font></p><p><br></p><p><font face="맑은 고딕"><span style="font-size: 14px; letter-spacing: -0.56px;">최성안 삼성중공업 대표이사는 "세계 최대 가스 에너지 박람회인 가스텍은 미래 에너지 산업의 메가 트렌드를 확인하는 현장"이라고 말하고, "삼성중공업은 FLNG를 비롯한 LNG 밸류체인을 기반으로 글로벌 기업과의 협력을 더욱 확대해 시장을 선도해 나갈 것"이라고 강조했다.</span></font></p></span>
+                    </div>
+
+                </div>
+
+
+                <div class="pageNavigation">
+                    <dl class="prev"><dt>이전글</dt><dd><a href="?no=3&keyfield=&keyword=#pageTop">삼성重, 컨테이너운반선 5척 5.8억 달러 수주</a></dd></dl>
+                    <dl class="prev"><dt>다음글</dt><dd><a href="?no=251&keyfield=&keyword=#pageTop">삼성重, `전기 하이브리드 셔틀탱커` 기본 인증</a></dd></dl>
+                </div>
+
+
+            </div>
+            <div class="board_btn end">
+                <ul class="board_user">
+                    <li><a href="Notice_news.aspx?keyfield=&page=&keyword=#pageTop" class="click write big">목록</a></li>
+                </ul>
+            </div>
+        </div>
+
+         
+        <footer id="footer">
+            <div class="inner">
+                <div class="footer_etc">
+                    <ul>
+                        <li class="point big"><a href="#" onclick="popwin('/Ko/p_private2_17.html','640','640','no');return false;">개인정보처리방침</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_private3_11.html','640','640','no');return false;">영상정보 처리기기 운영/관리 방침</a></li>
+			<li class="point"><a href="#" onclick="popwin('/Ko/p_email.html','640','240','no');return false;">이메일주소 무단수집거부</a></li>
+			<li class=""><a href="#" onclick="popwin('/Ko/p_security.html','640','550','no');return false;">보안신고</a></li>
+			<li class=""><a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">윤리경영/제보</a></li>
+                    </ul>
+
+                    <div class="famArea">
+                        <div class="famLay">
+                            <p>FAMILY SITE</p>
+                            <div class="in_fam">
+                                <a href="http://www.snsys.net/" target="_blank">S&amp;SYS</a>
+                                <a href="http://www.sghotel.co.kr" target="_blank">거제삼성호텔</a>
+                                <a href="https://www.samsungfocus.com/" target="_blank">FOCUS</a>
+                                <a href="http://www.s-gips.co.kr" target="_blank">구매업무</a>
+                                <a href="http://audit.shi.samsung.co.kr:8282/kor_outside_src/default.asp" target="_blank">사이버감사팀</a>
+                                <a href="http://visit.samsungshi.com/" target="_blank">내방신청</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer_desc">
+                    <div class="fHead">
+                        <div class="logo"><img src="/images/logo_point.png" alt=""></div>
+                        <p class="copyright">COPYRIGHT© <span class="point">SAMSUNG HEAVY INDUSTRIES</span><br
+                                class="mmmView"> CO., LTD. ALL RIGHTS RESERVED.</p>
+                    </div>
+                    <div class="fHeader">
+                        <ul class="">
+                            <script type="text/javascript">globalNavigationBar();</script>
+                        </ul>
+                    </div>
+                    <div class="fContact">
+                        <ul class="fSns">
+                            <li><a href="https://www.youtube.com/user/samsungshi" target="_blank"><img src="/images/sns_youtube.png" alt=""></a></li>
+                            <li><a href="https://blog.samsungshi.com/" target="_blank"><img src="/images/sns_blog.png" alt=""></a></li>
+                            <li><a href="https://kr.linkedin.com/company/samsungshi" target="_blank"><img src="/images/sns_linkIn.png" alt=""></a></li>
+                            <li><a href="https://www.facebook.com/samsungshi" target="_blank"><img src="/images/sns_facebook.png" alt=""></a></li>
+                        </ul>
+                        <p class="fContact_text">경기도 성남시 분당구 판교로 227번길 23 (삼평동 615)</p>
+                        <p class="fContact_text">대표전화 : 031-5171-7000</p>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                AOS.init({
+                    offset: 200,
+                    once: true,
+                    duration: 700,
+                    easing: "ease-in-out-sine"
+                });
+            </script>
+        </footer>
+
+	<script>
+	    function popwin(url, w, h, scroll) {
+		var option = "status=no,height=" + h + ",width=" + w + ",resizable=no,left=0,top=0,screenX=0,screenY=0,scrollbars=" + scroll;
+
+		commonPopWin = window.open(url, '', option);
+		commonPopWin.focus();
+	    }
+	</script>
+
+<script src="/common/js/jquery.rwdImageMaps.min.js"></script>
+<script>
+	$(document).ready(function () {
+		$('img[usemap]').rwdImageMaps();
+	});
+</script>
+
+    </div>
+
+<script>
+    function open_type1(url, name, width, height) {
+        window.open(url, name, 'toolbar=no, location=no, directories=no, status=no, menubar=no, resizable=no,top=200,left=300,scrollbars=yes,width=' + width + ',height=' + height);
+    } 
+</script>
+
+</body>
+</html>

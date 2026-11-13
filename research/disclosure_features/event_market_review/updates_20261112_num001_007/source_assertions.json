@@ -1,0 +1,38 @@
+[
+  {
+    "event_id": "EV12",
+    "url": "https://kind.krx.co.kr/external/2024/10/28/000669/20241028001517/00681.htm",
+    "checked_terms": [
+      "3,623,075",
+      "2,040,030"
+    ],
+    "status": "MATCH"
+  },
+  {
+    "event_id": "EV12",
+    "url": "https://kind.krx.co.kr/external/2024/10/28/000007/20241028000011/00654.htm",
+    "checked_terms": [
+      "4,140,657",
+      "2,331,302"
+    ],
+    "status": "MATCH"
+  },
+  {
+    "event_id": "EV22",
+    "url": "https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm",
+    "checked_terms": [
+      "5,296,200,000,000",
+      "2024-04-24"
+    ],
+    "status": "MATCH"
+  },
+  {
+    "event_id": "EV22",
+    "url": "https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/",
+    "checked_terms": [
+      "20 trillion",
+      "equipment investment"
+    ],
+    "status": "MATCH"
+  }
+]

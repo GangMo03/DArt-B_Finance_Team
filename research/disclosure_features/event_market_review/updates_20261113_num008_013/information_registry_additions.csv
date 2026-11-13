@@ -1,0 +1,13 @@
+﻿information_id,event_id,publication_date,occurrence_date,stage,url,company,published_date,source_url,source_status
+EV21-I01,EV21,2024-10-23,2024-10-23,POLICY_ANNOUNCEMENT,https://www.korea.kr/news/policyNewsView.do?newsId=148935391,,,,
+EV21-I02,EV21,,2024-10-24,EFFECTIVE_DATE_NOT_PUBLICATION,https://www.korea.kr/news/policyNewsView.do?newsId=148935391,,,,
+EV22-I01,EV22,2024-04-24,2024-04-24,CONSTRUCTION_DECISION,https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm,SK하이닉스,2024-04-24,https://kind.krx.co.kr/external/2024/04/24/000613/20240424001620/61361.htm,OFFICIAL_ORIGINAL_CHECKED
+EV22-I02,EV22,2024-04-24,2024-04-24,LONG_TERM_PLAN,https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/,SK하이닉스,2024-04-24,https://news.skhynix.com/en/sk-hynix-to-produce-dram-from-m15x-in-cheongju/,OFFICIAL_ORIGINAL_CHECKED
+EV23-I01,EV23,2024-10-24,,SOURCE_EVIDENCE,https://kind.krx.co.kr/external/2024/10/24/000258/20241017001270/68961.htm,,,,CHECKED
+EV23-I02,EV23,2024-10-24,,SOURCE_EVIDENCE,https://www.kbfg.com/IR_new/2024_3/player/vod_kor.html,,,,CHECKED
+EV24-I01,EV24,2024-07-12,,SOURCE_EVIDENCE,https://dart.fss.or.kr/report/viewer.do?rcpNo=20240712800145&dcmNo=10024426&eleId=0&offset=0&length=0&dtd=HTML,,,,CHECKED
+EV24-I02,EV24,2024-07-12,,SOURCE_EVIDENCE,https://kind.krx.co.kr/external/2024/07/12/000148/20240711000067/61131.htm,,,,CHECKED
+EV25-I01,EV25,2025-09-23,,SOURCE_EVIDENCE,https://www.celltrion.com/ko-kr/company/media-center/press-release/4169,,,,CHECKED
+EV13-GS-20260709,EV13,2026-07-09,,SOURCE_EVIDENCE,https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131,,,,CHECKED
+EV13-R1823-NEWS,EV13,2026-07-08,,SOURCE_EVIDENCE,https://v.daum.net/v/20260708174802533,,,,CHECKED
+EV13-R1823-CONDITIONS,EV13,,,UNVERIFIED_CONDITION_CLAIM,,,,,PENDING_OFFICIAL_SOURCE

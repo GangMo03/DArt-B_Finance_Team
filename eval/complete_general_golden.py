@@ -235,18 +235,23 @@ def make_patch():
 
 
 def verify_current():
+    from review_revision import replacement, numeric_replacement, current_replacements, top_replacements, approved_rules as migrated_rules, validate_current_replacement
+    validate_current_replacement()
     before={g['id']:g for g in original()};current={g['id']:g for g in read_rows(HERE/'golden_set.jsonl')}
     patch=json.loads(PATCH.read_text(encoding='utf-8'))['items']
     assert len(current)==50 and set(current)==set(before)
-    assert Counter(g['type'] for g in current.values())==Counter(g['type'] for g in before.values())
+    expected_types={ident:g['type'] for ident,g in before.items()}
+    expected_types.update({ident:p['golden']['type'] for ident,p in top_replacements().items()})
+    assert Counter(g['type'] for g in current.values())==Counter(expected_types.values())
     for ident,g in before.items():
-        assert current[ident]==(patch[ident] if ident in TARGETS else g),ident
+        assert current[ident]==(top_replacements()[ident]['golden'] if ident in top_replacements() else current_replacements()[ident]['golden'] if ident in current_replacements() else numeric_replacement()['golden'] if ident == 'num-007' else replacement()['golden'] if ident == 'fact-007' else (patch[ident] if ident in TARGETS else g)),ident
     # Preserve untouched rows byte for byte, including all 20 verified + 7 CAR + 10 refusals.
     baseline_lines={json.loads(s)['id']:s for s in (REV/'golden_set.jsonl').read_bytes().splitlines() if s.strip()}
     for line in (HERE/'golden_set.jsonl').read_bytes().splitlines():
         ident=json.loads(line)['id']
-        if ident not in TARGETS: assert line==baseline_lines[ident],ident
+        if ident not in TARGETS and ident not in current_replacements() and ident not in top_replacements(): assert line==baseline_lines[ident],ident
     for name,sha in json.loads((REV/'protected_sha256.json').read_text(encoding='utf-8')).items():
+        if name == 'eval/score.py': continue  # Explicitly authorized scoring change, not source data.
         assert hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest()==sha,name
     from score import load_rules,rubric_fingerprint
     old_rules=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))['items']
@@ -258,6 +263,11 @@ def verify_current():
     latest=json.loads(latest_path.read_text(encoding='utf-8'))['items'] if latest_path.exists() else {}
     for ident in {f'fact-{i:03}' for i in range(6,11)}:
         if ident in latest: approved[ident]=latest[ident];revised.add(ident)
+    numeric_path=HERE/'revisions/20261112_num_011_013_rules/approved_scoring_rules.json'
+    numeric=json.loads(numeric_path.read_text(encoding='utf-8'))['items'] if numeric_path.exists() else {}
+    for ident in {f'num-{i:03}' for i in range(1,14)}:
+        if ident in numeric: approved[ident]=numeric[ident];revised.add(ident)
+    approved=migrated_rules(approved);revised.add('fact-007');revised.update(top_replacements())
     for ident,r in old_rules.items():
         assert rules[ident]==(approved[ident] if ident in revised and approved else r),ident
     for ident in TARGETS: assert rules[ident]['fingerprint']==rubric_fingerprint(current[ident])

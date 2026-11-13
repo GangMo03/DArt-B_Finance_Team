@@ -1,0 +1,67 @@
+{
+  "eval/complete_general_golden.py": {
+    "before_sha256": "14cb7fe6786f343ab0d3c1a565193501231a96d8b47a88d7a19520e77517b0da",
+    "after_sha256": "a8958c01f091c74e52920ef9a036cd49e61138e07aee93b2244d2eb28ed43971",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "d19c7e73b8166715f0a02298a82f1a0bc530cbe04e9e5efa4b00bf17545ff78f",
+    "after_sha256": "f1c8741ee8726308ae8059c54eeb84a58231b5f47d591f8e01c7acac3c75a776",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/review_1823.py": {
+    "before_sha256": "1b08c1fcba99325f8561aa167e8c06ac1d41bcb27d115c3c2ee662597d523d0e",
+    "after_sha256": "48753e551d1ea37141aa8f577cd72ff939ef8ab49745c09d2d765fb8eb4a9496",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "b6d8e51e92ecb3f80f0d78c0134aea19db7cb3753ae0bb9a908d8a39eefa6f73",
+    "after_sha256": "a12d3dce1b9b96fe1f3e5a678fc7d2497e4ba6ef960a3737629fed11bc710b10",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "c391f6afe98b7ce0d8ee784f70632fb34542e70b1597f8deb7a3f07e0b2fc799",
+    "after_sha256": "e3f487f000cc8d75ec96cd9f494a4f57697ed0fa962d7445897980de8cee188d",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "79754a359a99c09dfa2bd6d09baadba83b7c4a30029757d762d24e74edd4bc7c",
+    "after_sha256": "eb2a5c86958ce4f1fe254ce57754a0db3e341915d9a541e6d528d7346b0f047d",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/test_num_011_013_rules.py": {
+    "before_sha256": "56a7f6788a34a7ccf0e55a3534a2716b5ada3ef9007f336c4a4d4043bf5f3c5e",
+    "after_sha256": "a09516239a92f40b8096f02a0216c6f13d5758f5499b71f51e5d90db42fc1646",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "e688b5ed6ac3c7fc9c20075c51c4135635477a2298b247c553984669ae3c2862",
+    "after_sha256": "969d57a3e3dd120776a6909e24fc11640abd06066274abb6f221af26eccb8a73",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "498bce6595945122984913575e207f3e2287a0584750adcdf354c2d246d0238d",
+    "after_sha256": "c4a2ddc25592c3bfd1ea13bf292a381e5f7ac6ff962f405a8796f949b9a56e21",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/validate_market_review_008_010.py": {
+    "before_sha256": "91c9d9325f835e9efd78c79eda962b36d537da90088a00e050226ecf1974d750",
+    "after_sha256": "99ec5106aa63a2a6f137948886604595d00e11a3c85a666243ce5e3ed4ec1bb0",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/validate_review_1117.py": {
+    "before_sha256": "ad0215fa430155d5e7877484a2de3742de40ef0bd0f9d21b80b2197f48394641",
+    "after_sha256": "7402d88dcb2512b50cf0513b294e2bde5e994da138f75f23304dd847fb0ef84f",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "eval/validate_review_update.py": {
+    "before_sha256": "e25884adbca0a4b6345642cb3b9ce35f7616f80e2009580c3bc143b3c76b4cb4",
+    "after_sha256": "d0f5f4d667d507761b649fa5915cc71c053ad624f7be32f91329a76f7b4e0003",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "19697e9cfa0a3151897e565ac7ba41d6703e1d03ae92b8b1007e63dba1377085",
+    "after_sha256": "5d6a77894558ab3b06107825ffb79e38472ab9b81e43794f18bd534e26e7034a",
+    "reason": "Explicit 18–23 question replacement, current pointer, and version-aware regression maintenance; historical expected hashes unchanged"
+  }
+}

@@ -1,0 +1,7 @@
+﻿question_id,event_id,company,importance_approved,source_verified,final_answer_human_review
+resp-001,EV34,한국항공우주,YES,true,PENDING
+resp-002,EV35,알테오젠,YES,true,PENDING
+resp-003,EV36,현대제철,YES,true,PENDING
+resp-004,EV37,현대로템,YES,true,PENDING
+resp-005,EV38,LG디스플레이,YES,true,PENDING
+resp-006,EV39,삼성중공업,YES,false,PENDING

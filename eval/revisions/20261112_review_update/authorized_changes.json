@@ -1,0 +1,62 @@
+{
+  "eval/complete_general_golden.py": {
+    "before_sha256": "fe06e475f9eb414e8854ca5b5bba3bd670bb91212e80bbe2be435cb9b3d8b69d",
+    "after_sha256": "4b5aab285e9517816f2d58cb77fb3811c3034afbdc8ad3a2d367b6203c83effe",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "56286b0fdacf1f6624194507ac252b23b519cb52f649ba7625b406b7f1b02b1d",
+    "after_sha256": "d7dc5d752d55f8116abbb6dec0ca51b3fda76cf6c52ab28f917b5a33eedc42d1",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/golden_set_report.md": {
+    "before_sha256": "0d6268f250d4663e0bb06872fd9d26602037188944729e32862b28d4a93a1b16",
+    "after_sha256": "3b5575895b76d7c92d7e93c5fd88cc92d6f2ae6c74e47c2a798cab842c94cd9d",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "24ed1025acf01b61be7363abb4fd7edd67d245c0831c9b64b8b48813fcb6048c",
+    "after_sha256": "2957015ad9dcdd17fdc06cedc6134d751e71255971492ce484112d4eba2a9e83",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_fact_006_010_rules.py": {
+    "before_sha256": "ea876eee4c5a6843ccd487db29ce1426fa3b9ef9bdbadea7e4b418b880bca68a",
+    "after_sha256": "2962df1a4980b046d611af91f695b68173118067cc9a390ada3b4324f16dc067",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_fact_rules.py": {
+    "before_sha256": "3a9d17006140e31479295e508f34b109242d5bb1bcedfab7d4a62e6d9cea5323",
+    "after_sha256": "1bc6bac4dbf9b1ea8c46c99b6bf53189d0c144fdb5d76081949123583d8ddd0a",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "a0433facca1df9c8c09be02875b7573dbf03a4444b659ae942148de1913571be",
+    "after_sha256": "125852d2bd0bfa0f0b8cd371b504cabb27db133b0ac72973aea609e25af84477",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_num_011_013_rules.py": {
+    "before_sha256": "928b88760f1bad693794e62f58491382c36e1b787ffc7eaca8c7f04d724702b8",
+    "after_sha256": "45b5e8108d54858fb9353c21e2db2e36b2445598cf9d31e82f251015c33a59c0",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "8dea9f7163f181017c51acf3cf3e8771ecbb284ee53e538149a2104d06c49ea4",
+    "after_sha256": "358d13da830b8973d0e9b486d4ff8b23c4c7d043b815f01e4142e26345a1cbb3",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "139de07e116cf651eb52a562e4d542b8a6139d96d82bd8b1bf9c3ac372c13f7b",
+    "after_sha256": "db73d846fc53885f3f693a37c2cd909a850bab2aee05d886af773abd1a1382ca",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "research/disclosure_features/event_market_review/README.md": {
+    "before_sha256": "bda4fdc74bde06a5a432f99fc7c0341b479e4fcf3ceac633a22ad4322191af00",
+    "after_sha256": "7b5caf5dcc504ea0df4804f0fd4f9077927bafc763e64458ab4a19da4433f6fd",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  },
+  "research/disclosure_features/event_market_review/validate_review.py": {
+    "before_sha256": "46677707b7b2b78fb221b6c7073b6ff67060715d79d00395ae3684988586f275",
+    "after_sha256": "3167877355f875f6e207bffbda97be6122f5f4877f8bcf036064577fd5c78a7a",
+    "reason": "Explicit user-authorized fact007 replacement / additive review migration"
+  }
+}

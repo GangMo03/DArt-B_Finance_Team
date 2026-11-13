@@ -1,0 +1,10 @@
+{
+  "version": "20261113_num008_013",
+  "directory": "updates_20261113_num008_013",
+  "event_count": 23,
+  "approved_materiality_events": 17,
+  "pending_materiality_events": 6,
+  "active_event_count": 24,
+  "previous_version": "updates_20261112_num001_007",
+  "human_approval_scope": "SOURCE_CHECKS_SEPARATE_FROM_HUMAN_MATERIALITY"
+}

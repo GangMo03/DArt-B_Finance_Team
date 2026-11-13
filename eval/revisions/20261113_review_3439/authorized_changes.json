@@ -1,0 +1,57 @@
+{
+  "eval/complete_general_golden.py": {
+    "before_sha256": "dc141f08cca847dc23d2d38752ca0c99f3fb84c850119b7b551fd90134b8bc2d",
+    "after_sha256": "31fad1cc9d89069834be2c804e4369b50b7fdb347e4f226d5e1dcfa62536b15d",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "fb524fe5dfa288586072f45675eb4e72c92dd1b548574b7bc9c7e8eabb4bf434",
+    "after_sha256": "f4f9b7b9a295cec6e35ed27aea47b8b94bf32b9f259bea14517c0fbe9b7ab114",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "b1ea6d158d5cb4a810593f75ef69aa5659ff61789e18335791773db210d99fe1",
+    "after_sha256": "177301bb393b2b63e9390014ed24fdb6070ee0357881fba9cd4a590d7f7d1769",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "9afcd397eef1d994489e2f9577ced3298683575a656d9aaee26ea70225c374c1",
+    "after_sha256": "d0b290ec72608d3dea0f01f7a640a44099cb569a5525bb9ac2def95b666a2d04",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/test_fact_006_010_rules.py": {
+    "before_sha256": "aedff3f9c7fd83300bd72dfc58ae92cc3be429825e9795a7521e7957aa316383",
+    "after_sha256": "8a1232bf1a8c95be1ecf8e43315a8f52542043c8ce04ad0be376d3fffbeafb49",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/test_fact_rules.py": {
+    "before_sha256": "19cfa957882a620bb55bf0bf217e5fd5a48583d1e6ee70c3509d39ff4077f34a",
+    "after_sha256": "112b2e9468cbe7ace144b36c76323714cd69df013b5881f0bc2b8ecb1147e95b",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "3e66a4fc0280f9960a876d2ae9316c616ff3bc0c371e99cdf9959fb64177263f",
+    "after_sha256": "8b1fdc39fd4eab43f529e754a99158b3182b3ad1b0bdd58958ef6e1af5cd3ba7",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "0c20006c8b1df5236d4ca05a16ee2d8aad4b52cc58a9a053cee7c537a9059511",
+    "after_sha256": "c3ec4eb40b945b1cac982c2f448e3ae854a381716ce9d7cdcd89df9f0eaa71d5",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "0d62d1cf43d13cc2f54d7b3302a90a0971984b6c36f8fef7e0ab9c55b7211a72",
+    "after_sha256": "0d62d1cf43d13cc2f54d7b3302a90a0971984b6c36f8fef7e0ab9c55b7211a72",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "eval/validate_review_2432.py": {
+    "before_sha256": "420fc71f3b557ec42457d8757759421515718c46784385da697d33b9efb98ec3",
+    "after_sha256": "2a2d3b33071c49876567e5e9e81dc1dac4a7e8be95b26d2b70248c7ea65abcd7",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "e6578846eba960d787acc88d95c6216f0486ab287d7f11b76e62deab1542d051",
+    "after_sha256": "bec0dc61fd79a8ab5864515efc7838b12b274077b950e8d9f7b81051ebad1f90",
+    "reason": "Explicit 34–39 replacement and historical-regression version boundary; historical expected hashes unchanged"
+  }
+}

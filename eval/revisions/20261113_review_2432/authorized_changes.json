@@ -1,0 +1,62 @@
+{
+  "eval/complete_general_golden.py": {
+    "before_sha256": "a8958c01f091c74e52920ef9a036cd49e61138e07aee93b2244d2eb28ed43971",
+    "after_sha256": "dc141f08cca847dc23d2d38752ca0c99f3fb84c850119b7b551fd90134b8bc2d",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "f1c8741ee8726308ae8059c54eeb84a58231b5f47d591f8e01c7acac3c75a776",
+    "after_sha256": "fb524fe5dfa288586072f45675eb4e72c92dd1b548574b7bc9c7e8eabb4bf434",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "a12d3dce1b9b96fe1f3e5a678fc7d2497e4ba6ef960a3737629fed11bc710b10",
+    "after_sha256": "b1ea6d158d5cb4a810593f75ef69aa5659ff61789e18335791773db210d99fe1",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "e3f487f000cc8d75ec96cd9f494a4f57697ed0fa962d7445897980de8cee188d",
+    "after_sha256": "9afcd397eef1d994489e2f9577ced3298683575a656d9aaee26ea70225c374c1",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_fact_006_010_rules.py": {
+    "before_sha256": "d326240f1caea793307631e9014ee9eff95ea0e1899f3ef6b5d84b26682e5d4d",
+    "after_sha256": "aedff3f9c7fd83300bd72dfc58ae92cc3be429825e9795a7521e7957aa316383",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_fact_rules.py": {
+    "before_sha256": "3d84fcb4c16ad7936838b249af1093a9447dba9280efe90bcfabd9d6a10502ca",
+    "after_sha256": "19cfa957882a620bb55bf0bf217e5fd5a48583d1e6ee70c3509d39ff4077f34a",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "eb2a5c86958ce4f1fe254ce57754a0db3e341915d9a541e6d528d7346b0f047d",
+    "after_sha256": "3e66a4fc0280f9960a876d2ae9316c616ff3bc0c371e99cdf9959fb64177263f",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_num_011_013_rules.py": {
+    "before_sha256": "a09516239a92f40b8096f02a0216c6f13d5758f5499b71f51e5d90db42fc1646",
+    "after_sha256": "c4caaff78b2cf37fca4c13e0f323c8fff6718768be5118b77fb0e5bc358b0639",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "969d57a3e3dd120776a6909e24fc11640abd06066274abb6f221af26eccb8a73",
+    "after_sha256": "0c20006c8b1df5236d4ca05a16ee2d8aad4b52cc58a9a053cee7c537a9059511",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "c4a2ddc25592c3bfd1ea13bf292a381e5f7ac6ff962f405a8796f949b9a56e21",
+    "after_sha256": "0d62d1cf43d13cc2f54d7b3302a90a0971984b6c36f8fef7e0ab9c55b7211a72",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "eval/validate_review_1823.py": {
+    "before_sha256": "268269b44271027b7c0abc4e8b9d40a855980c0181f2a92d33dcfeb1009d6935",
+    "after_sha256": "c57f04c298942c4cbfcbfcf63a9f093a2482d4707e1d485b21554a7c0a39c18b",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "5d6a77894558ab3b06107825ffb79e38472ab9b81e43794f18bd534e26e7034a",
+    "after_sha256": "e6578846eba960d787acc88d95c6216f0486ab287d7f11b76e62deab1542d051",
+    "reason": "User-authorized 24–32 migration or version-aware historical regression maintenance; historical expectations unchanged"
+  }
+}

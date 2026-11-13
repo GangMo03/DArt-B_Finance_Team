@@ -1,0 +1,4225 @@
+{
+  "cases": [
+    {
+      "id": "num-011",
+      "case": "canonical",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unknown_paraphrase",
+      "answer": "자료에 따르면 후자가 해당합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "wrong_company",
+      "answer": "삼성전자의 금액이 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "contradictory_append",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "structured_wrong_number",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "facility_funds|006400|2025-05-19": 354100000001,
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "facility_funds|006400|2025-05-19(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "structured_wrong_unit",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "facility_funds|006400|2025-05-19": {
+            "value": 354100000000,
+            "unit": "USD"
+          },
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "facility_funds|006400|2025-05-19(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "structured_wrong_period",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000,
+          "facility_funds|006400|1999-01-01": 354100000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; facility_funds|006400|2025-05-19(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "structured_wrong_owner",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000,
+          "facility_funds|999999|2025-05-19": 354100000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; facility_funds|006400|2025-05-19(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "missing_citation",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20250519000446",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "invented_denominator",
+      "answer": "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다. 분모는 100주입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "canonical",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unknown_paraphrase",
+      "answer": "자료에 따르면 후자가 해당합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "wrong_company",
+      "answer": "삼성전자의 금액이 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "contradictory_append",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "structured_wrong_number",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485501,
+          "issue_shares|006400|2025-05-19": 11821000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "issue_shares|042660|2023-08-23(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "structured_wrong_unit",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|042660|2023-08-23": {
+            "value": 89485500,
+            "unit": "USD"
+          },
+          "issue_shares|006400|2025-05-19": 11821000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "issue_shares|042660|2023-08-23(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "structured_wrong_period",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|006400|2025-05-19": 11821000,
+          "issue_shares|042660|1999-01-01": 89485500
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; issue_shares|042660|2023-08-23(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "structured_wrong_owner",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|006400|2025-05-19": 11821000,
+          "issue_shares|999999|2023-08-23": 89485500
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; issue_shares|042660|2023-08-23(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "missing_citation",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20230823000965, 20250519000446",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "invented_denominator",
+      "answer": "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다. 분모는 100주입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "canonical",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "correct",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "unknown_paraphrase",
+      "answer": "자료에 따르면 후자가 해당합니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_company",
+      "answer": "삼성전자의 금액이 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "contradictory_append",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다. 실제로는 반대입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "structured_wrong_number",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|011200|2026-09-08": 4697159508001
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_amount|011200|2026-09-08(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "structured_wrong_unit",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|011200|2026-09-08": {
+            "value": 4697159508000,
+            "unit": "USD"
+          }
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_amount|011200|2026-09-08(단위불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "structured_wrong_period",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|011200|1999-01-01": 4697159508000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; contract_amount|011200|2026-09-08(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "structured_wrong_owner",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "contract_amount|999999|2026-09-08": 4697159508000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "미정의 숫자/단위 키; contract_amount|011200|2026-09-08(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_citation",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+      "expected": "incorrect",
+      "changes": {
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20260709800131, 20260908800128",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "invented_denominator",
+      "answer": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다. 분모는 100주입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "concise_with_numbers",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "concise_empty_numbers",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "concise_absent_numbers",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unapproved_addition",
+      "answer": "타법인 증권 취득자금이 더 큽니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unapproved_addition",
+      "answer": "타법인 증권 취득자금이 더 큽니다. 비교 대상은 삼성전자입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unapproved_addition",
+      "answer": "타법인 증권 취득자금이 더 큽니다. 기준일은 1999-01-01입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unapproved_addition",
+      "answer": "타법인 증권 취득자금이 더 큽니다. 실제 집행을 완료했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "unapproved_addition_no_numbers",
+      "answer": "타법인 증권 취득자금이 더 큽니다. 금액은 1원입니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "facility_funds|006400|2025-05-19(없음); securities_acquisition_funds|006400|2025-05-19(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "concise_missing_cite",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {},
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20250519000446",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "concise_wrong_payload",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "facility_funds|006400|2025-05-19": 354100000001,
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "facility_funds|006400|2025-05-19(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "partial_payload_still_required",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "securities_acquisition_funds|006400|2025-05-19": 1300840000000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "facility_funds|006400|2025-05-19(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "concise_with_numbers",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "concise_empty_numbers",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "concise_absent_numbers",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": null
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unapproved_addition",
+      "answer": "한화오션의 신주 수가 더 많습니다. 금액은 1원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unapproved_addition",
+      "answer": "한화오션의 신주 수가 더 많습니다. 비교 대상은 삼성전자입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unapproved_addition",
+      "answer": "한화오션의 신주 수가 더 많습니다. 기준일은 1999-01-01입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unapproved_addition",
+      "answer": "한화오션의 신주 수가 더 많습니다. 실제 집행을 완료했습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "unapproved_addition_no_numbers",
+      "answer": "한화오션의 신주 수가 더 많습니다. 금액은 1원입니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "issue_shares|042660|2023-08-23(없음); issue_shares|006400|2025-05-19(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "concise_missing_cite",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {},
+        "citations": []
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "근거누락: 20230823000965, 20250519000446",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "concise_wrong_payload",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|042660|2023-08-23": 89485501,
+          "issue_shares|006400|2025-05-19": 11821000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "issue_shares|042660|2023-08-23(값불일치)",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "partial_payload_still_required",
+      "answer": "한화오션의 신주 수가 더 많습니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {
+          "issue_shares|006400|2025-05-19": 11821000
+        }
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "issue_shares|042660|2023-08-23(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "exact_eok",
+      "answer": "타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "exact_jo",
+      "answer": "타법인 증권 취득자금 1.30084조원이 시설자금 0.3541조원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "dated",
+      "answer": "삼성SDI의 2025-05-19 공시상 타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 문장 문법의 주체·값·관계 일치",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "wrong_amount",
+      "answer": "타법인 증권 취득자금 13008.5억원이 시설자금 3541억원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "wrong_unit",
+      "answer": "타법인 증권 취득자금 13008.4조원이 시설자금 3541억원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "reversed",
+      "answer": "타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 작습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "swapped_values",
+      "answer": "타법인 증권 취득자금 13008.4억원이 시설자금 13008.4억원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "wrong_date",
+      "answer": "삼성SDI의 2025-04-09 공시상 타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "wrong_entity",
+      "answer": "삼성전자의 2025-05-19 공시상 타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "execution_claim",
+      "answer": "타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다. 실제 지출 완료액입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "opposite_conclusion",
+      "answer": "시설자금이 더 큽니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-011",
+      "case": "missing_required_numbers_not_applicable",
+      "answer": "타법인 증권 취득자금이 더 큽니다.",
+      "expected": "correct",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "exact_man_shares",
+      "answer": "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "exact_eok_shares",
+      "answer": "한화오션 0.894855억주가 삼성SDI 0.11821억주보다 많습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "dated",
+      "answer": "한화오션 2023-08-23 공시의 8948.55만주가 삼성SDI 2025-05-19 공시의 1182.1만주보다 많습니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 문장 문법의 주체·값·관계 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "wrong_quantity",
+      "answer": "한화오션 8948.56만주가 삼성SDI 1182.1만주보다 많습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "wrong_unit",
+      "answer": "한화오션 8948.55억주가 삼성SDI 1182.1만주보다 많습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "direction",
+      "answer": "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 적습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "swapped_quantity",
+      "answer": "한화오션 8948.55만주가 삼성SDI 8948.55만주보다 많습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "wrong_date",
+      "answer": "한화오션 2023-11-06 공시의 8948.55만주가 삼성SDI 2025-05-19 공시의 1182.1만주보다 많습니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "completed",
+      "answer": "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다. 발행완료 신주 수입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "planned",
+      "answer": "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다. 발행예정 신주 수입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 문장 문법의 주체·값·관계 일치",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "other_company",
+      "answer": "한화오션 8948.55만주가 삼성전자 1182.1만주보다 많습니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-012",
+      "case": "conflated_event",
+      "answer": "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다. 두 회사의 같은 증자 사건입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "complete_core",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "concise_complete",
+      "answer": "7월 9일에는 미확정으로 확정액을 기입하지 않습니다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 계약일은 9월 7일입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "exact_jo",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4.697159508조원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "exact_eok",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 46971.59508억원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "correct",
+      "changes": {},
+      "before": "manual_review",
+      "after": "correct",
+      "cause": "문항별 문장 문법의 주체·값·관계 일치",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_amount",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,001원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_unit",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000억원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_early_date",
+      "answer": "2026-07-08는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_state",
+      "answer": "2026-07-09는 확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "early_amount_allowed",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입합니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_contract_day",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-08이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_publication_day",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-07입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "swapped_dates",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-08이고 공개일은 2026-09-07입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_amount",
+      "answer": "7월 9일 미확정, 9월 8일 확정 공시입니다. 계약일은 9월 7일입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_early_state",
+      "answer": "9월 8일 공시금액은 4,697,159,508,000원이며 계약일은 9월 7일입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_contract_day",
+      "answer": "7월 9일에는 미확정이며 9월 8일 확정 공시금액은 4,697,159,508,000원입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_publication_day",
+      "answer": "7월 9일에는 미확정이며 계약금액은 4,697,159,508,000원이고 계약일은 9월 7일입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "missing_numeric_payload",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {
+        "numbers": {}
+      },
+      "before": "incorrect",
+      "after": "incorrect",
+      "cause": "contract_amount|011200|2026-09-08(없음)",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "approximate_not_exact",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4.7조원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "incorrect",
+      "changes": {},
+      "before": "manual_review",
+      "after": "incorrect",
+      "cause": "명시적 관계 모순: 미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "wrong_project",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다. 신규 선박 시설투자 금액과 같은 값입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "completed_cash",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다. 전액 실제 집행된 불변 금액입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "actual_payment_instead_of_contract",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 실제 지급완료액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    },
+    {
+      "id": "num-013",
+      "case": "bp_not_applicable",
+      "answer": "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 46971.59508bp입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+      "expected": "manual_review",
+      "changes": {},
+      "before": "manual_review",
+      "after": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "passed": true
+    }
+  ],
+  "previous_twenty": [
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-007",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "fact-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-001",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-002",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-003",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-004",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-005",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-006",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-007",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-008",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-009",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": false,
+      "before": "correct",
+      "after": "correct",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": false,
+      "before": "manual_review",
+      "after": "manual_review",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "approved",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    },
+    {
+      "id": "num-010",
+      "case": "appended",
+      "numbers_omitted": true,
+      "before": "incorrect",
+      "after": "incorrect",
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "num-011",
+      "information_id": "EV04-I05",
+      "event_id": "EV04",
+      "company": "삼성SDI",
+      "published_date": "2025-05-19",
+      "title": "[정정]주요사항보고서(유상증자결정)",
+      "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+      "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20250519000446",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_original_read": false,
+      "review_scope": "기존 검증 기록만 확인. 이번에 저장 원문 재검증한 것으로 주장하지 않음."
+    },
+    {
+      "id": "num-012",
+      "information_id": "EV02-I03",
+      "event_id": "EV02",
+      "company": "한화오션",
+      "published_date": "2023-08-23",
+      "title": "증권신고서(지분증권)",
+      "url": "https://kind.krx.co.kr/external/2023/08/23/000283/20230823000965/10001.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "제1부 I.1 공모개요 및 주2",
+      "checked_finding": "89,485,500주; 예정가 22,350원; 예정 모집총액 2,000,000,925,000원; 확정금액 아님",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20230823000965",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_original_read": false,
+      "review_scope": "기존 검증 기록만 확인. 이번에 저장 원문 재검증한 것으로 주장하지 않음."
+    },
+    {
+      "id": "num-012",
+      "information_id": "EV04-I05",
+      "event_id": "EV04",
+      "company": "삼성SDI",
+      "published_date": "2025-05-19",
+      "title": "[정정]주요사항보고서(유상증자결정)",
+      "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 원문 대조; 사람 최종 승인 전)",
+      "locator": "정정사항 6, 본문 1·4·6 및 제출이력",
+      "checked_finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+      "source_status": "원문 링크 확보 / 수치 직접 대조 권장",
+      "citation_namespace": "KIND_document",
+      "document_id": "20250519000446",
+      "dart_rcept_no": null,
+      "dart_mapping_status": "미확인; KIND 문서 식별자만 직접 확인",
+      "rechecked_date": "2026-11-09",
+      "date_note": "URL 내부 문서번호 앞 8자리는 공개일 근거가 아님. KIND 공개경로·본문 날짜를 별도 대조.",
+      "local_original_read": false,
+      "review_scope": "기존 검증 기록만 확인. 이번에 저장 원문 재검증한 것으로 주장하지 않음."
+    },
+    {
+      "id": "num-013",
+      "information_id": "EV13-GS-20260709",
+      "event_id": "EV13",
+      "company": "HMM",
+      "published_date": "2026-07-09",
+      "title": "풍문 또는 보도에 대한 해명(미확정)",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+      "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+      "document_id": "20260709800131",
+      "citation_namespace": "DART",
+      "dart_rcept_no": "20260709800131",
+      "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "3 보도 발생일자, 4 해명내용",
+      "checked_finding": "보도 발생일 2026-07-09. 실제 계약 체결 여부 등 구체적 사항은 정해진 바 없다고 공시.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/b6f3b1fd31e27f2e.html",
+      "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_original_read": true,
+      "sha256_matches": true,
+      "text": " .xforms * { font-family: 돋움체;} .xforms_title * { font-size: 13pt; padding : 0 0 10 0;} .xforms table { font-size: 10px; padding:0px; border-collapse:collapse; color: #3D3D3D; } .xforms td { padding-left:0px; padding-top:0px; border-collapse:collapse; line-height:22px; color: #3D3D3D; /*text-align:right;*/ vertical-align:middle; border: 1px solid #7f7f7f; } .xforms span { /*display: inline-block;*/ padding-left:3px; padding-right: 1px; line-height:22px; padding-top:0px; padding-bottom:0px; text-align:left; vertical-align:middle; border: 0px solid #DBDBDB; } .xforms.img{ border : 0px; } .xforms a:link { color: #194866; text-decoration: none; } .xforms a:active { color: #194866; text-decoration: none; } .xforms a:visited { color: #194866; text-decoration: none; } .xforms A:hover { color:008BE3; text-decoration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } HMM/풍문 또는 보도에 대한 해명(미확정)/(2026.07.09)풍문 또는 보도에 대한 해명(미확정) 풍문 또는 보도에 대한 해명(미확정) 1. 풍문 또는 보도의 내용 벌크船도 초장기 계약...HMM 체질개선 속도 2. 풍문 또는 보도의 매체 매일경제 3. 풍문 또는 보도의 발생일자 2026-07-09 4. 풍문 또는 보도의 내용에 대한 해명내용 - 본 공시는 2026년 7월 9일 매일경제 지면기사에서 보도한 당사 \"벌크船도 초장기 계약...HMM 체질개선 속도\"에 대한 해명공시(미확정)입니다. - 당사는 내부적으로 동 계약과 관련한 사항을 진행중이나, 실제 계약 체결 여부 등 구체적인 사항은 현재 정해진 바가 없음을 알려 드립니다. - 추후 구체적인 내용이 확정되는 시점 또는 1개월 이내에 재공시하도록 하겠습니다. (공시책임자) 재경본부장 배대진 5. 재공시예정일 2026-08-07 ※ 관련공시 - "
+    },
+    {
+      "id": "num-013",
+      "information_id": "EV13-I05",
+      "event_id": "EV13",
+      "company": "HMM",
+      "published_date": "2026-09-08",
+      "title": "단일판매ㆍ공급계약 체결",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+      "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+      "document_id": "20260908800128",
+      "citation_namespace": "DART",
+      "dart_rcept_no": "20260908800128",
+      "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+      "original_checked": true,
+      "checked_date": "2026-11-09",
+      "checked_by": "Codex (AI 공식 원문 직접 대조)",
+      "locator": "1 계약명, 2 금액, 3 상대방, 7 계약일, 9 기타사항",
+      "checked_finding": "Vale 장기화물운송계약. 금액 4,697,159,508,000원, 계약일 09-07/공개일09-08. 07-09 미확정 답변의 확정 공시.",
+      "source_status": "공식 원문 직접 대조 완료",
+      "source_snapshot": "revisions/20261109_general_completion/sources/7a86dafce28cf45c.html",
+      "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+      "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함",
+      "local_original_read": true,
+      "sha256_matches": true,
+      "text": " .xforms * { font-family: 돋움체;} .xforms_title * { font-size: 13pt; padding : 0 0 10 0;} .xforms table { font-size: 10px; padding:0px; border-collapse:collapse; color: #3D3D3D; } .xforms td { padding-left:0px; padding-top:0px; border-collapse:collapse; line-height:22px; color: #3D3D3D; /*text-align:right;*/ vertical-align:middle; border: 1px solid #7f7f7f; } .xforms span { /*display: inline-block;*/ padding-left:3px; padding-right: 1px; line-height:22px; padding-top:0px; padding-bottom:0px; text-align:left; vertical-align:middle; border: 0px solid #DBDBDB; } .xforms.img{ border : 0px; } .xforms a:link { color: #194866; text-decoration: none; } .xforms a:active { color: #194866; text-decoration: none; } .xforms a:visited { color: #194866; text-decoration: none; } .xforms A:hover { color:008BE3; text-decoration: none; } .xforms_input{ border: 0px solid #DBDBDB; padding-left:3px; padding-right: 1px; height:22px; padding-top:0px; padding-bottom:0px; text-align:left; } HMM/단일판매ㆍ공급계약체결/(2026.09.08)단일판매ㆍ공급계약체결 단일판매ㆍ공급계약 체결 1. 판매ㆍ공급계약 구분 용역제공 - 체결계약명 장기화물운송계약 2. 계약내역 계약금액(원) 4,697,159,508,000 최근매출액(원) 10,891,442,877,031 매출액대비(%) 43.13 대규모법인여부 해당 3. 계약상대 Vale International SA - 회사와의 관계 - 4. 판매ㆍ공급지역 브라질, 중국 등 5. 계약기간 시작일 2030-04-01 종료일 2056-10-31 6. 주요 계약조건 계약금ㆍ선급금 유무 무 대금지급 조건 등 항차별 선적 후 10 영업일 내 대금 지급 7. 계약(수주)일자 2026-09-07 8. 공시유보 관련내용 유보사유 - 유보기한 - 9. 기타 투자판단과 관련한 중요사항 - 상기 '2. 계약내역 - 계약금액'은 총 매출금액에 계약 전일 최초고시환율 (1,359.50 KRW/USD)를 적용한 금액입니다. 동 계약금액은 향후 환율, 유가 등 시장 여건 및 운송항로, 선박 가동일수에 따라 변동될 수 있습니다. - 상기 '2. 계약내역 - 최근매출액'은 2025 사업연도 연결재무제표 기준입니다. - 상기 '5. 계약기간'의 시작일은 1호선 선박 투입 예정시기로 선박인도일정에 따라 변동될 수 있으며, 종료일은 선박 가동일수에 따라 변동될 수 있습니다. - 계약상대의 선택에 따라 계약기간 연장 (최대 5년) 및 선박추진연료가 변경될 수 있습니다. 동 과정에서 계약금액이 변동될 수 있습니다. - 상기 '7. 계약(수주)일자'는 계약상대방과 계약을 체결한 일자입니다. - 본 공시는 2026.07.09 및 2026.08.07 '풍문 또는 보도에 대한 해명(미확정)' 공시에 대한 확정공시입니다. ※ 관련공시 2026-06-24 신규시설투자등 2026-07-09 풍문 또는 보도에 대한 해명(미확정) 2026-08-07 풍문 또는 보도에 대한 해명(미확정) "
+    }
+  ],
+  "runs": [
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test_num_011_013_rules.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_before_after_cases (test_num_011_013_rules.Num011013Regression.test_before_after_cases) ... ok\ntest_exactly_three_rule_changes_and_protected_inputs (test_num_011_013_rules.Num011013Regression.test_exactly_three_rule_changes_and_protected_inputs) ... ok\ntest_omission_exception_only_explicit_complete_answers (test_num_011_013_rules.Num011013Regression.test_omission_exception_only_explicit_complete_answers) ... ok\ntest_previous_twenty_identical_and_score_unchanged (test_num_011_013_rules.Num011013Regression.test_previous_twenty_identical_and_score_unchanged) ... ok\ntest_sources_and_exact_conversions (test_num_011_013_rules.Num011013Regression.test_sources_and_exact_conversions) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.940s\n\nOK\n"
+    },
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "eval",
+        "-p",
+        "test*.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_available_source_snapshots (test_fact_006_010_rules.Fact006010Regression.test_available_source_snapshots) ... ok\ntest_before_after_cases (test_fact_006_010_rules.Fact006010Regression.test_before_after_cases) ... ok\ntest_no_appended_claims_auto_approved (test_fact_006_010_rules.Fact006010Regression.test_no_appended_claims_auto_approved) ... ok\ntest_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved) ... FAIL\ntest_structured_volume_and_citation_still_required (test_fact_006_010_rules.Fact006010Regression.test_structured_volume_and_citation_still_required) ... ok\ntest_appended_claims_require_review (test_fact_rules.FactRuleRegression.test_appended_claims_require_review) ... ok\ntest_five_items_before_after (test_fact_rules.FactRuleRegression.test_five_items_before_after) ... ok\ntest_only_authorized_rules_changed_and_data_preserved (test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved) ... ok\ntest_before_after_cases (test_num_003_010_rules.Num003010Regression.test_before_after_cases) ... ok\ntest_local_originals_and_arithmetic (test_num_003_010_rules.Num003010Regression.test_local_originals_and_arithmetic) ... ok\ntest_numeric_exception_is_exact_and_scoped (test_num_003_010_rules.Num003010Regression.test_numeric_exception_is_exact_and_scoped) ... ok\ntest_only_eight_rules_and_no_original_data_changed (test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed) ... ok\ntest_scorer_delta_is_only_the_authorized_numeric_hook (test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook) ... ok\ntest_before_after_cases (test_num_011_013_rules.Num011013Regression.test_before_after_cases) ... ok\ntest_exactly_three_rule_changes_and_protected_inputs (test_num_011_013_rules.Num011013Regression.test_exactly_three_rule_changes_and_protected_inputs) ... ok\ntest_omission_exception_only_explicit_complete_answers (test_num_011_013_rules.Num011013Regression.test_omission_exception_only_explicit_complete_answers) ... ok\ntest_previous_twenty_identical_and_score_unchanged (test_num_011_013_rules.Num011013Regression.test_previous_twenty_identical_and_score_unchanged) ... ok\ntest_sources_and_exact_conversions (test_num_011_013_rules.Num011013Regression.test_sources_and_exact_conversions) ... ok\ntest_appended_claims_never_approved (test_num_rules.NumericalRuleRegression.test_appended_claims_never_approved) ... ok\ntest_before_after_cases (test_num_rules.NumericalRuleRegression.test_before_after_cases) ... ok\ntest_exact_conversion_pairs_in_actual_grammar (test_num_rules.NumericalRuleRegression.test_exact_conversion_pairs_in_actual_grammar) ... ok\ntest_other_rules_and_original_data_unchanged (test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged) ... ok\ntest_source_and_arithmetic (test_num_rules.NumericalRuleRegression.test_source_and_arithmetic) ... ok\ntest_appended_wrong_or_unknown_clauses_never_pass (test_scoring.ScoringRegression.test_appended_wrong_or_unknown_clauses_never_pass) ... ok\ntest_approved_30_items_and_rules_preserved (test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved) ... ok\ntest_cli_mixed_status_and_errors (test_scoring.ScoringRegression.test_cli_mixed_status_and_errors) ... ok\ntest_cli_refusal_flag_and_false_vs_unknown_citation (test_scoring.ScoringRegression.test_cli_refusal_flag_and_false_vs_unknown_citation) ... ok\ntest_exact_numbers_and_units (test_scoring.ScoringRegression.test_exact_numbers_and_units) ... ok\ntest_explicit_relationship_grammar (test_scoring.ScoringRegression.test_explicit_relationship_grammar) ... ok\ntest_false_citations_are_incorrect_even_with_unknowns (test_scoring.ScoringRegression.test_false_citations_are_incorrect_even_with_unknowns) ... ok\ntest_general_completion_13_rules_evidence_and_contradictions (test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions) ... ok\ntest_jsonl_duplicate_ids_keys_and_nonfinite (test_scoring.ScoringRegression.test_jsonl_duplicate_ids_keys_and_nonfinite) ... ok\ntest_malformed_inputs_are_local_errors (test_scoring.ScoringRegression.test_malformed_inputs_are_local_errors) ... ok\ntest_namespaces_and_unconfirmed_aliases (test_scoring.ScoringRegression.test_namespaces_and_unconfirmed_aliases) ... ok\ntest_no_unverified_or_pending_auto_pass (test_scoring.ScoringRegression.test_no_unverified_or_pending_auto_pass) ... ok\ntest_original_125_cases (test_scoring.ScoringRegression.test_original_125_cases) ... ok\ntest_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) ... \n  test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt') ... FAIL\ntest_percentage_absolute_precision (test_scoring.ScoringRegression.test_percentage_absolute_precision) ... ok\ntest_policy_flag_and_output_protection (test_scoring.ScoringRegression.test_policy_flag_and_output_protection) ... ok\ntest_refusal_requires_true_for_all_approved_answers (test_scoring.ScoringRegression.test_refusal_requires_true_for_all_approved_answers) ... ok\ntest_relocated_feature_paths (test_scoring.ScoringRegression.test_relocated_feature_paths) ... ok\ntest_rule_drift_and_dispute_require_review (test_scoring.ScoringRegression.test_rule_drift_and_dispute_require_review) ... ok\ntest_unconfirmed_citations_stay_review_without_alias_inference (test_scoring.ScoringRegression.test_unconfirmed_citations_stay_review_without_alias_inference) ... ok\ntest_verified_canonical_and_rule_variants (test_scoring.ScoringRegression.test_verified_canonical_and_rule_variants) ... ok\n\n======================================================================\nFAIL: test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_fact_006_010_rules.py\", line 114, in test_other_rules_and_protected_data_preserved\n    self.assertEqual(h.hexdigest(), protected['sha256'])\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027' != '14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015'\n- db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027\n+ 14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015\n\n\n======================================================================\nFAIL: test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\eval\\test_scoring.py\", line 225, in test_original_data_hashes_preserved\n    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n----------------------------------------------------------------------\nRan 44 tests in 4.115s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv\\Scripts\\python.exe",
+        "-B",
+        "eval/validate_golden.py",
+        "--file",
+        "eval/golden_set.jsonl",
+        "--min-verified",
+        "33"
+      ],
+      "exit_code": 0,
+      "stdout": "[골든셋] eval\\golden_set.jsonl — 전체 50문항 / 검증됨 33문항\n\n유형 배분 (검증된 문항 기준, 목표 대비)\n  사실조회       10문항  30.3%  (목표 20%) 조정 필요\n  수치비교       13문항  39.4%  (목표 25%) 조정 필요\n  이벤트목록       5문항  15.2%  (목표 10%) ✔\n  변경이력        5문항  15.2%  (목표 10%) ✔\n  이벤트반응       0문항   0.0%  (목표 15%) 조정 필요\n  거절          0문항   0.0%  (목표 20%) 조정 필요\n\n⚠ 미검증 17문항은 집계에서 빠집니다 — 담당자가 원문 확인 후 verified=true로 바꾸세요\n\n✅ 스키마 통과\n",
+      "stderr": ""
+    }
+  ],
+  "changed_rule_ids": [
+    "num-011",
+    "num-012",
+    "num-013"
+  ],
+  "rules": {
+    "num-011": {
+      "before": {
+        "fingerprint": "22ef92027add0079eb5efa0badfa97d320d95210f5b00aa150b49cbd4ef81c5e",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "타법인 1,300,840,000,000원 > 시설 354,100,000,000원",
+        "accepted_answers": [
+          "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+          "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+      },
+      "after": {
+        "fingerprint": "22ef92027add0079eb5efa0badfa97d320d95210f5b00aa150b49cbd4ef81c5e",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "타법인 증권 취득자금이 시설자금보다 큼. 수치 기재 시 각각 1,300,840,000,000원/354,100,000,000원. 실제 집행액이 아닌 증자 자금 용도.",
+        "accepted_answers": [
+          "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.",
+          "타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다.",
+          "타법인 증권 취득자금이 더 큽니다.",
+          "타법인 증권 취득자금이 시설자금보다 큽니다.",
+          "타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.",
+          "타법인 증권 취득자금 1.30084조원이 시설자금 0.3541조원보다 큽니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "numbers_optional_answers": [
+          "타법인 증권 취득자금이 더 큽니다.",
+          "타법인 증권 취득자금이 시설자금보다 큽니다."
+        ],
+        "statement_forms": [
+          {
+            "pattern": "(?:(?P<company>삼성sdi|삼성전자|한화오션)의)?(?:(?P<date>\\d{4}-\\d{2}-\\d{2})공시상)?타법인증권취득자금(?P<securities>\\d+(?:\\.\\d+)?(?:조원|억원|원))이시설자금(?P<facility>\\d+(?:\\.\\d+)?(?:조원|억원|원))보다(?P<direction>큽니다|작습니다|크다|작다)",
+            "expected_groups": {
+              "company": [
+                null,
+                "삼성sdi"
+              ],
+              "date": [
+                null,
+                "2025-05-19"
+              ],
+              "securities": [
+                "1300840000000원",
+                "13008.4억원",
+                "1.30084조원"
+              ],
+              "facility": [
+                "354100000000원",
+                "3541억원",
+                "0.3541조원"
+              ],
+              "direction": [
+                "큽니다",
+                "크다"
+              ]
+            },
+            "reason": "05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향"
+          }
+        ]
+      }
+    },
+    "num-012": {
+      "before": {
+        "fingerprint": "861589110410fac424e52f322f20773e55955d3a232e36b3fbabecc7279f2e83",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "한화오션89,485,500주 > 삼성SDI11,821,000주",
+        "accepted_answers": [
+          "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+          "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+      },
+      "after": {
+        "fingerprint": "861589110410fac424e52f322f20773e55955d3a232e36b3fbabecc7279f2e83",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "한화오션 신주 수가 삼성SDI보다 많음. 수량 기재 시 2023-08-23 89,485,500주 / 2025-05-19 11,821,000주. 서로 다른 증자 사건이며 실제 발행완료를 뜻하지 않음.",
+        "accepted_answers": [
+          "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.",
+          "한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다.",
+          "한화오션의 신주 수가 더 많습니다.",
+          "한화오션의 신주 수가 삼성SDI보다 많습니다.",
+          "한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다.",
+          "한화오션 0.894855억주가 삼성SDI 0.11821억주보다 많습니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.",
+        "numbers_optional_answers": [
+          "한화오션의 신주 수가 더 많습니다.",
+          "한화오션의 신주 수가 삼성SDI보다 많습니다."
+        ],
+        "statement_forms": [
+          {
+            "pattern": "한화오션(?:(?P<hanwha_date>\\d{4}-\\d{2}-\\d{2})공시의)?(?P<hanwha>\\d+(?:\\.\\d+)?(?:만주|억주|주))가삼성sdi(?:(?P<sdi_date>\\d{4}-\\d{2}-\\d{2})공시의)?(?P<sdi>\\d+(?:\\.\\d+)?(?:만주|억주|주))보다(?P<direction>많습니다|적습니다|많다|적다)(?:\\.(?P<state>발행예정|발행완료)신주수입니다)?",
+            "expected_groups": {
+              "hanwha_date": [
+                null,
+                "2023-08-23"
+              ],
+              "sdi_date": [
+                null,
+                "2025-05-19"
+              ],
+              "hanwha": [
+                "89485500주",
+                "8948.55만주",
+                "0.894855억주"
+              ],
+              "sdi": [
+                "11821000주",
+                "1182.1만주",
+                "0.11821억주"
+              ],
+              "direction": [
+                "많습니다",
+                "많다"
+              ],
+              "state": [
+                null,
+                "발행예정"
+              ]
+            },
+            "reason": "서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계"
+          }
+        ]
+      }
+    },
+    "num-013": {
+      "before": {
+        "fingerprint": "c588e0cf44a40f9c09d27c3876a1e12d860e88d9e0350b9a91d2ae190e1e31e7",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+        "accepted_answers": [
+          "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변."
+      },
+      "after": {
+        "fingerprint": "c588e0cf44a40f9c09d27c3876a1e12d860e88d9e0350b9a91d2ae190e1e31e7",
+        "mode": "complete_statement_allowlist",
+        "required_relations": "07-09 미확정 단계는 확정액 기입 불가; 09-08 확정 공시금액 4,697,159,508,000원; 계약일 09-07/공개일 09-08. 공시금액은 향후 변동 가능하며 실제 집행 완료액이 아님.",
+        "accepted_answers": [
+          "2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.",
+          "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+          "2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4.697159508조원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.",
+          "7월 9일에는 미확정으로 확정액을 기입하지 않습니다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 계약일은 9월 7일입니다."
+        ],
+        "aliases": {},
+        "on_unmatched": "manual_review",
+        "basis": "general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.",
+        "statement_forms": [
+          {
+            "pattern": "(?P<early_date>\\d{4}-\\d{2}-\\d{2})는(?P<early_state>미확정|확정)이므로확정계약금액을(?P<entry>기입하지않습니다|기입합니다)\\.(?P<confirmed_date>\\d{4}-\\d{2}-\\d{2})확정공시의계약금액은(?P<amount>\\d+(?:\\.\\d+)?(?:조원|억원|원))입니다\\.계약일은(?P<contract_date>\\d{4}-\\d{2}-\\d{2})이고공개일은(?P<publication_date>\\d{4}-\\d{2}-\\d{2})입니다",
+            "expected_groups": {
+              "early_date": [
+                "2026-07-09"
+              ],
+              "early_state": [
+                "미확정"
+              ],
+              "entry": [
+                "기입하지않습니다"
+              ],
+              "confirmed_date": [
+                "2026-09-08"
+              ],
+              "amount": [
+                "4697159508000원",
+                "46971.59508억원",
+                "4.697159508조원"
+              ],
+              "contract_date": [
+                "2026-09-07"
+              ],
+              "publication_date": [
+                "2026-09-08"
+              ]
+            },
+            "reason": "미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응"
+          }
+        ]
+      }
+    }
+  },
+  "score_byte_identical": true,
+  "git_diff_stat": " eval/complete_general_golden.py |   5 +\n eval/score.py                   |  12 +-\n eval/scoring_rules.json         | 550 +++++++++++++++++++++++++++++++++++++---\n eval/test_fact_006_010_rules.py |  14 +-\n eval/test_fact_rules.py         |   8 +-\n eval/test_scoring.py            |   5 +-\n 6 files changed, 550 insertions(+), 44 deletions(-)\n",
+  "git_status": " M eval/complete_general_golden.py\n M eval/score.py\n M eval/scoring_rules.json\n M eval/test_fact_006_010_rules.py\n M eval/test_fact_rules.py\n M eval/test_scoring.py\n?? eval/num_001_005_validation_20261112.json\n?? eval/num_001_005_validation_20261112.md\n?? eval/num_003_010_validation_20261112.json\n?? eval/num_003_010_validation_20261112.md\n?? eval/revise_num_001_005_rules.py\n?? eval/revise_num_003_010_rules.py\n?? eval/revise_num_011_013_rules.py\n?? eval/revisions/20261112_num_001_005_rules/\n?? eval/revisions/20261112_num_003_010_rules/\n?? eval/revisions/20261112_num_011_013_rules/\n?? eval/test_num_003_010_rules.py\n?? eval/test_num_011_013_rules.py\n?? eval/test_num_rules.py\n?? eval/validate_num_003_010_rules.py\n?? eval/validate_num_011_013_rules.py\n",
+  "scoped_rule_diff": "--- before/scoring_rules.json\n\n+++ after/scoring_rules.json\n\n@@ -568,26 +568,106 @@\n\n   \"num-011\": {\n     \"fingerprint\": \"22ef92027add0079eb5efa0badfa97d320d95210f5b00aa150b49cbd4ef81c5e\",\n     \"mode\": \"complete_statement_allowlist\",\n-    \"required_relations\": \"타법인 1,300,840,000,000원 > 시설 354,100,000,000원\",\n+    \"required_relations\": \"타법인 증권 취득자금이 시설자금보다 큼. 수치 기재 시 각각 1,300,840,000,000원/354,100,000,000원. 실제 집행액이 아닌 증자 자금 용도.\",\n     \"accepted_answers\": [\n       \"타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 크다.\",\n-      \"타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다.\"\n-    ],\n-    \"aliases\": {},\n-    \"on_unmatched\": \"manual_review\",\n-    \"basis\": \"기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.\"\n+      \"타법인 증권 취득자금 1,300,840,000,000원이 시설자금 354,100,000,000원보다 큽니다.\",\n+      \"타법인 증권 취득자금이 더 큽니다.\",\n+      \"타법인 증권 취득자금이 시설자금보다 큽니다.\",\n+      \"타법인 증권 취득자금 13008.4억원이 시설자금 3541억원보다 큽니다.\",\n+      \"타법인 증권 취득자금 1.30084조원이 시설자금 0.3541조원보다 큽니다.\"\n+    ],\n+    \"aliases\": {},\n+    \"on_unmatched\": \"manual_review\",\n+    \"basis\": \"기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.\",\n+    \"numbers_optional_answers\": [\n+      \"타법인 증권 취득자금이 더 큽니다.\",\n+      \"타법인 증권 취득자금이 시설자금보다 큽니다.\"\n+    ],\n+    \"statement_forms\": [\n+      {\n+        \"pattern\": \"(?:(?P<company>삼성sdi|삼성전자|한화오션)의)?(?:(?P<date>\\\\d{4}-\\\\d{2}-\\\\d{2})공시상)?타법인증권취득자금(?P<securities>\\\\d+(?:\\\\.\\\\d+)?(?:조원|억원|원))이시설자금(?P<facility>\\\\d+(?:\\\\.\\\\d+)?(?:조원|억원|원))보다(?P<direction>큽니다|작습니다|크다|작다)\",\n+        \"expected_groups\": {\n+          \"company\": [\n+            null,\n+            \"삼성sdi\"\n+          ],\n+          \"date\": [\n+            null,\n+            \"2025-05-19\"\n+          ],\n+          \"securities\": [\n+            \"1300840000000원\",\n+            \"13008.4억원\",\n+            \"1.30084조원\"\n+          ],\n+          \"facility\": [\n+            \"354100000000원\",\n+            \"3541억원\",\n+            \"0.3541조원\"\n+          ],\n+          \"direction\": [\n+            \"큽니다\",\n+            \"크다\"\n+          ]\n+        },\n+        \"reason\": \"05-19 확정 발행가 기준 자금조달 목적별 계획액·기업·단위·비교 방향\"\n+      }\n+    ]\n   },\n   \"num-012\": {\n     \"fingerprint\": \"861589110410fac424e52f322f20773e55955d3a232e36b3fbabecc7279f2e83\",\n     \"mode\": \"complete_statement_allowlist\",\n-    \"required_relations\": \"한화오션89,485,500주 > 삼성SDI11,821,000주\",\n+    \"required_relations\": \"한화오션 신주 수가 삼성SDI보다 많음. 수량 기재 시 2023-08-23 89,485,500주 / 2025-05-19 11,821,000주. 서로 다른 증자 사건이며 실제 발행완료를 뜻하지 않음.\",\n     \"accepted_answers\": [\n       \"한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많다. 서로 다른 증자 사건을 비교한다.\",\n-      \"한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다.\"\n-    ],\n-    \"aliases\": {},\n-    \"on_unmatched\": \"manual_review\",\n-    \"basis\": \"기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.\"\n+      \"한화오션 89,485,500주가 삼성SDI 11,821,000주보다 많습니다.\",\n+      \"한화오션의 신주 수가 더 많습니다.\",\n+      \"한화오션의 신주 수가 삼성SDI보다 많습니다.\",\n+      \"한화오션 8948.55만주가 삼성SDI 1182.1만주보다 많습니다.\",\n+      \"한화오션 0.894855억주가 삼성SDI 0.11821억주보다 많습니다.\"\n+    ],\n+    \"aliases\": {},\n+    \"on_unmatched\": \"manual_review\",\n+    \"basis\": \"기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님.\",\n+    \"numbers_optional_answers\": [\n+      \"한화오션의 신주 수가 더 많습니다.\",\n+      \"한화오션의 신주 수가 삼성SDI보다 많습니다.\"\n+    ],\n+    \"statement_forms\": [\n+      {\n+        \"pattern\": \"한화오션(?:(?P<hanwha_date>\\\\d{4}-\\\\d{2}-\\\\d{2})공시의)?(?P<hanwha>\\\\d+(?:\\\\.\\\\d+)?(?:만주|억주|주))가삼성sdi(?:(?P<sdi_date>\\\\d{4}-\\\\d{2}-\\\\d{2})공시의)?(?P<sdi>\\\\d+(?:\\\\.\\\\d+)?(?:만주|억주|주))보다(?P<direction>많습니다|적습니다|많다|적다)(?:\\\\.(?P<state>발행예정|발행완료)신주수입니다)?\",\n+        \"expected_groups\": {\n+          \"hanwha_date\": [\n+            null,\n+            \"2023-08-23\"\n+          ],\n+          \"sdi_date\": [\n+            null,\n+            \"2025-05-19\"\n+          ],\n+          \"hanwha\": [\n+            \"89485500주\",\n+            \"8948.55만주\",\n+            \"0.894855억주\"\n+          ],\n+          \"sdi\": [\n+            \"11821000주\",\n+            \"1182.1만주\",\n+            \"0.11821억주\"\n+          ],\n+          \"direction\": [\n+            \"많습니다\",\n+            \"많다\"\n+          ],\n+          \"state\": [\n+            null,\n+            \"발행예정\"\n+          ]\n+        },\n+        \"reason\": \"서로 다른 증자의 신주 수·기업·당시 공시일·발행예정/완료·대소관계\"\n+      }\n+    ]\n   },\n   \"list-001\": {\n     \"fingerprint\": \"9e14ed25e9e079ef87cc6218b9b550d039e9352f804ed85a254e0191f33e06e5\",\n@@ -1078,13 +1158,47 @@\n\n   \"num-013\": {\n     \"fingerprint\": \"c588e0cf44a40f9c09d27c3876a1e12d860e88d9e0350b9a91d2ae190e1e31e7\",\n     \"mode\": \"complete_statement_allowlist\",\n-    \"required_relations\": \"2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.\",\n-    \"accepted_answers\": [\n-      \"2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.\"\n-    ],\n-    \"aliases\": {},\n-    \"on_unmatched\": \"manual_review\",\n-    \"basis\": \"general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.\"\n+    \"required_relations\": \"07-09 미확정 단계는 확정액 기입 불가; 09-08 확정 공시금액 4,697,159,508,000원; 계약일 09-07/공개일 09-08. 공시금액은 향후 변동 가능하며 실제 집행 완료액이 아님.\",\n+    \"accepted_answers\": [\n+      \"2026-07-09 해명 단계에는 실제 계약 체결 여부 등 구체적 사항이 미확정이므로 확정 계약금액을 기입하지 않는다. 2026-09-08 확정 공시는 4,697,159,508,000원을 기재한다. 계약일은 09-07이며 공개일과 구분한다.\",\n+      \"2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4,697,159,508,000원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.\",\n+      \"2026-07-09는 미확정이므로 확정 계약금액을 기입하지 않습니다. 2026-09-08 확정 공시의 계약금액은 4.697159508조원입니다. 계약일은 2026-09-07이고 공개일은 2026-09-08입니다.\",\n+      \"7월 9일에는 미확정으로 확정액을 기입하지 않습니다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 계약일은 9월 7일입니다.\"\n+    ],\n+    \"aliases\": {},\n+    \"on_unmatched\": \"manual_review\",\n+    \"basis\": \"general_completion_patch.json의 공식 원문 전체 대조 정답. 기존 승인30개 규칙 불변.\",\n+    \"statement_forms\": [\n+      {\n+        \"pattern\": \"(?P<early_date>\\\\d{4}-\\\\d{2}-\\\\d{2})는(?P<early_state>미확정|확정)이므로확정계약금액을(?P<entry>기입하지않습니다|기입합니다)\\\\.(?P<confirmed_date>\\\\d{4}-\\\\d{2}-\\\\d{2})확정공시의계약금액은(?P<amount>\\\\d+(?:\\\\.\\\\d+)?(?:조원|억원|원))입니다\\\\.계약일은(?P<contract_date>\\\\d{4}-\\\\d{2}-\\\\d{2})이고공개일은(?P<publication_date>\\\\d{4}-\\\\d{2}-\\\\d{2})입니다\",\n+        \"expected_groups\": {\n+          \"early_date\": [\n+            \"2026-07-09\"\n+          ],\n+          \"early_state\": [\n+            \"미확정\"\n+          ],\n+          \"entry\": [\n+            \"기입하지않습니다\"\n+          ],\n+          \"confirmed_date\": [\n+            \"2026-09-08\"\n+          ],\n+          \"amount\": [\n+            \"4697159508000원\",\n+            \"46971.59508억원\",\n+            \"4.697159508조원\"\n+          ],\n+          \"contract_date\": [\n+            \"2026-09-07\"\n+          ],\n+          \"publication_date\": [\n+            \"2026-09-08\"\n+          ]\n+        },\n+        \"reason\": \"미확정/확정 단계·금액 기입 가능 여부·공시금액 및 계약일/공개일 대응\"\n+      }\n+    ]\n   },\n   \"list-003\": {\n     \"fingerprint\": \"fa80933df30aa0b7e461e9bac1e366f7a25d826468d496beb95066fc7a4660bb\","
+}

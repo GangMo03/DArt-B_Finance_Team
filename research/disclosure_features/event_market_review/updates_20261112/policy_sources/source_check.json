@@ -1,0 +1,13 @@
+{
+  "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148935391",
+  "sha256": "5ea37a510dd6cf670c207854a7d0c1e15c32f96d4250d3e7d1a5e2a929c5ac0e",
+  "retrieved_date": "2026-11-12",
+  "publication_date": "2024-10-23",
+  "verified_answer_fields": [
+    "industry_average_increase=9.7%",
+    "effective_date=2024-10-24"
+  ],
+  "source_type": "GOVERNMENT_POLICY_NEWS_KEPCO_RELEASE",
+  "timestamp_1000_verified": false,
+  "forecast_4_7_trillion": "USER_REPORTED_ESTIMATE_NOT_REALIZED_REVENUE"
+}

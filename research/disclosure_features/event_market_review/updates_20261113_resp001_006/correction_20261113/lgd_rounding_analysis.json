@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "scope": "CA_51_PARENT",
+      "source_old_fx_krw": "1246078513754",
+      "source_new_fx_krw": "1334172996013",
+      "converted_from_rounded_old_krw": "1334172996012.360204734484965",
+      "half_up_from_rounded_old_krw": "1334172996012",
+      "status": "ROUNDING_PATH_NOT_IDENTIFIED_DO_NOT_REPAIR_SOURCE"
+    },
+    {
+      "scope": "CA_8_5_GT_SUBSIDIARY",
+      "source_old_fx_krw": "207679752324",
+      "source_new_fx_krw": "222362166036",
+      "converted_from_rounded_old_krw": "222362166035.9654510556621881",
+      "half_up_from_rounded_old_krw": "222362166036",
+      "status": "ROUNDING_PATH_NOT_IDENTIFIED_DO_NOT_REPAIR_SOURCE"
+    },
+    {
+      "scope": "GZ_100_PARENT_INCLUDES_CA_20_5",
+      "source_old_fx_krw": "644484574590",
+      "source_new_fx_krw": "690047943427",
+      "converted_from_rounded_old_krw": "690047943426.9769673704414587",
+      "half_up_from_rounded_old_krw": "690047943427",
+      "status": "ROUNDING_PATH_NOT_IDENTIFIED_DO_NOT_REPAIR_SOURCE"
+    },
+    {
+      "scope": "REPORTED_TOTAL_NOT_ADDITIONAL_CONTRACT",
+      "source_old_fx_krw": "2098242840668",
+      "source_new_fx_krw": "2246583105475",
+      "converted_from_rounded_old_krw": "2246583105475.302623160588612",
+      "half_up_from_rounded_old_krw": "2246583105475",
+      "status": "ROUNDING_PATH_NOT_IDENTIFIED_DO_NOT_REPAIR_SOURCE"
+    }
+  ],
+  "component_sum": 2246583105476,
+  "published_total": 2246583105475,
+  "difference_krw": 1,
+  "interpretation": "Different rounding paths can explain 1 KRW; source does not specify underlying CNY precision or rounding algorithm. Not a verified clerical error."
+}

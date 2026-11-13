@@ -1,0 +1,22 @@
+{
+  "market_observations.csv": {
+    "before_sha256": "30ce02100553defa0742dd7d70954f9895b7fced59cfbcaccc7ce90b78a76617",
+    "after_sha256": "8a3d6f311f69ff4c724f822990cb79b48b8b83d965f027047185ef370ffc57e1",
+    "reason": "Prevent unverified local prices being consumed as adopted market returns; fill official contract metadata and distinguish source types"
+  },
+  "event_market_review.csv": {
+    "before_sha256": "f4228371f4269c37b398f055ba0a2772ef45fa03749fc2b9868521df8b3da373",
+    "after_sha256": "cdf14ef4f356e09c9c904bd9cf5ac75eb2d64c0ee6c3fe424204d5e11fbddd8a",
+    "reason": "Prevent unverified local prices being consumed as adopted market returns; fill official contract metadata and distinguish source types"
+  },
+  "publication_timeline.csv": {
+    "before_sha256": "0aff718e937a50852475f7c6e97c8c6d736932f71b6db318530dce67cb9e5b04",
+    "after_sha256": "27846ff1329fd77ddb8687e372c87083aaab48de5734333f8996aa9498ca00fd",
+    "reason": "Prevent unverified local prices being consumed as adopted market returns; fill official contract metadata and distinguish source types"
+  },
+  "review_report.md": {
+    "before_sha256": "a53eef6157c2ccaac94375ce3ea87ca126ad446e29a2f6bd212b73f0dd763053",
+    "after_sha256": "eb8b1e79079b969e36f0b64f6f6dba8ecbb79a7dc431e739fdc2f6842453cd00",
+    "reason": "Prevent unverified local prices being consumed as adopted market returns; fill official contract metadata and distinguish source types"
+  }
+}

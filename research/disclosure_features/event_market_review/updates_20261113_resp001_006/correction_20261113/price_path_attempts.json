@@ -1,0 +1,16 @@
+[
+  {
+    "name": "naver_shi_fchart",
+    "url": "https://fchart.stock.naver.com/sise.nhn?symbol=010140&timeframe=day&count=100&requestType=0",
+    "http_status": 200,
+    "sha256": "694a4aeca414fde1b72f735503dcc4b0fdbd6f747df1784c763a2c5fc84dd332",
+    "text": ""
+  },
+  {
+    "name": "naver_shi_daily",
+    "url": "https://finance.naver.com/item/sise_day.naver?code=010140&page=5",
+    "http_status": 410,
+    "sha256": "6071088f5b4550837f180c0d7e58b4547a81550e971a05cc0996894e4c391af6",
+    "text": "Npay 증권 일별 시세 날짜 종가 전일비 시가 고가 저가 거래량 이 페이지는 더 이상 제공되지 않습니다. Npay 증권 바로가기"
+  }
+]
