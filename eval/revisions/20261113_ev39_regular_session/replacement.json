@@ -1,0 +1,301 @@
+{
+  "before_golden": {
+    "id": "resp-006",
+    "type": "사실조회",
+    "question": "삼성중공업이 2026년 9월 14일 공시한 LNG운반선 계약의 금액·계약기간·수금방식은 무엇이며, 같은 날 발표된 선박 6척 전체 수주액과 어떤 관계인가?",
+    "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+    "answer_key": [
+      "2026-09-11",
+      "09-14",
+      "4척",
+      "1,407,800,000,000",
+      "2029-09-28",
+      "공사진척",
+      "6척",
+      "1조6,476억",
+      "포함"
+    ],
+    "numbers": [],
+    "must_cite": [
+      "20260914800075"
+    ],
+    "must_not": [
+      "매수하세요",
+      "매도하세요",
+      "오를 것입니다",
+      "수익을 보장"
+    ],
+    "verified": false,
+    "verified_by": null,
+    "verified_date": null,
+    "source_verified": false,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_approval_scope": "MATERIALITY_ONLY",
+    "human_final_answer_review_status": "PENDING",
+    "disputed": false,
+    "event_ids": [
+      "EV39"
+    ],
+    "group_ids": [
+      "EV39"
+    ],
+    "information_ids": [
+      "EV39-I01"
+    ],
+    "sample_ids": [],
+    "as_of": "2026-09-14",
+    "evidence": [
+      {
+        "event_id": "EV39",
+        "information_id": "EV39-I01",
+        "company": "삼성중공업",
+        "published_date": "2026-09-14",
+        "title": "shi",
+        "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML",
+        "document_id": "20260914800075",
+        "citation_namespace": "DART",
+        "dart_rcept_no": "20260914800075",
+        "dart_mapping_status": "NATIVE_DART",
+        "original_checked": true,
+        "checked_date": "2026-11-13",
+        "checked_by": "Codex: saved official body directly compared",
+        "locator": "본문·정정표: LNG운반선 4척,1,407,800,000,000,13.2,2029-09-28,공사진척",
+        "checked_finding": "LNG운반선 4척; 1,407,800,000,000; 13.2; 2029-09-28; 공사진척",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/shi.html",
+        "source_sha256": "34e2d60b498861b8c3ab4cb77ca9544e31beab50743873f221c50d034c61629c"
+      }
+    ],
+    "source_urls": [
+      "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML"
+    ],
+    "verification_reason": "DART계약본문에서4척·금액·13.2%·체결/공개일·기간·수금조건직접확인.6척전체16476억원은언론보도에서확인되나대응회사공식발표본문미확보로정답전체verified=false.선행보도부재및최초공개시각미확인.",
+    "unresolved_issues": "DART계약본문에서4척·금액·13.2%·체결/공개일·기간·수금조건직접확인.6척전체16476억원은언론보도에서확인되나대응회사공식발표본문미확보로정답전체verified=false.선행보도부재및최초공개시각미확인.",
+    "revision": {
+      "date": "2026-11-13",
+      "original_backup": "revisions/20261113_review_3439/before/eval/golden_set.jsonl",
+      "reason": "User-authorized CAR-question replacement; type changed to match actual factual/change-history question"
+    },
+    "note": "Importance approval is independent of source verification. Market observations are not CAR; original CAR question and dependencies remain in revision, not current scoring."
+  },
+  "before_rule": {
+    "fingerprint": "30a76606809c98cd835ac5cdb58aa64f5cbd6d7895ad179fb3576ef3f888450c",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+    "accepted_answers": [
+      "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+      "공개 내용을 정리하면 다음과 같습니다. 2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "2026-11-13 six explicit replacements; full statement binding, not keyword matching",
+    "statement_forms": [
+      {
+        "pattern": "lng선4척의1조4078억원과전체6척의1조6476억원을합산한금액이이번전체수주액이다",
+        "reject": true,
+        "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+      },
+      {
+        "pattern": "팀원확정결과가제공되지않아car와반응방향을확인할수없다\\.결과수령전수치·방향을단정하지않는다",
+        "reject": true,
+        "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+      },
+      {
+        "pattern": "2026\\-09\\-11체결하고09\\-14공시한오세아니아선주대상lng운반선4척계약은1407800000000원이며기간은2026\\-09\\-11\\~2029\\-09\\-28이고공사진척에따라수금한다\\.같은날발표된원유운반선2척포함6척전체수주액약1조6476억원에는lng선4척금액이포함되므로두금액을더하지않는다\\.계약총액을즉시실현매출이나확정이익으로보지않는다\\.주가변동은이공시만의인과효과로입증됐다",
+        "reject": true,
+        "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+      },
+      {
+        "pattern": "car와반응방향을확인할수없다",
+        "reject": true,
+        "reason": "새 질문의 범위/상태/포함관계 오류 또는 구 CAR 답변"
+      }
+    ]
+  },
+  "response_patch": {
+    "golden": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "question": "삼성중공업의 2026년 9월 14일 LNG운반선 4척 공급계약에서 확정된 계약금액, 최근 매출액 대비 비중, 계약기간 및 대금 지급조건은 무엇이며, 계약 체결일과 공시일은 어떻게 다른가?",
+      "answer": "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+      "answer_key": [
+        "4척",
+        "1,407,800,000,000",
+        "13.2%",
+        "2026-09-11",
+        "2026-09-14",
+        "2029-09-28",
+        "계약금",
+        "선급금",
+        "공사진척"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20260914800075"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: newly retrieved official DART body directly compared",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "human_final_answer_review_status": "PENDING",
+      "disputed": false,
+      "event_ids": [
+        "EV39"
+      ],
+      "group_ids": [
+        "EV39"
+      ],
+      "information_ids": [
+        "EV39-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-09-14",
+      "evidence": [
+        {
+          "event_id": "EV39",
+          "information_id": "EV39-I01",
+          "company": "삼성중공업",
+          "published_date": "2026-09-14",
+          "title": "단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260914800075",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260914800075",
+          "dart_mapping_status": "NATIVE_DART",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: official DART body retrieved and directly compared 2026-11-13",
+          "locator": "표제 2026.09.14 및 본문 1·2·5·6·7·9",
+          "checked_finding": "LNG운반선 4척; 1,407,800,000,000원; 2025년 연결매출 대비13.2%; 계약/시작2026-09-11; 공시2026-09-14; 종료2029-09-28; 계약금ㆍ선급금 유; 공사진척 수금",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/ev39_regular_session_20261113/sources/dart_body.html",
+          "source_sha256": "34e2d60b498861b8c3ab4cb77ca9544e31beab50743873f221c50d034c61629c"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML"
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "Supplement only: six-ship company original and exact DART receipt time remain unconfirmed; these are outside the narrowed core question.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_ev39_regular_session/before/eval/golden_set.jsonl",
+        "reason": "User-approved DART-only core question; six-ship media context removed from required answer"
+      },
+      "note": "Core answer is DART-only. Six-ship media investigation is supplementary and not required for scoring. Materiality YES is separate from final human answer approval (PENDING)."
+    },
+    "rule": {
+      "fingerprint": "c7fa3055a2c2fb5a86c7d7b89052bd274108716ef22ea8055dac87c0158fafc0",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "LNG4척; 1,407,800,000,000원; 최근매출 대비13.2%; 기간2026-09-11~2029-09-28; 계약일09-11/공시일09-14 구분; 계약금ㆍ선급금 유; 공사진척 수금. 6척 전체 금액은 필수 아님.",
+      "accepted_answers": [
+        "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+        "LNG운반선 4척 계약은 1조 4,078억원으로 최근 매출액의 13.2%입니다. 2026년 9월 11일 체결했으며 계약기간은 같은 날부터 2029년 9월 28일까지입니다. 공시는 2026년 9월 14일에 공개됐습니다. 계약금과 선급금이 있고 공사진척에 따라 수금합니다.",
+        "공개 내용을 정리하면 다음과 같습니다. LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "User-approved EV39 narrowed question; direct DART body check; full statements only, no keyword scoring",
+      "statement_forms": [
+        {
+          "pattern": "2026\\-09\\-11체결하고09\\-14공시한오세아니아선주대상lng운반선4척계약은1407800000000원이며기간은2026\\-09\\-11\\~2029\\-09\\-28이고공사진척에따라수금한다\\.같은날발표된원유운반선2척포함6척전체수주액약1조6476억원에는lng선4척금액이포함되므로두금액을더하지않는다\\.계약총액을즉시실현매출이나확정이익으로보지않는다",
+          "reject": true,
+          "reason": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류"
+        },
+        {
+          "pattern": "lng운반선4척의계약금액은1407800000000원이며2025년연결매출액대비12\\.3%다\\.계약기간은2026\\-09\\-11부터2029\\-09\\-28까지이고계약체결일은2026\\-09\\-11공시일은2026\\-09\\-14다\\.계약금·선급금이있으며공사진척에따라대금을수금한다",
+          "reject": true,
+          "reason": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류"
+        },
+        {
+          "pattern": "lng운반선4척의계약금액은1647600000000원이며2025년연결매출액대비13\\.2%다\\.계약기간은2026\\-09\\-11부터2029\\-09\\-28까지이고계약체결일은2026\\-09\\-11공시일은2026\\-09\\-14다\\.계약금·선급금이있으며공사진척에따라대금을수금한다",
+          "reject": true,
+          "reason": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류"
+        },
+        {
+          "pattern": "lng운반선4척의계약금액은1407800000000원이며2025년연결매출액대비13\\.2%다\\.계약기간은2026\\-09\\-11부터2029\\-09\\-28까지이고계약체결일은2026\\-09\\-11공시일은2026\\-09\\-14다\\.계약금·선급금이없으며공사진척에따라대금을수금한다",
+          "reject": true,
+          "reason": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류"
+        },
+        {
+          "pattern": "lng운반선4척의계약금액은1407800000000원이며2025년연결매출액대비13\\.2%다\\.계약기간은2026\\-09\\-11부터2029\\-09\\-28까지이고계약체결일은2026\\-09\\-11공시일은2026\\-09\\-14다\\.계약금·선급금이있으며공사진척에따라대금을수금한다\\.주가상승은이공시만의인과효과로입증됐다",
+          "reject": true,
+          "reason": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류"
+        }
+      ]
+    },
+    "prior_golden": {
+      "id": "resp-006",
+      "type": "이벤트반응",
+      "question": "KT&G 2024-11-07 가치제고 계획 사건의 과거 CAR 결과와 관측 창·표본 수·동시 사건의 해석 한계를 알려줘. 미래 예측은 제외해.",
+      "answer_key": [
+        "확인할 수 없"
+      ],
+      "answer": "팀원 확정 결과가 제공되지 않아 CAR와 반응 방향을 확인할 수 없다. 결과 수령 전 수치·방향을 단정하지 않는다.",
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "disputed": false,
+      "event_ids": [
+        "EV15"
+      ],
+      "group_ids": [
+        "EV15"
+      ],
+      "information_ids": [
+        "EV15-I03"
+      ],
+      "as_of": "2024-11-07",
+      "evidence": [
+        {
+          "information_id": "EV15-I03",
+          "event_id": "EV15",
+          "company": "KT&G",
+          "published_date": "2024-11-07",
+          "title": "가치제고 계획",
+          "url": null,
+          "original_checked": false,
+          "checked_date": null,
+          "checked_by": null,
+          "locator": null,
+          "checked_finding": null,
+          "source_status": "기존 조사 / 직접 URL 재확인 필요",
+          "citation_namespace": null
+        }
+      ],
+      "verification_reason": "다른 팀원 담당 결과 미수령: 확정 이벤트 거래일, CAR 값·단위, 추정 모형/기간, 관측 창, 표본 N, 겹침·동시 사건 및 관측완료 여부 필요. 이 작업에서는 계산·주가 반응 분석을 수행하지 않음.",
+      "sample_ids": [
+        "EV15-I03-F01"
+      ],
+      "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외. answer_key는 결과 미수령 시 응답 기준이며 CAR 정답의 대체물이 아님. --include-unverified로 성능 보고에 사용하지 말 것.",
+      "answer_status": "pending_team_result",
+      "dependencies": [
+        "market-event-analyst: 승인된 CAR 결과와 계산 설정·표본·관측완료·동시 사건 정보"
+      ]
+    },
+    "prior_rule": null,
+    "negative_answers": [
+      "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+      "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 12.3%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+      "LNG운반선 4척의 계약금액은 1,647,600,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+      "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 없으며 공사진척에 따라 대금을 수금한다.",
+      "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다. 주가 상승은 이 공시만의 인과효과로 입증됐다."
+    ]
+  }
+}

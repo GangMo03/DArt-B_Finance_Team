@@ -1,0 +1,226 @@
+[
+  {
+    "case": "new_canonical",
+    "answer": "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "old_answer",
+    "answer": "2026-09-11 체결하고 09-14 공시한 오세아니아 선주 대상 LNG운반선 4척 계약은 1,407,800,000,000원이며, 기간은 2026-09-11~2029-09-28이고 공사진척에 따라 수금한다. 같은 날 발표된 원유운반선 2척 포함 6척 전체 수주액 약 1조6,476억원에는 LNG선 4척 금액이 포함되므로 두 금액을 더하지 않는다. 계약총액을 즉시 실현 매출이나 확정 이익으로 보지 않는다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "new_variant",
+    "answer": "LNG운반선 4척 계약은 1조 4,078억원으로 최근 매출액의 13.2%입니다. 2026년 9월 11일 체결했으며 계약기간은 같은 날부터 2029년 9월 28일까지입니다. 공시는 2026년 9월 14일에 공개됐습니다. 계약금과 선급금이 있고 공사진척에 따라 수금합니다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "wrong_ratio",
+    "answer": "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 12.3%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "wrong_amount",
+    "answer": "LNG운반선 4척의 계약금액은 1,647,600,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "이전 질문의 불완전 답변 또는 금액·비중·지급조건·인과효과 오류",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "missing_ratio",
+    "answer": "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "extra_contradiction",
+    "answer": "LNG운반선 4척의 계약금액은 1,407,800,000,000원이며 2025년 연결매출액 대비 13.2%다. 계약기간은 2026-09-11부터 2029-09-28까지이고, 계약 체결일은 2026-09-11, 공시일은 2026-09-14다. 계약금·선급금이 있으며 공사진척에 따라 대금을 수금한다. This contract has no advance payment.",
+    "before": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "resp-006",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

@@ -1,19 +1,26 @@
 """Regression checks for evidence provenance and unadopted price candidates."""
 import ast,json,unittest
+import csv,io
 from decimal import Decimal
 from correct_review_3439 import ROOT,OUT,REV,AUDIT,EVENTS,FILES,rows,digest
+from ev39_revision import before as ev39_before
+
+# This suite replays the earlier all-withheld correction stage. The current EV39
+# stage is tested separately; historical expected values/hashes stay unchanged.
+def rows(path):
+    return list(csv.DictReader(io.StringIO(ev39_before(path).decode('utf-8-sig'))))
 
 class Review3439Correction(unittest.TestCase):
     def test_protected_files_exactly_preserved(self):
         hashes=json.loads((REV/'protected_hashes.json').read_text(encoding='utf-8'))
         for name,h in hashes.items():
-            with self.subTest(file=name):self.assertEqual(digest((ROOT/name).read_bytes()),h)
+            with self.subTest(file=name):self.assertEqual(digest(ev39_before(ROOT/name)),h)
 
     def test_only_six_event_rows_changed_and_revision_exact(self):
         ledger=json.loads((REV/'changes.json').read_text(encoding='utf-8'))
         for name in FILES:
             self.assertEqual(digest((REV/'before'/name).read_bytes()),ledger[name]['before_sha256'])
-            self.assertEqual(digest((OUT/name).read_bytes()),ledger[name]['after_sha256'])
+            self.assertEqual(digest(ev39_before(OUT/name)),ledger[name]['after_sha256'])
             if not name.endswith('.csv'):continue
             old=rows(REV/'before'/name);new=rows(OUT/name)
             self.assertEqual(len(old),len(new))
@@ -22,7 +29,7 @@ class Review3439Correction(unittest.TestCase):
                     self.assertEqual(a,{k:b[k] for k in a})
 
     def test_golden_50_core_verification_and_approval_separate(self):
-        gs=list(map(json.loads,(ROOT/'eval/golden_set.jsonl').read_text(encoding='utf-8').splitlines()))
+        gs=list(map(json.loads,ev39_before(ROOT/'eval/golden_set.jsonl').decode('utf-8').splitlines()))
         self.assertEqual(len(gs),50);self.assertEqual(sum(g['verified'] for g in gs),31)
         for i,g in enumerate(gs[33:39],34):
             self.assertEqual(g['event_ids'],['EV'+str(i)])

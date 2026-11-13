@@ -1,0 +1,15 @@
+{
+  "event_id": "EV39",
+  "source_type": "MEDIA_REPORT_OF_COMPANY_STATEMENT_NOT_COMPANY_ORIGINAL",
+  "url": "https://www.yna.co.kr/view/AKR20260914080700003",
+  "published_date": "2026-09-14",
+  "lng_ships": 4,
+  "oil_ships": 2,
+  "total_ships": 6,
+  "reported_usd": 1200000000,
+  "reported_krw": 1647600000000,
+  "relationship": "FOUR_LNG_INCLUDED_IN_SIX_TOTAL_DO_NOT_ADD",
+  "company_original_verified": false,
+  "required_for_core_answer": false,
+  "prior_source_snapshots": "../correction_20261113/sources/shi_yna.bin"
+}

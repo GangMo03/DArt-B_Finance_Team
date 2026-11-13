@@ -27,6 +27,8 @@ def write(path, values):
 def refresh_candidates():
     """Parse saved portal responses only; does not retry requests or adopt prices."""
     assert REV.exists()
+    if (ROOT/'eval/revisions/20261113_ev39_regular_session/replacement.json').exists():
+        raise RuntimeError('Historical six-event candidate refresh is frozen after EV39 regular-session adoption; do not overwrite it')
     provenance=json.loads((OUT/'market_input_provenance.json').read_text(encoding='utf-8'))
     for name,h in provenance.items():assert digest(Path(name).read_bytes())==h, name
     local_price=ROOT.parent/'주가.csv';local_index=ROOT.parent/'코스피_코스닥_지수.csv'

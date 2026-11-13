@@ -1,0 +1,17 @@
+{
+  "source_url": "https://view.asiae.co.kr/article/2026091515233296480",
+  "retrieval_mode": "WEB_TOOL_CACHED_RENDERED_QUOTE",
+  "quote_datetime": "2026-09-15T15:30:00+09:00",
+  "stock_code": "010140",
+  "regular_close_krw": 20950,
+  "previous_close_krw": 22100,
+  "display_return_percent": "-5.20",
+  "volume": 4014857,
+  "verification_level": "TIMESTAMPED_SECONDARY_QUOTE_NOT_DIRECT_KRX_EXPORT",
+  "raw_current_html_caveat": "Direct request now shows a live 2026-11-13 widget; do not claim that saved current HTML contains the historic price.",
+  "competing_price_krw": 20700,
+  "competing_price_session": "UNKNOWN_NOT_PROVEN_AFTERMARKET",
+  "session_policy_url": "https://help.pay.naver.com/faq/content.help?faqId=18245",
+  "source_excerpt": "010140 KOSPI 현재가 20,950 전일대비 1,150 등락률 -5.20% 거래량 4,014,857 전일가 22,100 2026.09.15 15:30 기준",
+  "article_publication_datetime": "2026-09-16T07:30:00+09:00"
+}

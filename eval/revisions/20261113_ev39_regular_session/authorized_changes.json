@@ -1,0 +1,92 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "f4f9b7b9a295cec6e35ed27aea47b8b94bf32b9f259bea14517c0fbe9b7ab114",
+    "after_sha256": "ced9cd56d3ccc34c93aa46ede35a1fb8824e882b75e15a2e649218d7b1e75f84",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "d0b290ec72608d3dea0f01f7a640a44099cb569a5525bb9ac2def95b666a2d04",
+    "after_sha256": "29134cc9782d195dfb38919a11e8bba91fe316a7ea927782edcd8ae533e702e8",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/review_3439.py": {
+    "before_sha256": "50f98c0aa18059380dcf14311a08fcfc14dc2390ead1f62439d1749d1adca223",
+    "after_sha256": "c7b3e2e44f966a50d49fe5f2fc2cb71c1606425e15a56391b66fd5fe11db2e7d",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/correct_review_3439.py": {
+    "before_sha256": "8204506ece58023094db8825e8c7621db40d880fba2c9ce7fa9ceab025432481",
+    "after_sha256": "b40b7ee7d6cbec68724f60fa870db306d11927483fd875cd71626bb3b7904bd6",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/active_events.csv": {
+    "before_sha256": "22e25f29b26b83ae3d6d4b868010307ddbcb7ff426d9a2b313dbcf8457c09df3",
+    "after_sha256": "66c19a91609cee8ff815d6679c0afc3ecf03118869d097710fb3c4b5c51b61f7",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/active_event_mapping.csv": {
+    "before_sha256": "29bdd3a22c552dc1cd53eae4068d4b1c5c4bb50b81913d72cf29748dd2d60f95",
+    "after_sha256": "929ef247d357dfaf21731f9dc135e594b66aacf2741e5c53ede06a92c30956d2",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/event_market_review.csv": {
+    "before_sha256": "cdf14ef4f356e09c9c904bd9cf5ac75eb2d64c0ee6c3fe424204d5e11fbddd8a",
+    "after_sha256": "50d06dfd3fa27433c4552e8931bc7cdf58e5e1f0b0b02f1d810b9e2b1f914d74",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/event_registry_additions.csv": {
+    "before_sha256": "a40faa240877c852602d02e6b140bcce998b0179b98ff998fab7f637bef9be7b",
+    "after_sha256": "889a8b6b03c642181f62d7aa85d8b02235ea8f3384b27860e291dc7d51c7500d",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/market_observations.csv": {
+    "before_sha256": "8a3d6f311f69ff4c724f822990cb79b48b8b83d965f027047185ef370ffc57e1",
+    "after_sha256": "17d18762f97802c179e573f3da5995b24b297d116ed986fdd99490350d88f655",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/publication_timeline.csv": {
+    "before_sha256": "27846ff1329fd77ddb8687e372c87083aaab48de5734333f8996aa9498ca00fd",
+    "after_sha256": "d371796d087e3476b2e3da6deac867b47da324c8e45e57bf3b49b8a22380240b",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/question_importance_approvals.csv": {
+    "before_sha256": "a532b562376bdc0c07ebd6b8c9f8b60cc0f5e66fa7f591c66848b50d2321a362",
+    "after_sha256": "23673b9d624cac322620edecc415f86c2029c5ec79b3909fe58944665865ac1f",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/review_report.md": {
+    "before_sha256": "eb8b1e79079b969e36f0b64f6f6dba8ecbb79a7dc431e739fdc2f6842453cd00",
+    "after_sha256": "54e6366099555646b534ef07786ba0ab91c1f03c79b5b3c272b629a3849069fe",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "177301bb393b2b63e9390014ed24fdb6070ee0357881fba9cd4a590d7f7d1769",
+    "after_sha256": "322047fa1e0ece8aae73e93f8092ecb8bd5786d0c1f34873da53f2a28a3e8fa2",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/test_review_3439_correction.py": {
+    "before_sha256": "7796d38faf5f72a9c2b5653f551dcb2499d3111d0b28c6644e9eac4494c9df06",
+    "after_sha256": "be777517123e959a1a5504db3eeae7f96dd2ff3838b01e12691dac1fc86bfdd0",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/validate_review_3439.py": {
+    "before_sha256": "c014b1020f6f3d2102497e8c53de40f0157bad9024011c88e4fc601f932a0443",
+    "after_sha256": "e8d1844b3e54d4e474532781b53534171e8ea41e9c0c431df3e01304f4435627",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "eval/test_review_3439.py": {
+    "before_sha256": "81c1d39259fcbc292098e2e8a58effbf136297fcbba2b5e38d1bedc75f29a123",
+    "after_sha256": "8c556696eb6816bd6d3996b39eec31c083a92459136f4c3727b4ca2233126b9a",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/review_claims.json": {
+    "before_sha256": "5f55c2d28518eed8afcabcc495db3dd3e6ee73008c849b3b77c5b1a026604765",
+    "after_sha256": "dd0d6148fb87c1a6a9931c09c6d7578a7891169224abfa1375ef286aaa0cfe0d",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_resp001_006/source_checks.json": {
+    "before_sha256": "d771b16f795a94fa7348190b98f1b33ddafd8fcf270050e7b4508b8cd9b1417c",
+    "after_sha256": "305b1986ca9acf5a0fb4bbbdade61db597b6d891aa49a86760bc0eb0bbeb4bc4",
+    "reason": "EV39-only user-authorized migration; actual historical bytes preserved"
+  }
+}

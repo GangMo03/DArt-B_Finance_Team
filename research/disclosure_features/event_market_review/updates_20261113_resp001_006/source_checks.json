@@ -225,7 +225,7 @@
     "information_id": "EV39-I01",
     "company": "삼성중공업",
     "published_date": "2026-09-14",
-    "title": "shi",
+    "title": "단일판매ㆍ공급계약체결",
     "url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260914800075&dcmNo=11577553&eleId=0&offset=0&length=0&dtd=HTML",
     "document_id": "20260914800075",
     "citation_namespace": "DART",
@@ -233,10 +233,11 @@
     "dart_mapping_status": "NATIVE_DART",
     "original_checked": true,
     "checked_date": "2026-11-13",
-    "checked_by": "Codex: saved official body directly compared",
-    "locator": "본문·정정표: LNG운반선 4척,1,407,800,000,000,13.2,2029-09-28,공사진척",
-    "checked_finding": "LNG운반선 4척; 1,407,800,000,000; 13.2; 2029-09-28; 공사진척",
-    "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/sources/shi.html",
-    "source_sha256": "34e2d60b498861b8c3ab4cb77ca9544e31beab50743873f221c50d034c61629c"
+    "checked_by": "Codex: official DART body retrieved and directly compared 2026-11-13",
+    "locator": "표제 2026.09.14 및 본문 1·2·5·6·7·9",
+    "checked_finding": "LNG운반선 4척; 1,407,800,000,000원; 2025년 연결매출 대비13.2%; 계약/시작2026-09-11; 공시2026-09-14; 종료2029-09-28; 계약금ㆍ선급금 유; 공사진척 수금",
+    "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_resp001_006/ev39_regular_session_20261113/sources/dart_body.html",
+    "source_sha256": "34e2d60b498861b8c3ab4cb77ca9544e31beab50743873f221c50d034c61629c",
+    "core_answer_verified": true
   }
 ]

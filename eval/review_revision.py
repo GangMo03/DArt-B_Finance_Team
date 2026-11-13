@@ -17,19 +17,24 @@ RESPONSE=ROOT/'eval/revisions/20261113_review_3439'
 
 
 def response_replacements():
-    return json.loads((RESPONSE/'replacements.json').read_text(encoding='utf-8'))
+    result=json.loads((RESPONSE/'replacements.json').read_text(encoding='utf-8'))
+    from ev39_revision import REV as EV39_REV,response_patch
+    if (EV39_REV/'replacement.json').exists():result['resp-006']=response_patch()
+    return result
 
 
 def response_before(path):
     path=Path(path).resolve();key=path.relative_to(ROOT).as_posix()
+    from ev39_revision import before as ev39_before
+    current=ev39_before(path)
     ledger=json.loads((RESPONSE/'authorized_changes.json').read_text(encoding='utf-8'))
     if key in ledger:
         item=ledger[key]
-        assert hashlib.sha256(path.read_bytes()).hexdigest()==item['after_sha256'],('unreviewed 3439 drift',key)
+        assert hashlib.sha256(current).hexdigest()==item['after_sha256'],('unreviewed 3439 drift',key)
         data=(RESPONSE/'before'/key).read_bytes()
         assert hashlib.sha256(data).hexdigest()==item['before_sha256']
         return data
-    return path.read_bytes()
+    return current
 
 
 def top_replacements():

@@ -1,0 +1,3410 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ko">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<meta http-equiv="Content-Script-Type" content="text/javascript">
+		<meta http-equiv="Content-Style-Type" content="text/css">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta http-equiv="Cache-Control" content="no-cache">
+		<meta http-equiv="Pragma" content="no-cache">
+		<meta http-equiv="Expires" content="-1">
+		<meta name="format-detection" content="telephone=no">
+
+		<title>쇼핑&페이 고객센터</title>
+		<meta property="og:title" content="쇼핑&amp;페이 고객센터">
+		<meta property="og:description" content="쇼핑&amp;페이 고객센터 고객센터에서 도움말을 확인해보세요.">
+		<meta property="og:image" content="https://financial.pstatic.net/static/public/image/npay_og_260x260.png">
+
+		<link type="text/css" rel="stylesheet" href="/css/customer.css">
+		<link type="text/css" rel="stylesheet" href="/css/uio_calendar.css">
+
+		<script type="text/javascript" src="/js/jquery/jquery.js"></script>
+		<script type="text/javascript" src="/js/jquery/jquery.debounce.1.1.js"></script>
+		<script type="text/javascript" src="/js/jquery/jquery.validation.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.all.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo_component_1_14.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.UIComponent.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.Timer.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.WatchInput.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.LayerManager.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.LayerPosition.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.Calendar.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.DatePicker.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.DateRangePicker.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.TextRange.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.Formatter.js"></script>
+		<script type="text/javascript" src="/js/jindo/jindo.textcheck.js"></script>
+		<script type="text/javascript" src="/js/moment/moment.min.js"></script>
+
+		<script type="text/javascript" src="/js/clickcr.js"></script>
+		<script type="text/javascript" src="/js/lcslog.js"></script>
+
+		<script type="text/javascript" src="/js/cookieUtil.js"></script>
+		<script type="text/javascript" src="/js/DateCoreAPI_Lite.js"></script>
+
+		<script type="text/javascript" src="/js/mail.file.upload.js"></script>
+		<script type="text/javascript" src="/js/mail.js?@build_number@"></script>
+		<script type="text/javascript" src="/js/helptext.js"></script>
+		<script type="text/javascript" src="/js/satisfaction.js"></script>
+
+		<script type="text/javascript">
+			function initNcaptcha() {
+				window.ncaptcha = new homz.Koop({});
+			}
+
+			function retryNcaptcha() {
+				const script = document.createElement("script");
+				script.type = "text/javascript";
+				script.src = "https://ncpt.naver.com/static/ncaptcha-api.js?ncaptcha-onload=initNcaptcha&ncaptcha-sitekey=750b3010ca74c31e2f2626281943c3de4507cb2c9ec0ddfc034fdc6f661b7014134a20df7585bcd37e1ed8be";
+				document.head.appendChild(script);
+			}
+		</script>
+		<script type="text/javascript"
+				src="https://ncpt.naver.com/static/ncaptcha-api.js?ncaptcha-onload=initNcaptcha&ncaptcha-sitekey=750b3010ca74c31e2f2626281943c3de4507cb2c9ec0ddfc034fdc6f661b7014134a20df7585bcd37e1ed8be"
+				onerror="retryNcaptcha()"
+				async=""
+				defer
+		></script>
+
+
+	</head>
+	<body>
+		<div id="wrap">
+			<div id="u_skip">
+			</div>
+
+		    <div id="header">
+<header class="header">
+    <h1 class="logo">
+        <a href="https://www.naver.com">
+            <span class="blind">네이버</span>
+        </a>
+        <a href="https://new-m.pay.naver.com/pcpay">
+            <span class="blind">페이</span>
+        </a>
+    </h1>
+    <ul class="gnb">
+        <li>
+            <a href="https://shopping.naver.com/ns/home" class="nplus_store"><span class="blind">N+스토어</span></a>
+        </li>
+        <li>
+            <a href="https://shopping.naver.com/cart" class="cart">
+                장바구니
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                        <g fill="none" fill-rule="evenodd">
+                            <g>
+                                <g>
+                                    <path d="M0 0H24V24H0z" transform="translate(-285 -90) translate(285 90)"></path>
+                                    <g fill="#222" fill-rule="nonzero" stroke="#222">
+                                        <path stroke-width=".2" d="M20.134 6.222H.866c-.505 0-.902.42-.863.913L2.32 18.653C2.424 19.978 3.55 21 4.91 21h11.18c1.36 0 2.563-1.022 2.668-2.347l2.24-11.518c.038-.493-.359-.913-.864-.913zM1.807 7.916h17.387l-2.232 10.608c-.035.44-.419.782-.871.782L4.808 19.3c-.405-.048-.738-.369-.77-.776L1.807 7.916z" transform="translate(-285 -90) translate(285 90) translate(1.5 1.5)"></path>
+                                        <path stroke-width=".3" d="M10.5 0c2.518 0 4.572 2.06 4.664 4.638l.003.18V9.38c0 .407-.32.731-.712.731-.363 0-.712-.329-.712-.73V4.818c0-1.849-1.451-3.347-3.243-3.347-1.737 0-3.154 1.41-3.239 3.18l-.004.167V9.38c0 .407-.319.731-.712.731-.363 0-.712-.329-.712-.73V4.818C5.833 2.157 7.923 0 10.5 0z" transform="translate(-285 -90) translate(285 90) translate(1.5 1.5)"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </svg>
+                    <!-- [D] 1~9까지는 class에 single 추가 -->
+                    <span class=" single" id="cartItemCount" >
+                    </span>
+                </span>
+            </a>
+        </li>
+    </ul>
+</header>
+		 	</div>
+
+		 	<div id="container">
+		 		<div class="t_sction">
+					<!-- navigation -->
+<div class="snb">
+
+    <div class="login_sc">
+        <div class="n_txt">
+            <p>네이버페이 포인트·머니를 확인하시거나<br> 네이버페이 설정을 이용하시려면,<br> NAVER 로그인을 해주세요.</p>
+        </div>
+        <div class="n_login">
+            <p>네이버페이로 결제 통합관리</p>
+            <a href="https://nid.naver.com/nidlogin.login?url=https://help.pay.naver.com" class="btn_nlogin">NAVER 로그인</a>
+            <ul>
+                <li><a href="https://nid.naver.com/user2/help/idInquiry.nhn?menu=idinquiry">아이디</a><span class="blind">찾기</span></li>
+                <li><a href="https://nid.naver.com/user2/help/pwInquiry.nhn?menu=pwinquiry">비밀번호 찾기</a></li>
+                <li class="join"><a href="https://nid.naver.com/user/join.html?url=https://new-m.pay.naver.com/pcpay">회원가입</a></li>
+            </ul>
+        </div>
+    </div>
+
+<script>
+    document.getElementById("pay_point").addEventListener("click", (event) => {
+        event.preventDefault();
+        window.open('https://new-m.pay.naver.com/pointshistory/list', 'paypointHistory', 'toolbar=0,location=0,status=0,menubar=0,scrollbars=1,resizable=0,width=500,height=640')?.resizeTo(500, 640);
+    })
+
+    document.getElementById("pay_money").addEventListener("click", (event) => {
+        event.preventDefault();
+        window.open('https://new-m.pay.naver.com/paymoney/history', 'paymoneyHistory', 'toolbar=0,location=0,status=0,menubar=0,scrollbars=1,resizable=0,width=500,height=640')?.resizeTo(500, 640);
+    })
+
+</script>
+
+    <div class="nav">
+        <a href="" class="talk_advice" id="openTalkTalk">
+            <span class="blind">24시간 열려있는 <em>네이버페이 챗봇/톡톡상담</em></span>
+        </a>
+            <ul id="navigationMenu" class="nav_menu">
+                    <li class="main_category_item" data-category-id="10516">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10516"
+                               class="title navigationMainCategory"
+                               data-category-id="10516"
+                               onclick="">취소/반품/교환/AS</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10611">
+                                <a href="/faq/list.help?categoryId=10611"
+                                    onclick="">
+                                    취소신청/철회
+                                </a>
+                            </li>
+                            <li data-category-id="10610">
+                                <a href="/faq/list.help?categoryId=10610"
+                                    onclick="">
+                                    반품신청/철회
+                                </a>
+                            </li>
+                            <li data-category-id="10608">
+                                <a href="/faq/list.help?categoryId=10608"
+                                    onclick="">
+                                    교환신청/철회
+                                </a>
+                            </li>
+                            <li data-category-id="10609">
+                                <a href="/faq/list.help?categoryId=10609"
+                                    onclick="">
+                                    무료교환반품
+                                </a>
+                            </li>
+                            <li data-category-id="10607">
+                                <a href="/faq/list.help?categoryId=10607"
+                                    onclick="">
+                                    AS
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10994">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10994"
+                               class="title navigationMainCategory"
+                               data-category-id="10994"
+                               onclick="">환불</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10614">
+                                <a href="/faq/list.help?categoryId=10614"
+                                    onclick="">
+                                    환불확인
+                                </a>
+                            </li>
+                            <li data-category-id="10613">
+                                <a href="/faq/list.help?categoryId=10613"
+                                    onclick="">
+                                    환불지연
+                                </a>
+                            </li>
+                            <li data-category-id="10612">
+                                <a href="/faq/list.help?categoryId=10612"
+                                    onclick="">
+                                    환불정산액
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10515">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10515"
+                               class="title navigationMainCategory"
+                               data-category-id="10515"
+                               onclick="">주문</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10604">
+                                <a href="/faq/list.help?categoryId=10604"
+                                    onclick="">
+                                    주문방법
+                                </a>
+                            </li>
+                            <li data-category-id="10603">
+                                <a href="/faq/list.help?categoryId=10603"
+                                    onclick="">
+                                    주문내역확인
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11020">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11020"
+                               class="title navigationMainCategory"
+                               data-category-id="11020"
+                               onclick="">결제</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10595">
+                                <a href="/faq/list.help?categoryId=10595"
+                                    onclick="">
+                                    결제오류
+                                </a>
+                            </li>
+                            <li data-category-id="10594">
+                                <a href="/faq/list.help?categoryId=10594"
+                                    onclick="">
+                                    간편결제
+                                </a>
+                            </li>
+                            <li data-category-id="10596">
+                                <a href="/faq/list.help?categoryId=10596"
+                                    onclick="">
+                                    계좌 간편결제
+                                </a>
+                            </li>
+                            <li data-category-id="10605">
+                                <a href="/faq/list.help?categoryId=10605"
+                                    onclick="">
+                                    카드 간편결제
+                                </a>
+                            </li>
+                            <li data-category-id="10599">
+                                <a href="/faq/list.help?categoryId=10599"
+                                    onclick="">
+                                    무통장입금
+                                </a>
+                            </li>
+                            <li data-category-id="10600">
+                                <a href="/faq/list.help?categoryId=10600"
+                                    onclick="">
+                                    신용(체크)카드
+                                </a>
+                            </li>
+                            <li data-category-id="10606">
+                                <a href="/faq/list.help?categoryId=10606"
+                                    onclick="">
+                                    휴대폰 소액결제
+                                </a>
+                            </li>
+                            <li data-category-id="10598">
+                                <a href="/faq/list.help?categoryId=10598"
+                                    onclick="">
+                                    Npay 포인트/머니
+                                </a>
+                            </li>
+                            <li data-category-id="10753">
+                                <a href="/faq/list.help?categoryId=10753"
+                                    onclick="">
+                                    자동결제
+                                </a>
+                            </li>
+                            <li data-category-id="10938">
+                                <a href="/faq/list.help?categoryId=10938"
+                                    onclick="">
+                                    네이버 바로결제
+                                </a>
+                            </li>
+                            <li data-category-id="10937">
+                                <a href="/faq/list.help?categoryId=10937"
+                                    onclick="">
+                                    현장결제 바로결제
+                                </a>
+                            </li>
+                            <li data-category-id="10968">
+                                <a href="/faq/list.help?categoryId=10968"
+                                    onclick="">
+                                    패밀리결제
+                                </a>
+                            </li>
+                            <li data-category-id="11199">
+                                <a href="/faq/list.help?categoryId=11199"
+                                    onclick="">
+                                    네이버 연동 회원 결제
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10520">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10520"
+                               class="title navigationMainCategory"
+                               data-category-id="10520"
+                               onclick="">후불결제</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11030">
+                                <a href="/faq/list.help?categoryId=11030"
+                                    onclick="">
+                                    서비스 설명서
+                                </a>
+                            </li>
+                            <li data-category-id="10640">
+                                <a href="/faq/list.help?categoryId=10640"
+                                    onclick="">
+                                    소개/이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="10996">
+                                <a href="/faq/list.help?categoryId=10996"
+                                    onclick="">
+                                    결제/취소/환불
+                                </a>
+                            </li>
+                            <li data-category-id="10997">
+                                <a href="/faq/list.help?categoryId=10997"
+                                    onclick="">
+                                    납부
+                                </a>
+                            </li>
+                            <li data-category-id="10639">
+                                <a href="/faq/list.help?categoryId=10639"
+                                    onclick="">
+                                    연체/수수료
+                                </a>
+                            </li>
+                            <li data-category-id="10641">
+                                <a href="/faq/list.help?categoryId=10641"
+                                    onclick="">
+                                    이용정지/해지
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10998">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10998"
+                               class="title navigationMainCategory"
+                               data-category-id="10998"
+                               onclick="">선물하기</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10999">
+                                <a href="/faq/list.help?categoryId=10999"
+                                    onclick="">
+                                    선물하기
+                                </a>
+                            </li>
+                            <li data-category-id="11000">
+                                <a href="/faq/list.help?categoryId=11000"
+                                    onclick="">
+                                    선물받기
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10518">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10518"
+                               class="title navigationMainCategory"
+                               data-category-id="10518"
+                               onclick="">혜택/쿠폰</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10624">
+                                <a href="/faq/list.help?categoryId=10624"
+                                    onclick="">
+                                    구매 적립
+                                </a>
+                            </li>
+                            <li data-category-id="10627">
+                                <a href="/faq/list.help?categoryId=10627"
+                                    onclick="">
+                                    쿠폰/할인
+                                </a>
+                            </li>
+                            <li data-category-id="10932">
+                                <a href="/faq/list.help?categoryId=10932"
+                                    onclick="">
+                                    카드사 결제 할인
+                                </a>
+                            </li>
+                            <li data-category-id="10625">
+                                <a href="/faq/list.help?categoryId=10625"
+                                    onclick="">
+                                    네이버플러스 멤버십
+                                </a>
+                            </li>
+                            <li data-category-id="10883">
+                                <a href="/faq/list.help?categoryId=10883"
+                                    onclick="">
+                                    라운지
+                                </a>
+                            </li>
+                            <li data-category-id="10626">
+                                <a href="/faq/list.help?categoryId=10626"
+                                    onclick="">
+                                    이벤트
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10514">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10514"
+                               class="title navigationMainCategory"
+                               data-category-id="10514"
+                               onclick="">영수증</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10591">
+                                <a href="/faq/list.help?categoryId=10591"
+                                    onclick="">
+                                    세금계산서/증빙서류
+                                </a>
+                            </li>
+                            <li data-category-id="10593">
+                                <a href="/faq/list.help?categoryId=10593"
+                                    onclick="">
+                                    현금영수증
+                                </a>
+                            </li>
+                            <li data-category-id="10592">
+                                <a href="/faq/list.help?categoryId=10592"
+                                    onclick="">
+                                    신용카드 매출전표
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11117">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11117"
+                               class="title navigationMainCategory"
+                               data-category-id="11117"
+                               onclick="">네이버 플리마켓</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11118">
+                                <a href="/faq/list.help?categoryId=11118"
+                                    onclick="">
+                                    네이버 플리마켓 안전거래
+                                </a>
+                            </li>
+                            <li data-category-id="11119">
+                                <a href="/faq/list.help?categoryId=11119"
+                                    onclick="">
+                                    이용 동의 및 인증
+                                </a>
+                            </li>
+                            <li data-category-id="11120">
+                                <a href="/faq/list.help?categoryId=11120"
+                                    onclick="">
+                                    상품 판매하기
+                                </a>
+                            </li>
+                            <li data-category-id="11128">
+                                <a href="/faq/list.help?categoryId=11128"
+                                    onclick="">
+                                    상품 판매 후 정산 안내
+                                </a>
+                            </li>
+                            <li data-category-id="11121">
+                                <a href="/faq/list.help?categoryId=11121"
+                                    onclick="">
+                                    안전거래 상품 구매하기
+                                </a>
+                            </li>
+                            <li data-category-id="11122">
+                                <a href="/faq/list.help?categoryId=11122"
+                                    onclick="">
+                                    네이버 플리마켓 이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11123">
+                                <a href="/faq/list.help?categoryId=11123"
+                                    onclick="">
+                                    거래 유의 사항
+                                </a>
+                            </li>
+                            <li data-category-id="11204">
+                                <a href="/faq/list.help?categoryId=11204"
+                                    onclick="">
+                                    N+스토어 플리마켓
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11022">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11022"
+                               class="title navigationMainCategory"
+                               data-category-id="11022"
+                               onclick="">네이버플러스 스토어 소개</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11021">
+                                <a href="/faq/list.help?categoryId=11021"
+                                    onclick="">
+                                    네이버플러스 스토어 검색
+                                </a>
+                            </li>
+                            <li data-category-id="11003">
+                                <a href="/faq/list.help?categoryId=11003"
+                                    onclick="">
+                                    이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11023">
+                                <a href="/faq/list.help?categoryId=11023"
+                                    onclick="">
+                                    쇼핑 BEST
+                                </a>
+                            </li>
+                            <li data-category-id="11028">
+                                <a href="/faq/list.help?categoryId=11028"
+                                    onclick="">
+                                    마이쇼핑
+                                </a>
+                            </li>
+                            <li data-category-id="11029">
+                                <a href="/faq/list.help?categoryId=11029"
+                                    onclick="">
+                                    무료체험
+                                </a>
+                            </li>
+                            <li data-category-id="11044">
+                                <a href="/faq/list.help?categoryId=11044"
+                                    onclick="">
+                                    회원/로그인
+                                </a>
+                            </li>
+                            <li data-category-id="11045">
+                                <a href="/faq/list.help?categoryId=11045"
+                                    onclick="">
+                                    알림
+                                </a>
+                            </li>
+                            <li data-category-id="11101">
+                                <a href="/faq/list.help?categoryId=11101"
+                                    onclick="">
+                                    오늘끝딜
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11013">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11013"
+                               class="title navigationMainCategory"
+                               data-category-id="11013"
+                               onclick="">컬리N마트•지금배달</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11062">
+                                <a href="/faq/list.help?categoryId=11062"
+                                    onclick="">
+                                    일반
+                                </a>
+                            </li>
+                            <li data-category-id="11063">
+                                <a href="/faq/list.help?categoryId=11063"
+                                    onclick="">
+                                    지금배달(퀵커머스 공통)
+                                </a>
+                            </li>
+                            <li data-category-id="11115">
+                                <a href="/faq/list.help?categoryId=11115"
+                                    onclick="">
+                                    컬리N마트
+                                </a>
+                            </li>
+                            <li data-category-id="11202">
+                                <a href="/faq/list.help?categoryId=11202"
+                                    onclick="">
+                                    입점사 운영
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10853">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10853"
+                               class="title navigationMainCategory"
+                               data-category-id="10853"
+                               onclick="">N배송/정기구독/렌탈</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10920">
+                                <a href="/faq/list.help?categoryId=10920"
+                                    onclick="">
+                                    N배송
+                                </a>
+                            </li>
+                            <li data-category-id="10919">
+                                <a href="/faq/list.help?categoryId=10919"
+                                    onclick="">
+                                    정기구독
+                                </a>
+                            </li>
+                            <li data-category-id="10854">
+                                <a href="/faq/list.help?categoryId=10854"
+                                    onclick="">
+                                    렌탈서비스
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11004">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11004"
+                               class="title navigationMainCategory"
+                               data-category-id="11004"
+                               onclick="">네이버 가격비교 소개</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10539">
+                                <a href="/faq/list.help?categoryId=10539"
+                                    onclick="">
+                                    상품검색
+                                </a>
+                            </li>
+                            <li data-category-id="10540">
+                                <a href="/faq/list.help?categoryId=10540"
+                                    onclick="">
+                                    상품정보
+                                </a>
+                            </li>
+                            <li data-category-id="10535">
+                                <a href="/faq/list.help?categoryId=10535"
+                                    onclick="">
+                                    가격비교
+                                </a>
+                            </li>
+                            <li data-category-id="10545">
+                                <a href="/faq/list.help?categoryId=10545"
+                                    onclick="">
+                                    오류/신고
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10503">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10503"
+                               class="title navigationMainCategory"
+                               data-category-id="10503"
+                               onclick="">네이버 가격비교 입점몰</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10536">
+                                <a href="/faq/list.help?categoryId=10536"
+                                    onclick="">
+                                    럭셔리관
+                                </a>
+                            </li>
+                            <li data-category-id="10537">
+                                <a href="/faq/list.help?categoryId=10537"
+                                    onclick="">
+                                    미스터
+                                </a>
+                            </li>
+                            <li data-category-id="10542">
+                                <a href="/faq/list.help?categoryId=10542"
+                                    onclick="">
+                                    쇼핑광고
+                                </a>
+                            </li>
+                            <li data-category-id="10548">
+                                <a href="/faq/list.help?categoryId=10548"
+                                    onclick="">
+                                    클린프로그램
+                                </a>
+                            </li>
+                            <li data-category-id="10549">
+                                <a href="/faq/list.help?categoryId=10549"
+                                    onclick="">
+                                    브랜드 패키지
+                                </a>
+                            </li>
+                            <li data-category-id="10550">
+                                <a href="/faq/list.help?categoryId=10550"
+                                    onclick="">
+                                    상품 등록
+                                </a>
+                            </li>
+                            <li data-category-id="10551">
+                                <a href="/faq/list.help?categoryId=10551"
+                                    onclick="">
+                                    입점몰(쇼핑몰)
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10511">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10511"
+                               class="title navigationMainCategory"
+                               data-category-id="10511"
+                               onclick="">배송</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10583">
+                                <a href="/faq/list.help?categoryId=10583"
+                                    onclick="">
+                                    배송정보
+                                </a>
+                            </li>
+                            <li data-category-id="10584">
+                                <a href="/faq/list.help?categoryId=10584"
+                                    onclick="">
+                                    배송지연/오류
+                                </a>
+                            </li>
+                            <li data-category-id="10582">
+                                <a href="/faq/list.help?categoryId=10582"
+                                    onclick="">
+                                    배송비
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10501">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10501"
+                               class="title navigationMainCategory"
+                               data-category-id="10501"
+                               onclick="">구매확정/리뷰</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10529">
+                                <a href="/faq/list.help?categoryId=10529"
+                                    onclick="">
+                                    구매확정
+                                </a>
+                            </li>
+                            <li data-category-id="10530">
+                                <a href="/faq/list.help?categoryId=10530"
+                                    onclick="">
+                                    리뷰
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11097">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11097"
+                               class="title navigationMainCategory"
+                               data-category-id="11097"
+                               onclick="">고유가 피해지원금</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11098">
+                                <a href="/faq/list.help?categoryId=11098"
+                                    onclick="">
+                                    공통
+                                </a>
+                            </li>
+                            <li data-category-id="11099">
+                                <a href="/faq/list.help?categoryId=11099"
+                                    onclick="">
+                                    Npay 포인트·머니
+                                </a>
+                            </li>
+                            <li data-category-id="11100">
+                                <a href="/faq/list.help?categoryId=11100"
+                                    onclick="">
+                                    Npay 머니카드
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10517">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10517"
+                               class="title navigationMainCategory"
+                               data-category-id="10517"
+                               onclick="">현장결제</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10616">
+                                <a href="/faq/list.help?categoryId=10616"
+                                    onclick="">
+                                    현장결제 소개/이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="10620">
+                                <a href="/faq/list.help?categoryId=10620"
+                                    onclick="">
+                                    주문/결제
+                                </a>
+                            </li>
+                            <li data-category-id="10621">
+                                <a href="/faq/list.help?categoryId=10621"
+                                    onclick="">
+                                    취소/환불
+                                </a>
+                            </li>
+                            <li data-category-id="10617">
+                                <a href="/faq/list.help?categoryId=10617"
+                                    onclick="">
+                                    영수증
+                                </a>
+                            </li>
+                            <li data-category-id="10623">
+                                <a href="/faq/list.help?categoryId=10623"
+                                    onclick="">
+                                    혜택/멤버십/쿠폰
+                                </a>
+                            </li>
+                            <li data-category-id="10622">
+                                <a href="/faq/list.help?categoryId=10622"
+                                    onclick="">
+                                    해외 현장결제
+                                </a>
+                            </li>
+                            <li data-category-id="10947">
+                                <a href="/faq/list.help?categoryId=10947"
+                                    onclick="">
+                                    페이스사인 결제
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10826">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10826"
+                               class="title navigationMainCategory"
+                               data-category-id="10826"
+                               onclick="">Npay(네이버페이) 머니</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10827">
+                                <a href="/faq/list.help?categoryId=10827"
+                                    onclick="">
+                                    Npay 머니 충전
+                                </a>
+                            </li>
+                            <li data-category-id="10828">
+                                <a href="/faq/list.help?categoryId=10828"
+                                    onclick="">
+                                    Npay 머니 인출
+                                </a>
+                            </li>
+                            <li data-category-id="10829">
+                                <a href="/faq/list.help?categoryId=10829"
+                                    onclick="">
+                                    Npay 머니 사용
+                                </a>
+                            </li>
+                            <li data-category-id="10830">
+                                <a href="/faq/list.help?categoryId=10830"
+                                    onclick="">
+                                    편의점충전/바코드충전
+                                </a>
+                            </li>
+                            <li data-category-id="10922">
+                                <a href="/faq/list.help?categoryId=10922"
+                                    onclick="">
+                                    Npay 상품권
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10933">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10933"
+                               class="title navigationMainCategory"
+                               data-category-id="10933"
+                               onclick="">Npay 머니카드</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10934">
+                                <a href="/faq/list.help?categoryId=10934"
+                                    onclick="">
+                                    카드 발급/해지/분실
+                                </a>
+                            </li>
+                            <li data-category-id="10935">
+                                <a href="/faq/list.help?categoryId=10935"
+                                    onclick="">
+                                    교통카드
+                                </a>
+                            </li>
+                            <li data-category-id="10939">
+                                <a href="/faq/list.help?categoryId=10939"
+                                    onclick="">
+                                    국내이용
+                                </a>
+                            </li>
+                            <li data-category-id="10940">
+                                <a href="/faq/list.help?categoryId=10940"
+                                    onclick="">
+                                    해외이용
+                                </a>
+                            </li>
+                            <li data-category-id="10936">
+                                <a href="/faq/list.help?categoryId=10936"
+                                    onclick="">
+                                    ATM 인출
+                                </a>
+                            </li>
+                            <li data-category-id="10941">
+                                <a href="/faq/list.help?categoryId=10941"
+                                    onclick="">
+                                    혜택/이벤트
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11131">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11131"
+                               class="title navigationMainCategory"
+                               data-category-id="11131"
+                               onclick=""> Npay 머니카드 Y</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11132">
+                                <a href="/faq/list.help?categoryId=11132"
+                                    onclick="">
+                                    [Npay 머니카드 Y] 카드발급/해지/분실
+                                </a>
+                            </li>
+                            <li data-category-id="11133">
+                                <a href="/faq/list.help?categoryId=11133"
+                                    onclick="">
+                                    [Npay 머니카드 Y] 교통카드
+                                </a>
+                            </li>
+                            <li data-category-id="11134">
+                                <a href="/faq/list.help?categoryId=11134"
+                                    onclick="">
+                                    [Npay 머니카드 Y] 국내이용
+                                </a>
+                            </li>
+                            <li data-category-id="11137">
+                                <a href="/faq/list.help?categoryId=11137"
+                                    onclick="">
+                                    [Npay 머니카드 Y] ATM 인출
+                                </a>
+                            </li>
+                            <li data-category-id="11138">
+                                <a href="/faq/list.help?categoryId=11138"
+                                    onclick="">
+                                    [Npay 머니카드 Y] 혜택/이벤트
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10510">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10510"
+                               class="title navigationMainCategory"
+                               data-category-id="10510"
+                               onclick="">Npay(네이버페이) 포인트</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10580">
+                                <a href="/faq/list.help?categoryId=10580"
+                                    onclick="">
+                                    포인트 적립
+                                </a>
+                            </li>
+                            <li data-category-id="10578">
+                                <a href="/faq/list.help?categoryId=10578"
+                                    onclick="">
+                                    포인트 사용
+                                </a>
+                            </li>
+                            <li data-category-id="10576">
+                                <a href="/faq/list.help?categoryId=10576"
+                                    onclick="">
+                                    제휴포인트 전환
+                                </a>
+                            </li>
+                            <li data-category-id="10921">
+                                <a href="/faq/list.help?categoryId=10921"
+                                    onclick="">
+                                    포인트 선물
+                                </a>
+                            </li>
+                            <li data-category-id="11180">
+                                <a href="/faq/list.help?categoryId=11180"
+                                    onclick="">
+                                    탄소중립포인트
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11059">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11059"
+                               class="title navigationMainCategory"
+                               data-category-id="11059"
+                               onclick="">기업 복지</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11087">
+                                <a href="/faq/list.help?categoryId=11087"
+                                    onclick="">
+                                    복리후생 포인트 특징
+                                </a>
+                            </li>
+                            <li data-category-id="11060">
+                                <a href="/faq/list.help?categoryId=11060"
+                                    onclick="">
+                                    복리후생 포인트 이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11088">
+                                <a href="/faq/list.help?categoryId=11088"
+                                    onclick="">
+                                    복리후생 포인트 사용처
+                                </a>
+                            </li>
+                            <li data-category-id="11089">
+                                <a href="/faq/list.help?categoryId=11089"
+                                    onclick="">
+                                    다른 결제수단 이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11135">
+                                <a href="/faq/list.help?categoryId=11135"
+                                    onclick="">
+                                    복리후생 포인트 전환
+                                </a>
+                            </li>
+                            <li data-category-id="11216">
+                                <a href="/faq/list.help?categoryId=11216"
+                                    onclick="">
+                                    복지카드 이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11090">
+                                <a href="/faq/list.help?categoryId=11090"
+                                    onclick="">
+                                    기타
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10513">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10513"
+                               class="title navigationMainCategory"
+                               data-category-id="10513"
+                               onclick="">송금</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10588">
+                                <a href="/faq/list.help?categoryId=10588"
+                                    onclick="">
+                                    송금받기
+                                </a>
+                            </li>
+                            <li data-category-id="10589">
+                                <a href="/faq/list.help?categoryId=10589"
+                                    onclick="">
+                                    송금보내기
+                                </a>
+                            </li>
+                            <li data-category-id="10784">
+                                <a href="/faq/list.help?categoryId=10784"
+                                    onclick="">
+                                    예약송금
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10502">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10502"
+                               class="title navigationMainCategory"
+                               data-category-id="10502"
+                               onclick="">내 자산</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10531">
+                                <a href="/faq/list.help?categoryId=10531"
+                                    onclick="">
+                                    내 자산 등록
+                                </a>
+                            </li>
+                            <li data-category-id="10532">
+                                <a href="/faq/list.help?categoryId=10532"
+                                    onclick="">
+                                    내 자산 조회
+                                </a>
+                            </li>
+                            <li data-category-id="10533">
+                                <a href="/faq/list.help?categoryId=10533"
+                                    onclick="">
+                                    수입, 지출
+                                </a>
+                            </li>
+                            <li data-category-id="10534">
+                                <a href="/faq/list.help?categoryId=10534"
+                                    onclick="">
+                                    신용점수
+                                </a>
+                            </li>
+                            <li data-category-id="10781">
+                                <a href="/faq/list.help?categoryId=10781"
+                                    onclick="">
+                                    보험
+                                </a>
+                            </li>
+                            <li data-category-id="10866">
+                                <a href="/faq/list.help?categoryId=10866"
+                                    onclick="">
+                                    보험금 청구
+                                </a>
+                            </li>
+                            <li data-category-id="11144">
+                                <a href="/faq/list.help?categoryId=11144"
+                                    onclick="">
+                                    가계부
+                                </a>
+                            </li>
+                            <li data-category-id="11145">
+                                <a href="/faq/list.help?categoryId=11145"
+                                    onclick="">
+                                    MYCAR
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11142">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11142"
+                               class="title navigationMainCategory"
+                               data-category-id="11142"
+                               onclick="">부동산</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11161">
+                                <a href="/faq/list.help?categoryId=11161"
+                                    onclick="">
+                                    중개사센터
+                                </a>
+                            </li>
+                            <li data-category-id="11162">
+                                <a href="/faq/list.help?categoryId=11162"
+                                    onclick="">
+                                    매물
+                                </a>
+                            </li>
+                            <li data-category-id="11163">
+                                <a href="/faq/list.help?categoryId=11163"
+                                    onclick="">
+                                    허위매물 신고/처리
+                                </a>
+                            </li>
+                            <li data-category-id="11164">
+                                <a href="/faq/list.help?categoryId=11164"
+                                    onclick="">
+                                    우리집
+                                </a>
+                            </li>
+                            <li data-category-id="11165">
+                                <a href="/faq/list.help?categoryId=11165"
+                                    onclick="">
+                                    단지 정보
+                                </a>
+                            </li>
+                            <li data-category-id="11166">
+                                <a href="/faq/list.help?categoryId=11166"
+                                    onclick="">
+                                    VR 투어/AI 집찾기/토론
+                                </a>
+                            </li>
+                            <li data-category-id="11167">
+                                <a href="/faq/list.help?categoryId=11167"
+                                    onclick="">
+                                    시세/실거래가/공시가격
+                                </a>
+                            </li>
+                            <li data-category-id="11168">
+                                <a href="/faq/list.help?categoryId=11168"
+                                    onclick="">
+                                    전세금반환보증
+                                </a>
+                            </li>
+                            <li data-category-id="11169">
+                                <a href="/faq/list.help?categoryId=11169"
+                                    onclick="">
+                                    임대인의무보증
+                                </a>
+                            </li>
+                            <li data-category-id="11170">
+                                <a href="/faq/list.help?categoryId=11170"
+                                    onclick="">
+                                    분양/경매/뉴스/인테리어
+                                </a>
+                            </li>
+                            <li data-category-id="11171">
+                                <a href="/faq/list.help?categoryId=11171"
+                                    onclick="">
+                                    오류 해결하기
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11143">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11143"
+                               class="title navigationMainCategory"
+                               data-category-id="11143"
+                               onclick="">증권</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11172">
+                                <a href="/faq/list.help?categoryId=11172"
+                                    onclick="">
+                                    서비스 소개
+                                </a>
+                            </li>
+                            <li data-category-id="11173">
+                                <a href="/faq/list.help?categoryId=11173"
+                                    onclick="">
+                                    증시
+                                </a>
+                            </li>
+                            <li data-category-id="11174">
+                                <a href="/faq/list.help?categoryId=11174"
+                                    onclick="">
+                                    가상자산/보유종목
+                                </a>
+                            </li>
+                            <li data-category-id="11175">
+                                <a href="/faq/list.help?categoryId=11175"
+                                    onclick="">
+                                    차트
+                                </a>
+                            </li>
+                            <li data-category-id="11176">
+                                <a href="/faq/list.help?categoryId=11176"
+                                    onclick="">
+                                    토론방/알림
+                                </a>
+                            </li>
+                            <li data-category-id="11177">
+                                <a href="/faq/list.help?categoryId=11177"
+                                    onclick="">
+                                    시장지표/주주오픈톡
+                                </a>
+                            </li>
+                            <li data-category-id="11178">
+                                <a href="/faq/list.help?categoryId=11178"
+                                    onclick="">
+                                    주식 주문
+                                </a>
+                            </li>
+                            <li data-category-id="11179">
+                                <a href="/faq/list.help?categoryId=11179"
+                                    onclick="">
+                                    오류 해결하기
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="1010">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=1010"
+                               class="title navigationMainCategory"
+                               data-category-id="1010"
+                               onclick=" clickcr(this, '혜택', '', '', event);">Npay 앱</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="1011">
+                                <a href="/faq/list.help?categoryId=1011"
+                                    onclick="">
+                                    이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="1012">
+                                <a href="/faq/list.help?categoryId=1012"
+                                    onclick="">
+                                    회원/로그인
+                                </a>
+                            </li>
+                            <li data-category-id="1013">
+                                <a href="/faq/list.help?categoryId=1013"
+                                    onclick="">
+                                    현장결제
+                                </a>
+                            </li>
+                            <li data-category-id="1014">
+                                <a href="/faq/list.help?categoryId=1014"
+                                    onclick="">
+                                    멤버십
+                                </a>
+                            </li>
+                            <li data-category-id="1019">
+                                <a href="/faq/list.help?categoryId=1019"
+                                    onclick="">
+                                    알림/전체메뉴
+                                </a>
+                            </li>
+                            <li data-category-id="1020">
+                                <a href="/faq/list.help?categoryId=1020"
+                                    onclick="">
+                                    혜택
+                                </a>
+                            </li>
+                            <li data-category-id="10984">
+                                <a href="/faq/list.help?categoryId=10984"
+                                    onclick="">
+                                    월렛서비스
+                                </a>
+                            </li>
+                            <li data-category-id="11130">
+                                <a href="/faq/list.help?categoryId=11130"
+                                    onclick="">
+                                    10대 전용 Npay앱
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10974">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10974"
+                               class="title navigationMainCategory"
+                               data-category-id="10974"
+                               onclick="">교통카드</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10975">
+                                <a href="/faq/list.help?categoryId=10975"
+                                    onclick="">
+                                    이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="10976">
+                                <a href="/faq/list.help?categoryId=10976"
+                                    onclick="">
+                                    충전, 한도
+                                </a>
+                            </li>
+                            <li data-category-id="10977">
+                                <a href="/faq/list.help?categoryId=10977"
+                                    onclick="">
+                                    환불, 해지
+                                </a>
+                            </li>
+                            <li data-category-id="11032">
+                                <a href="/faq/list.help?categoryId=11032"
+                                    onclick="">
+                                    K-패스
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10819">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10819"
+                               class="title navigationMainCategory"
+                               data-category-id="10819"
+                               onclick="">금융(대출, 예적금, 카드)</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10820">
+                                <a href="/faq/list.help?categoryId=10820"
+                                    onclick="">
+                                    신청
+                                </a>
+                            </li>
+                            <li data-category-id="10821">
+                                <a href="/faq/list.help?categoryId=10821"
+                                    onclick="">
+                                    조회/이용
+                                </a>
+                            </li>
+                            <li data-category-id="10897">
+                                <a href="/faq/list.help?categoryId=10897"
+                                    onclick="">
+                                    대출 갈아타기
+                                </a>
+                            </li>
+                            <li data-category-id="10823">
+                                <a href="/faq/list.help?categoryId=10823"
+                                    onclick="">
+                                    예적금 금리비교
+                                </a>
+                            </li>
+                            <li data-category-id="10917">
+                                <a href="/faq/list.help?categoryId=10917"
+                                    onclick="">
+                                    전세대출보증
+                                </a>
+                            </li>
+                            <li data-category-id="10924">
+                                <a href="/faq/list.help?categoryId=10924"
+                                    onclick="">
+                                    제휴카드/통장
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10506">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10506"
+                               class="title navigationMainCategory"
+                               data-category-id="10506"
+                               onclick="">미래에셋 네이버통장</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10558">
+                                <a href="/faq/list.help?categoryId=10558"
+                                    onclick="">
+                                    개설
+                                </a>
+                            </li>
+                            <li data-category-id="10559">
+                                <a href="/faq/list.help?categoryId=10559"
+                                    onclick="">
+                                    발급
+                                </a>
+                            </li>
+                            <li data-category-id="10560">
+                                <a href="/faq/list.help?categoryId=10560"
+                                    onclick="">
+                                    사용
+                                </a>
+                            </li>
+                            <li data-category-id="10562">
+                                <a href="/faq/list.help?categoryId=10562"
+                                    onclick="">
+                                    혜택
+                                </a>
+                            </li>
+                            <li data-category-id="10561">
+                                <a href="/faq/list.help?categoryId=10561"
+                                    onclick="">
+                                    예약입금
+                                </a>
+                            </li>
+                            <li data-category-id="10557">
+                                <a href="/faq/list.help?categoryId=10557"
+                                    onclick="">
+                                    SKT자동납부
+                                </a>
+                            </li>
+                            <li data-category-id="11194">
+                                <a href="/faq/list.help?categoryId=11194"
+                                    onclick="">
+                                    금융거래 정보제공 동의
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11104">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11104"
+                               class="title navigationMainCategory"
+                               data-category-id="11104"
+                               onclick="">Npay 머니 통장</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11105">
+                                <a href="/faq/list.help?categoryId=11105"
+                                    onclick="">
+                                    소개/이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11106">
+                                <a href="/faq/list.help?categoryId=11106"
+                                    onclick="">
+                                    통장 연결/해제/해지
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10811">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10811"
+                               class="title navigationMainCategory"
+                               data-category-id="10811"
+                               onclick="">Npay 머니 하나 통장</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10812">
+                                <a href="/faq/list.help?categoryId=10812"
+                                    onclick="">
+                                    소개/이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="10813">
+                                <a href="/faq/list.help?categoryId=10813"
+                                    onclick="">
+                                    통장 연결/해제/해지
+                                </a>
+                            </li>
+                            <li data-category-id="10814">
+                                <a href="/faq/list.help?categoryId=10814"
+                                    onclick="">
+                                    충전/인출
+                                </a>
+                            </li>
+                            <li data-category-id="10815">
+                                <a href="/faq/list.help?categoryId=10815"
+                                    onclick="">
+                                    결제/환불
+                                </a>
+                            </li>
+                            <li data-category-id="10816">
+                                <a href="/faq/list.help?categoryId=10816"
+                                    onclick="">
+                                    송금/선물
+                                </a>
+                            </li>
+                            <li data-category-id="10817">
+                                <a href="/faq/list.help?categoryId=10817"
+                                    onclick="">
+                                    혜택/이벤트
+                                </a>
+                            </li>
+                            <li data-category-id="10824">
+                                <a href="/faq/list.help?categoryId=10824"
+                                    onclick="">
+                                    체크카드
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11107">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11107"
+                               class="title navigationMainCategory"
+                               data-category-id="11107"
+                               onclick="">Npay 머니 우리 통장</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11108">
+                                <a href="/faq/list.help?categoryId=11108"
+                                    onclick="">
+                                    소개/이용방법
+                                </a>
+                            </li>
+                            <li data-category-id="11109">
+                                <a href="/faq/list.help?categoryId=11109"
+                                    onclick="">
+                                    통장 연결/해제/해지
+                                </a>
+                            </li>
+                            <li data-category-id="11110">
+                                <a href="/faq/list.help?categoryId=11110"
+                                    onclick="">
+                                    충전/인출
+                                </a>
+                            </li>
+                            <li data-category-id="11111">
+                                <a href="/faq/list.help?categoryId=11111"
+                                    onclick="">
+                                    결제/환불
+                                </a>
+                            </li>
+                            <li data-category-id="11112">
+                                <a href="/faq/list.help?categoryId=11112"
+                                    onclick="">
+                                    송금/선물
+                                </a>
+                            </li>
+                            <li data-category-id="11113">
+                                <a href="/faq/list.help?categoryId=11113"
+                                    onclick="">
+                                    혜택/이벤트
+                                </a>
+                            </li>
+                            <li data-category-id="11114">
+                                <a href="/faq/list.help?categoryId=11114"
+                                    onclick="">
+                                    Npay 우리 적금 개설 및 이벤트
+                                </a>
+                            </li>
+                            <li data-category-id="11259">
+                                <a href="/faq/list.help?categoryId=11259"
+                                    onclick="">
+                                    Npay 우리 체크카드
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10508">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10508"
+                               class="title navigationMainCategory"
+                               data-category-id="10508"
+                               onclick="">제휴서비스</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10565">
+                                <a href="/faq/list.help?categoryId=10565"
+                                    onclick="">
+                                    블로그 마켓
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10519">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10519"
+                               class="title navigationMainCategory"
+                               data-category-id="10519"
+                               onclick="">회원/인증/보안</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10630">
+                                <a href="/faq/list.help?categoryId=10630"
+                                    onclick="">
+                                    분실/도난/도용/신고
+                                </a>
+                            </li>
+                            <li data-category-id="10628">
+                                <a href="/faq/list.help?categoryId=10628"
+                                    onclick="">
+                                    결제불가/보안설정
+                                </a>
+                            </li>
+                            <li data-category-id="10635">
+                                <a href="/faq/list.help?categoryId=10635"
+                                    onclick="">
+                                    회원가입/정보관리/알림
+                                </a>
+                            </li>
+                            <li data-category-id="10632">
+                                <a href="/faq/list.help?categoryId=10632"
+                                    onclick="">
+                                    아이디/비밀번호
+                                </a>
+                            </li>
+                            <li data-category-id="10633">
+                                <a href="/faq/list.help?categoryId=10633"
+                                    onclick="">
+                                    탈퇴/재가입
+                                </a>
+                            </li>
+                            <li data-category-id="10631">
+                                <a href="/faq/list.help?categoryId=10631"
+                                    onclick="">
+                                    생체인증
+                                </a>
+                            </li>
+                            <li data-category-id="10930">
+                                <a href="/faq/list.help?categoryId=10930"
+                                    onclick="">
+                                    카드 본인 확인
+                                </a>
+                            </li>
+                            <li data-category-id="10980">
+                                <a href="/faq/list.help?categoryId=10980"
+                                    onclick="">
+                                    ARS 본인 확인
+                                </a>
+                            </li>
+                            <li data-category-id="10629">
+                                <a href="/faq/list.help?categoryId=10629"
+                                    onclick="">
+                                    미성년자/비회원/외국인
+                                </a>
+                            </li>
+                            <li data-category-id="11273">
+                                <a href="/faq/list.help?categoryId=11273"
+                                    onclick="clickcr(this, 'facesign', '', '', event);">
+                                    페이스사인
+                                </a>
+                            </li>
+                            <li data-category-id="11205">
+                                <a href="/faq/list.help?categoryId=11205"
+                                    onclick="">
+                                    인천공항 스마트패스
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10500">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10500"
+                               class="title navigationMainCategory"
+                               data-category-id="10500"
+                               onclick="">거래보호가이드</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10521">
+                                <a href="/faq/list.help?categoryId=10521"
+                                    onclick="">
+                                    개인정보
+                                </a>
+                            </li>
+                            <li data-category-id="10522">
+                                <a href="/faq/list.help?categoryId=10522"
+                                    onclick="">
+                                    게시글신고
+                                </a>
+                            </li>
+                            <li data-category-id="10523">
+                                <a href="/faq/list.help?categoryId=10523"
+                                    onclick="">
+                                    구매자이용규칙
+                                </a>
+                            </li>
+                            <li data-category-id="10524">
+                                <a href="/faq/list.help?categoryId=10524"
+                                    onclick="">
+                                    매매부적합상품
+                                </a>
+                            </li>
+                            <li data-category-id="10525">
+                                <a href="/faq/list.help?categoryId=10525"
+                                    onclick="">
+                                    분쟁조정센터
+                                </a>
+                            </li>
+                            <li data-category-id="10526">
+                                <a href="/faq/list.help?categoryId=10526"
+                                    onclick="">
+                                    안전거래 캠페인
+                                </a>
+                            </li>
+                            <li data-category-id="10527">
+                                <a href="/faq/list.help?categoryId=10527"
+                                    onclick="">
+                                    안전거래방법
+                                </a>
+                            </li>
+                            <li data-category-id="10528">
+                                <a href="/faq/list.help?categoryId=10528"
+                                    onclick="">
+                                    지식재산권신고센터
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="10507">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=10507"
+                               class="title navigationMainCategory"
+                               data-category-id="10507"
+                               onclick="">고객센터 이용/문의</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="10564">
+                                <a href="/faq/list.help?categoryId=10564"
+                                    onclick="">
+                                    고객센터
+                                </a>
+                            </li>
+                            <li data-category-id="10563">
+                                <a href="/faq/list.help?categoryId=10563"
+                                    onclick="">
+                                    원격지원
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11185">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11185"
+                               class="title navigationMainCategory"
+                               data-category-id="11185"
+                               onclick="">쇼핑 AI에이전트</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11186">
+                                <a href="/faq/list.help?categoryId=11186"
+                                    onclick="">
+                                    답변 생성 방식
+                                </a>
+                            </li>
+                            <li data-category-id="11187">
+                                <a href="/faq/list.help?categoryId=11187"
+                                    onclick="">
+                                    데이터 보관 및 활용 정책
+                                </a>
+                            </li>
+                            <li data-category-id="11188">
+                                <a href="/faq/list.help?categoryId=11188"
+                                    onclick="">
+                                    신고하기
+                                </a>
+                            </li>
+                            <li data-category-id="11189">
+                                <a href="/faq/list.help?categoryId=11189"
+                                    onclick="">
+                                    검색결과 쇼핑 AI 에이전트 이용 안내
+                                </a>
+                            </li>
+                            <li data-category-id="11190">
+                                <a href="/faq/list.help?categoryId=11190"
+                                    onclick="">
+                                    상품상세 쇼핑 AI 에이전트 이용 안내
+                                </a>
+                            </li>
+                            <li data-category-id="11191">
+                                <a href="/faq/list.help?categoryId=11191"
+                                    onclick="">
+                                    대화형 쇼핑 AI 에이전트 이용 안내
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11224">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11224"
+                               class="title navigationMainCategory"
+                               data-category-id="11224"
+                               onclick="">사업자결제</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11225">
+                                <a href="/faq/list.help?categoryId=11225"
+                                    onclick="">
+                                    가입/서비스 시작
+                                </a>
+                            </li>
+                            <li data-category-id="11226">
+                                <a href="/faq/list.help?categoryId=11226"
+                                    onclick="">
+                                    그룹/관리자/구성원
+                                </a>
+                            </li>
+                            <li data-category-id="11227">
+                                <a href="/faq/list.help?categoryId=11227"
+                                    onclick="">
+                                    결제수단/결제방식/한도
+                                </a>
+                            </li>
+                            <li data-category-id="11250">
+                                <a href="/faq/list.help?categoryId=11250"
+                                    onclick="">
+                                    배송지
+                                </a>
+                            </li>
+                            <li data-category-id="11251">
+                                <a href="/faq/list.help?categoryId=11251"
+                                    onclick="">
+                                    주문/결제내역
+                                </a>
+                            </li>
+                            <li data-category-id="11252">
+                                <a href="/faq/list.help?categoryId=11252"
+                                    onclick="">
+                                    영수증/거래명세표
+                                </a>
+                            </li>
+                            <li data-category-id="11253">
+                                <a href="/faq/list.help?categoryId=11253"
+                                    onclick="">
+                                    포인트/환불정산
+                                </a>
+                            </li>
+                            <li data-category-id="11254">
+                                <a href="/faq/list.help?categoryId=11254"
+                                    onclick="">
+                                    서비스 해지/그룹 삭제/탈퇴
+                                </a>
+                            </li>
+                            <li data-category-id="11255">
+                                <a href="/faq/list.help?categoryId=11255"
+                                    onclick="">
+                                    알림/메일
+                                </a>
+                            </li>
+                            <li data-category-id="11256">
+                                <a href="/faq/list.help?categoryId=11256"
+                                    onclick="">
+                                    사업자몰/타 서비스 진입
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="main_category_item" data-category-id="11264">
+                        <div class="depth">
+                            <a href="/faq/list.help?categoryId=11264"
+                               class="title navigationMainCategory"
+                               data-category-id="11264"
+                               onclick="">사업자몰</a>
+                            <a class="btn_category">
+                                <span class="blind">
+                                    열기
+                                </span>
+                            </a>
+                        </div>
+                        <ul class="sub_depth">
+                            <li data-category-id="11265">
+                                <a href="/faq/list.help?categoryId=11265"
+                                    onclick="">
+                                    가입
+                                </a>
+                            </li>
+                            <li data-category-id="11266">
+                                <a href="/faq/list.help?categoryId=11266"
+                                    onclick="">
+                                    취소/반품/교환/AS
+                                </a>
+                            </li>
+                            <li data-category-id="11267">
+                                <a href="/faq/list.help?categoryId=11267"
+                                    onclick="">
+                                    배송
+                                </a>
+                            </li>
+                            <li data-category-id="11268">
+                                <a href="/faq/list.help?categoryId=11268"
+                                    onclick="">
+                                    상품
+                                </a>
+                            </li>
+                            <li data-category-id="11269">
+                                <a href="/faq/list.help?categoryId=11269"
+                                    onclick="">
+                                    마이쇼핑
+                                </a>
+                            </li>
+                            <li data-category-id="11270">
+                                <a href="/faq/list.help?categoryId=11270"
+                                    onclick="">
+                                    사업자 결제
+                                </a>
+                            </li>
+                            <li data-category-id="11271">
+                                <a href="/faq/list.help?categoryId=11271"
+                                    onclick="">
+                                    혜택/쿠폰
+                                </a>
+                            </li>
+                            <li data-category-id="11272">
+                                <a href="/faq/list.help?categoryId=11272"
+                                    onclick="">
+                                    탈퇴
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+            </ul>
+        <ul class="nav_link">
+            <li id="nav_link_mail_form" class="inquiry">
+                <a href="/mail/form.help" title="온라인 문의하기">온라인 문의하기</a>
+            </li>
+            <li id="nav_link_mail_history" class="inquiry">
+                <a href="/mail/history.help" title="문의내역">문의내역</a>
+            </li>
+            <li id="nav_link_dispute">
+                <a href="/faq/alias/dispute.help" title="분쟁조정센터">분쟁조정센터</a>
+            </li>
+            <li id="nav_link_mail_form_accuse">
+                <a href="/mail/form.help?alias=checkout_accuse" title="신고하기">신고하기</a>
+            </li>
+            <li id="nav_link_remote_support">
+                <a id="openRemoteSupport" href="" class="blank" title="원격지원서비스">원격지원서비스</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        const selectedCategoryNo = "11173";
+        jQuery("li[data-category-id=" + selectedCategoryNo + "]").addClass("selected on")
+            .closest("li.main_category_item").addClass("selected on").find(".btn_category span.blind").text("닫기");
+
+        bindEvents();
+        checkSelectedLink();
+    });
+
+    function bindEvents() {
+        jQuery(".btn_category").click(function () {
+            const $this = jQuery(this);
+
+            $this.closest("li").toggleClass("selected");
+            if ($this.closest("li").hasClass("selected")) {
+                $this.children("span.blind").text("닫기");
+            } else {
+                $this.children("span.blind").text("열기");
+            }
+        });
+
+        jQuery("#openTalkTalk").click(function (e) {
+            e.preventDefault();
+            window.open('https://talk.naver.com/ct/wcarl0?frm=ppaycs&ref=' + encodeURIComponent(location.href) + '&resizeTo=500,800', 'talktalk', 'width=500, height=800, resizable=yes');
+        });
+
+        jQuery("#openRemoteSupport").click(function (e) {
+            e.preventDefault();
+            window.open('https://help-remote.naver.com', '', 'status=0,menubar=0,toolbar=0,location=0,resizable=0,scrollbars=0,width=721px,height=770px');
+        });
+    }
+
+    function checkSelectedLink() {
+        const params = new URLSearchParams(window.location.search);
+        const path = window.location.pathname;
+
+        if (path === '/mail/form.help') {
+            if (params.get("alias") === 'checkout_accuse') {
+                jQuery("#nav_link_mail_form_accuse").addClass("selected");
+            } else {
+                jQuery("#nav_link_mail_form").addClass("selected");
+            }
+        }
+
+        if (path === '/mail/history.help') {
+            jQuery("#nav_link_mail_history").addClass("selected");
+        }
+
+        if (path === '/faq/content.help' && params.get("faqId") === '10720') {
+            jQuery("#nav_link_dispute").addClass("selected");
+        }
+    }
+</script>
+
+			 		<!-- content -->
+			 		<div id="content" class="subpg">
+			 			<div class="sub_sc2">
+							<!-- body1 -->
+        <h3 class="title">고객센터</h3>
+    <div class="faq_guide">
+        <strong class="guide_title">문의 전 <em>FAQ</em>를 <em>확인</em>해 주세요!</strong>
+        <p class="guide_text">아래 도움말을 검색해 보세요. 쉽고 빠르게 원하는 내용을 찾아보고 문의를 해결할 수 있습니다.</p>
+    </div>
+
+
+<div class="search_box">
+    <div class="faq_search">
+        <strong class="faq">FAQ</strong>
+        <div class="search_inner">
+            <div class="select_box" id="faq-category-select-box">
+                <a class="type" id="faq-category-display-text" onclick="handleClickFaqCategorySelectBox();">
+                            전체
+                </a>
+                <ul class="select_list" id="faq-select-list">
+                    <li class="select_category_item" value="0" onclick="handleClickCategory(0, '전체');">
+                        <a >전체</a>
+                    </li>
+                            <li class="select_category_item"
+                                value="10516"
+                                onclick="handleClickCategory(10516, '취소/반품/교환/AS')">
+                                <a >
+                                    취소/반품/교환/AS
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10994"
+                                onclick="handleClickCategory(10994, '환불')">
+                                <a >
+                                    환불
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10515"
+                                onclick="handleClickCategory(10515, '주문')">
+                                <a >
+                                    주문
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11020"
+                                onclick="handleClickCategory(11020, '결제')">
+                                <a >
+                                    결제
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10520"
+                                onclick="handleClickCategory(10520, '후불결제')">
+                                <a >
+                                    후불결제
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10998"
+                                onclick="handleClickCategory(10998, '선물하기')">
+                                <a >
+                                    선물하기
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10518"
+                                onclick="handleClickCategory(10518, '혜택/쿠폰')">
+                                <a >
+                                    혜택/쿠폰
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10514"
+                                onclick="handleClickCategory(10514, '영수증')">
+                                <a >
+                                    영수증
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11117"
+                                onclick="handleClickCategory(11117, '네이버 플리마켓')">
+                                <a >
+                                    네이버 플리마켓
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11022"
+                                onclick="handleClickCategory(11022, '네이버플러스 스토어 소개')">
+                                <a >
+                                    네이버플러스 스토어 소개
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11013"
+                                onclick="handleClickCategory(11013, '컬리N마트•지금배달')">
+                                <a >
+                                    컬리N마트•지금배달
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10853"
+                                onclick="handleClickCategory(10853, 'N배송/정기구독/렌탈')">
+                                <a >
+                                    N배송/정기구독/렌탈
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11004"
+                                onclick="handleClickCategory(11004, '네이버 가격비교 소개')">
+                                <a >
+                                    네이버 가격비교 소개
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10503"
+                                onclick="handleClickCategory(10503, '네이버 가격비교 입점몰')">
+                                <a >
+                                    네이버 가격비교 입점몰
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10511"
+                                onclick="handleClickCategory(10511, '배송')">
+                                <a >
+                                    배송
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10501"
+                                onclick="handleClickCategory(10501, '구매확정/리뷰')">
+                                <a >
+                                    구매확정/리뷰
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11097"
+                                onclick="handleClickCategory(11097, '고유가 피해지원금')">
+                                <a >
+                                    고유가 피해지원금
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10517"
+                                onclick="handleClickCategory(10517, '현장결제')">
+                                <a >
+                                    현장결제
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10826"
+                                onclick="handleClickCategory(10826, 'Npay(네이버페이) 머니')">
+                                <a >
+                                    Npay(네이버페이) 머니
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10933"
+                                onclick="handleClickCategory(10933, 'Npay 머니카드')">
+                                <a >
+                                    Npay 머니카드
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11131"
+                                onclick="handleClickCategory(11131, ' Npay 머니카드 Y')">
+                                <a >
+                                     Npay 머니카드 Y
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10510"
+                                onclick="handleClickCategory(10510, 'Npay(네이버페이) 포인트')">
+                                <a >
+                                    Npay(네이버페이) 포인트
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11059"
+                                onclick="handleClickCategory(11059, '기업 복지')">
+                                <a >
+                                    기업 복지
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10513"
+                                onclick="handleClickCategory(10513, '송금')">
+                                <a >
+                                    송금
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10502"
+                                onclick="handleClickCategory(10502, '내 자산')">
+                                <a >
+                                    내 자산
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11142"
+                                onclick="handleClickCategory(11142, '부동산')">
+                                <a >
+                                    부동산
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11143"
+                                onclick="handleClickCategory(11143, '증권')">
+                                <a >
+                                    증권
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="1010"
+                                onclick="handleClickCategory(1010, 'Npay 앱')">
+                                <a >
+                                    Npay 앱
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10974"
+                                onclick="handleClickCategory(10974, '교통카드')">
+                                <a >
+                                    교통카드
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10819"
+                                onclick="handleClickCategory(10819, '금융(대출, 예적금, 카드)')">
+                                <a >
+                                    금융(대출, 예적금, 카드)
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10506"
+                                onclick="handleClickCategory(10506, '미래에셋 네이버통장')">
+                                <a >
+                                    미래에셋 네이버통장
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11104"
+                                onclick="handleClickCategory(11104, 'Npay 머니 통장')">
+                                <a >
+                                    Npay 머니 통장
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10811"
+                                onclick="handleClickCategory(10811, 'Npay 머니 하나 통장')">
+                                <a >
+                                    Npay 머니 하나 통장
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11107"
+                                onclick="handleClickCategory(11107, 'Npay 머니 우리 통장')">
+                                <a >
+                                    Npay 머니 우리 통장
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10508"
+                                onclick="handleClickCategory(10508, '제휴서비스')">
+                                <a >
+                                    제휴서비스
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10519"
+                                onclick="handleClickCategory(10519, '회원/인증/보안')">
+                                <a >
+                                    회원/인증/보안
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10500"
+                                onclick="handleClickCategory(10500, '거래보호가이드')">
+                                <a >
+                                    거래보호가이드
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="10507"
+                                onclick="handleClickCategory(10507, '고객센터 이용/문의')">
+                                <a >
+                                    고객센터 이용/문의
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11185"
+                                onclick="handleClickCategory(11185, '쇼핑 AI에이전트')">
+                                <a >
+                                    쇼핑 AI에이전트
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11224"
+                                onclick="handleClickCategory(11224, '사업자결제')">
+                                <a >
+                                    사업자결제
+                                </a>
+                            </li>
+                            <li class="select_category_item"
+                                value="11264"
+                                onclick="handleClickCategory(11264, '사업자몰')">
+                                <a >
+                                    사업자몰
+                                </a>
+                            </li>
+                </ul>
+            </div>
+
+            <div class="keyword_search">
+                <form id="keyword-search-form" action="/faq/search.help" method="get" name="searchForm">
+                    <input type="hidden" id="faq-category-no" name="categoryNo"
+                           value="0"/>
+                    <input type="hidden" id="search-type" name="searchType" value="SEARCH"/>
+                    <div class="search_input_wrap">
+                        <label for="searchKeyword" class="blind">검색어 입력</label>
+                        <input type="text" placeholder="문장 혹은 단어로 검색해 보세요." name="searchKeyword" id="searchKeyword" autocomplete="off"
+                               value=""
+                               class="input_keyword" maxLength="100"/>
+                        <span class="text_count"><span id="searchKeywordLength">0</span>/100</span>
+                    </div>
+
+                    <a class="btn_search" id="search-button">
+                        <span class="blind">검색</span>
+                    </a>
+
+                    <div id="auto-complete-area" class="keyword_search_list">
+                        <div id="auto-complete-list-area"></div>
+                        <div class="search_footer">
+                            <button type="button" class="btn_auto_on" style="display: none">자동완성 켜기</button>
+                            <button type="button" class="btn_auto_off">자동완성 끄기</button>
+                            <button type="button" class="btn_close">닫기</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+                <ul class="keyword_list">
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(0, '배송지연')">
+                            <a href="#">
+                                배송지연
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(1, '반품')">
+                            <a href="#">
+                                반품
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(2, '환불')">
+                            <a href="#">
+                                환불
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(3, '영수증')">
+                            <a href="#">
+                                영수증
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(4, '구매확정')">
+                            <a href="#">
+                                구매확정
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(5, '반품배송비')">
+                            <a href="#">
+                                반품배송비
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(6, '네이버페이 머니카드')">
+                            <a href="#">
+                                네이버페이 머니카드
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(7, '고객센터 ARS')">
+                            <a href="#">
+                                고객센터 ARS
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(8, '현장결제')">
+                            <a href="#">
+                                현장결제
+                            </a>
+                        </li>
+                        <li class="recommend_keyword_item"
+                            onclick="handleClickRecommendKeyword(9, '삼성페이')">
+                            <a href="#">
+                                삼성페이
+                            </a>
+                        </li>
+                </ul>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    const SEARCH_KEYWORD_MAX_LENGTH = 100;
+    const SEARCH_KEYWORD_QUERY_PARAMETER_NAME = 'searchKeyword';
+    const CATEGORY_ID_QUERY_PARAMETER_NAME = 'categoryNo';
+    const SEARCH_TYPE_SEARCH = 'SEARCH';
+    const SEARCH_TYPE_AUTO = 'AUTO';
+
+    const SEARCH_FORM_PATH_NAME = "/faq/search.help";
+
+    if (isSearchFormPage()) {
+        initSearchBox();
+    }
+
+    function isSearchFormPage() {
+        return location.pathname === SEARCH_FORM_PATH_NAME;
+    }
+
+    function initSearchBox() {
+        initSearchCategoryNo();
+        initSearchKeyword();
+    }
+
+    function initSearchCategoryNo() {
+        const categoryNo = getQueryParam(CATEGORY_ID_QUERY_PARAMETER_NAME);
+
+        if (!!categoryNo) {
+            const $selectedCategory = jQuery('#faq-select-list > li[value=' + categoryNo + '] > a');
+
+            jQuery('#faq-select-list > li > a').removeClass('selected');
+            $selectedCategory.addClass('selected');
+
+            jQuery("#faq-category-display-text").html($selectedCategory.text());
+            jQuery("#faq-category-no").val(categoryNo);
+        }
+    }
+
+    function initSearchKeyword() {
+        const searchKeyword = getQueryParam(SEARCH_KEYWORD_QUERY_PARAMETER_NAME);
+
+        if (!!searchKeyword && searchKeyword.length > 0) {
+            jQuery("#searchKeyword").val(searchKeyword);
+            jQuery("#searchKeywordLength").html(searchKeyword.length);
+        }
+    }
+
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    function setSearchType(searchType) {
+        jQuery('#search-type').val(searchType);
+    }
+
+    function handleClickFaqCategorySelectBox() {
+        let $faqCategorySelectBox = jQuery('#faq-category-select-box');
+
+        if ($faqCategorySelectBox.hasClass('active')) {
+            $faqCategorySelectBox.removeClass('active');
+        } else {
+            $faqCategorySelectBox.addClass('active');
+        }
+    }
+
+    function handleClickCategory(categoryNo, categoryName) {
+        let $faqCategoryNo = jQuery('#faq-category-no');
+        let $faqCategorySelectBox = jQuery('#faq-category-select-box');
+        let $faqCategoryDisplayText = jQuery('#faq-category-display-text');
+
+        $faqCategoryNo.val(categoryNo);
+        $faqCategoryDisplayText.text(categoryName);
+
+        $faqCategorySelectBox.removeClass('active');
+        jQuery('#faq-select-list > li > a').removeClass('selected');
+        jQuery('#faq-select-list > li[value=' + categoryNo + '] > a').addClass('selected');
+    }
+
+    function handleClickRecommendKeyword(keywordIndex, keyword) {
+        jQuery('#searchKeyword').val(keyword);
+        setSearchType(SEARCH_TYPE_SEARCH);
+
+        jQuery('#keyword-search-form').submit();
+    }
+
+    jQuery(document).ready(function () {
+        let $document = jQuery(document);
+
+        let $keywordSearchForm = jQuery('#keyword-search-form');
+        let $keywordSearchButton = jQuery('#search-button');
+        let $faqCategorySelectBox = jQuery('#faq-category-select-box');
+        let $faqCategoryNo = jQuery('#faq-category-no');
+        let $keywordInput = jQuery('#searchKeyword');
+
+        let autocompleteOn = true;
+        let $autocompleteArea = jQuery('#auto-complete-area');
+        let $autocompleteListArea = jQuery("#auto-complete-list-area");
+        let $autocompleteOnButton = jQuery("#auto-complete-area .btn_auto_on");
+        let $autocompleteOffButton = jQuery("#auto-complete-area .btn_auto_off");
+        let $autocompleteCloseButton = jQuery("#auto-complete-area .btn_close");
+
+        addEvents();
+
+        function addEvents() {
+            $document.on('click', handleClickOutside);
+            $keywordSearchButton.on('click', handleClickSearchButton);
+            $keywordSearchForm.on('submit', handleSubmitSearchForm);
+            $keywordInput.on('focus', activateAutocompleteArea)
+                         .on('input', handleOnInputKeyword)
+                         .on('keyup', jQuery.debounce(500, handleSearchKeywordKeyup));
+            $autocompleteListArea.on('click', '.keyword-area a', handleClickAutocompleteKeyword);
+            $autocompleteOnButton.on('click', turnOnAutocomplete);
+            $autocompleteOffButton.on('click', turnOffAutocomplete);
+            $autocompleteCloseButton.on('click', closeAutocompleteArea);
+        }
+
+        function handleClickOutside(event) {
+            if (!$faqCategorySelectBox[0].contains(event.target)) {
+                $faqCategorySelectBox.removeClass('active');
+            }
+
+            if (!$autocompleteArea[0].contains(event.target) && !$keywordInput[0].contains(event.target)) {
+                $autocompleteArea.removeClass('active');
+            }
+        }
+
+        function handleClickSearchButton() {
+            $keywordSearchForm.submit();
+        }
+
+        function handleSubmitSearchForm(event) {
+            // Enter 로 제출되면 NLOG 클릭 트리거가 잡지 못하므로 검색 버튼 클릭으로 바꿔 다시 제출한다.
+            // 버튼 경유 제출은 jQuery trigger 라 originalEvent 가 없다.
+            if (event.originalEvent) {
+                $keywordSearchButton[0].click();
+                return false;
+            }
+
+            let keyword = jQuery.trim($keywordInput.val());
+
+            $keywordInput.val(keyword);
+
+            if (!keyword || !keyword.length) {
+                alert("검색문구를 입력해 주세요.");
+                return false;
+            }
+
+            if (keyword.length > SEARCH_KEYWORD_MAX_LENGTH) {
+                alert("검색문구는 " + SEARCH_KEYWORD_MAX_LENGTH + "자까지 입력 가능합니다.");
+                return false;
+            }
+
+            return true;
+        }
+
+        function handleSearchKeywordKeyup() {
+            let inputKeyword = $keywordInput.val();
+            $autocompleteListArea.empty();
+
+            if (autocompleteOn && inputKeyword.length > 0) {
+                jQuery.ajax({
+                    url: "/faq/auto-complete",
+                    method: "GET",
+                    data: {searchKeyword: inputKeyword, categoryNo: $faqCategoryNo.val()}
+                }).done(function (apiResponse) {
+                    appendHelpTextList(apiResponse.documents, inputKeyword);
+                    appendKeywordList(apiResponse.keywords, inputKeyword);
+                });
+            }
+        }
+
+        function appendHelpTextList(helpTexts, inputKeyword) {
+            if (Array.isArray(helpTexts) && helpTexts.length > 0) {
+                let $helpTextList = jQuery("<ul></ul>");
+
+                helpTexts.forEach(helpText => {
+                    let $li = jQuery('<li></li>');
+                    let $a = jQuery('<a></a>').attr('href', '/faq/content.help?faqId=' + helpText.contentNo);
+                    let $mark = jQuery('<mark></mark>').addClass('mark').text(inputKeyword);
+
+                    $a.on('click', function () {
+                        if (!navigator.sendBeacon) {
+                            return;
+                        }
+
+                        navigator.sendBeacon(
+                            '/faq/search/log',
+                            new Blob(
+                                [JSON.stringify({ searchKeyword: inputKeyword, contentNo: helpText.contentNo })],
+                                { type: 'application/json' }
+                            )
+                        );
+                    });
+
+                    let keywordIndex = helpText.title.indexOf(inputKeyword);
+
+                    if (keywordIndex >= 0) {
+                        let prefix = helpText.title.substring(0, keywordIndex);
+                        let postfix = helpText.title.substring(keywordIndex + inputKeyword.length);
+
+                        $helpTextList.append($li.append($a.append(prefix).append($mark).append(postfix)));
+                    } else {
+                        $helpTextList.append($li.append($a.append(helpText.title)));
+                    }
+                })
+
+                $autocompleteListArea.append($helpTextList);
+            }
+        }
+
+        function appendKeywordList(keywords, inputKeyword) {
+            if (Array.isArray(keywords) && keywords.length > 0) {
+                let $keywordList = jQuery("<ul></ul>").addClass("keyword-area");
+
+                keywords.forEach(keyword => {
+                    let $li = jQuery('<li></li>');
+                    let $a = jQuery('<a></a>').attr('href', '#');
+                    let $icon = jQuery('<i></i>').addClass('icon_search');
+                    let $mark = jQuery('<mark></mark>').addClass('mark').text(inputKeyword);
+
+                    let keywordIndex = keyword.indexOf(inputKeyword);
+
+                    if(keywordIndex >= 0) {
+                        let prefix = keyword.substring(0, keywordIndex);
+                        let postfix = keyword.substring(keywordIndex + inputKeyword.length);
+
+                        $keywordList.append($li.append($a.append($icon).append(prefix).append($mark).append(postfix)));
+                    } else {
+                        $keywordList.append($li.append($a.append($icon).append(keyword)));
+                    }
+                })
+
+                $autocompleteListArea.append($keywordList);
+            }
+        }
+
+        function handleOnInputKeyword(event) {
+            if (!event.target) {
+                return;
+            }
+
+            const searchKeywordLength = event.target.value.length;
+
+            if (searchKeywordLength > SEARCH_KEYWORD_MAX_LENGTH) {
+                alert("검색문구는 " + SEARCH_KEYWORD_MAX_LENGTH + "자까지 입력 가능합니다.");
+                return;
+            }
+
+            setSearchType(SEARCH_TYPE_SEARCH);
+            jQuery("#searchKeywordLength").html(searchKeywordLength);
+        }
+
+        function handleClickAutocompleteKeyword(event) {
+            $keywordInput.val(event.target.innerText);
+            setSearchType(SEARCH_TYPE_AUTO);
+            $keywordSearchForm.submit();
+        }
+
+        function activateAutocompleteArea() {
+            handleSearchKeywordKeyup();
+            $autocompleteArea.addClass('active');
+        }
+
+        function turnOnAutocomplete() {
+            autocompleteOn = true;
+            handleSearchKeywordKeyup();
+            $autocompleteArea.find('ul').show();
+            $autocompleteOnButton.hide();
+            $autocompleteOffButton.show();
+        }
+
+        function turnOffAutocomplete() {
+            autocompleteOn = false;
+            $autocompleteArea.find('ul').hide();
+            $autocompleteOffButton.hide();
+            $autocompleteOnButton.show();
+        }
+
+        function closeAutocompleteArea() {
+            $autocompleteArea.removeClass('active');
+        }
+    });
+</script>
+
+							<!-- body2 -->
+								    <div id="helpListBox">
+    <div class="help_list_box">
+        <h4 class="cus_tit2">증시</h4>
+        <ul class="cus_list">
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17108"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] 연초 개장일 매매거래시간 임시변경 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17109"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] 연말 시장운영 일정 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17110"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] 대학수학능력시험일 매매거래시간 임시변경 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17111"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] 국내 종목의 시세를 확인하는 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17112"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] 국내 종목의 뉴스/공시 노출 기준 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17113"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 거래소별 종목 랭킹을 확인하는 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17114"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 종목 시가총액 랭킹 기준 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17115"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 종목의 시세를 확인하는 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17116"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 종목명 끝에 표시된 &#39;ADR&#39;의 의미
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17117"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 종목명 끝에 표시된 &#39;Class A/B/C&#39;의 의미
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17118"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 네이버 증권 상해 지수가 타 사이트와 차이나는 이유
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17119"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 종목] 홍콩 시가총액 랭킹에서 나스닥 종목이 보이는 이유
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17125"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국가별 증시] 국가별 증시 휴장일 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17127"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국가별 증시] 국가별 증시 개장 시간과 지연시세 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17129"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국가별 지수] 국가별 지수 확인 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17131"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국가별 지수] 지수의 구성종목 확인 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17132"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [글로벌 ETF] 글로벌 ETF의 배당 랭킹 기준 안내
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17133"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [글로벌 ETF] 글로벌 ETF에 대한 정보를 확인하는 방법
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17134"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 주식 거래] 해외 주식 거래 제공 유무
+    </a>
+</li>
+
+<li class="contentList ">
+    <a class="openable increase-content-read-count"
+       data-content-no="17135"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [해외 주식 거래] 해외 주식 거래 시 수수료와 세금 관련
+    </a>
+</li>
+
+<li class="contentList on">
+    <a class="openable increase-content-read-count"
+       data-content-no="18245"
+       data-category-no="11173">
+        <span class="bullet"></span>
+            [국내증시] KRX 거래시간 연장 안내 (애프터마켓 신설)
+    </a>
+<div class="cus_answer">
+    <p><span style="color: rgb(0, 0, 0);"><b>KRX 거래시간 연장 안내 (애프터마켓 신설)</b></span></p><p><br></p><p>2026년 9월 14일(월)부터 한국거래소(KRX)에 애프터마켓이 신설되어 유가증권시장, 코스닥시장의 거래시간이 연장됩니다</p><table class="__se_tbl" border="0" cellpadding="0" cellspacing="0" _se2_tbl_template="4" style="border: 1px solid rgb(199, 199, 199);"><tbody>
+<tr><td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 129px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;구분</b></span></p></td>
+<td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 113px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;시간</b></span></p></td>
+<td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 207px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;변경 여부</b></span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 129px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;정규장</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 113px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;09:00 ~ 15:30 </span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 207px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;변경 없음
+</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 129px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;장종료후 시간외종가</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 113px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;</span><span style="color: rgb(0, 0, 0);">15:40 ~ 16:00</span><span style="color: rgb(0, 0, 0);"> </span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 207px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;변경 없음 (호가접수는 15:30 부터)</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 129px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;</span><b><span style="color: rgb(0, 0, 0);">애프터마켓 </span></b></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 113px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;</span><b><span style="color: rgb(0, 0, 0);">16:00 ~ 20:00</span></b></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 207px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;</span><b><span style="color: rgb(0, 0, 0);">신설</span></b></p></td>
+</tr>
+</tbody>
+</table><p>이에 따라 주식의 전체 운영 시간이 기존 09:00~15:30에서 09:00~20:00으로 확대됩니다.</p><p>또한 기존 장종료후 시간외단일가 매매(16:00~18:00)는 폐지되고, 애프터마켓(16:00~20:00)으로 대체됩니다.</p><p><br></p><p>애프터마켓은 정규장과 동일한 접속매매 방식으로 운영되며, 체결이 발생할 때마다 실시간으로 시세가 갱신됩니다.</p><p>ETF·ETN 등 애프터마켓 거래 대상이 아닌 종목은 정규장 종료(15:30) 이후 애프터마켓에서 거래되지 않습니다. 장종료후 시간외종가 매매(15:40~16:00)는 기존과 동일하게 운영됩니다.</p><p><br></p><p><b>※ 참고해 주세요!</b></p><p>● 넥스트레이드(NXT)의 거래시간(프리마켓 08:00~08:50, 메인마켓 09:00~15:20, 애프터마켓 15:40~20:00)은 변경되지 않습니다.&nbsp;</p><p>● Npay 증권은 직접 주식 주문·체결 서비스를 제공하지 않습니다. 실제 주문 가능 여부는 이용 중인 거래 증권사에 확인해 주세요.&nbsp;</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>KRX 시세 정보 기준&nbsp;</b></span></p><p><br></p><p>한국거래소(KRX) 정책에 따라 애프터마켓에서는 별도의 시가와 종가를 산출하지 않습니다.&nbsp;</p><p>애프터마켓의 거래가격은 고가·저가·체결가 등에 반영되며, 당일 종가는 정규장 종료 시 산출된 종가를 기준으로 합니다.&nbsp;</p><p>Npay증권에서의 종목 상세의 시세 정보 항목별 기준은 다음과 같습니다.&nbsp;<span style="color: rgb(0, 158, 37);"></span></p><p><br></p><table class="__se_tbl" border="0" cellpadding="0" cellspacing="0" _se2_tbl_template="4" style="border: 1px solid rgb(199, 199, 199);"><tbody>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(243, 243, 243); color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; font-weight: normal; width: 79px; height: 18px;"><p>&nbsp;항목</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(243, 243, 243); color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; font-weight: normal; width: 393px; height: 18px;"><p>&nbsp;기준</p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 79px; height: 18px;"><p>&nbsp;기준가</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 393px; height: 18px;"><p>&nbsp;전일 정규장 종가</p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 79px; height: 18px;"><p>&nbsp;시가</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 393px; height: 18px;"><p>&nbsp;정규장 시가 (09:00 결정)</p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 79px; height: 18px;"><p>&nbsp;고가 · 저가</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 393px; height: 18px;"><p>&nbsp;정규장과 애프터마켓 구간을 모두 포함한 값</p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 79px; height: 18px;"><p>&nbsp;종가</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 393px; height: 18px;"><p>&nbsp;정규장 종가 (15:30)</p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 79px; height: 18px;"><p>&nbsp;최종가</p></td>
+<td style="padding: 3px 4px 2px; background-color: rgb(255, 255, 255); border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 393px; height: 18px;"><p>&nbsp;당일 최종 체결가 (애프터마켓 체결 포함</p></td>
+</tr>
+</tbody>
+</table><p><br></p><p><b>※ 참고해 주세요!</b></p><p>● 종목상세 페이지 등에서 기존 "전일" 항목은 "기준가" 로 표기가 변경됩니다.</p><p>● 애프터마켓 시가·종가가 산출되지 않는 것은 거래소의 정책에 따른 것입니다.</p><p>● 애프터마켓 거래 대상이 아닌 종목은 정규장 시세를 기준으로 합니다.</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>KRX 정규장 종료 이후 코스피·코스닥 지수가 변하지 않는 이유</b></span></p><p><span style="color: rgb(0, 158, 37);"><br></span></p><p>코스피·코스닥 등 국내 지수는 거래시간 연장과 무관하게 정규장(09:00~15:30) 기준으로만 산출됩니다.</p><p>따라서 KRX 애프터마켓(16:00~20:00)에 개별 종목의 시세가 변동하더라도 지수는 갱신되지 않습니다.</p><p>단, 지수 화면에 함께 제공되는 거래량과 거래대금은 애프터마켓 거래를 포함한 누적값으로 제공됩니다.</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>KRX 애프터마켓 거래 제외 종목 안내</b></span></p><p><br></p><p>모든 종목이 애프터마켓에 거래되는 것은 아닙니다. 다음 종목 등은 한국거래소(KRX) 정책에 따라 애프터마켓 거래 대상에서 제외되며, 제외종목은 애프터마켓 시간대에 시세가 갱신되지 않습니다.</p><p><br></p><p>● 30분 단위매매가 적용되는 종목</p><p>● 정규장 종료 시점 기준 거래정지 종목</p><p>● 당일 정규장에서 거래되지 않은 종목 (기세종목 포함)</p><p>● 투자경고 · 투자위험 · 이상급등 종목, 관리종목 및 초저유동성종목</p><p>● 투자주의환기종목 · 투자유의종목</p><p>● ETF(상장지수펀드) · ETN(상장지수증권)</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>KRX 거래시간 연장에 따른 차트 변경 안내</b></span></p><p><br></p><p>한국거래소(KRX) 1일 차트의 시간축이 09:00~15:30 에서 09:00~20:00 으로 확장됩니다.</p><p><br></p><p><b>※ 참고해 주세요!</b></p><p>● 애프터마켓 미운영 종목은 1일 차트 시간축이 정규장(09:00~15:30) 기준 으로 유지됩니다.</p><p>● 넥스트레이드(NXT) 차트도 신규 제공되며, 시간축은 08:00~20:00 입니다.</p><p>● NXT의 오전휴장(08:50~09:00), 오후휴장(15:20~15:30), 시가단일가(15:30~15:40) 구간은 직전 체결가로 수평선 처리됩니다.</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>장상태 표기 변경 안내</b></span></p><p><br></p><p>KRX 거래시간 연장에 따라 Npay증권에서 제공하던 장상태 표기가 기존 3단계(개장전 / 실시간 / 장마감)에서 5단계로 세분화됩니다.&nbsp;</p><p>장상태는 거래소별로 표시됩니다. 종목 상세에서 선택한 거래소(KRX / NXT)의 장상태가 표시됩니다.&nbsp;</p><p><br></p><p><b>한국거래소(KRX)</b></p><table class="__se_tbl" border="0" cellpadding="0" cellspacing="0" _se2_tbl_template="4" style="border: 1px solid rgb(199, 199, 199);"><tbody>
+<tr><td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 85px; height: 19px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;시간 </b></span></p></td>
+<td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 117px; height: 19px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;시간 장상태 표기
+</b></span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 85px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;~ 09:00</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 117px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;개장전</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 85px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;09:00 ~ 15:30</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 117px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;정규장</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 85px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;15:30 ~ 16:00 </span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 117px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;정규장 마감
+</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 85px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;16:00 ~ 20:00</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 117px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;애프터마켓</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 85px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;20:00 ~</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 117px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;애프터마켓 마감
+</span></p></td>
+</tr>
+</tbody>
+</table><p><br></p><p>넥스트레이드(NXT)</p><table class="__se_tbl" border="0" cellpadding="0" cellspacing="0" _se2_tbl_template="4" style="border: 1px solid rgb(199, 199, 199);"><tbody>
+<tr><td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 83px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;시간</b></span></p></td>
+<td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 121px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;장상태 표기</b></span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;~ 08:00 </span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;개장전
+</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 17px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;08:00 ~ 08:50</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 17px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;프리마켓</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;08:50 ~ 09:00</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;프리마켓 마감
+</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;09:00 ~ 15:20</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;정규장</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;15:20 ~ 15:40</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;정규장 마감</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;15:40 ~ 20:00</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;애프터마켓</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 83px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;20:00 ~</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 121px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;애프터마켓 마감</span></p></td>
+</tr>
+</tbody>
+</table><p><br></p><p><b>※ 참고해 주세요!</b></p><p>● <span style="color: rgb(0, 0, 0);">KRX 애프터마켓 미거래 종목은 애프터마켓 단계가 표시되지 않습니다.</span></p><p>● 두 거래소의 운영 시간이 달라 같은 시각에도 장상태 표기가 다를 수 있습니다. 예를 들어 오후 3시 45분에는 KRX 는 "정규장 마감", NXT 는 "애프터마켓" 으로 표시됩니다.</p><p>● 지연 시세로 제공되는 화면에서는 장상태 오른쪽에 지연 시간(예: 20분 지연)이 함께 표시됩니다.</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>서킷브레이커 발동 시 애프터마켓 운영 안내</b></span></p><p><br></p><p>KRX 정규장에서 서킷브레이커(CB) 3단계가 발동되어 당일 매매거래가 종료되는 경우, 당일 애프터마켓은 개설되지 않습니다.
+이 경우 애프터마켓 시간대에는 시세가 갱신되지 않습니다.</p><p><br></p><p>※ 참고해 주세요!</p><p>● 사이드카는 정규장에만 적용되며, 애프터마켓에는 적용되지 않습니다.&nbsp;</p><p>● 변동성완화장치(VI)는 애프터마켓에도 적용됩니다.&nbsp;</p><p>● 가격제한폭은 정규장과 동일하게 당일 기준가 ±30% 입니다.</p><p><br></p><p><span style="color: rgb(0, 0, 0);"><b>거래량·거래대금·시가총액 산정 기준 안내</b></span></p><p><br></p><p>KRX 거래시간 연장 이후 항목별 산정 기준은 다음과 같습니다.&nbsp;</p><table class="__se_tbl" border="0" cellpadding="0" cellspacing="0" _se2_tbl_template="4" style="border: 1px solid rgb(199, 199, 199);"><tbody>
+<tr><td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 479px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;항목</b></span></p></td>
+<td style="padding: 3px 4px 2px; color: rgb(102, 102, 102); border-right: 1px solid rgb(231, 231, 231); text-align: left; width: 479px; height: 18px; background-color: rgb(243, 243, 243);" class=""><p style=""><span style="color: rgb(0, 0, 0);"><b>&nbsp;기준</b></span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;거래량 · 거래대금</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;한국거래소(KRX) 정규장, 애프터마켓 누적 + 넥스트레이드(NXT) 프리마켓, 메인마켓, 애프터마켓 누적 통합 기준</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;시가총액</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;한국거래소(KRX) 기준 (NXT 현재가 기준 시가총액은 제공하지 않습니다)</span></p></td>
+</tr>
+<tr><td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;투자지표 · 재무지표</span></p></td>
+<td style="padding: 3px 4px 2px; border-top: 1px solid rgb(231, 231, 231); border-right: 1px solid rgb(231, 231, 231); color: rgb(102, 102, 102); width: 479px; height: 18px; background-color: rgb(255, 255, 255);" class=""><p><span style="color: rgb(0, 0, 0);">&nbsp;한국거래소(KRX) 정규장 기준</span></p></td>
+</tr>
+</tbody>
+</table><p>&nbsp;</p><p><b>※ 참고해 주세요!</b></p><p>● 거래량·거래대금 순위(랭킹)도 KRX와 NXT 통합 기준으로 제공됩니다.</p>
+
+
+    <div class="reply_check_box"
+         data-satisfaction-item-count="1"
+         data-satisfaction-answer-group-no=""
+         data-content-no="18245"
+         data-category-no="11173"
+         data-satisfaction-template-no="2683">
+                <div class="like_check_box satisfaction-item"
+                     data-is-selected="false"
+                     data-selected-answer-item-no=""
+                     data-selected-score=""
+                     data-satisfaction-item-type="SELECTION_ITEM"
+                     data-item-no="16">
+                    <p class="text">도움이 되었나요?</p>
+                    <div class="point">
+                                <input type="radio"
+                                       id="like_point_18245_16_28_like"
+                                       name="like_point_18245_16_28"
+                                       class="blind satisfaction-selection-item"
+                                       data-score="100"
+                                       data-answer-item-no="28">
+                                <label id="like_point_18245_16_28_like_label"
+                                       for="like_point_18245_16_28_like"
+                                       class="like"><span class="blind">좋아요</span></label>
+                                <input type="radio"
+                                       id="like_point_18245_16_29_unlike"
+                                       name="like_point_18245_16_29"
+                                       class="blind satisfaction-selection-item"
+                                       data-score="0"
+                                       data-answer-item-no="29">
+                                <label id="like_point_18245_16_29_unlike_label"
+                                       for="like_point_18245_16_29_unlike"
+                                       class="unlike"><span class="blind">싫어요</span></label>
+                    </div>
+                </div>
+
+        <div class="like_opinion thanks-for-survey" style="display:none;">소중한 의견 감사합니다.</div>
+
+        <div class="opinion_box" style="display:none;">
+            <span class="placeholder" style="display:block;">의견을 입력해주세요.</span>
+            <textarea class="opinion opinion-text-area" onkeyup="return checkMaxLength(this);"></textarea>
+            <button type="button" class="btn_send send-satisfaction-opinion">보내기</button>
+        </div>
+    </div>
+
+    <div class="btn_area contentClose">
+        <a class="view">도움말 닫기</a>
+    </div>
+</div></li>
+        </ul>
+    </div>
+    </div>
+
+    <div class="select_btn_top">
+        <button type="button" class="btn_top"><span class="blind">맨 위로</span></button>
+    </div>
+
+			 			</div>
+			 		</div>
+					<!-- //content -->
+
+					<!-- [D] html 전체 height에서 하단 269px인 곳으로 servicebot_area가 위치하면 bottom 값을 -269px로 적용해주세요. -->
+					<div class="servicebot_area">
+						<a href="https://talk.naver.com/ct/wcarl0" class="btn_servicebot" target="_blank"><span class="blind">챗봇/채팅상담</span></a>
+					</div>
+			 	</div>
+		 	</div>
+
+			<!-- footer -->
+<div id="footer" class="footer">
+    <ul class="link_list">
+        <li id="nidUrl"><a href="">
+                <span id="loginStatus"></span>
+            </a></li>
+        <li><a href="https://m.naver.com/services.html?f=svc.shopping">전체서비스</a></li>
+        <li><a href="/">쇼핑&amp;페이 고객센터</a></li>
+        <li><a href="https://new-m.pay.naver.com/member/terms-policy">약관 및 정책</a></li>
+        <li><a href="https://new-m.pay.naver.com/member/terms-policy/privacy" class="bold_link">개인정보처리방침</a></li>
+        <li><a href="https://new-m.pay.naver.com/member/terms-policy/credit-info-usage">신용정보 활용체제</a></li>
+        <li><a href="https://npayad.naver.com/">네이버페이 광고&amp;포인트</a></li>
+    </ul>
+    <div class="logo_financial">
+        <a href="https://www.naverfincorp.com/" class="link_financial"><span class="blind">NAVER FINANCIAL</span></a>
+    </div>
+    <p class="discription">네이버파이낸셜㈜은 전자결제서비스제공자 및 통신판매중개자이며 통신판매의 당사자가 아닙니다. 상품, 상품정보 및 거래에 관한 의무와 책임은 판매자에게 있습니다.</p>
+    <!-- [D] 링크 활성화시 class active 추가 -->
+    <div class="corp_info active">
+        <a class="corp">네이버파이낸셜㈜ 사업자 정보</a>
+        <dl class="info_list">
+            <dt class="title">대표이사</dt>
+            <dd class="text">박상진</dd>
+            <dt class="title">주소</dt>
+            <dd class="text">경기도 성남시 분당구 정자일로 95, NAVER 1784 (13561)</dd>
+            <dt class="title">전화</dt>
+            <dd class="text">
+                <span class="line">1588-3819 (대표전화/고객센터/유료)</span>
+                <span class="line">1588-3816 (결제도용신고/유료)</span>
+            </dd>
+            <dt class="title">고객센터</dt>
+            <dd class="text">강원도 춘천시 퇴계로 89 강원전문건설회관</dd>
+            <dt class="title">문의</dt>
+            <dd class="text"><a class="link_more" href="/mail/form.help">1:1 문의 바로가기</a></dd>
+            <dt class="title">사업자등록번호</dt>
+            <dd class="text">524-86-01528</dd>
+        </dl>
+    </div>
+</div>
+
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        jQuery.ajax({
+            url : "/login-status",
+            type : "get",
+            cache : false,
+            dataType : "json",
+            success: function(result) {
+                if (result) {
+                    jQuery("#loginStatus").text("로그아웃");
+                    const redirectUrl = isLoginRequiredPage()? location.origin : location.href;
+                    jQuery("#nidUrl a").attr("href", "https://nid.naver.com/nidlogin.logout?url=" + encodeURIComponent(redirectUrl));
+                } else {
+                    jQuery("#loginStatus").text("로그인");
+                    jQuery("#nidUrl a").attr("href", "https://nid.naver.com/nidlogin.login?url=" + encodeURIComponent(location.href));
+                }
+
+            },
+        });
+
+        jQuery(".corp").on("click", function() {
+            jQuery(".corp_info").toggleClass("active");
+        });
+
+    });
+
+    function isLoginRequiredPage() {
+        const loginRequiredPages = [
+            "/mail/form.help",
+            "/mail/history.help",
+        ];
+        return loginRequiredPages.some(page => location.pathname.startsWith(page));
+    }
+</script>
+		</div>
+	</body>
+</html>
+
+
+<script type="text/javascript">
+	// for clickcr
+	var nsc = "checkout.help";
+	var ccsrv = "cc.naver.com";
+
+	jQuery.noConflict();
+
+	lcs_do();
+</script>
+
+    <script type="text/javascript">
+        jQuery(document).ready(function () {
+            setTimeout(() => jQuery("a[data-content-no=" + 18245 + "]").get(0).scrollIntoView(), 500);
+        });
+    </script>

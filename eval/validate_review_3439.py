@@ -3,6 +3,7 @@ import json,hashlib,subprocess,sys
 from collections import Counter
 from decimal import Decimal
 import score
+from ev39_revision import before as ev39_before
 from review_3439 import ROOT,BASE,OLD,OUT,REV,IDS,read,sha,dump
 
 def seal():
@@ -17,9 +18,9 @@ def check():
  hashes=json.loads((REV/'before_hashes.json').read_text(encoding='utf-8'));ledger=json.loads((REV/'authorized_changes.json').read_text(encoding='utf-8'))
  for name,h in hashes.items():
   if name=='eval/review_3439.py':continue # New script created during this task, before inventory; not a pre-existing input.
-  assert sha(ROOT/name)==(ledger[name]['after_sha256'] if name in ledger else h),name
+  assert hashlib.sha256(ev39_before(ROOT/name)).hexdigest()==(ledger[name]['after_sha256'] if name in ledger else h),name
   if name in ledger:assert sha(REV/'before'/name)==h
- raw=(ROOT/'eval/golden_set.jsonl').read_bytes().splitlines(keepends=True);oldraw=(REV/'before/eval/golden_set.jsonl').read_bytes().splitlines(keepends=True)
+ raw=ev39_before(ROOT/'eval/golden_set.jsonl').splitlines(keepends=True);oldraw=(REV/'before/eval/golden_set.jsonl').read_bytes().splitlines(keepends=True)
  assert len(raw)==len(oldraw)==50
  gs={r['id']:r for r in map(json.loads,raw)};patch=json.loads((REV/'replacements.json').read_text(encoding='utf-8'))
  assert [json.loads(x)['id'] for x in raw[33:39]]==IDS
@@ -27,7 +28,7 @@ def check():
   ident=json.loads(a)['id'];assert json.loads(b)['id']==ident
   if ident in IDS:assert json.loads(b)==patch[ident]['golden']
   else:assert a==b,ident
- oldrules=json.loads((REV/'before/eval/scoring_rules.json').read_text(encoding='utf-8'))['items'];rules=json.loads((ROOT/'eval/scoring_rules.json').read_text(encoding='utf-8'))['items']
+ oldrules=json.loads((REV/'before/eval/scoring_rules.json').read_text(encoding='utf-8'))['items'];rules=json.loads(ev39_before(ROOT/'eval/scoring_rules.json'))['items']
  assert set(rules)==set(oldrules)|set(IDS)
  for ident,rule in oldrules.items():assert rules[ident]==rule,ident
  for ident in IDS:

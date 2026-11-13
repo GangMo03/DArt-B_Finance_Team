@@ -44,7 +44,10 @@ class Review3439Regression(unittest.TestCase):
    for invalid in [bad_dates,bad_units,a+' 계약상대방은 다른 회사이다.']:
     with self.subTest(id=i):self.assertFalse(score.score_item(g,prediction(g,invalid))['correct'])
  def test_market_claim_disagreement_is_not_confirmed(self):
-  row=next(r for r in read(OUT/'market_observations.csv') if r['observation_id']=='EV39-3439-2026-09-15')
+  # Replay the earlier unadopted stage; current session adoption has its own tests.
+  import csv,io
+  from ev39_revision import before
+  row=next(r for r in csv.DictReader(io.StringIO(before(OUT/'market_observations.csv').decode('utf-8-sig'))) if r['observation_id']=='EV39-3439-2026-09-15')
   self.assertEqual(row['user_stock_return'],'-6.33')
   self.assertNotEqual(row['stock_return'],row['user_stock_return'])
   self.assertEqual(row['verification_status'],'USER_LOCAL_DISAGREEMENT_PENDING')
