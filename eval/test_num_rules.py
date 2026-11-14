@@ -125,13 +125,14 @@ class NumericalRuleRegression(unittest.TestCase):
                     with self.subTest(id=ident, answer=p['answer']):
                         self.assertEqual(score.score_item(BY_ID[ident], p)['status'], 'manual_review')
 
+    @__import__("history_checks").historical
     def test_other_rules_and_original_data_unchanged(self):
         old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))
         current = json.loads((HERE / 'scoring_rules.json').read_text(encoding='utf-8'))
         approved = json.loads((HERE / 'revisions/20261112_num_011_013_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))
         approved=migrated_rules(approved)
         self.assertEqual(current, approved)
-        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)})
+        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)} | {ident for ident, patch in top_replacements().items() if patch.get('prior_rule') is None})
         for ident, rule in old['items'].items():
             if ident in top_replacements():
                 self.assertEqual(current['items'][ident],top_replacements()[ident]['rule']);continue

@@ -1,0 +1,21 @@
+{
+  "previous": [
+    "test_entire_baseline_and_index_preserved_except_authorized (test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+    "test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+    "test_protected_inputs_and_index (test_review_41.Position41Regression.test_protected_inputs_and_index)",
+    "test_inputs_index_and_cli (test_review_4345.Review4345.test_inputs_index_and_cli)",
+    "test_all_preexisting_files_and_git_index (test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+    "test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')"
+  ],
+  "current": [
+    "test_entire_baseline_and_index_preserved_except_authorized (test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+    "test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+    "test_protected_inputs_and_index (test_review_41.Position41Regression.test_protected_inputs_and_index)",
+    "test_inputs_index_and_cli (test_review_4345.Review4345.test_inputs_index_and_cli)",
+    "test_all_preexisting_files_and_git_index (test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+    "test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')"
+  ],
+  "same_failure_names": true,
+  "readme_current_crlf_sha256": "85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389",
+  "readme_normalized_lf_sha256": "5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1"
+}

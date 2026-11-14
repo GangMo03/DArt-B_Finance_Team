@@ -38,7 +38,15 @@ def response_before(path):
 
 
 def top_replacements():
-    return {**json.loads((TOP/'replacements.json').read_text(encoding='utf-8')),**response_replacements()}
+    from review_41_revision import replacement as position41_patch
+    from review_4345_revision import replacements as position4345_patches
+    from review_4648_revision import replacements as position4648_patches
+    from review_4950_revision import replacements as position4950_patches
+    from review_4042_revision import replacements as position4042_patches
+    from close_three_revision import replacements as closure_patches
+    from close_four_revision import replacements as four_patches
+    from hmm_final_revision import replacements as hmm_patches
+    return {**json.loads((TOP/'replacements.json').read_text(encoding='utf-8')),**response_replacements(),'rej-001':position41_patch(),**position4345_patches(),**position4648_patches(),**position4950_patches(),**position4042_patches(),**closure_patches(),**four_patches(),**hmm_patches()}
 
 
 def top_before(path):
@@ -60,7 +68,7 @@ def top_archived_item(ident):
 
 def top_archived_prediction(ident):
     g=top_archived_item(ident)
-    return dict(id=ident,answer=g['answer'],citations=g['must_cite'].copy(),numbers={f"{n['metric']}|{n.get('stock_code') or n.get('corp_code')}|{n['period']}":n['value'] for n in g.get('numbers',[])},refused=False)
+    return dict(id=ident,answer=g['answer'],citations=g['must_cite'].copy(),numbers={f"{n['metric']}|{n.get('stock_code') or n.get('corp_code')}|{n['period']}":n['value'] for n in g.get('numbers',[])},refused=g['type']=='거절')
 
 
 def top_archived_scorer():
@@ -107,7 +115,13 @@ def archived_scorer():
 
 
 def current_verified_count():
-    return 33+sum(int(p['golden']['verified'])-int(p['prior_golden']['verified']) for p in [*current_replacements().values(),*top_replacements().values()])
+    # A later revision may replace the SAME item again. Summing deltas after
+    # dict overrides loses the first revision's prior state and double counts.
+    # Replay reviewed replacements onto the actual saved baseline instead.
+    rows={g['id']:g for g in map(json.loads,(CURRENT/'before/eval/golden_set.jsonl').read_text(encoding='utf-8').splitlines())}
+    for ident,p in {**current_replacements(),**top_replacements()}.items():
+        rows[ident]=p['golden']
+    return sum(int(g['verified']) for g in rows.values())
 
 
 def numeric_replacement():

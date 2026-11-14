@@ -148,6 +148,14 @@ def _citation_ref(c, urls: dict) -> tuple[tuple[str | None, str] | None, str]:
 
 def citation_check(g: dict, citations: list) -> tuple[bool | None, str | None, str]:
     """확인된 별칭만 OR, 문서 간 AND. 허위 형식은 오답, 미확인은 검토."""
+    from citation_sources import check as check_source_groups
+    rule = load_rules().get(g['id'], {})
+    if rule.get('required_source_groups') and rule.get('fingerprint') != rubric_fingerprint(g):
+        return None, 'manual_review', 'URL 근거 규칙과 문항 버전 불일치: 재검토 필요'
+    if rule.get('fingerprint') == rubric_fingerprint(g):
+        result = check_source_groups(g, citations, rule)
+        if result is not None:
+            return result
     groups, urls = {}, {}
     for e in g.get('evidence', []):
         if not e.get('original_checked'):

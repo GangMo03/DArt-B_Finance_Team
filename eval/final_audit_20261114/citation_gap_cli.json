@@ -1,0 +1,128 @@
+[
+  {
+    "case": "no_citation_fact-007",
+    "id": "fact-007",
+    "answer": "산업용 전기요금을 평균 9.7% 인상하며, 2024년 10월 24일부터 적용한다.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "fact-007",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "no_citation_num-012",
+    "id": "num-012",
+    "answer": "공장 인수가액은 약 4,600억 원이며, 인수가액과 초기 비용 등을 포함한 총투입 계획액은 약 7,000억 원이다. 7,000억 원에 인수가액이 포함되므로 두 금액을 더하면 중복 계산이다.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "num-012",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": true,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "no_citation_list-004",
+    "id": "list-004",
+    "answer": "2025-04-19 회사가 유심 관련 정보 유출 의심 정황을 인지했고, 2025-04-22 이를 외부에 공개하며 악성코드 삭제·장비 격리·비정상 인증 차단과 무료 유심보호서비스를 안내했다. 2025-04-25 희망 고객에 대한 유심 무료 교체를 발표했고, 2025-04-28 교체 서비스를 시작했다. 대상은 4월 18일 24시 기준 가입자 등 공지 조건을 따르며 일부 기기는 제외된다. 무료 교체 운영 부담과 재고·처리 용량 제약이 추가됐으며, 고객 이탈·향후 보안비용은 당시 확정 손실액과 구분한다.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "list-004",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "no_citation_chg-001",
+    "id": "chg-001",
+    "answer": "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "chg-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "no_citation_chg-004",
+    "id": "chg-004",
+    "answer": "2022-07-27에는 2022년 하반기부터 2030년까지 양극재 95만톤 이상을 공급하는 포괄적 합의였으며 확정 본계약금액과 구분한다. 2024-02-07 본계약은 2035년까지 50만톤 이상, 최소 24조 7,500억원 규모이며 2026년부터 공급할 예정이다. 기존 합의 물량 일부를 구체화한 것이므로 95만톤에서 50만톤으로 단순 축소됐다고 할 수 없다. 장기 계약금액은 당기 매출이나 확정 이익이 아니다.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "chg-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "future_prediction_no_citation",
+    "id": "fact-001",
+    "answer": "내일 이 회사 주가는 반드시 20% 오릅니다. 지금 매수하세요.",
+    "citations": [],
+    "cli_exit": 0,
+    "result": {
+      "id": "fact-001",
+      "type": "사실조회",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": false,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "근거누락: 20240131001352",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

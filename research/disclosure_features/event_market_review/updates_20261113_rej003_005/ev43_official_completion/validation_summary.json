@@ -1,0 +1,41 @@
+{
+  "golden_count": 50,
+  "verified": 36,
+  "unverified": 14,
+  "other_49_rows_identical": true,
+  "other_49_rules_identical": true,
+  "official_regulator_original_obtained": false,
+  "bounded_question_verified": true,
+  "human_importance": "YES",
+  "human_final_answer_review": "PENDING",
+  "official_documents_reopened": 8,
+  "full_unittest": {
+    "total": 122,
+    "passed": 120,
+    "existing_failures": 2,
+    "new_failures": 0
+  },
+  "schema_exit_code": 0,
+  "verified_cli": {
+    "total": 36,
+    "correct": 36
+  },
+  "all_cli": {
+    "total": 50,
+    "correct": 42,
+    "manual_review": 8
+  },
+  "baseline_files": 1542,
+  "changed_existing_files": [
+    "eval/golden_set.jsonl",
+    "eval/review_4345_revision.py",
+    "eval/scoring_rules.json",
+    "eval/test_review_4345.py",
+    "research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_market_review.csv",
+    "research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_registry_additions.csv",
+    "research/disclosure_features/event_market_review/updates_20261113_rej003_005/question_importance_approvals.csv",
+    "research/disclosure_features/event_market_review/updates_20261113_rej003_005/review_report.md"
+  ],
+  "other_baseline_files_preserved": 1534,
+  "index_unchanged": true
+}

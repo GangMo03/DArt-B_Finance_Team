@@ -1,0 +1,20 @@
+﻿file,line,kind,code
+eval/review_4042.py,85,DIRECT_PARSER_OR_HASH,"eda=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/review_4042.py,111,DIRECT_PARSER_OR_HASH,"dump(OUT/'eda_linkage.json',dict(source='actual_eda.html',sha256=hashlib.sha256((ROOT/'actual_eda.html').read_bytes()).hexdigest(),**json.loads((REV/'eda_candidates.json').read_text(encoding='utf-8'))))"
+eval/review_4345.py,127,DIRECT_PARSER_OR_HASH,"eda=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/review_4345.py,154,DIRECT_PARSER_OR_HASH,"dump(OUT/'eda_linkage.json',dict(source='actual_eda.html',sha256=sha(ROOT/'actual_eda.html'),config=eda['config'],rows=[eda_by[x] for x in dict.fromkeys([x['dart_rcept_no'] for x in links]+['20241108000441']) if x in eda_by],known_chain_error=dict(receipts=['20241113000148','20241114000001'],eda_root='20241108000441',correct_research_root='20241030000098',evidence='Correction header names original submission 2024-10-30; EDA root body is a different buyback trust cancellation',impact='Possible duplicate event counts and incorrect grouping of reactions/CAR. Not quantified or recomputed.'),car_action='READ_ONLY_NO_RECALCULATION'))"
+eval/review_4345.py,163,DIRECT_PARSER_OR_HASH,"eda=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/review_4648.py,111,DIRECT_PARSER_OR_HASH,"eda=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/review_4648.py,113,DIRECT_PARSER_OR_HASH,"dump(OUT/'eda_linkage.json',dict(source='actual_eda.html',sha256=hashlib.sha256((ROOT/'actual_eda.html').read_bytes()).hexdigest(),**json.loads((REV/'eda_candidates.json').read_text(encoding='utf-8'))))"
+eval/review_4950.py,92,DIRECT_PARSER_OR_HASH,"eda=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/review_4950.py,102,DIRECT_PARSER_OR_HASH,"dump(OUT/'eda_linkage.json',dict(source='actual_eda.html',sha256=hashlib.sha256((ROOT/'actual_eda.html').read_bytes()).hexdigest(),**json.loads((REV/'eda_candidates.json').read_text(encoding='utf-8'))))"
+eval/update_review_41.py,57,DIRECT_PARSER_OR_HASH,"dataset=json.loads(re.search(r'<script id=""dataset""[^>]*>(.*?)</script>',(ROOT/'actual_eda.html').read_text(encoding='utf-8'),re.S).group(1))"
+eval/update_review_41.py,60,DIRECT_PARSER_OR_HASH,"dump(OUT/'eda_linkage.json',dict(source='actual_eda.html',sha256=sha(ROOT/'actual_eda.html'),config=dataset['config'],rows=selected,car_action='READ_ONLY_NO_RECALCULATION',chain_rule='Research link overrides no EDA data; all five receipts map to a single economic event',price_status='EDA exploratory; price adjustment UNVERIFIED; no direct KRX verification'))"
+eval/revisions/20261113_close_num013_list001_002/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261113_ev43_official_completion/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261113_review_4042/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261113_review_4345/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261113_review_4648/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261113_review_4950/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261114_close_four/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f
+eval/revisions/20261114_hmm_final/before_hashes.json,,HASH_MANIFEST,4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f

@@ -1,0 +1,27 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "6e6c757d5fe82c4d4d6f6ebe65b83458de508b301879ab673b21be424539bbd2",
+    "after_sha256": "c196b764d488cbe39d7a0a6663affafd832f133635731f7b728e42ae94f81b2d",
+    "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+  },
+  "eval/review_4042_revision.py": {
+    "before_sha256": "7ac2afbaa116d03db323b2aa69fe8a6ad40cce0213ac8d7c2ed221cc8069774c",
+    "after_sha256": "07cf1cf07c40e340d3aee26d8581d9fbd2caf3e59e81fe68875182224d622be4",
+    "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "4c35c7ca748541faa28bb60d0f46f1bb8fc734fec8bccd18724de8b32d396be0",
+    "after_sha256": "8d2c183ba6ab732ca648f7eae7d16b497c21586f58b9babba898eaba687f4678",
+    "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "1d8fe01f4b35bb0ac169693b972ac0715f0025cf3ff05d1d705953224332b1cc",
+    "after_sha256": "cd8e16b70b243b20197b1896e8cf4d98beded29da675eb61302e6bfc1135fcd9",
+    "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+  },
+  "eval/test_review_4042.py": {
+    "before_sha256": "1c404ed665f179c6517f29e6719ab683d40a256c9aeefbdd0c7c3e4f7a455c14",
+    "after_sha256": "f12d0e4ce4769dbf847ad85c117196dc9d159f9dfadce15238b8f0577c6ca597",
+    "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+  }
+}

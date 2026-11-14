@@ -1,0 +1,13 @@
+ eval/golden_set.jsonl                              |  22 +-
+ eval/review_4648_revision.py                       |   3 +-
+ eval/review_revision.py                            |  14 +-
+ eval/scoring_rules.json                            | 350 +++++++++++++++++----
+ eval/test_fact_006_010_rules.py                    |   2 +-
+ eval/test_fact_rules.py                            |   2 +-
+ eval/test_num_003_010_rules.py                     |   2 +-
+ eval/test_num_rules.py                             |   2 +-
+ eval/test_review_4648.py                           |   8 +-
+ eval/test_scoring.py                               |  31 +-
+ .../event_market_review/current_review.json        |  12 +-
+ .../updates_20261113_rej006_008/review_report.md   |  40 ++-
+ 12 files changed, 392 insertions(+), 96 deletions(-)

@@ -1,0 +1,14 @@
+ eval/ev39_revision.py                              |  6 +-
+ eval/golden_set.jsonl                              |  8 +-
+ eval/review_revision.py                            |  6 +-
+ eval/scoring_rules.json                            | 88 +++++++++++++++++-----
+ eval/test_ev39_regular_session.py                  | 10 ++-
+ eval/test_scoring.py                               | 12 +--
+ eval/validate_review_update.py                     | 18 +++--
+ .../event_market_review/current_review.json        | 17 +++--
+ 8 files changed, 117 insertions(+), 48 deletions(-)
+warning: in the working copy of 'eval/ev39_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/golden_set.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/review_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/test_ev39_regular_session.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/validate_review_update.py', LF will be replaced by CRLF the next time Git touches it

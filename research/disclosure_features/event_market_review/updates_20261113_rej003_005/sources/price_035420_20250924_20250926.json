@@ -1,0 +1,45 @@
+{
+  "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20250924&endTime=20250926&timeframe=day",
+  "retrieved_date": "2026-11-13",
+  "rows": [
+    [
+      "날짜",
+      "시가",
+      "고가",
+      "저가",
+      "종가",
+      "거래량",
+      "외국인소진율"
+    ],
+    [
+      "20250924",
+      231000,
+      233500,
+      224500,
+      228000,
+      982181,
+      41.52
+    ],
+    [
+      "20250925",
+      226500,
+      257000,
+      225500,
+      254000,
+      8314576,
+      41.15
+    ],
+    [
+      "20250926",
+      251500,
+      262000,
+      250000,
+      256500,
+      4597910,
+      40.94
+    ]
+  ],
+  "verification_status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX",
+  "adjustment_basis": "UNCONFIRMED",
+  "sha256_response": "318f0062301314737fdb66f6b10ac88f3cc0e85924752eb73155ef21240a298d"
+}

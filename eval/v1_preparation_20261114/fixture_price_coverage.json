@@ -1,0 +1,31 @@
+{
+  "source_query_keys": 43,
+  "fixture_price_keys": 108,
+  "query_not_selected": [
+    [
+      "035420",
+      "2026-07-03"
+    ],
+    [
+      "035420",
+      "2026-07-06"
+    ],
+    [
+      "035420",
+      "2026-07-07"
+    ],
+    [
+      "035420",
+      "2026-10-06"
+    ],
+    [
+      "035420",
+      "2026-10-07"
+    ],
+    [
+      "035420",
+      "2026-10-08"
+    ]
+  ],
+  "note": "Missing requested dates after original EDA cutoff are not invented"
+}

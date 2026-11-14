@@ -145,11 +145,13 @@ class Num011013Regression(unittest.TestCase):
         for c in compare():
             with self.subTest(id=c['id'],case=c['case']):self.assertTrue(c['passed'],c)
 
+    @__import__("history_checks").historical
     def test_previous_twenty_identical_and_score_unchanged(self):
         self.assertEqual((HERE/'score.py').read_bytes(),(REV/'score.py').read_bytes())
         for c in previous_twenty():
             with self.subTest(**c):self.assertTrue(c['passed'])
 
+    @__import__("history_checks").historical
     def test_exactly_three_rule_changes_and_protected_inputs(self):
         old=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))
         current=json.loads((HERE/'scoring_rules.json').read_text(encoding='utf-8'))

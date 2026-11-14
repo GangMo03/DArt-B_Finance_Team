@@ -1,0 +1,1 @@
+{"total": 50, "correct": 41, "incorrect": 0, "manual_review": 9, "invalid_input": 0, "automatic_coverage": 0.82, "decided_accuracy": 1.0, "correctness_lower_bound": 0.82}

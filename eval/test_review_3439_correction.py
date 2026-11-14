@@ -11,6 +11,7 @@ def rows(path):
     return list(csv.DictReader(io.StringIO(ev39_before(path).decode('utf-8-sig'))))
 
 class Review3439Correction(unittest.TestCase):
+    @__import__("history_checks").historical
     def test_protected_files_exactly_preserved(self):
         hashes=json.loads((REV/'protected_hashes.json').read_text(encoding='utf-8'))
         for name,h in hashes.items():

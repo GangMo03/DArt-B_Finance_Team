@@ -1,0 +1,134 @@
+[
+  {
+    "environment": "windows",
+    "process_audit": "24500.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "windows",
+    "process_audit": "26000.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "windows",
+    "process_audit": "27380.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "windows",
+    "process_audit": "28512.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "windows",
+    "process_audit": "28928.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "windows",
+    "process_audit": "9648.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "13624.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "29748.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "30384.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "6116.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "9564.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  },
+  {
+    "environment": "lf",
+    "process_audit": "9824.json",
+    "denied_accesses": [],
+    "external_inputs_allowed": false,
+    "cwd": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\unrelated_cwd",
+    "runtime_roots": [
+      "C:\\pythonstudy\\다트비_2026_2_학술제\\DArt-B_Finance_Team\\.venv",
+      "C:\\Users\\혁진\\AppData\\Local\\Python\\pythoncore-3.14-64"
+    ]
+  }
+]

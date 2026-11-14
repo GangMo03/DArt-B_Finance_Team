@@ -1,0 +1,14 @@
+{
+  "document_id": "20260701800627",
+  "publication_date": "2026-07-01",
+  "transaction_date": "2026-06-30",
+  "shares_transferred": 8118,
+  "holder_before": 12772903,
+  "holder_after": 12764785,
+  "holder_percent": 35.41,
+  "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260701800627",
+  "source_sha256": "0c2d3e0eb2c1e29c969e043552ea02aa72a6cb48c6d896b44ee80cf22e507d82",
+  "bond_series_link": "UNCONFIRMED_NO_SERIES_OR_ISSUE_DATE_IN_THIS_REPORT",
+  "not_used_in_required_answer": true,
+  "verified_actual_example": "2025-11-13; KIND_document:20251113002333 explicitly names 2024-11-11 issuance"
+}

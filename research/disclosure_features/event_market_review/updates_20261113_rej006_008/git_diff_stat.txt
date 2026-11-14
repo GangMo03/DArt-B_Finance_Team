@@ -1,0 +1,3 @@
+ .../updates_20261113_rej006_008/review_report.md   | 40 +++++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
+warning: in the working copy of 'research/disclosure_features/event_market_review/updates_20261113_rej006_008/review_report.md', LF will be replaced by CRLF the next time Git touches it

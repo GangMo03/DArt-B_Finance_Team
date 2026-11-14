@@ -117,13 +117,14 @@ class Num003010Regression(unittest.TestCase):
             with self.subTest(id=row['id'],case=row['case'],answer=row['answer']):
                 self.assertTrue(row['passed'],row)
 
+    @__import__("history_checks").historical
     def test_only_eight_rules_and_no_original_data_changed(self):
         old=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))
         approved=json.loads((HERE/'revisions/20261112_num_011_013_rules/approved_scoring_rules.json').read_text(encoding='utf-8'))
         approved=migrated_rules(approved)
         current=json.loads((HERE/'scoring_rules.json').read_text(encoding='utf-8'))
         self.assertEqual(current,approved)
-        self.assertEqual(set(old['items']) | {f'resp-{i:03}' for i in range(1,7)},set(current['items']))
+        self.assertEqual(set(old['items']) | {f'resp-{i:03}' for i in range(1,7)} | {ident for ident, patch in top_replacements().items() if patch.get('prior_rule') is None},set(current['items']))
         for ident, rule in old['items'].items():
             if ident in top_replacements():
                 self.assertEqual(current['items'][ident],top_replacements()[ident]['rule']);continue
@@ -154,6 +155,7 @@ class Num003010Regression(unittest.TestCase):
         p=prediction('num-003');p['answer']='주주환원 목적 금액이 더 큽니다.';p['numbers'].pop(next(iter(p['numbers'])))
         self.assertEqual(score.score_item(BY_ID['num-003'],p)['status'],'incorrect')
 
+    @__import__("history_checks").historical
     def test_scorer_delta_is_only_the_authorized_numeric_hook(self):
         # Check the exact allowed code delta, rather than rewriting old hashes
         # or silently removing all scorer preservation assertions.

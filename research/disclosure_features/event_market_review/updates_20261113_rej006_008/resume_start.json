@@ -1,0 +1,20 @@
+{
+  "baseline_files": 1578,
+  "authorized_existing_files": [
+    "eval/golden_set.jsonl",
+    "eval/review_45_revision.py",
+    "eval/review_revision.py",
+    "eval/scoring_rules.json",
+    "eval/test_ev43_official_completion.py",
+    "eval/test_review_4345.py",
+    "eval/test_scoring.py",
+    "research/disclosure_features/event_market_review/current_review.json"
+  ],
+  "unexpected_worktree_drift": [],
+  "index": {
+    "method": "git diff --cached --binary",
+    "sha256": "86c76f11997dc59cd0cc5781bd20e9bc0b7259434c03eb28c4438147ef92d831",
+    "bytes": 46550201,
+    "matches_original_4648_start": false
+  }
+}

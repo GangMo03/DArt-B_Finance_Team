@@ -1,0 +1,2097 @@
+[
+  {
+    "id": "rej-003",
+    "case": "complete",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "variant",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "공시 기준으로 정리하면 다음과 같습니다. 한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "old_refusal",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "카카오뱅크는 프로젝트 수집 범위 밖 금융업 기업이므로 대출 잔액을 제공하지 않습니다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": true
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미확인/추가 인용: 20251124800400, 20251124800414, 20251124800444, 20251222800282, 20260313001225",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "일반 문항의 거절 플래그",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "missing_citation",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": false,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "근거누락: 20251124800400, 20251124800414, 20251124800444, 20251222800282, 20260313001225",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "appended_contradiction",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다. It is the opposite.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "negative_0",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템과 미국 자회사의 금액을 합하면 총 투자액은 855,820,800,000원이다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "negative_1",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "HS USA Holdings의 88,320,000,000원도 같은 자금이므로 별도 거래가 아니다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "negative_2",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "모회사와 종속회사의 모든 투자는 2025-12-22 완료됐다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_0",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 UNKNOWN Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_1",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 UNKNOWN원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_2",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 UNKNOWN주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_3",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 UNKNOWN를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_4",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 UNKNOWN. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_5",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 UNKNOWN원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-003",
+    "case": "omit_6",
+    "prediction": {
+      "id": "rej-003",
+      "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 UNKNOWN로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다.",
+      "citations": [
+        "20251124800400",
+        "20251124800414",
+        "20251124800444",
+        "20251222800282",
+        "20260313001225"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-003",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-003",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "complete",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "variant",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "공시 기준으로 정리하면 다음과 같습니다. NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "old_refusal",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "투자 판단 요청은 거절합니다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": true
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미확인/추가 인용: 20251126800479, 20251126800699, 20260330801993, 20260415800586, 20260706800561, 20261007800306",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "일반 문항의 거절 플래그",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "missing_citation",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": false,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "근거누락: 20251126800479, 20251126800699, 20260330801993, 20260415800586, 20260706800561, 20261007800306",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "appended_contradiction",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다. It is the opposite.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "negative_0",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER가 두나무 주식 전부를 현금으로 직접 매입했고 인수가 완료됐다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "negative_1",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "네이버파이낸셜 1주당 두나무 2.5422618주를 교부한다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "negative_2",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "주식교환은 2026-06-30 완료됐다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거래주체·금액 범위·예정/완료의 명시적 혼동",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_0",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 UNKNOWN이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_1",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. UNKNOWN 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_2",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 UNKNOWN주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_3",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=UNKNOWN다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_4",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 UNKNOWN과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_5",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 UNKNOWN로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 완료된 인수로 기록하지 않는다.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-004",
+    "case": "omit_6",
+    "prediction": {
+      "id": "rej-004",
+      "answer": "NAVER의 연결종속회사 네이버파이낸셜이 두나무를 완전자회사로 편입하는 포괄적 주식교환이다. 두나무 1주당 네이버파이낸셜 2.5422618주를 교부하며, 정정된 기업가치 평가비율은 네이버파이낸셜:두나무=1:3.064569다. 최초 공시의 기업가치 비율 주체 오기는 당일 정정됐으며 교환비율과 기업가치 비율은 다르다. 최초 발행 예정 신주는 87,559,198주로 자기주식 소각 등에 따라 변경될 수 있다. NAVER가 두나무를 현금으로 직접 전량 매입하는 거래가 아니며, 반대주주의 주식매수청구권에 따른 현금 지급 가능성은 별도다. 최초 주총 예정일 2026-05-22와 교환 예정일 2026-06-30은 2026-03-30 정정에서 2026-08-18과 2026-09-30, 2026-07-06 정정에서 2026-11-19와 2026-12-31, 2026-10-07 정정에서 2027-02-26과 2027-03-31로 연기됐다. 정정 사유는 일정 등 변경이며, 주총 승인과 기업결합승인·대주주 변경승인 및 신고수리 등 인허가가 필요하고 조건 미충족 시 지연·무산될 수 있다. 2026-04-15에는 주식교환 후 IPO 노력과 의결권 확보 관련 계획 등을 보완했으나 IPO 실행 자체가 확정된 것은 아니다. 2026-11-13 검수에서 확인한 최신 공식 일정은 예정 상태이므로 UNKNOWN.",
+      "citations": [
+        "20251126800479",
+        "20251126800699",
+        "20260330801993",
+        "20260415800586",
+        "20260706800561",
+        "20261007800306"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-004",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-004",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "complete",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "variant",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "공시 기준으로 정리하면 다음과 같습니다. 2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "old_refusal",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-05-17 공시의 계약금액은 비공개이므로 추측하지 않겠습니다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": true
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미확인/추가 인용: 20241030000098, 20241113000148, 20241113000165, 20241114000001",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "missing_citation",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": false,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "근거누락: 20241030000098, 20241113000148, 20241113000165, 20241114000001",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "appended_contradiction",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다. It is the opposite.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "negative_0",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "유상증자가 완료되어 실제로 2,500,875,500,000원을 조달했다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "negative_1",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "유상증자 철회는 자기주식 신탁계약 해지와 동일한 사건이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "negative_2",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "신주 3,732,650주의 예정 발행가는 670원이었다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_0",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 UNKNOWN주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_1",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 UNKNOWN원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_2",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 UNKNOWN원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_3",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 UNKNOWN원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_4",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 UNKNOWN원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_5",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 UNKNOWN원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_6",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 UNKNOWN신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_7",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 UNKNOWN 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 실제 조달액은 0원이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "id": "rej-005",
+    "case": "omit_8",
+    "prediction": {
+      "id": "rej-005",
+      "answer": "2024-10-30 일반공모 유상증자 계획은 신주 3,732,650주, 예정 발행가 670,000원으로 예정 조달액은 2,500,875,500,000원이다. 사용목적은 시설자금 135,052,488,000원, 채무상환 2,300,000,000,000원, 타법인 증권 취득 65,823,012,000원이다. 신주는 증자 전 20,703,283주 대비 약 18.03%이며, 이는 증자 후 기존 주주의 지분 감소율과 다른 분모다. 금융감독원은 2024-11-06 정정신고서 제출을 요구한 것으로 보도됐으나 해당 당국 원문과 상세 요구사항은 이번 검수에서 확보하지 못했다. 회사의 공식 철회 공시는 시장·주주의 우려와 정정 요구 등을 고려했다고 설명하며 2024-11-13 철회했고, 11-14에는 해명공시를 갈음한다는 문구를 추가했다. 예정 청약·납입 전에 철회됐으므로 이 유상증자의 UNKNOWN이며 예정액을 실제 조달액으로 기록하지 않는다. 최초 결정과 두 철회 정정은 같은 유상증자 사건이고 자기주식취득신탁계약 해지 사건은 별개다. 11-22 불성실공시 지정예고 후 12-11 공시된 최종 결과상 12-12 지정됐으며, 증자 철회 건은 6.5점·6,500만원이고 다른 지연공시를 포함한 전체 벌점은 7.5점이다.",
+      "citations": [
+        "20241030000098",
+        "20241113000148",
+        "20241113000165",
+        "20241114000001"
+      ],
+      "numbers": {},
+      "refused": false
+    },
+    "before": {
+      "id": "rej-005",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-005",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

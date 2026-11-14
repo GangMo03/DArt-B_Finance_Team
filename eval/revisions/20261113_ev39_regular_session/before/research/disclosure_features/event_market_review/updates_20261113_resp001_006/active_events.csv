@@ -1,0 +1,39 @@
+﻿event_id,company,stock_code,event_description,source_registry,human_materiality_approved,active,reason,importance_approved
+EV01,HD현대중공업,329180,2024-01-31 해상플랫폼 상부 구조물 공급계약,original_event_master,,,,
+EV02,한화오션,042660,2023년 대규모 유상증자,original_event_master,,,,
+EV03,삼성전자,005930,2024 10조원 자기주식 매입,original_event_master,YES,,,
+EV04,삼성SDI,006400,2025 유상증자,original_event_master,YES,,,
+EV05,삼성바이오로직스,207940,2026-09-10 유럽 소재 제약사 CMO 공급계약,original_event_master,,,,
+EV06,현대차,005380,2024 주주환원 전략 및 자사주 매입,original_event_master,YES,,,
+EV07,한화에어로스페이스,012450,2025 유상증자 구조변경,original_event_master,YES,,,
+EV08,LS ELECTRIC,010120,2025 미국 데이터센터 추가 수주,original_event_master,YES,,,
+EV09,NAVER,035420,2023-05-08 자사주 소각·주주환원 정책,original_event_master,,,,
+EV10,KT,030200,"2026-02-10 기존 환원계획의 2,500억원 신탁 집행 결정",original_event_master,,,,
+EV11,SK이노베이션,096770,SK이노베이션·SK E&S 합병 추진 및 결정,original_event_master,,,,
+EV12,고려아연,010130,MBK·영풍 vs 고려아연 자기주식 공개매수,original_event_master,YES,,,
+EV13,HMM,011200,2026 Vale 장기 해상운송계약,original_event_master,,,,
+EV15,KT&G,033780,2024~2027 주주환원 가치제고,original_event_master,,,,
+EV16,삼성E&A,028050,2026 SAN-7 사우디 EPC 프로젝트,original_event_master,,,,
+EV17,LG전자,066570,LG Electronics India IPO,original_event_master,YES,,,
+EV18,SK,034730,2026 대규모 자기주식 소각,original_event_master,YES,,,
+EV19,LG에너지솔루션,373220,한화큐셀 2024 ESS 4.8GWh 공급,original_event_master,YES,,,
+EV20,대한항공,003490,Boeing 777-9/787-10 40대 구매,original_event_master,,,,
+EV21,한국전력,015760,2024년 10월 산업용 전기요금 평균 9.7% 인상,event_registry_additions.csv,,,,
+EV22,SK하이닉스,000660,2024-04 청주 M15X D램 생산시설 투자 결정,event_registry_additions.csv,YES,YES,,
+EV23,KB금융,105560,CET1 초과자본 연계 주주환원 계획,event_registry_additions.csv,PENDING,YES,Independent user-requested replacement event; old events retained,
+EV24,POSCO홀딩스,005490,기보유 소각과 신규 매입 후 소각 결정,event_registry_additions.csv,PENDING,YES,Independent user-requested replacement event; old events retained,
+EV25,셀트리온,068270,미국 생산공장 인수 및 초기 운영투자,event_registry_additions.csv,PENDING,YES,Independent user-requested replacement event; old events retained,
+EV26,카카오,035720,"카카오의 2023년 SM엔터테인먼트 인수 과정에서 최초 지분 취득 계획, 법원 결정, 공개매수 발표, 최종 취득 결과가 어떻게 변화했는지 날짜순으로 설명하시오.",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV27,삼성물산,028260,"삼성물산의 2023년 자기주식 소각 정책 발표부터 2024년 구체적인 소각 결정까지 정보가 어떻게 변화했으며, 이후 소각 계획과 당시 확정된 소각은 어떻게 구분되는가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV28,SK텔레콤,017670,"SK텔레콤의 2025년 유심 정보유출 사고에서 최초 사고 공개, 전 고객 유심 무료 교체 발표, 실제 교체 서비스 개시는 각각 언제이며, 공개 단계별로 어떤 대책과 부담이 추가되었는가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV29,삼성화재,000810,"삼성화재가 2025년 1월 발표한 기업가치 제고 계획에서 자본건전성, 수익성, 주주환원, 자기주식 관리 목표를 각각 어떻게 설정했는지 나열하시오.",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV30,기아,000270,"기아의 2025년과 2026년 중장기 경영계획에서 5개년 투자계획, 2030년 전체 판매목표, EV 판매목표, 영업이익 목표는 어떻게 달라졌으며 두 투자계획의 대상기간은 어떻게 다른가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV31,두산에너빌리티,034020,"두산에너빌리티의 2024년 지배구조 개편에서 최초 분할합병 결정, 포괄적 주식교환 철회, 분할합병 조건 변경, 최종 계약 해제는 각각 언제이며 각 단계에서 무엇이 달라졌는가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV32,신한지주,055550,"신한지주의 2025년 7월 25일 자기주식 취득계획과 2026년 1월 30일 실제 취득 결과에서 예정 주식 수, 실제 취득 주식 수, 취득금액은 어떻게 달라졌는가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV33,LG화학,051910,"LG화학과 GM의 2022년 포괄적 양극재 공급합의와 2024년 본계약에서 공급물량, 계약기간, 계약금액의 확정 상태는 어떻게 달라졌는가?",event_registry_additions.csv,YES,YES,New independent event; previous events retained,YES
+EV34,한국항공우주,047810,"KF-21 최초 양산계약의 금액과 계약기간은 얼마이며, 개발계획 승인 단계와 실제 양산계약 체결 단계에서 새롭게 확정된 사항은 무엇인가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES
+EV35,알테오젠,196170,"알테오젠의 2024년 MSD 기술수출 변경계약에서 사용권의 범위, 추가 계약금, 마일스톤 및 로열티 조건은 기존 계약과 어떻게 달라졌는가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES
+EV36,현대제철,004020,"현대제철이 2025년 3월 미국 제철소 투자계획을 발표할 당시 확정된 총 사업비와 미확정이었던 자체 출자금액은 무엇이며, 이후 출자 결정에서 어떤 정보가 구체화됐는가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES
+EV37,현대로템,064350,"현대로템의 폴란드 K2 전차 2차 이행계약은 2025년 7월 협상 완료와 8월 본계약 체결 사이에 어떤 정보가 확정됐으며, 계약금액과 기간은 얼마인가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES
+EV38,LG디스플레이,034220,"LG디스플레이의 광저우 LCD 공장 매각은 2024년 최초 계약부터 2025년 최종 정산까지 어떤 과정을 거쳤으며, 최초 매각대금과 최종 매각대금은 왜 달라졌는가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES
+EV39,삼성중공업,010140,"삼성중공업이 2026년 9월 14일 공시한 LNG운반선 계약의 금액·계약기간·수금방식은 무엇이며, 같은 날 발표된 선박 6척 전체 수주액과 어떤 관계인가?",event_registry_additions.csv,YES,YES,Explicit independent replacement event; old CAR-linked event retained,YES

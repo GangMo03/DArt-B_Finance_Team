@@ -1,0 +1,46 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "447510f64d99b1fc7b80ba54cd401a802f39e7d0d624aeb1202df9aef798a035",
+    "after_sha256": "6e6c757d5fe82c4d4d6f6ebe65b83458de508b301879ab673b21be424539bbd2"
+  },
+  "eval/review_4950_revision.py": {
+    "before_sha256": "8b6387f564283a0ef4a44ea15f087c5a19a53ea1c5922ae285fbddfb6b7fe39d",
+    "after_sha256": "cf1c3c79e6cfdeb3a8059250feff2a46db079700867569c1ea6aaded5ac0b369"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "6630057524ab403608fa84677a221adc38e9c7036d0f92a581e061c549d121ce",
+    "after_sha256": "4c35c7ca748541faa28bb60d0f46f1bb8fc734fec8bccd18724de8b32d396be0"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "d1446e6bc2ffd8a8931a1299b6cf12de613d75793d64a2895ebf319a499b9396",
+    "after_sha256": "1d8fe01f4b35bb0ac169693b972ac0715f0025cf3ff05d1d705953224332b1cc"
+  },
+  "eval/test_fact_006_010_rules.py": {
+    "before_sha256": "8a1232bf1a8c95be1ecf8e43315a8f52542043c8ce04ad0be376d3fffbeafb49",
+    "after_sha256": "9158b59ab369479ca3e86851ced93b5dd0536dbcf7ff47e59e7a25dfc6cefa78"
+  },
+  "eval/test_fact_rules.py": {
+    "before_sha256": "112b2e9468cbe7ace144b36c76323714cd69df013b5881f0bc2b8ecb1147e95b",
+    "after_sha256": "54d9c0d5106915c4f99b42d5aafc4cc0aa52ae2b6b762d861d3a6d0a3a609225"
+  },
+  "eval/test_num_003_010_rules.py": {
+    "before_sha256": "8b1fdc39fd4eab43f529e754a99158b3182b3ad1b0bdd58958ef6e1af5cd3ba7",
+    "after_sha256": "eeb3d717c4c442d9f3e39e7a353dcb27e4db6d4a9ad6e592d15a6a56d14e4ad7"
+  },
+  "eval/test_num_rules.py": {
+    "before_sha256": "c3ec4eb40b945b1cac982c2f448e3ae854a381716ce9d7cdcd89df9f0eaa71d5",
+    "after_sha256": "21f0c94c07a48227c42eb5ef455d54e74769ec980b450bc2d852900ff47ce5f8"
+  },
+  "eval/test_review_4950.py": {
+    "before_sha256": "fea2252b998bc4bfba09dc567addc912a83cb33794f19c8113905f51741f6774",
+    "after_sha256": "867b6d0d3589a3c7acda5e31c1384144fa1a28a1fe20e3554aa26d46eba2f2ab"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "f2bc434a9df2062a8073f3fbf2493f4e054d72a4419faedf32c23474bee12980",
+    "after_sha256": "2255a4547cd24a85dd38bdb4c7caba5626f67cd7b494c8ceca7e114c01657816"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "a51acec271d2b276c1d57a2b274ebbca0c36707244b983831cf28d841faf277e",
+    "after_sha256": "0e0b5ddd1e97bbb5485ed5135b97ec8f99fa529e52c69d400fd7e8c33fb0c006"
+  }
+}

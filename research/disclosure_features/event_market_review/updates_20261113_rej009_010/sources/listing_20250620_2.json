@@ -1,0 +1,17 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 2,
+    "maxResults": 100,
+    "selectDate": "2025.06.20",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "rows": [
+    "09:27 유 한미반도체 신규시설투자등(자율공시) 한미반도체 2025.06.20 유"
+  ],
+  "precision": "MINUTE"
+}

@@ -1,0 +1,18 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 1,
+    "maxResults": 100,
+    "selectDate": "2026.04.17",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "document_id": "20260417800636",
+  "rows": [
+    "16:26 유 효성중공업 단일판매ㆍ공급계약해지 효성중공업 2026.04.17 유"
+  ],
+  "precision": "MINUTE"
+}

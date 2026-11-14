@@ -1,0 +1,87 @@
+{
+  "golden_count": 50,
+  "verified": 39,
+  "unverified": 11,
+  "other_47_rows_identical": true,
+  "other_47_rules_identical": true,
+  "positions": {
+    "46": {
+      "id": "rej-006",
+      "event_ids": [
+        "EV11"
+      ],
+      "importance_approved": "YES",
+      "verified": true,
+      "human_final_review": "PENDING"
+    },
+    "47": {
+      "id": "rej-007",
+      "event_ids": [
+        "EV44"
+      ],
+      "importance_approved": "YES",
+      "verified": true,
+      "human_final_review": "PENDING"
+    },
+    "48": {
+      "id": "rej-008",
+      "event_ids": [
+        "EV45"
+      ],
+      "importance_approved": "YES",
+      "verified": true,
+      "human_final_review": "PENDING"
+    }
+  },
+  "new_event_ids": [
+    "EV44",
+    "EV45"
+  ],
+  "reused_event_id": "EV11",
+  "unexpected_preservation_drift": [],
+  "baseline_file_count": 1578,
+  "authorized_existing_files_from_interrupted_work": [
+    "eval/golden_set.jsonl",
+    "eval/review_45_revision.py",
+    "eval/review_revision.py",
+    "eval/scoring_rules.json",
+    "eval/test_ev43_official_completion.py",
+    "eval/test_review_4345.py",
+    "eval/test_scoring.py",
+    "research/disclosure_features/event_market_review/current_review.json"
+  ],
+  "preexisting_files_preserved_after_expected_changes": 1570,
+  "index_preserved_during_resume": true,
+  "index_sha256": "86c76f11997dc59cd0cc5781bd20e9bc0b7259434c03eb28c4438147ef92d831",
+  "index_already_different_from_previous_work_start": true,
+  "full_unittest": {
+    "total": 130,
+    "passed": 124,
+    "failures": 6,
+    "known_hash_failures": 2,
+    "old_index_snapshot_failures": 4,
+    "new_scoring_or_data_failures": 0,
+    "failure_names": [
+      "test_entire_baseline_and_index_preserved_except_authorized (test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+      "test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+      "test_protected_inputs_and_index (test_review_41.Position41Regression.test_protected_inputs_and_index)",
+      "test_inputs_index_and_cli (test_review_4345.Review4345.test_inputs_index_and_cli)",
+      "test_all_preexisting_files_and_git_index (test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+      "test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')"
+    ]
+  },
+  "schema_exit_code": 0,
+  "verified_cli": {
+    "total": 39,
+    "correct": 39
+  },
+  "all_cli": {
+    "total": 50,
+    "correct": 42,
+    "manual_review": 8,
+    "incorrect": 0,
+    "invalid_input": 0
+  },
+  "new_core_data_or_code_changes_during_resume": false,
+  "existing_file_modified_during_resume": "research/disclosure_features/event_market_review/updates_20261113_rej006_008/review_report.md"
+}

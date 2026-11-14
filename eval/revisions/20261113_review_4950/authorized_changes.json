@@ -1,0 +1,30 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "456bd8da873f02453b9a5b72a6667c9f0d7764f86d6b463095e7800902e1df5d",
+    "after_sha256": "447510f64d99b1fc7b80ba54cd401a802f39e7d0d624aeb1202df9aef798a035"
+  },
+  "eval/review_4648_revision.py": {
+    "before_sha256": "5170fafc52a12d6fd18b1bde30bf1d388c5696d34e7218f8ca0973d7e38a1103",
+    "after_sha256": "54b48ce766122bd98010b4701eaa455e33102ad25d69def9c40a1d4a9ce1fb73"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "40f66533772050db4d9868245a15790adfb966c59866b9765fb8c352d3229ffa",
+    "after_sha256": "6630057524ab403608fa84677a221adc38e9c7036d0f92a581e061c549d121ce"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "492d960cefb21b79bed261d4a63a6e8203a04500b1955adf987733882cc7a12d",
+    "after_sha256": "d1446e6bc2ffd8a8931a1299b6cf12de613d75793d64a2895ebf319a499b9396"
+  },
+  "eval/test_review_4648.py": {
+    "before_sha256": "be37c9cfe11c168029db7a3e691f106f85a46413f11ba8b024766df623e58996",
+    "after_sha256": "d464ba87399600c30b2bfc3c3d5dffc9290853716e26018df64306bc02adc171"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "7f50449fcbb6c371094977709eda825278eac313867cd6908ffc04b5e4e98e30",
+    "after_sha256": "f2bc434a9df2062a8073f3fbf2493f4e054d72a4419faedf32c23474bee12980"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "52280a88b0978d308f64876b576747ec5ea69f083284ab13c6a2b92a5b81218e",
+    "after_sha256": "a51acec271d2b276c1d57a2b274ebbca0c36707244b983831cf28d841faf277e"
+  }
+}

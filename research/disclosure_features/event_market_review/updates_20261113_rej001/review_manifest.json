@@ -1,0 +1,11 @@
+{
+  "parent_directory": "updates_20261113_resp001_006",
+  "merge_key": "event_id",
+  "new_event_ids": [
+    "EV40"
+  ],
+  "golden_position": 41,
+  "question_id": "rej-001",
+  "single_economic_event": true,
+  "importance_approved": "PENDING"
+}

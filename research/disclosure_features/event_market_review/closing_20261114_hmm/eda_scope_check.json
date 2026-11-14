@@ -1,0 +1,110 @@
+{
+  "file": "actual_eda.html",
+  "sha256": "4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f",
+  "cutoff": "2026-06-30",
+  "config": {
+    "model": "OLS market model",
+    "estimation": [
+      -150,
+      -21
+    ],
+    "windows": [
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "event_rule": "strictly next index-calendar trading day after rcept_dt",
+    "cutoff": "2026-06-30",
+    "returns": "simple, calendar-aligned, no fill",
+    "estimation_missing": "reject entire window",
+    "zero_volume": "mask return when current or previous volume is not positive",
+    "price_adjustment": "UNVERIFIED; exploratory output",
+    "curves": [
+      -5,
+      20
+    ],
+    "input_fingerprints": {
+      "prices": "270adb8681621d93d7086a02b8dcf3d2ad54e09e627474f8e24db66eb9a475aa",
+      "indices": "986b4ba89eb21bec5ac58a21f7ca368df6b6dbaf65b142914de6e352d263ded8",
+      "calendar": "cb609cd9db6c9f28cff4fff7370b8b824ebdc9208300f5c56a71c6d5a0c823b8",
+      "market_mapping": "b5e8b6381d963dbd09c5b77cf47e82cb6b453545de6ad0ee1bd7b934f5193fa3"
+    }
+  },
+  "company": {
+    "corp_code": "00164645",
+    "corp_name": "HMM",
+    "stock_code": "011200",
+    "induty_code": "50112",
+    "sector": "업종코드 50112 (외항 화물 운송업)",
+    "broad_sector": "업종코드 50 (수상 운송업)"
+  },
+  "original_event": {
+    "event_id": "EV13",
+    "company": "HMM",
+    "event_type": "공급계약",
+    "event_name": "2026 Vale 장기 해상운송계약",
+    "earliest_confirmed_or_background_date": "2026-06-29",
+    "reference_date": "2026-09-08",
+    "representative_gold_value_raw": "약 4조6972억원 장기계약; 기존 Vale 계약·선박투자는 별도 관련 사건",
+    "reference_point_value_raw": "계약액≈4,697,200,000,000 KRW; 장기운송",
+    "verification_status": "기존 조사 / 직접 URL 재확인 필요",
+    "sample_judgement": "조건부 확정",
+    "source_url": "https://dartbrief.com/disclosures/20260908800128",
+    "notes": "대표 사건값이며 개별 정보 공개 시점별 값은 golden_samples.csv 참조"
+  },
+  "related_investment": {
+    "rcept_no": "20260624800682",
+    "corp_code": "00164645",
+    "rcept_date": "2026-06-24",
+    "report_nm": "신규시설투자등              ",
+    "category": "시설투자",
+    "selected": 1,
+    "original_candidate": 1,
+    "parse_status": "ok",
+    "is_correction": 0,
+    "financial_available_date": "2026-05-13",
+    "debt_to_equity": 29.9086658303,
+    "current_ratio": 416.4802050952,
+    "event_date": "2026-06-25",
+    "snapshot_id": "20260513000483:2026:11013:CFS",
+    "fiscal_year": 2026.0,
+    "fiscal_quarter": 1.0,
+    "fs_div": "CFS",
+    "n_sections": 1.0,
+    "n_tables": 1.0,
+    "n_chunks": 2.0,
+    "n_chars": 43.0,
+    "parsed_at": "2026-11-12 09:51:50",
+    "chain_root": "20260624800682",
+    "subtype": "",
+    "withdrawn": 0,
+    "later_corrected": 0,
+    "subsidiary_report": 0.0,
+    "dup_separate": 0.0,
+    "source_conflict": 0,
+    "car1": -0.0199843767,
+    "car1_status": "ok",
+    "car1_overlap": 0.0,
+    "car5": null,
+    "car5_status": "reaction_after_cutoff",
+    "car5_overlap": 1.0,
+    "car20": null,
+    "car20_status": "reaction_after_cutoff",
+    "car20_overlap": 1.0
+  },
+  "contract_receipts_present": [],
+  "metadata_contract_receipts_present": [],
+  "attach_investment_car_to_contract": false,
+  "decision": "A_POST_CUTOFF_SOURCE_VALIDATION_ONLY",
+  "analysis_inclusion": false,
+  "reason": "Existing EV13 representative was September transport contract, not June investment; no source data, EDA scope, event date or CAR altered"
+}

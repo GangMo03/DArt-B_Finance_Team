@@ -1,0 +1,58 @@
+[
+  {
+    "title": "신탁계약해지 결과보고서",
+    "dcmNo": "10989398",
+    "eleId": "1",
+    "offset": "580",
+    "length": "2395",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 발행인의 명칭 및 주소",
+    "dcmNo": "10989398",
+    "eleId": "2",
+    "offset": "3034",
+    "length": "443",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 신탁계약등 해지보고에 관한 내용",
+    "dcmNo": "10989398",
+    "eleId": "5",
+    "offset": "3481",
+    "length": "1247",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 신탁계약등 해지내용",
+    "dcmNo": "10989398",
+    "eleId": "8",
+    "offset": "4732",
+    "length": "1673",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 신탁계약을 통한 해당법인 발행주식 취득ㆍ처분 현황",
+    "dcmNo": "10989398",
+    "eleId": "9",
+    "offset": "6409",
+    "length": "7942",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 신탁계약을 통한 취득 예정 내용과 실제 취득 내용의 일치 여부",
+    "dcmNo": "10989398",
+    "eleId": "10",
+    "offset": "14355",
+    "length": "2574",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "6. 신탁계약등 해지후 자기주식등 보유현황",
+    "dcmNo": "10989398",
+    "eleId": "11",
+    "offset": "16933",
+    "length": "4998",
+    "dtd": "dart4.xsd"
+  }
+]

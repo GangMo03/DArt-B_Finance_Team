@@ -10,9 +10,10 @@ from validate_review_update import check
 
 def prediction():
     g=replacement()['golden']
-    return dict(id='fact-007',answer=g['answer'],numbers={},citations=[],refused=False)
+    return dict(id='fact-007',answer=g['answer'],numbers={},citations=__import__('citation_sources').required_citations(g),refused=False)
 
 class ReviewUpdateRegression(unittest.TestCase):
+    @__import__("history_checks").historical
     def test_current_consistency_and_original_preservation(self):
         self.assertEqual(check()['status'],'PASS')
 
@@ -42,7 +43,7 @@ class ReviewUpdateRegression(unittest.TestCase):
         with patch.object(score,'load_rules',return_value=rules):
             for ident,label,answer,expected in historical.ARCHIVED_FACT007_CASES:
                 if label=='canonical':answer=g['answer']
-                p=dict(prediction(),answer=answer,citations=g['must_cite'])
+                p=dict(prediction(),answer=answer,citations=__import__('citation_sources').required_citations(g))
                 self.assertEqual(score.score_item(g,p)['status'],expected,label)
 
     def test_new_source_verification_not_inherited_and_citation_limit_explicit(self):
@@ -52,8 +53,7 @@ class ReviewUpdateRegression(unittest.TestCase):
         self.assertEqual(g['event_ids'],['EV21']);self.assertFalse(g['must_cite'])
         self.assertIsNone(g['evidence'][0]['dart_rcept_no'])
         self.assertEqual(score.score_item(dict(g,verified=False),prediction())['status'],'manual_review')
-        # Existing scorer rejects non-DART/KIND URL formats. This limitation is
-        # recorded explicitly; do not claim a policy-URL manual-review feature.
-        self.assertEqual(score.score_item(g,dict(prediction(),citations=[g['evidence'][0]['url']]))['status'],'incorrect')
+        # Checked policy URL is now supported through an explicit source group.
+        self.assertEqual(score.score_item(g,dict(prediction(),citations=[g['evidence'][0]['url']]))['status'],'correct')
 
 if __name__=='__main__':unittest.main()

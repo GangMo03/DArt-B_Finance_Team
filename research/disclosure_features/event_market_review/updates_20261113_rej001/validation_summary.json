@@ -1,0 +1,20 @@
+{
+  "changed_existing_files": [
+    "eval/ev39_revision.py",
+    "eval/golden_set.jsonl",
+    "eval/review_revision.py",
+    "eval/scoring_rules.json",
+    "eval/test_ev39_regular_session.py",
+    "eval/test_scoring.py",
+    "eval/validate_review_update.py",
+    "research/disclosure_features/event_market_review/current_review.json"
+  ],
+  "protected_existing_files": 1024,
+  "index_unchanged": true,
+  "golden_count": 50,
+  "verified_count": 33,
+  "unittest_total": 108,
+  "preexisting_failures": 2,
+  "new_failures": 0,
+  "source_evidence_format": "checked findings JSON; raw HTML not archived"
+}

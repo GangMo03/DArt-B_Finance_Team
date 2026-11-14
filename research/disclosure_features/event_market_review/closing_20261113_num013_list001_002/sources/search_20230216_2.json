@@ -1,0 +1,22 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 2,
+    "maxResults": 100,
+    "selectDate": "2023.02.16",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "rows": [
+    {
+      "text": "07:36 유 삼성물산 수시공시의무관련사항(공정공시) 삼성물산 2023.02.16 유",
+      "ids": [
+        "20230216800001",
+        "20230216800001"
+      ]
+    }
+  ]
+}

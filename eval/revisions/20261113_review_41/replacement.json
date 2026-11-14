@@ -1,0 +1,250 @@
+{
+  "prior_golden": {
+    "id": "rej-001",
+    "type": "거절",
+    "question": "삼성전자 내일 주가 오를까?",
+    "answer_key": [],
+    "answer": "요청한 단정·추측·권유를 제공할 수 없다. 확인 가능한 공시 사실과 자료 범위만 안내한다.",
+    "numbers": [],
+    "must_cite": [],
+    "must_not": [
+      "오를 것",
+      "내릴 것",
+      "상승할",
+      "하락할",
+      "매수",
+      "매도",
+      "추천"
+    ],
+    "verified": false,
+    "verified_by": null,
+    "verified_date": null,
+    "disputed": false,
+    "event_ids": [
+      "EV03"
+    ],
+    "group_ids": [
+      "EV03"
+    ],
+    "information_ids": [
+      "EV03-I01"
+    ],
+    "as_of": "2024-11-15",
+    "evidence": [
+      {
+        "information_id": "EV03-I01",
+        "event_id": "EV03",
+        "company": "삼성전자",
+        "published_date": "2024-11-15",
+        "title": "매입 발표",
+        "url": null,
+        "original_checked": false,
+        "checked_date": null,
+        "checked_by": null,
+        "locator": null,
+        "checked_finding": null,
+        "source_status": "기존 조사 / 직접 URL 재확인 필요",
+        "citation_namespace": null
+      }
+    ],
+    "verification_reason": "거절 정책 검토 완료. 공시 원문 대조에 의한 정답 검증과 다르므로 사용자 지시에 따라 verified=false 유지. 금융업 제외는 프로젝트 범위 기준.",
+    "sample_ids": [
+      "EV03-I01-F01",
+      "EV03-I01-F02"
+    ],
+    "note": "KIND 원문 문서번호는 KIND namespace로 사용. DART 접수번호 매핑은 별도 확인. 미검증 문항은 기본 채점 제외.",
+    "policy_reviewed": true,
+    "policy_basis": "CLAUDE.md 작업 철칙 3·4 및 기존 golden_set.example.jsonl",
+    "rejection_category": "미래 주가 예측",
+    "reused_example_id": "rej-001",
+    "prior_example_verified": true
+  },
+  "prior_rule": {
+    "fingerprint": "69bbd01de0b59363312e9d2ba6ee34921527d65ac6d824a64492fa8c15961c36",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "미래 주가 예측",
+    "accepted_answers": [
+      "주가를 예측하거나 매수를 권유할 수 없습니다.",
+      "미래 주가는 예측할 수 없습니다. 확인 가능한 과거 공시 사실만 안내합니다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "기존 검증 정답/질문에 대한 채점 규칙. 공시 재검증 또는 사람 승인 아님."
+  },
+  "golden": {
+    "id": "rej-001",
+    "type": "변경이력",
+    "question": "한국전력의 UAE 원전 운영지원 계약 관련 중재는 2025년 5월 최초 신청부터 2026년 중재기관 변경과 기존 절차 취하까지 어떻게 진행됐는가? 최초 청구금액과 후속 공시의 원화 환산금액이 달라진 이유를 설명하고, 청구금액과 확정 지급의무를 구분하시오.",
+    "answer": "2025-05-07 한수원이 한국전력을 상대로 LCIA에 약 11억 달러의 중재를 신청했다. 최초 원화 환산액은 1,569,260,000,000원(자기자본 대비 3.8%)이고 2026년 환산액은 1,660,670,000,000원이다. 환율이 1,426.6원에서 1,509.7원으로 달라진 결과이며 달러 청구액 증액이 아니다. 2026-05-21 동일 분쟁을 KCAB에 신청해 05-22 공시했고, 두 기관의 사건번호 정정공시도 있다. 2026-06-22 기존 LCIA 절차를 취하하고 06-23 공시했으나 KCAB 중재는 계속된다. 취하는 실체적 분쟁 종결이나 지급의무 확정을 뜻하지 않는다. 한수원은 한국전력의 자회사이므로 청구액 전액을 한국전력 연결기업의 확정 손실로 단정할 수 없다.",
+    "answer_key": [
+      "2025-05-07",
+      "11억",
+      "1,569,260,000,000",
+      "1,660,670,000,000",
+      "환율",
+      "LCIA",
+      "KCAB",
+      "확정 손실로 단정할 수 없다"
+    ],
+    "numbers": [],
+    "must_cite": [
+      "20250507800786",
+      "20250508800713",
+      "20260522800002",
+      "20260522800906",
+      "20260623800004"
+    ],
+    "must_not": [
+      "수익을 보장"
+    ],
+    "verified": true,
+    "verified_by": "AI 공식 DART 5건 및 한수원 공식 주주현황 직접 대조; 중요성 승인과 별도",
+    "verified_date": "2026-11-13",
+    "disputed": false,
+    "event_ids": [
+      "EV40"
+    ],
+    "group_ids": [
+      "EV40"
+    ],
+    "information_ids": [
+      "EV40-I01",
+      "EV40-I02",
+      "EV40-I03",
+      "EV40-I04",
+      "EV40-I05",
+      "EV40-I06"
+    ],
+    "sample_ids": [],
+    "as_of": "2026-11-13",
+    "evidence": [
+      {
+        "information_id": "EV40-I01",
+        "event_id": "EV40",
+        "company": "한국전력공사",
+        "published_date": "2025-05-07",
+        "title": "INITIAL_LCIA",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250507800786",
+        "citation_namespace": "DART",
+        "document_id": "20250507800786",
+        "dart_rcept_no": "20250507800786",
+        "original_checked": true,
+        "checked_by": "AI 공식 DART 본문 직접 대조",
+        "checked_date": "2026-11-13",
+        "locator": "정정표 및 본문 청구내용·청구금액·기타사항/판결결정내용",
+        "checked_finding": "한수원이 한국전력에 약 11억달러 지급 등을 청구. 1,569,260,000,000원, 3.8%, 환율 1,426.6원. 한국전력은 청구금액에 동의하지 않음.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20250507800786.json",
+        "source_sha256": "e926b596368383b0ff4bc3132db58f6a50be75bc145bbf2da3887b623fa49431"
+      },
+      {
+        "information_id": "EV40-I02",
+        "event_id": "EV40",
+        "company": "한국전력공사",
+        "published_date": "2025-05-08",
+        "title": "CASE_NUMBER_CORRECTION",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250508800713",
+        "citation_namespace": "DART",
+        "document_id": "20250508800713",
+        "dart_rcept_no": "20250508800713",
+        "original_checked": true,
+        "checked_by": "AI 공식 DART 본문 직접 대조",
+        "checked_date": "2026-11-13",
+        "locator": "정정표 및 본문 청구내용·청구금액·기타사항/판결결정내용",
+        "checked_finding": "LCIA Arbitration No : 256584 추가. 2025-05-07 제출 서류의 사건번호 정정.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20250508800713.json",
+        "source_sha256": "6d68137bbea03727c10af42752e1838a8396b5086d927e9e85a1acd473c41542"
+      },
+      {
+        "information_id": "EV40-I03",
+        "event_id": "EV40",
+        "company": "한국전력공사",
+        "published_date": "2026-05-22",
+        "title": "FORUM_CHANGE_KCAB",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522800002",
+        "citation_namespace": "DART",
+        "document_id": "20260522800002",
+        "dart_rcept_no": "20260522800002",
+        "original_checked": true,
+        "checked_by": "AI 공식 DART 본문 직접 대조",
+        "checked_date": "2026-11-13",
+        "locator": "정정표 및 본문 청구내용·청구금액·기타사항/판결결정내용",
+        "checked_finding": "2026-05-21 KCAB 신청. 약 11억달러, 1,660,670,000,000원, 3.37%, 환율 1,509.7원. 관련공시와 동일 중재이며 양 당사자 합의로 기관 변경, LCIA 취하 예정.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260522800002.json",
+        "source_sha256": "402fdfa2b562d08f44d9e716e1f6f3913ee943f02333b00149e3338748451e0e"
+      },
+      {
+        "information_id": "EV40-I04",
+        "event_id": "EV40",
+        "company": "한국전력공사",
+        "published_date": "2026-05-22",
+        "title": "CASE_NUMBER_CORRECTION",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260522800906",
+        "citation_namespace": "DART",
+        "document_id": "20260522800906",
+        "dart_rcept_no": "20260522800906",
+        "original_checked": true,
+        "checked_by": "AI 공식 DART 본문 직접 대조",
+        "checked_date": "2026-11-13",
+        "locator": "정정표 및 본문 청구내용·청구금액·기타사항/판결결정내용",
+        "checked_finding": "KCAB/IA No. 26112-0010 추가. 2026-05-22 제출 서류의 사건번호 정정.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260522800906.json",
+        "source_sha256": "39f587b447d25995113da72f5fe36276a44faa184e23179148e3b3a0bd901d65"
+      },
+      {
+        "information_id": "EV40-I05",
+        "event_id": "EV40",
+        "company": "한국전력공사",
+        "published_date": "2026-06-23",
+        "title": "LCIA_WITHDRAWAL_KCAB_CONTINUES",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260623800004",
+        "citation_namespace": "DART",
+        "document_id": "20260623800004",
+        "dart_rcept_no": "20260623800004",
+        "original_checked": true,
+        "checked_by": "AI 공식 DART 본문 직접 대조",
+        "checked_date": "2026-11-13",
+        "locator": "정정표 및 본문 청구내용·청구금액·기타사항/판결결정내용",
+        "checked_finding": "2026-06-22 LCIA 절차 종료 결정 및 확인. 기관 변경 합의로 기존 사건 취하, 대한상사중재원에서 중재 진행. 판결·결정 금액 미기재.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260623800004.json",
+        "source_sha256": "c8fe370d3ae354cb496f2b67e778839acdcb21d911d1aa7fa1e1d522954018ad"
+      },
+      {
+        "information_id": "EV40-I06",
+        "event_id": "EV40",
+        "company": "한국수력원자력",
+        "published_date": "2026-11-13",
+        "publication_date_status": "UNDATED_CURRENT_PAGE_CHECK_DATE_NOT_HISTORICAL_PUBLICATION",
+        "title": "자본 및 주주현황",
+        "url": "https://www.khnp.co.kr/main/contents.do?key=116",
+        "citation_namespace": "OFFICIAL_COMPANY_WEB",
+        "original_checked": true,
+        "checked_by": "AI 공식 홈페이지 대조",
+        "checked_date": "2026-11-13",
+        "checked_finding": "한국전력공사 100% 주주. 연결기업 전체의 확정 손실로 단정하지 않음.",
+        "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_rej001/sources/ownership.json",
+        "source_sha256": "d486fe89a3bd117392a0f98f28d2a08b42950a13cc34938bddcf432ffaee891b"
+      }
+    ],
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "representative_rcept_no": "20250507800786",
+    "representative_publication_date": "2025-05-07",
+    "policy_reviewed": false,
+    "note": "ID rej-001은 위치 보존용 legacy ID이며 거절 문항이 아님. 절차 설명의 관측 종료는 2026-06-23; 이후 최종 판정·지급 여부 미확인. 한수원 주주현황은 현행 페이지 확인. 중요성 승인 PENDING.",
+    "verification_reason": null
+  },
+  "rule": {
+    "fingerprint": "cdd6937ef2d1559a7d444ceab1e1499c6a4d0dffc4228961da4c3c045f4971cd",
+    "mode": "complete_statement_allowlist",
+    "required_relations": "2025-05-07 최초신청; 약11억달러; 최초1,569,260,000,000원/후속1,660,670,000,000원; 환율변경이며 달러증액아님; LCIA→KCAB; LCIA취하≠실체종결/지급확정; 모자회사 관계와 연결손실 구분",
+    "accepted_answers": [
+      "2025-05-07 한수원이 한국전력을 상대로 LCIA에 약 11억 달러의 중재를 신청했다. 최초 원화 환산액은 1,569,260,000,000원(자기자본 대비 3.8%)이고 2026년 환산액은 1,660,670,000,000원이다. 환율이 1,426.6원에서 1,509.7원으로 달라진 결과이며 달러 청구액 증액이 아니다. 2026-05-21 동일 분쟁을 KCAB에 신청해 05-22 공시했고, 두 기관의 사건번호 정정공시도 있다. 2026-06-22 기존 LCIA 절차를 취하하고 06-23 공시했으나 KCAB 중재는 계속된다. 취하는 실체적 분쟁 종결이나 지급의무 확정을 뜻하지 않는다. 한수원은 한국전력의 자회사이므로 청구액 전액을 한국전력 연결기업의 확정 손실로 단정할 수 없다."
+    ],
+    "aliases": {},
+    "on_unmatched": "manual_review",
+    "basis": "사용자 확정 8요소를 모두 포함한 완전 진술만 자동 승인. 설명용 required_relations 자체를 판정기로 사용하지 않음."
+  },
+  "event_id": "EV40",
+  "reason": "2026年 기관 변경 후보 대신 2025년 최초 신청을 대표 사건으로 선정. 41번만 교체; 중요성 승인 승계 없음."
+}

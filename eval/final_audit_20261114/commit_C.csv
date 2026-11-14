@@ -1,0 +1,9 @@
+﻿path,group,bytes,exists,reason,large_over_10MiB,sha256,hash_manifest_references
+research/disclosure_features/event_market_review/closing_20261114_hmm/cached_stat_after.txt,C,20288,True,"Intermediate run log, reproducible from retained inputs",False,ddcee9e069d3ba14338a4554c49b0df978df17e14d54d2ba4e3aa535652a3eb0,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/canonical_cli_stdout.txt,C,170,True,"Intermediate run log, reproducible from retained inputs",False,febcc51b9b15870dc70ef1caf2e0ae875387dd8385e3084a34d0501843d11dfc,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/diff_check.txt,C,654,True,"Intermediate run log, reproducible from retained inputs",False,b9deb534dfdeae4e41fd859b59f769a41db3fb5d43c7c41c36736e794efef0b3,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/diff_stat_after.txt,C,805,True,"Intermediate run log, reproducible from retained inputs",False,8e0e7249519c8a7d721f485306d5abefa0ce2e05fe6f771f368d13ce8660476f,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/schema.txt,C,662,True,"Intermediate run log, reproducible from retained inputs",False,3b0be7c0a661e5ab87ac07991fe2b2b202fd51132af0bd111e78dfdc97015f42,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/status_after.txt,C,34774,True,"Intermediate run log, reproducible from retained inputs",False,d7d34410a221d68dc103b69bb39e70fb4554743f7357788d9c4617d5341f699c,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/unittest_full.txt,C,56040,True,"Intermediate run log, reproducible from retained inputs",False,d4b465042a11b1185064545c36d262f0d7ddc1bd77f6ecc13c2517f26abbfbbe,0
+research/disclosure_features/event_market_review/closing_20261114_hmm/wrong_hmm_cli_stdout.txt,C,172,True,"Intermediate run log, reproducible from retained inputs",False,22610bfc5f7182a2eaf6411eba78124e15760046f33344737d7e1c9fbb6762a4,0

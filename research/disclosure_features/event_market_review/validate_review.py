@@ -14,6 +14,7 @@ import sys
 from build_review import BASE, ROOT, WORKSPACE, read_csv
 sys.path.insert(0,str(ROOT/'eval'))
 from review_revision import assert_historical_hash
+from portable_review_inputs import workspace_rows, verify_manifest
 
 def load_tables():
     return {name:read_csv(BASE/(name+'.csv')) for name in
@@ -32,7 +33,7 @@ def check(tables=None):
     observations={r['observation_id']:r for r in obs};evidence_keys={r['evidence_id'] for r in evidence}
     master={r['event_id']:r for r in read_csv(BASE.parent/'golden_events_20.csv')}
     history={r['information_id']:r for r in read_csv(BASE.parent/'information_history.csv')}
-    universe=read_csv(WORKSPACE/'기업.csv')
+    universe=workspace_rows('기업.csv')
     for r in events:
         ident=r['event_id'];assert r['company']==master[ident]['company']
         matches=[u for u in universe if u['티커'].zfill(6)==r['stock_code'] and u['종목명']==r['company']]
@@ -94,8 +95,8 @@ def check(tables=None):
     assert other['publication_datetime']=='2026-09-10T16:12:12+09:00'
     for field in ['first_reaction_trading_date','formal_disclosure_date']:
         for r in events:date.fromisoformat(r[field])
-    prices={r['날짜']:r for r in read_csv(WORKSPACE/'주가.csv')}
-    indices={r['날짜']:r for r in read_csv(WORKSPACE/'코스피_코스닥_지수.csv')}
+    prices={r['날짜']:r for r in workspace_rows('주가.csv')}
+    indices={r['날짜']:r for r in workspace_rows('코스피_코스닥_지수.csv')}
     trading_dates=sorted(prices)
     for r in events:
         ident=r['event_id'];earliest=datetime.fromisoformat(r['earliest_confirmed_publication_datetime'])
@@ -131,10 +132,10 @@ def check(tables=None):
         if e['verification_status']=='SAVED_ORIGINAL_READ':
             raw=(ROOT/'eval'/e['local_path']).read_bytes()
             assert hashlib.sha256(raw).hexdigest()==e['source_sha256']
-    for name,sha in json.loads((BASE/'protected_inputs_sha256.json').read_text(encoding='utf-8')).items():
-        assert_historical_hash(WORKSPACE/name,sha)
+    inputs=verify_manifest(BASE/'protected_inputs_sha256.json',assert_historical_hash)
     return dict(status='PASS',events=len(events),stages=len(stages),observations=len(obs),evidence_rows=len(evidence),
-                keys_unique=True,foreign_keys_valid=True,original_inputs_unchanged=True,car_calculated=False,
+                keys_unique=True,foreign_keys_valid=True,original_inputs_unchanged=True if inputs['full_external_originals_checked'] else None,
+                input_verification=inputs,car_calculated=False,
                 review_complete_claim=False,calculations=calculations,
                 unresolved=['EV01 earliest-publication scope and earlier reports','EV05 different-contract mapping and timestamp',
                             'EV05 differing price values/basis','EV02 volume and clarification original','news bodies and exact publication times'])

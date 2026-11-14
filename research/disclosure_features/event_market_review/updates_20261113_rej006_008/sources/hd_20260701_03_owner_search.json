@@ -1,0 +1,32 @@
+[
+  {
+    "day": "2026.07.01",
+    "page": 1,
+    "row": "15:50 유 HD현대일렉트릭 최대주주등소유주식변동신고서 HD현대일렉트릭 2026.07.01 유",
+    "links": [
+      {
+        "href": "javascript:openCorpInfoNew('01205851', 'winCorpInfo', '/dsae001/selectPopup.ax');",
+        "text": "HD현대일렉트릭"
+      },
+      {
+        "href": "/dsaf001/main.do?rcpNo=20260701800627",
+        "text": "최대주주등소유주식변동신고서"
+      }
+    ]
+  },
+  {
+    "day": "2026.07.02",
+    "page": 1,
+    "row": "10:52 유 HD현대일렉트릭 투자판단관련주요경영사항 HD현대일렉트릭 2026.07.02 유",
+    "links": [
+      {
+        "href": "javascript:openCorpInfoNew('01205851', 'winCorpInfo', '/dsae001/selectPopup.ax');",
+        "text": "HD현대일렉트릭"
+      },
+      {
+        "href": "/dsaf001/main.do?rcpNo=20260702800227",
+        "text": "투자판단관련주요경영사항"
+      }
+    ]
+  }
+]

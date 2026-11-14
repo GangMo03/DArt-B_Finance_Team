@@ -1,0 +1,9 @@
+{
+  "krx_source": "sources/krx_attempt.json",
+  "official_krx_verified": false,
+  "session_adjustment_verified": false,
+  "unresolved": "Daily portal quotes may differ by adjustment/session. No conflict was arbitrarily adopted as KRX truth.",
+  "source_conflicts": [],
+  "timestamp_sources": "sources/time_*.json are secondary; only explicit timestamp text is usable",
+  "interpretation": "Prior/next trading day observations are separate. No causal attribution. KZ withdrawal available by YNA 2024-11-13 11:57; same-day and next-day kept separately."
+}

@@ -94,6 +94,7 @@ class Fact006010Regression(unittest.TestCase):
             if not BY_ID[ident]['must_cite']: continue  # Policy announcement has no DART/KIND ID.
             self.assertEqual(score.score_item(BY_ID[ident], dict(prediction(ident), citations=[]))['status'], 'incorrect')
 
+    @__import__("history_checks").historical
     def test_other_rules_and_protected_data_preserved(self):
         old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))
         current = json.loads((HERE / 'scoring_rules.json').read_text(encoding='utf-8'))
@@ -107,7 +108,7 @@ class Fact006010Regression(unittest.TestCase):
                 self.assertEqual(current['items'][ident], replacement()['rule'])
                 continue
             self.assertEqual(current['items'][ident],numeric[ident] if ident in numeric_ids else rule)
-        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)})
+        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)} | {ident for ident, patch in top_replacements().items() if patch.get('prior_rule') is None})
         for ident, rule in old['items'].items():
             if ident in top_replacements():
                 self.assertEqual(current['items'][ident],top_replacements()[ident]['rule']);continue

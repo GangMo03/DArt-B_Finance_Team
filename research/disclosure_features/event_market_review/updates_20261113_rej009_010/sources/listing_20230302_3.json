@@ -1,0 +1,17 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 3,
+    "maxResults": 100,
+    "selectDate": "2023.03.02",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "rows": [
+    "07:37 유 SK스퀘어 타법인주식및출자증권처분결정 SK스퀘어 2023.03.02 유 정"
+  ],
+  "precision": "MINUTE"
+}

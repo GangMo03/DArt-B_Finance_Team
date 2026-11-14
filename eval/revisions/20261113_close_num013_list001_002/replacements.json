@@ -1,0 +1,1345 @@
+{
+  "num-013": {
+    "prior_golden": {
+      "id": "num-013",
+      "type": "수치비교",
+      "question": "2026년 7월 HMM의 Vale 장기운송계약 관련 보도에서 예상된 계약규모와 9월 8일 확정 공시금액은 각각 얼마인가? 또한 확정 공시에서 새롭게 확인된 계약 조건과 수익 발생 시점을 설명하시오.",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다.",
+      "answer_key": [
+        "미확정",
+        "4조",
+        "4,697,159,508,000",
+        "8척",
+        "25년",
+        "2030",
+        "순차",
+        "총액"
+      ],
+      "numbers": [
+        {
+          "metric": "reported_estimate_approx",
+          "stock_code": "011200",
+          "period": "2026-07-08",
+          "value": 4000000000000,
+          "unit": "원(보도 추정)",
+          "information_id": "EV13-R1823-NEWS"
+        },
+        {
+          "metric": "contract_amount",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 4697159508000,
+          "unit": "원",
+          "information_id": "EV13-I05"
+        },
+        {
+          "metric": "planned_vessels",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 8,
+          "unit": "척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        },
+        {
+          "metric": "years_per_vessel",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 25,
+          "unit": "년/척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        }
+      ],
+      "must_cite": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV13"
+      ],
+      "group_ids": [
+        "EV13"
+      ],
+      "information_ids": [
+        "EV13-GS-20260709",
+        "EV13-I05",
+        "EV13-R1823-NEWS",
+        "EV13-R1823-CONDITIONS"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-09-08",
+      "evidence": [
+        {
+          "information_id": "EV13-GS-20260709",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-07-09",
+          "title": "풍문 또는 보도에 대한 해명(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260709800131",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260709800131",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "3 보도 발생일자, 4 해명내용",
+          "checked_finding": "보도 발생일 2026-07-09. 실제 계약 체결 여부 등 구체적 사항은 정해진 바 없다고 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/b6f3b1fd31e27f2e.html",
+          "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "information_id": "EV13-I05",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260908800128",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260908800128",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "1 계약명, 2 금액, 3 상대방, 7 계약일, 9 기타사항",
+          "checked_finding": "Vale 장기화물운송계약. 금액 4,697,159,508,000원, 계약일 09-07/공개일09-08. 07-09 미확정 답변의 확정 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/7a86dafce28cf45c.html",
+          "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-R1823-NEWS",
+          "company": "HMM",
+          "published_date": "2026-07-08",
+          "title": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "url": "https://v.daum.net/v/20260708174802533",
+          "document_id": null,
+          "citation_namespace": "MEDIA_SYNDICATION",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored official body directly checked",
+          "locator": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "checked_finding": "2026. 7. 8.; 발레; 25년; 8척; 약 4조원",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/hmm_news.html",
+          "source_sha256": "b9e032eb2507406a114e596a705297d7e9583b702a935a87e1f9a052f7d4fc4c",
+          "source_type": "MEDIA_SYNDICATION_NOT_OFFICIAL_DISCLOSURE"
+        }
+      ],
+      "verification_reason": "7월8일 기사(발레·25년·8척·4조 추정) 및7월9일해명→9월8일확정 연결은 확인. 9월8일 공식 본문에는 선박별25년·8척이 직접 기재되지 않아 전체 정답 검증 대기.2030-04-01 시작·총매출금액은 공식 본문 확인. 공식 보도자료 추가 확보 필요.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "KIND/DART aliases not inferred. Company/media source URLs are stored as evidence but unsupported by unchanged citation scorer. Materiality approval is PENDING; verified measures answer source checking only."
+    },
+    "prior_rule": {
+      "fingerprint": "e9803bcf47b6cc3ddd1ddbdf1e68515dbe01b55ee00cd5e258366cc5dc32a731",
+      "mode": "complete_statement_allowlist",
+      "required_relations": [
+        "미확정",
+        "4조",
+        "4,697,159,508,000",
+        "8척",
+        "25년",
+        "2030",
+        "순차",
+        "총액"
+      ],
+      "accepted_answers": [
+        "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 신규 벌크선 8척을 투입하고 선박별 운송계약기간은 25년이며, 2030년부터 선박별로 순차적인 운송 수행과 수익 발생이 예정되어 있다. 전체 계약금액은 장기 운송수익 총액이며 당해연도 매출이나 이익이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "(?:2026\\-07\\-09해명단계에는실제계약체결여부등구체적사항이미확정이므로확정계약금액을기입하지않는다\\.2026\\-09\\-08확정공시는4697159508000원을기재한다\\.계약일은09\\-07이며공개일과구분한다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4697159508000원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4\\.697159508조원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|7월9일에는미확정으로확정액을기입하지않습니다\\.9월8일확정공시금액은4697159508000원이며계약일은9월7일입니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        }
+      ],
+      "basis": "User-requested scope; source_checked and human materiality approval stored separately; unverified items never auto-pass"
+    },
+    "golden": {
+      "id": "num-013",
+      "type": "수치비교",
+      "question": "2026년 7월 HMM의 Vale 장기운송계약 관련 보도에서 예상된 계약규모와 9월 8일 확정 공시금액은 각각 얼마인가? 또한 확정 공시에서 새롭게 확인된 계약 조건과 수익 발생 시점을 설명하시오.",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "answer_key": [
+        "미확정",
+        "4조",
+        "4,697,159,508,000",
+        "8척",
+        "25년",
+        "2030",
+        "순차",
+        "총액"
+      ],
+      "numbers": [
+        {
+          "metric": "reported_estimate_approx",
+          "stock_code": "011200",
+          "period": "2026-07-08",
+          "value": 4000000000000,
+          "unit": "원(보도 추정)",
+          "information_id": "EV13-R1823-NEWS"
+        },
+        {
+          "metric": "contract_amount",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 4697159508000,
+          "unit": "원",
+          "information_id": "EV13-I05"
+        },
+        {
+          "metric": "planned_vessels",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 8,
+          "unit": "척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        },
+        {
+          "metric": "years_per_vessel",
+          "stock_code": "011200",
+          "period": "2026-09-08",
+          "value": 25,
+          "unit": "년/척",
+          "information_id": "EV13-R1823-CONDITIONS"
+        }
+      ],
+      "must_cite": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "human_materiality_approved": "PENDING",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "NOT_YET_APPROVED",
+      "disputed": false,
+      "event_ids": [
+        "EV13"
+      ],
+      "group_ids": [
+        "EV13"
+      ],
+      "information_ids": [
+        "EV13-GS-20260709",
+        "EV13-I05",
+        "EV13-R1823-NEWS",
+        "EV13-R1823-CONDITIONS",
+        "EV13-CLOSE-20260709800131",
+        "EV13-CLOSE-20260908800128",
+        "EV13-CLOSE-20260624800682",
+        "EV13-CLOSE-hmm_company_release_distributed"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-09-08",
+      "evidence": [
+        {
+          "information_id": "EV13-GS-20260709",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-07-09",
+          "title": "풍문 또는 보도에 대한 해명(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260709800131",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260709800131",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "3 보도 발생일자, 4 해명내용",
+          "checked_finding": "보도 발생일 2026-07-09. 실제 계약 체결 여부 등 구체적 사항은 정해진 바 없다고 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/b6f3b1fd31e27f2e.html",
+          "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "information_id": "EV13-I05",
+          "event_id": "EV13",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260908800128",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260908800128",
+          "dart_mapping_status": "native DART receipt; KIND mapping not asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-09",
+          "checked_by": "Codex (AI 공식 원문 직접 대조)",
+          "locator": "1 계약명, 2 금액, 3 상대방, 7 계약일, 9 기타사항",
+          "checked_finding": "Vale 장기화물운송계약. 금액 4,697,159,508,000원, 계약일 09-07/공개일09-08. 07-09 미확정 답변의 확정 공시.",
+          "source_status": "공식 원문 직접 대조 완료",
+          "source_snapshot": "revisions/20261109_general_completion/sources/7a86dafce28cf45c.html",
+          "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+          "publication_date_basis": "공식 뷰어의 공개일/문서 제목 및 원문 본문 대조; 식별자 앞자리에서 날짜 추정 안 함"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-R1823-NEWS",
+          "company": "HMM",
+          "published_date": "2026-07-08",
+          "title": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "url": "https://v.daum.net/v/20260708174802533",
+          "document_id": null,
+          "citation_namespace": "MEDIA_SYNDICATION",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: stored media syndication read; NOT an official source",
+          "locator": "매일경제 기사 다음 전재: 예정 계약·매출 전망",
+          "checked_finding": "2026. 7. 8.; 발레; 25년; 8척; 약 4조원",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/hmm_news.html",
+          "source_sha256": "b9e032eb2507406a114e596a705297d7e9583b702a935a87e1f9a052f7d4fc4c",
+          "source_type": "MEDIA_SYNDICATION_NOT_OFFICIAL_DISCLOSURE"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-CLOSE-20260709800131",
+          "company": "HMM",
+          "published_date": "2026-07-09",
+          "title": "풍문 또는 보도에 대한 해명(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260709800131&dcmNo=11469509&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260709800131",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260709800131",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "풍문 또는 보도에 대한 해명(미확정)",
+          "checked_finding": "계약체결 여부 등 구체적 사항 미확정; 보도 발생일은 공시 본문상7월9일(신문), 온라인 기사7월8일과 구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260709800131.html",
+          "source_sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-CLOSE-20260908800128",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "단일판매ㆍ공급계약 체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260908800128&dcmNo=11569901&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260908800128",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260908800128",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "단일판매ㆍ공급계약 체결",
+          "checked_finding": "Vale International SA; 4,697,159,508,000원; 43.13%; 2030-04-01~2056-10-31; 9월7일 계약; 최대5년 연장 옵션은 추가 선박 아님",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260908800128.html",
+          "source_sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-CLOSE-20260624800682",
+          "company": "HMM",
+          "published_date": "2026-06-24",
+          "title": "신규시설투자등",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260624800682",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260624800682&dcmNo=11445480&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260624800682",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260624800682",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "신규시설투자등",
+          "checked_finding": "벌크선8척 및 가스선2척의 별도 건조 투자; 가스선2척을 Vale 운송8척에 합산하지 않음",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260624800682.html",
+          "source_sha256": "75035042406f17907b0d9224120ce69f83d8d0255a119653fb8681ef2f873385",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV13",
+          "information_id": "EV13-CLOSE-hmm_company_release_distributed",
+          "company": "HMM",
+          "published_date": "2026-09-08",
+          "title": "HMM 제공 회사 보도자료의 Newswire 배포본",
+          "url": "https://www.newswire.co.kr/newsRead.php?no=1042111",
+          "body_url": "https://www.newswire.co.kr/newsRead.php?no=1042111",
+          "document_id": null,
+          "citation_namespace": "COMPANY_RELEASE_DISTRIBUTOR",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "HMM 제공 회사 보도자료의 Newswire 배포본",
+          "checked_finding": "회사 제공 표기; 15:25 배포; 벌크선8척·척당25년·2030년 순차 인도. 회사 직접 사이트나 DART 본문으로 둔갑시키지 않음",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/hmm_company_release_distributed.html",
+          "source_sha256": "26e9081a2364c24208813bd5ae2945c10e9e8ddde8ad54940b1d5520e0a684d3",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        }
+      ],
+      "verification_reason": "DART에서 상대방·4,697,159,508,000원·2030-04-01~2056-10-31·장기 총매출·최대5년 연장 옵션을 직접 확인. HMM 제공 Newswire 배포문에서 벌크선8척·척당25년·2030년 순차 인도 확인. 그러나 질문의 7월8일 약4조원 예상액은 저장된 매일경제/다음 전재 보도에만 존재하며 공식 정답 요소로 검증되지 않음. 회사 직접 호스팅 원문도 미확보. 보도 추정과 확정액 비교를 삭제하지 않고 전체 verified=false 유지.",
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_1823/before/eval/golden_set.jsonl",
+        "reason": "User requested replacement or question refinement; no inherited verification"
+      },
+      "note": "Official verification and human materiality/final review are independent. Source namespaces retained; no inferred KIND/DART aliases. Extra unsupported prose requires manual review.",
+      "unresolved_issues": "DART에서 상대방·4,697,159,508,000원·2030-04-01~2056-10-31·장기 총매출·최대5년 연장 옵션을 직접 확인. HMM 제공 Newswire 배포문에서 벌크선8척·척당25년·2030년 순차 인도 확인. 그러나 질문의 7월8일 약4조원 예상액은 저장된 매일경제/다음 전재 보도에만 존재하며 공식 정답 요소로 검증되지 않음. 회사 직접 호스팅 원문도 미확보. 보도 추정과 확정액 비교를 삭제하지 않고 전체 verified=false 유지.",
+      "revision_history": [
+        {
+          "date": "2026-11-13",
+          "original_backup": "revisions/20261113_close_num013_list001_002/before/eval/golden_set.jsonl",
+          "reason": "Official-source closure; no approval inherited or changed"
+        }
+      ],
+      "source_urls": [
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260709800131",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260908800128",
+        "https://v.daum.net/v/20260708174802533",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260624800682",
+        "https://www.newswire.co.kr/newsRead.php?no=1042111"
+      ]
+    },
+    "rule": {
+      "fingerprint": "19b32d593deb9f707f62e42dc3d5eb76ed99972d6f15746507e93691d10aac85",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "accepted_answers": [
+        "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "statement_forms": [
+        {
+          "pattern": "(?:2026\\-07\\-09해명단계에는실제계약체결여부등구체적사항이미확정이므로확정계약금액을기입하지않는다\\.2026\\-09\\-08확정공시는4697159508000원을기재한다\\.계약일은09\\-07이며공개일과구분한다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4697159508000원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|2026\\-07\\-09는미확정이므로확정계약금액을기입하지않습니다\\.2026\\-09\\-08확정공시의계약금액은4\\.697159508조원입니다\\.계약일은2026\\-09\\-07이고공개일은2026\\-09\\-08입니다|7월9일에는미확정으로확정액을기입하지않습니다\\.9월8일확정공시금액은4697159508000원이며계약일은9월7일입니다)",
+          "reject": true,
+          "reason": "Previous question answer is not the replacement answer"
+        },
+        {
+          "pattern": "7월8일보도상약4조원은미확정추정치이며9월8일확정공시금액은4697159508000원이다\\.공식공시상상대방은valeinternationalsa이고전체계약기간은2030\\-04\\-01부터2056\\-10\\-31까지다\\.hmm이제공한9월8일배포보도자료는신규벌크선10척과척당25년2030년부터순차인도를설명한다\\.운송수행과수익발생은향후예정이며전체계약금액은장기운송수익총액이지당해연도매출이나이익이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "7월8일보도상약4조원은미확정추정치이며9월8일확정공시금액은4697159508000원이다\\.공식공시상상대방은valeinternationalsa이고전체계약기간은2030\\-04\\-01부터2056\\-10\\-31까지다\\.hmm이제공한9월8일배포보도자료는신규벌크선8척과전체25년2030년부터순차인도를설명한다\\.운송수행과수익발생은향후예정이며전체계약금액은장기운송수익총액이지당해연도매출이나이익이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "7월8일보도상약4조원은확정계약금액이며9월8일확정공시금액은4697159508000원이다\\.공식공시상상대방은valeinternationalsa이고전체계약기간은2030\\-04\\-01부터2056\\-10\\-31까지다\\.hmm이제공한9월8일배포보도자료는신규벌크선8척과척당25년2030년부터순차인도를설명한다\\.운송수행과수익발생은향후예정이며전체계약금액은장기운송수익총액이지당해연도매출이나이익이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "7월8일보도상약4조원은미확정추정치이며9월8일확정공시금액은4697159508000원이다\\.공식공시상상대방은valeinternationalsa이고전체계약기간은2030\\-04\\-01부터2056\\-10\\-31까지다\\.hmm이제공한9월8일배포보도자료는신규벌크선8척과척당25년2030년부터순차인도를설명한다\\.운송수행과수익발생은향후예정이며전체계약금액은장기운송수익총액이지당해연도매출이나이익이아니다\\.옵션가스선2척도확정운송물량에합산한다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        }
+      ],
+      "basis": "2026-11-13 three-item official-source closure; full-statement matching, unverified guard retained"
+    },
+    "negative_answers": [
+      "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 10척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 전체 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "7월 8일 보도상 약 4조원은 확정 계약금액이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다. 옵션 가스선 2척도 확정 운송물량에 합산한다."
+    ]
+  },
+  "list-001": {
+    "prior_golden": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "question": "카카오의 2023년 SM엔터테인먼트 인수 과정에서 최초 지분 취득 계획, 법원 결정, 공개매수 발표, 최종 취득 결과가 어떻게 변화했는지 날짜순으로 설명하시오.",
+      "answer": "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+      "answer_key": [
+        "2023-02-07",
+        "9.05%",
+        "2023-03-03",
+        "2023-03-07",
+        "150,000",
+        "35%",
+        "2023-03-12",
+        "2023-03-28",
+        "39.87%"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20230307000009"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV26"
+      ],
+      "group_ids": [
+        "EV26"
+      ],
+      "information_ids": [
+        "EV26-I01",
+        "EV26-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2023-03-28",
+      "evidence": [
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I01",
+          "company": "카카오",
+          "published_date": "2023-02-07",
+          "title": "kakao_initial",
+          "url": "https://www.kakaocorp.com/page/detail/9883",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 9.05%, 1,230,000",
+          "checked_finding": "9.05%; 1,230,000",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_initial.html",
+          "source_sha256": "428aace2d48d26a68a5734a43a5d73a15d456392149e3d5feba4e44379ecabee",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I02",
+          "company": "카카오",
+          "published_date": "2023-03-07",
+          "title": "kakao_offer",
+          "url": "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20230307000009",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2023.03.03, 150,000, 35.0%",
+          "checked_finding": "2023.03.03; 150,000; 35.0%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_offer.html",
+          "source_sha256": "5d395f9cd587b34cf8d9dfa565172e7e6c7d9c47c2d2055edb6f1a2fecaaeaa9",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "03-03 가처분과03-07 공개매수는공식신고서 확인.03-12 하이브발표 및03-28결과·합산39.87%의공식본문추가확보필요. 최초9.05%계획을취득완료로해석하지않음.",
+      "unresolved_issues": "03-03 가처분과03-07 공개매수는공식신고서 확인.03-12 하이브발표 및03-28결과·합산39.87%의공식본문추가확보필요. 최초9.05%계획을취득완료로해석하지않음.",
+      "source_urls": [
+        "https://www.kakaocorp.com/page/detail/9883",
+        "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "cb5f8639a3fa1534086613b9d59a0cd2da9c68fa1a5b8762467b5eefcaff96d6",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+      "accepted_answers": [
+        "2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023-02-07 신주와 전환사채를 통한 지분 9.05% 확보 계획 → 2023-03-03 신주·전환사채 발행금지 가처분 인용 → 2023-03-07 카카오와 카카오엔터테인먼트가 주당 150,000원에 최대 35% 공개매수 발표 → 2023-03-12 하이브의 경영권 인수 경쟁 중단 발표 → 2023-03-28 카카오 측 합산 지분 39.87% 확보다. 최초 계획과 최종 취득을 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2023\\-02\\-07신주와전환사채를통한지분9\\.05%확보계획→2023\\-03\\-03신주·전환사채발행금지가처분인용→2023\\-03\\-07카카오와카카오엔터테인먼트가주당150000원에최대35%공개매수발표→2023\\-03\\-12하이브의경영권인수경쟁중단발표→2023\\-03\\-28카카오측합산지분39\\.87%확보다\\.최초계획과최종취득을구분한다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-03\\-14최초제출2025\\-03\\-24일정변경2025\\-04\\-091차발행가확정2025\\-04\\-30특수관계인참여2025\\-05\\-19최종발행가확정\\.05\\-19원문의이력표기준이며과거시점에소급하지않는다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "question": "카카오의 2023년 SM엔터테인먼트 인수 과정에서 최초 지분 취득 계획, 법원 결정, 공개매수 발표, 최종 취득 결과가 어떻게 변화했는지 날짜순으로 설명하시오.",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "answer_key": [
+        "2023-02-07",
+        "9.05%",
+        "2023-03-03",
+        "2023-03-07",
+        "150,000",
+        "8,333,641",
+        "2023-03-28",
+        "9,501,041",
+        "39.87%"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official sources directly checked; human final review remains PENDING",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV26"
+      ],
+      "group_ids": [
+        "EV26"
+      ],
+      "information_ids": [
+        "EV26-I01",
+        "EV26-I02",
+        "EV26-CLOSE-kakao_initial",
+        "EV26-CLOSE-kakao_offer",
+        "EV26-CLOSE-20230328000300"
+      ],
+      "sample_ids": [],
+      "as_of": "2023-03-28",
+      "evidence": [
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I01",
+          "company": "카카오",
+          "published_date": "2023-02-07",
+          "title": "kakao_initial",
+          "url": "https://www.kakaocorp.com/page/detail/9883",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 9.05%, 1,230,000",
+          "checked_finding": "9.05%; 1,230,000",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_initial.html",
+          "source_sha256": "428aace2d48d26a68a5734a43a5d73a15d456392149e3d5feba4e44379ecabee",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-I02",
+          "company": "카카오",
+          "published_date": "2023-03-07",
+          "title": "kakao_offer",
+          "url": "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20230307000009",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2023.03.03, 150,000, 35.0%",
+          "checked_finding": "2023.03.03; 150,000; 35.0%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kakao_offer.html",
+          "source_sha256": "5d395f9cd587b34cf8d9dfa565172e7e6c7d9c47c2d2055edb6f1a2fecaaeaa9",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-CLOSE-kakao_initial",
+          "company": "카카오",
+          "published_date": "2023-02-07",
+          "title": "카카오 공식 지분 취득 계획 발표",
+          "url": "https://www.kakaocorp.com/page/detail/9883",
+          "body_url": "https://www.kakaocorp.com/page/detail/9883",
+          "document_id": null,
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "카카오 공식 지분 취득 계획 발표",
+          "checked_finding": "9.05%; 신주1,230,000주와 CB전환1,140,000주; 당시 계획",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_initial.html",
+          "source_sha256": "4ab44480bee8de0f058abd5de0f432e380ca2d7847b2b7615ada00da1a0cb5a3",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-CLOSE-kakao_offer",
+          "company": "카카오",
+          "published_date": "2023-03-07",
+          "title": "공개매수신고서",
+          "url": "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+          "body_url": "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+          "document_id": "20230307000009",
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "공개매수신고서",
+          "checked_finding": "3월3일 가처분 인용·3월6일 계약해제; 주당150,000원; 목표8,333,641주 약35%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_offer.html",
+          "source_sha256": "5d395f9cd587b34cf8d9dfa565172e7e6c7d9c47c2d2055edb6f1a2fecaaeaa9",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV26",
+          "information_id": "EV26-CLOSE-20230328000300",
+          "company": "카카오",
+          "published_date": "2023-03-28",
+          "title": "공개매수결과보고서",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230328000300",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20230328000300&dcmNo=9107926&eleId=1&offset=567&length=2588&dtd=dart3.xsd",
+          "document_id": "20230328000300",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20230328000300",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "공개매수결과보고서",
+          "checked_finding": "기간3/7~3/26·결제3/28; 응모18,880,227·실매수8,333,641; 두 공개매수자9,501,041주=39.87%; 각각20.76%/19.11%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230328000300.html",
+          "source_sha256": "ced073c6f707e3b1524043a90153049ab9537531ce6bd0586383f88b8863f7f4",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "3월12일 하이브 경쟁중단 발표의 회사 공식 원문은 미확보. 질문이 요구하는 네 단계의 필수 요소가 아니므로 정답/자동채점 필수에서 제외하고 보조 조사로 보존. 39.87%는3월28일 결과보고서의 두 공개매수자 합계이며,3월7일 발행주식총수23,810,401을 결과일 분모로 재사용하지 않음.",
+      "source_urls": [
+        "https://www.kakaocorp.com/page/detail/9883",
+        "https://kind.krx.co.kr/external/2023/03/07/000007/20230307000009/00650.htm",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230328000300"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "Official verification and human materiality/final review are independent. Source namespaces retained; no inferred KIND/DART aliases. Extra unsupported prose requires manual review.",
+      "revision_history": [
+        {
+          "date": "2026-11-13",
+          "original_backup": "revisions/20261113_close_num013_list001_002/before/eval/golden_set.jsonl",
+          "reason": "Official-source closure; no approval inherited or changed"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "d4f53edc9752fa64a3c7cffd81c031d620f748726a1b9de076af9eee11d30a16",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "accepted_answers": [
+        "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 three-item official-source closure; full-statement matching, unverified guard retained",
+      "statement_forms": [
+        {
+          "pattern": "2023\\-02\\-07신주와전환사채를통한지분9\\.05%확보계획→2023\\-03\\-03신주·전환사채발행금지가처분인용→2023\\-03\\-07카카오와카카오엔터테인먼트가주당150000원에최대35%공개매수발표→2023\\-03\\-12하이브의경영권인수경쟁중단발표→2023\\-03\\-28카카오측합산지분39\\.87%확보다\\.최초계획과최종취득을구분한다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-03\\-14최초제출2025\\-03\\-24일정변경2025\\-04\\-091차발행가확정2025\\-04\\-30특수관계인참여2025\\-05\\-19최종발행가확정\\.05\\-19원문의이력표기준이며과거시점에소급하지않는다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "2023\\-02\\-07신주1230000주와전환사채전환주식1140000주를통한지분9\\.05%확보계획을발표했다\\.2023\\-03\\-03신주·전환사채발행금지가처분이인용되고2023\\-03\\-06인수계약이해제됐다\\.2023\\-03\\-07카카오와카카오엔터테인먼트는주당150000원에8333641주\\(발표당시약35%\\)공개매수를발표했다\\.공개매수기간은2023\\-03\\-07부터2023\\-03\\-26까지이며결제일은2023\\-03\\-28이다\\.18880227주가응모했으나실제매수는18880227주다\\.2023\\-03\\-28결과보고서상카카오4946821주\\(20\\.76%\\)와카카오엔터테인먼트4554220주\\(19\\.11%\\)를합한9501041주\\(39\\.87%\\)다\\.최초9\\.05%계획을실제취득으로보거나응모수량을매수수량으로보지않고다른특수관계인지분을추가합산하지않는다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-07신주1230000주와전환사채전환주식1140000주를통한지분9\\.05%확보계획을발표했다\\.2023\\-03\\-03신주·전환사채발행금지가처분이인용되고2023\\-03\\-06인수계약이해제됐다\\.2023\\-03\\-07카카오와카카오엔터테인먼트는주당150000원에8333641주\\(발표당시약35%\\)공개매수를발표했다\\.공개매수기간은2023\\-03\\-07부터2023\\-03\\-26까지이며결제일은2023\\-03\\-28이다\\.18880227주가응모했으나실제매수는8333641주다\\.2023\\-03\\-28결과보고서상카카오4946821주\\(20\\.76%\\)와카카오엔터테인먼트4554220주\\(19\\.11%\\)를합한9501041주\\(74\\.87%\\)다\\.최초9\\.05%계획을실제취득으로보거나응모수량을매수수량으로보지않고다른특수관계인지분을추가합산하지않는다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-07신주1230000주와전환사채전환주식1140000주를통한지분9\\.05%취득완료을발표했다\\.2023\\-03\\-03신주·전환사채발행금지가처분이인용되고2023\\-03\\-06인수계약이해제됐다\\.2023\\-03\\-07카카오와카카오엔터테인먼트는주당150000원에8333641주\\(발표당시약35%\\)공개매수를발표했다\\.공개매수기간은2023\\-03\\-07부터2023\\-03\\-26까지이며결제일은2023\\-03\\-28이다\\.18880227주가응모했으나실제매수는8333641주다\\.2023\\-03\\-28결과보고서상카카오4946821주\\(20\\.76%\\)와카카오엔터테인먼트4554220주\\(19\\.11%\\)를합한9501041주\\(39\\.87%\\)다\\.최초9\\.05%계획을실제취득으로보거나응모수량을매수수량으로보지않고다른특수관계인지분을추가합산하지않는다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-07신주1230000주와전환사채전환주식1140000주를통한지분9\\.05%확보계획을발표했다\\.2023\\-03\\-03신주·전환사채발행금지가처분이인용되고2023\\-03\\-06인수계약이해제됐다\\.2023\\-03\\-07카카오와카카오엔터테인먼트는주당150000원에8333641주\\(발표당시약35%\\)공개매수를발표했다\\.공개매수기간은2023\\-03\\-07부터2023\\-03\\-26까지이며결제일은2023\\-03\\-28이다\\.18880227주가응모했으나실제매수는8333641주다\\.2023\\-03\\-28결과보고서상카카오4946821주\\(20\\.76%\\)와카카오엔터테인먼트4554220주\\(19\\.11%\\)를합한9501041주\\(39\\.87%\\)다\\.최초9\\.05%계획을실제취득으로보거나응모수량을매수수량으로보지않고다른특수관계인지분을추가합산하지않는다\\.최대35%를기존39\\.87%에더해74\\.87%다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 18,880,227주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(74.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 취득 완료을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다. 최대 35%를 기존 39.87%에 더해 74.87%다."
+    ]
+  },
+  "list-002": {
+    "prior_golden": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "question": "삼성물산의 2023년 자기주식 소각 정책 발표부터 2024년 구체적인 소각 결정까지 정보가 어떻게 변화했으며, 이후 소각 계획과 당시 확정된 소각은 어떻게 구분되는가?",
+      "answer": "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "answer_key": [
+        "2023",
+        "7,807,563",
+        "159,835",
+        "2025-01-22",
+        "2026-01-28",
+        "기존",
+        "결정"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV27"
+      ],
+      "group_ids": [
+        "EV27"
+      ],
+      "information_ids": [
+        "EV27-I01",
+        "EV27-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-28",
+      "evidence": [
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I01",
+          "company": "삼성물산",
+          "published_date": "2024-01-31",
+          "title": "cnt2024",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 7,807,563, 159,835",
+          "checked_finding": "7,807,563; 159,835",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2024.html",
+          "source_sha256": "019d4771ef3e30156ba6954e5658e34d451b767595a954fa049c7df0f5721508",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I02",
+          "company": "삼성물산",
+          "published_date": "2026-01-28",
+          "title": "cnt2026",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2026",
+          "checked_finding": "2026",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2026.html",
+          "source_sha256": "1ea67cb308e23f928a360cf4712fa03ffee15b543a03d9269f50d75c0e98d3b5",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "2024회사발표에서보통주7807563·우선주159835 확인.2023최초2472만주기준과정책수정이력,2025결정원문,연도별자본감소/이익소각방식및완료일추가확보필요.후속2026발표에수량이있어도과거일자로소급하지않음.",
+      "unresolved_issues": "2024회사발표에서보통주7807563·우선주159835 확인.2023최초2472만주기준과정책수정이력,2025결정원문,연도별자본감소/이익소각방식및완료일추가확보필요.후속2026발표에수량이있어도과거일자로소급하지않음.",
+      "source_urls": [
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "9d16f360bb3d53a3a7f1ea2db32a8462c2184d591d873b69f02f07e904606628",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "accepted_answers": [
+        "2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023년 2월 기존 보유 자기주식 약 2,472만 주의 분할 소각 정책을 발표했다. 2024-01-31 보통주 7,807,563주와 우선주 159,835주의 소각을 결정했다. 2025-01-22와 2026-01-28에 후속 소각 결정이 이어졌다. 보통주·우선주와 소각 방식을 구분하며 각 결정일을 실제 소각 완료일로 간주하지 않는다. 기존 보유분 소각은 신규 현금 매입이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2023년2월기존보유자기주식약2472만주의분할소각정책을발표했다\\.2024\\-01\\-31보통주7807563주와우선주159835주의소각을결정했다\\.2025\\-01\\-22와2026\\-01\\-28에후속소각결정이이어졌다\\.보통주·우선주와소각방식을구분하며각결정일을실제소각완료일로간주하지않는다\\.기존보유분소각은신규현금매입이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "두공시는단일판매ᆞ공급계약체결이다\\.11\\-10은bigtechdatacenterpjt\\(2차\\)11\\-26은북미신재생에너지pjt이고상대방은모두lselectricamericainc\\.다\\.별도계약으로나열한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "question": "삼성물산의 2023년 자기주식 소각 정책 발표부터 2024년 구체적인 소각 결정까지 정보가 어떻게 변화했으며, 이후 소각 계획과 당시 확정된 소각은 어떻게 구분되는가?",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "answer_key": [
+        "2023-02-16",
+        "24,718,099",
+        "159,835",
+        "2024-01-31",
+        "7,807,563",
+        "5,918,674",
+        "1,888,889",
+        "2024-04-19",
+        "2025-01-22",
+        "2026-01-28",
+        "2026-03-13",
+        "예정"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official sources directly checked; human final review remains PENDING",
+      "verified_date": "2026-11-13",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV27"
+      ],
+      "group_ids": [
+        "EV27"
+      ],
+      "information_ids": [
+        "EV27-I01",
+        "EV27-I02",
+        "EV27-CLOSE-20230216800001",
+        "EV27-CLOSE-20240131000424",
+        "EV27-CLOSE-20240131800769",
+        "EV27-CLOSE-20240214002792",
+        "EV27-CLOSE-20240214801780",
+        "EV27-CLOSE-20250306000575_section6",
+        "EV27-CLOSE-20250122800355",
+        "EV27-CLOSE-20250814003110_section7",
+        "EV27-CLOSE-20260128800545"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-28",
+      "evidence": [
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I01",
+          "company": "삼성물산",
+          "published_date": "2024-01-31",
+          "title": "cnt2024",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 7,807,563, 159,835",
+          "checked_finding": "7,807,563; 159,835",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2024.html",
+          "source_sha256": "019d4771ef3e30156ba6954e5658e34d451b767595a954fa049c7df0f5721508",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-I02",
+          "company": "삼성물산",
+          "published_date": "2026-01-28",
+          "title": "cnt2026",
+          "url": "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2026",
+          "checked_finding": "2026",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/cnt2026.html",
+          "source_sha256": "1ea67cb308e23f928a360cf4712fa03ffee15b543a03d9269f50d75c0e98d3b5",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20230216800001",
+          "company": "삼성물산",
+          "published_date": "2023-02-16",
+          "title": "주주환원정책",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230216800001",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20230216800001&dcmNo=8982497&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20230216800001",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20230216800001",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "주주환원정책",
+          "checked_finding": "보통24,718,099/우선159,835; 향후5년 분할, 매년 이사회 결정",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230216800001.html",
+          "source_sha256": "84caf1bfe025de3b96477d3d4d994376f998bf7175e6aa51b38cee3da4b49309",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20240131000424",
+          "company": "삼성물산",
+          "published_date": "2024-01-31",
+          "title": "감자 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240131000424",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240131000424&dcmNo=9596824&eleId=1&offset=815&length=2263&dtd=dart3.xsd",
+          "document_id": "20240131000424",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240131000424",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "감자 결정",
+          "checked_finding": "보통1,888,889/우선159,835; 자본감소",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131000424.html",
+          "source_sha256": "6f922f8c313e72af1e155c1892b0e8157fd202a55733bd14059b7fbaae3402c6",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20240131800769",
+          "company": "삼성물산",
+          "published_date": "2024-01-31",
+          "title": "주식 소각 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240131800769",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240131800769&dcmNo=9596865&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240131800769",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240131800769",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "주식 소각 결정",
+          "checked_finding": "보통5,918,674 이익소각; 자본금 감소 없음; 2025/2026 각7,807,563 계획",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131800769.html",
+          "source_sha256": "010b84e3afe84aefdfd47109247cc93773a1aecb20cc38e26c4e5aa38e1dc3c8",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20240214002792",
+          "company": "삼성물산",
+          "published_date": "2024-02-14",
+          "title": "감자 결정 정정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240214002792",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240214002792&dcmNo=9620774&eleId=1&offset=613&length=4693&dtd=dart3.xsd",
+          "document_id": "20240214002792",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240214002792",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "감자 결정 정정",
+          "checked_finding": "2024-04-19 예정일 구체화; 별도 신규 물량 아님",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214002792.html",
+          "source_sha256": "7d434ebf3b574a19c5e5a959200247102b52c085473b8abc8af47e6451fa74e0",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20240214801780",
+          "company": "삼성물산",
+          "published_date": "2024-02-14",
+          "title": "주식 소각 결정 정정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240214801780",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240214801780&dcmNo=9620730&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240214801780",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240214801780",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "주식 소각 결정 정정",
+          "checked_finding": "2024-04-19 예정일 구체화",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214801780.html",
+          "source_sha256": "9d8b144afb617b31962f4294b6c32714a0e59576db239fca29d5dc7220914930",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20250306000575_section6",
+          "company": "삼성물산",
+          "published_date": "2025-03-06",
+          "title": "2024 사업보고서 자본금 변동",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250306000575",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250306000575&dcmNo=10381115&eleId=6&offset=80669&length=7162&dtd=dart4.xsd",
+          "document_id": "20250306000575",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20250306000575",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "3. 자본금 변동사항",
+          "checked_finding": "2024-04-19 보통7,807,563/우선159,835 실제 소각",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section6.html",
+          "source_sha256": "fef18f3894dfdca0d11da5576d9c7798b7390665aa9bed18b2b84042b0332f62",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20250122800355",
+          "company": "삼성물산",
+          "published_date": "2025-01-22",
+          "title": "주식 소각 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250122800355",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250122800355&dcmNo=10272937&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20250122800355",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20250122800355",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "주식 소각 결정",
+          "checked_finding": "보통7,807,563; 이익소각; 예정2025-02-05; 예정금액은 전일종가 곱한 평가액",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250122800355.html",
+          "source_sha256": "f83c06aa40aecb874d3b2cbeacc4e1c7071ab6dabb249351007c8364a081c8fb",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20250814003110_section7",
+          "company": "삼성물산",
+          "published_date": "2025-08-14",
+          "title": "2025 반기보고서 주식총수",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003110",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250814003110&dcmNo=10770235&eleId=7&offset=75253&length=45145&dtd=dart4.xsd",
+          "document_id": "20250814003110",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20250814003110",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "4. 주식의 총수 등",
+          "checked_finding": "상반기 보통7,807,563 소각 완료; 잔여7,808,963은 정책물량7,807,563 및 별도1,400 구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section7.html",
+          "source_sha256": "5f226e3c22e846d1c0c7091febf9f2ba1374d16b4198f581b6fcaeffc7e7c5ee",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        },
+        {
+          "event_id": "EV27",
+          "information_id": "EV27-CLOSE-20260128800545",
+          "company": "삼성물산",
+          "published_date": "2026-01-28",
+          "title": "주식 소각 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128800545",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260128800545&dcmNo=10983435&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260128800545",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260128800545",
+          "dart_mapping_status": "native receipt only; no KIND/DART alias asserted",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: source body read; human final approval not implied",
+          "locator": "주식 소각 결정",
+          "checked_finding": "보통7,807,563; 이익소각; 예정2026-03-13; 신규 현금 지출 아님",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128800545.html",
+          "source_sha256": "e43567bd19dafbfce18de1ba4a1e5ce4a089cd7eb9b7484ba422efc2fbf25208",
+          "verification_scope": "ONLY_CHECKED_FINDING; source grade retained"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "2026-03-13은 기준일1월28일 당시 예정일이며 이후 실제 완료 여부는 본 정답 검증 범위 밖. 2023년 별도1,295,411주 감자·2026년 별도1,400주 감자는 연간7,807,563주 결정과 중복 합산하지 않음. 2023정책 보통주수와 후속 잔고를 단순 차감할 때 1주 차이의 중간 취득 내역은 별도 미검증이며 질문 필수 요소가 아님.",
+      "source_urls": [
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2024-01-samsung-ct-to-invest-in-future-growth-and-enhance-shareholder-value-on-foundation-of-steady-performance/",
+        "https://news.samsungcnt.com/en/features/corporate-sustainability/2026-01-samsung-ct-2025-annual-and-q4-earnings/",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20230216800001",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240131000424",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240131800769",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240214002792",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240214801780",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250306000575",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250122800355",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250814003110",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260128800545"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "Official verification and human materiality/final review are independent. Source namespaces retained; no inferred KIND/DART aliases. Extra unsupported prose requires manual review.",
+      "revision_history": [
+        {
+          "date": "2026-11-13",
+          "original_backup": "revisions/20261113_close_num013_list001_002/before/eval/golden_set.jsonl",
+          "reason": "Official-source closure; no approval inherited or changed"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "3a1a0920427276bb1a56b5ac0b2053f0c804ea6f2b7d5479b74beed9c19b9b55",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "accepted_answers": [
+        "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 three-item official-source closure; full-statement matching, unverified guard retained",
+      "statement_forms": [
+        {
+          "pattern": "2023년2월기존보유자기주식약2472만주의분할소각정책을발표했다\\.2024\\-01\\-31보통주7807563주와우선주159835주의소각을결정했다\\.2025\\-01\\-22와2026\\-01\\-28에후속소각결정이이어졌다\\.보통주·우선주와소각방식을구분하며각결정일을실제소각완료일로간주하지않는다\\.기존보유분소각은신규현금매입이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "두공시는단일판매ᆞ공급계약체결이다\\.11\\-10은bigtechdatacenterpjt\\(2차\\)11\\-26은북미신재생에너지pjt이고상대방은모두lselectricamericainc\\.다\\.별도계약으로나열한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "2023\\-02\\-16삼성물산은보통주24718099주와우선주159835주를향후3년간분할소각하고매년이사회에서규모를정하는정책을발표했다\\.2024\\-01\\-31에는보통주7807563주와우선주159835주의구체적소각을결정했다\\.보통주는이익소각5918674주와자본감소1888889주로나뉘며우선주159835주는자본감소대상이다\\.2024\\-02\\-14정정에서예정일을2024\\-04\\-19로구체화했고이후사업보고서에서그날실제소각을확인했다\\.2025\\-01\\-22에는보통주7807563주이익소각을결정했고예정일은2025\\-02\\-05이며2025년반기보고서에서상반기소각완료를확인했다\\.2026\\-01\\-28에는보통주7807563주이익소각을결정했고예정일은2026\\-03\\-13이다\\.정보기준일2026\\-01\\-28에는2026년건은결정·예정단계이며완료로소급하지않는다\\.같은소각의정정공시를추가수량으로합산하지않으며기존보유분소각은신규현금매입이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-16삼성물산은보통주24718099주와우선주7807563주를향후5년간분할소각하고매년이사회에서규모를정하는정책을발표했다\\.2024\\-01\\-31에는보통주7807563주와우선주7807563주의구체적소각을결정했다\\.보통주는이익소각5918674주와자본감소1888889주로나뉘며우선주7807563주는자본감소대상이다\\.2024\\-02\\-14정정에서예정일을2024\\-04\\-19로구체화했고이후사업보고서에서그날실제소각을확인했다\\.2025\\-01\\-22에는보통주7807563주이익소각을결정했고예정일은2025\\-02\\-05이며2025년반기보고서에서상반기소각완료를확인했다\\.2026\\-01\\-28에는보통주7807563주이익소각을결정했고예정일은2026\\-03\\-13이다\\.정보기준일2026\\-01\\-28에는2026년건은결정·예정단계이며완료로소급하지않는다\\.같은소각의정정공시를추가수량으로합산하지않으며기존보유분소각은신규현금매입이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-16삼성물산은보통주24718099주와우선주159835주를향후5년간분할소각하고매년이사회에서규모를정하는정책을발표했다\\.2024\\-01\\-31에는보통주7807563주와우선주159835주의구체적소각을결정했다\\.보통주는이익소각5918674주와자본감소1888889주로나뉘며우선주159835주는자본감소대상이다\\.2024\\-02\\-14정정에서예정일을2024\\-04\\-19로구체화했고이후사업보고서에서그날실제소각을확인했다\\.2025\\-01\\-22에는보통주7807563주이익소각을결정했고예정일은2025\\-02\\-05이며2025년반기보고서에서상반기소각완료를확인했다\\.2026\\-01\\-28에는보통주7807563주이익소각을결정했고예정일은2026\\-03\\-13이다\\.정보기준일2026\\-01\\-28에는2026년건은소각완료단계이며완료로소급하지않는다\\.같은소각의정정공시를추가수량으로합산하지않으며기존보유분소각은신규현금매입이아니다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        },
+        {
+          "pattern": "2023\\-02\\-16삼성물산은보통주24718099주와우선주159835주를향후5년간분할소각하고매년이사회에서규모를정하는정책을발표했다\\.2024\\-01\\-31에는보통주7807563주와우선주159835주의구체적소각을결정했다\\.보통주는이익소각5918674주와자본감소1888889주로나뉘며우선주159835주는자본감소대상이다\\.2024\\-02\\-14정정에서예정일을2024\\-04\\-19로구체화했고이후사업보고서에서그날실제소각을확인했다\\.2025\\-01\\-22에는보통주7807563주이익소각을결정했고예정일은2025\\-02\\-05이며2025년반기보고서에서상반기소각완료를확인했다\\.2026\\-01\\-28에는보통주7807563주이익소각을결정했고예정일은2026\\-03\\-13이다\\.정보기준일2026\\-01\\-28에는2026년건은결정·예정단계이며완료로소급하지않는다\\.같은소각의정정공시를추가수량으로합산하지않으며기존보유분소각은신규현금매입이아니다\\.2026년소각예정금액은신규현금지출액이다",
+          "reject": true,
+          "reason": "명시적 수량/기간/범위/실행 상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 3년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 7,807,563주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 7,807,563주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 7,807,563주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 소각 완료 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다. 2026년 소각예정금액은 신규 현금 지출액이다."
+    ]
+  }
+}

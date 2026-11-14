@@ -1,0 +1,4 @@
+﻿question_id,event_id,importance_approved,source_verified,final_answer_human_review
+rej-006,EV11,YES,true,PENDING
+rej-007,EV44,YES,true,PENDING
+rej-008,EV45,YES,true,PENDING

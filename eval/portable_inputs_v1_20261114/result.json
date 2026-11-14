@@ -1,0 +1,38 @@
+{
+  "status": "READY_TO_COMMIT",
+  "environments": [
+    {
+      "environment": "windows",
+      "exit_code": 0,
+      "checkout": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\windows",
+      "audit_processes": 6,
+      "denied_attempts": [],
+      "original_html_absent": true,
+      "parent_csvs_absent": true,
+      "cwd_outside_repository": true,
+      "golden": 50,
+      "verified": 50
+    },
+    {
+      "environment": "lf",
+      "exit_code": 0,
+      "checkout": "C:\\pythonstudy\\다트비_2026_2_학술제\\v1_portable_isolation_20261114\\lf",
+      "audit_processes": 6,
+      "denied_attempts": [],
+      "original_html_absent": true,
+      "parent_csvs_absent": true,
+      "cwd_outside_repository": true,
+      "golden": 50,
+      "verified": 50
+    }
+  ],
+  "preservation": {
+    "head": true,
+    "index": true,
+    "cached_same_context": true,
+    "staged": 324,
+    "unexpected_changed": []
+  },
+  "commit_executed": false,
+  "push_executed": false
+}

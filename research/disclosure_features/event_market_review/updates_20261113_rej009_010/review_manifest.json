@@ -1,0 +1,15 @@
+{
+  "parent_directory": "updates_20261113_rej006_008",
+  "new_event_ids": [
+    "EV46",
+    "EV47"
+  ],
+  "reused_event_ids": [],
+  "question_ids": [
+    "rej-009",
+    "rej-010"
+  ],
+  "merge_key": "event_id",
+  "preserve_parent_reviews": true,
+  "information_cutoff": "2026-06-30"
+}

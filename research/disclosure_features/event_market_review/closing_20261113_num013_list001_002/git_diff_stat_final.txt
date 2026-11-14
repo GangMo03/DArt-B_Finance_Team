@@ -1,0 +1,18 @@
+ eval/golden_set.jsonl                              |  14 +-
+ eval/review_4648_revision.py                       |   3 +-
+ eval/review_revision.py                            |  13 +-
+ eval/scoring_rules.json                            | 250 ++++++++++++++++++---
+ eval/test_fact_006_010_rules.py                    |   2 +-
+ eval/test_fact_rules.py                            |   2 +-
+ eval/test_num_003_010_rules.py                     |   2 +-
+ eval/test_num_rules.py                             |   2 +-
+ eval/test_review_4648.py                           |   8 +-
+ eval/test_scoring.py                               |  31 +--
+ .../event_market_review/current_review.json        |  12 +-
+ .../updates_20261113_rej006_008/review_report.md   |  40 +++-
+ 12 files changed, 307 insertions(+), 72 deletions(-)
+warning: in the working copy of 'eval/golden_set.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/review_4648_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/review_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/test_review_4648.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'research/disclosure_features/event_market_review/updates_20261113_rej006_008/review_report.md', LF will be replaced by CRLF the next time Git touches it

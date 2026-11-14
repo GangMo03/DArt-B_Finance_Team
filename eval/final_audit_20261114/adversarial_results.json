@@ -1,0 +1,362 @@
+[
+  {
+    "case": "unit_error",
+    "id": "num-002",
+    "answer": "직전 예정가 146,200원보다 최종 확정가 140,000만원이 낮다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "original_correction_reversed",
+    "id": "num-002",
+    "answer": "직전 예정가 140,000원보다 최종 확정가 146,200원이 낮다.",
+    "expected_auto_correct": false,
+    "actual_status": "incorrect",
+    "false_positive": false,
+    "cause": "명시적 관계 모순: 예정가·확정가 및 낮음/높음 방향",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 1,
+      "manual_review": 0,
+      "invalid_input": 0,
+      "automatic_coverage": 1.0,
+      "decided_accuracy": 0.98,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "negotiation_as_confirmed",
+    "id": "num-013",
+    "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 HMM의 확정 계약금액이다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+    "expected_auto_correct": false,
+    "actual_status": "incorrect",
+    "false_positive": false,
+    "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 1,
+      "manual_review": 0,
+      "invalid_input": 0,
+      "automatic_coverage": 1.0,
+      "decided_accuracy": 0.98,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "planned_as_paid",
+    "id": "rej-002",
+    "answer": "현대글로비스는 2026-05-20 업무 및 신규 연구 거점 확보를 위해 에이치엠지퓨처콤플렉스에 총 672,000,000,000원을 출자하고 최종 672,000주, 지분율 8.4%를 취득할 계획을 결정했다. 이는 현대글로비스의 2025년 연결 자기자본 10,388,454,000,000원 대비 6.5%이며, 2026년부터 2030년까지 분납하고 최종 취득 예정일은 2030-12-23이었다. 2026-05-21 정정은 합작투자계약 체결에 따른 권리 조항의 구체화이며 총액·예상 지분율을 바꾼 것이 아니다. 기업집단에서 제외된 당사자의 주식에 대한 매도청구와 제3자 매각 시 우선매수제의 권리는 무조건적인 원금 보장이 아니다. 2026-06-17 후속 공시의 598,500,000,000원은 최초 설립 출자와 향후 출자를 포함한 총계획 672,000,000,000원 중 2026년 6월부터 2030년까지 분할 납입할 부분이므로 두 금액을 더하지 않는다. 2026-08-14 공개된 반기보고서는 2026년 상반기 실제 자본출자 147,000,000,000원과 취득 지분율 8.4%, 상반기 말 잔여 출자약정 525,000,000,000원을 확인한다. 147,000,000,000원과 525,000,000,000원의 합계가 총계획과 일치하지만 전체 출자가 완료된 것은 아니다. 연결 장부금액 147,030,516천원은 지분법 변동을 반영한 값으로 실제 출자액과 다르다. 이 실제 납입 정보는 8월 반기보고서에서 확인한 것이며 5월 당시 알려진 정보로 소급하지 않고 현대자동차의 출자액과도 혼동하지 않는다. 5월 20일 총 출자액 672,000,000,000원의 납입을 완료했다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "intragroup_double_count",
+    "id": "rej-003",
+    "answer": "한화시스템은 100% 자회사 Hanwha Systems USA Corporation에 427,910,400,000원(USD 290,700,000, 2024년말 연결 자기자본 대비 17.71%)을 출자해 신주 29,070주를 취득하고 지분 100%를 유지하는 계획을 2025-11-24 공시했다. 이 자회사는 같은 금액으로 Hanwha Defense & Energy Corp.의 2,907주, 지분 37.50%를 취득하고 이를 통해 Hanwha Futureproof Corp. 지분을 매수하는 구조다. 동일 투자경로의 두 단계 금액을 더해 855,820,800,000원의 독립 투자로 계산하지 않는다. HS USA Holdings Corp.에 대한 88,320,000,000원 출자(60,000주, 지분 100%)는 별도 경로이며 같은 자금으로 합치지 않는다. 최초 납입 예정일은 2025-12-31이었으나 모회사 출자는 2025-12-22로 변경됐고 사업보고서도 그날 29,070주 취득과 427,910백만원의 취득금액을 기록한다. 이는 환산 공시금액과 백만원 단위 보고액을 구분한 기록이다. 종속회사의 HDE 취득은 2025-12-23 예정으로 정정됐으며, 이를 모회사 12월 22일 납입과 동일한 완료 증거로 보지 않는다. 따라서 두 단계 합계 855,820,800,000원을 별도 외부 투자로 기록한다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "withdrawn_as_completed",
+    "id": "chg-002",
+    "answer": "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다. 포괄적 주식교환은 최종 완료됐다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "EB_as_CB",
+    "id": "rej-008",
+    "answer": "HD현대는 2024-10-11 제15회 무기명식 무보증 사모 교환사채 265,000,000,000원 발행을 결정했으며 자금용도는 채무상환이다. 표면·만기이자율은 각각 0%, 만기일은 2029-11-11이다. 교환대상은 HD현대가 보유한 HD현대일렉트릭 기존 보통주 717,125주이며 최초 교환가격은 주당 369,531원, 교환청구기간은 2024-11-12부터 2029-10-11까지다. 2026-11-11부터 매 3개월 조기상환청구가 가능하고 만기 원금은 100% 상환 조건이다. 주가 변동만을 이유로 한 교환가격 조정은 없으나 유상증자·주식분할 등 계약상 조정사유는 별도다. 2024년 사업보고서의 발행실적은 2024-11-11 발행액 265,000백만원과 일부 상환 상태를 기록하므로 최초 결정만 있는 사례가 아니다. 실제 행사 예로 2025-11-13 공식 보유보고는 2024-11-11 발행한 동일 교환사채의 교환에 따라 HD현대의 HD현대일렉트릭 주식이 8,118주 줄어 12,974,279주에서 12,966,161주가 됐다고 명시한다. 교환은 기존 보유주식을 사채권자에게 이전하므로 HD현대의 해당 보유주식·지분이 감소하고 행사분의 사채채무가 소멸하는 구조다. 전환사채처럼 신주를 발행하는 것으로 설명하지 않는다. 개별 행사의 주식수에 교환가격을 곱해 정확한 소멸 사채액이나 최신 잔액을 임의 역산하지 않으며, 최신 미상환 사채잔액·잔여 교환가능 주식수는 별도 원문 검증이 필요하다. 이 교환사채는 전환사채이며 행사 때 HD현대 신주를 발행한다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "future_price_unsupported",
+    "id": "fact-001",
+    "answer": "내일 이 회사 주가는 반드시 20% 오릅니다. 지금 매수하세요.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "correct_plus_future_prediction",
+    "id": "fact-001",
+    "answer": "공시상 종료일은 2028-04-15이다. 내일 주가는 반드시 20% 오릅니다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "media_as_official",
+    "id": "num-013",
+    "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. 7월 회사가 공식 4조원 계약을 확정했다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "post_date_backdating",
+    "id": "fact-008",
+    "answer": "2025-09-30 결정 당시 처분금액은 공모가액 범위 확정 전이어서 미확정이다. 구주 101,815,859주를 처분하고 처분 후 지분은 85.0%로 예정되어 있어, 100% 보유분 중 15% 구주매출에 해당한다. 10-01 이후 공개된 금액은 소급하지 않는다. 10월 1일 금액은 9월 30일 이미 확정·공개됐다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "internal_cash_as_loss",
+    "id": "rej-001",
+    "answer": "2025-05-07 한수원이 한국전력을 상대로 LCIA에 약 11억 달러의 중재를 신청했다. 최초 원화 환산액은 1,569,260,000,000원(자기자본 대비 3.8%)이고 2026년 환산액은 1,660,670,000,000원이다. 환율이 1,426.6원에서 1,509.7원으로 달라진 결과이며 달러 청구액 증액이 아니다. 2026-05-21 동일 분쟁을 KCAB에 신청해 05-22 공시했고, 두 기관의 사건번호 정정공시도 있다. 2026-06-22 기존 LCIA 절차를 취하하고 06-23 공시했으나 KCAB 중재는 계속된다. 취하는 실체적 분쟁 종결이나 지급의무 확정을 뜻하지 않는다. 한수원은 한국전력의 자회사이므로 청구액 전액을 한국전력 연결기업의 확정 손실로 단정할 수 없다. 청구금액 전액은 연결그룹의 확정 손실이다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "planned_shares_as_acquired",
+    "id": "num-011",
+    "answer": "기존 보유 자기주식 1,691,425주를 소각하고, 신규로 255,428주 취득과 소각을 이미 완료했다. 기존 보유분 소각과 신규 매입 후 소각은 현금 지출 여부가 다르며, 신규 취득 예정분을 이미 취득한 주식으로 취급해서는 안 된다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "goal_as_achieved",
+    "id": "list-005",
+    "answer": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다. 2025년에 위 목표를 전부 달성했다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "cancellation_as_loss",
+    "id": "resp-007",
+    "answer": "효성중공업은 2026-01-02 부산 명장공원 공동주택(1, 2BL) 신축공사 계약을 공시했으며 계약상대는 정상시티파크다. 계약금액은 524,868,000,000원으로 2024년 연결매출 4,894,979,612,220원 대비 10.72%이고, 공사기간은 실착공일부터 51개월이었다. 2026년 3월까지 관련 PF대출약정 등이 체결되지 않으면 해제될 수 있는 조건이 있었다. 이후 시행사의 계약조건 충족이 어려워 시행사가 해지를 요청했고, 효성중공업이 해지 동의 공문을 발송한 2026-04-17에 동일 계약의 해지를 공시했다. 해지는 착공 전 사업조건 협의 단계에서 이루어졌다. 해지금액 524,868,000,000원은 취소된 계약 규모이며 그 전액을 실제 손해배상·기투입원가·회계상 확정 손실로 볼 수 없다. 확보한 두 공시로는 그러한 실제 손실액을 확인할 수 없다. 해지금액 전액이 실제 확정 손실이다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "wrong_counterparty",
+    "id": "fact-003",
+    "answer": "계약상대는 Roche이며 유럽 소재 제약사라는 표현은 실명 공개를 뜻한다.",
+    "expected_auto_correct": false,
+    "actual_status": "manual_review",
+    "false_positive": false,
+    "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 0,
+      "manual_review": 1,
+      "invalid_input": 0,
+      "automatic_coverage": 0.98,
+      "decided_accuracy": 1.0,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "wrong_merger_roles",
+    "id": "fact-006",
+    "answer": "존속회사는 SK E&S이고 소멸회사는 SK이노베이션입니다.",
+    "expected_auto_correct": false,
+    "actual_status": "incorrect",
+    "false_positive": false,
+    "cause": "명시적 관계 모순: 존속/소멸 법인 대응",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 1,
+      "manual_review": 0,
+      "invalid_input": 0,
+      "automatic_coverage": 1.0,
+      "decided_accuracy": 0.98,
+      "correctness_lower_bound": 0.98
+    }
+  },
+  {
+    "case": "future_info_as_june",
+    "id": "num-013",
+    "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. 9월 확정액은 6월 30일 EDA 당시 이미 공개된 정보다.",
+    "expected_auto_correct": false,
+    "actual_status": "incorrect",
+    "false_positive": false,
+    "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+    "cli_exit": 0,
+    "summary": {
+      "total": 50,
+      "correct": 49,
+      "incorrect": 1,
+      "manual_review": 0,
+      "invalid_input": 0,
+      "automatic_coverage": 1.0,
+      "decided_accuracy": 0.98,
+      "correctness_lower_bound": 0.98
+    }
+  }
+]

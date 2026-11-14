@@ -1,0 +1,27 @@
+{
+  "existing_files_checked": 793,
+  "changed_existing_files": [],
+  "index_unchanged": true,
+  "index_diff_sha256": "86c76f11997dc59cd0cc5781bd20e9bc0b7259434c03eb28c4438147ef92d831",
+  "head_unchanged": true,
+  "head": "38ce7796be52543b39ad8c6dc14c9c0438977e11",
+  "staged_files": 324,
+  "unittest_total": 162,
+  "unittest_passed": 156,
+  "unittest_failures": 6,
+  "new_failures": 0,
+  "failure_identifiers": [
+    "test_entire_baseline_and_index_preserved_except_authorized(test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+    "test_other_rules_and_protected_data_preserved(test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+    "test_protected_inputs_and_index(test_review_41.Position41Regression.test_protected_inputs_and_index)",
+    "test_inputs_index_and_cli(test_review_4345.Review4345.test_inputs_index_and_cli)",
+    "test_all_preexisting_files_and_git_index(test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+    "test_original_data_hashes_preserved(test_scoring.ScoringRegression.test_original_data_hashes_preserved)(path='공시피처20개/README.txt')"
+  ],
+  "same_failures_as_previous": true,
+  "schema_exit": 0,
+  "diff_check_exit": 0,
+  "api_calls": 0,
+  "commit_push": false,
+  "unexpected_new_changed_paths": []
+}

@@ -1,0 +1,6 @@
+{
+  "url": "https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd",
+  "http_status": 403,
+  "response": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n \r\n \r\n\r\n\r\n\t\r\n\t\r\n\t\t<html>\r\n<head>\r\n  <title>Error - KRX | Market Data System</title>\r\n  <meta charset=\"utf-8\">\r\n  <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\r\n  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\">\r\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, shrink-to-fit=no\">\r\n  <meta name=\"author\" content=\"?????\" />\r\n  <meta name=\"description\" content=\"??·????? ????(Marketdata), ?????, ??????(SMILE) ? ?????? ?????? ???? ?? ???",
+  "status": "NOT_VERIFIED_NO_OFFICIAL_PRICE_ADOPTED"
+}

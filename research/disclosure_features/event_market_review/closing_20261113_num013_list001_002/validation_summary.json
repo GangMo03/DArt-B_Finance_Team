@@ -1,0 +1,74 @@
+{
+  "total": 50,
+  "verified": 45,
+  "remaining": [
+    {
+      "id": "num-013",
+      "reason": "DART에서 상대방·4,697,159,508,000원·2030-04-01~2056-10-31·장기 총매출·최대5년 연장 옵션을 직접 확인. HMM 제공 Newswire 배포문에서 벌크선8척·척당25년·2030년 순차 인도 확인. 그러나 질문의 7월8일 약4조원 예상액은 저장된 매일경제/다음 전재 보도에만 존재하며 공식 정답 요소로 검증되지 않음. 회사 직접 호스팅 원문도 미확보. 보도 추정과 확정액 비교를 삭제하지 않고 전체 verified=false 유지."
+    },
+    {
+      "id": "list-005",
+      "reason": "KIND본문은K-ICS중장기220%↑·지속가능ROE11~13·2028환원50및보유자사주소각만명시.15.9→5미만의정확목표·기한은첨부계획서미확보로정답전체미검증."
+    },
+    {
+      "id": "chg-001",
+      "reason": "공식2025/2026본문에서기간·42/49조·419/413만·EV125.9/100만및2026영업이익17조확인.2025영업이익18조는확보본문에없어IR자료추가확보필요.126만은반올림표현.동일기간7조증액아님."
+    },
+    {
+      "id": "chg-002",
+      "reason": "최종공식정정본문에서07-11최초계약·10-21변경및12-10해제확인.08-29포괄적주식교환철회당시원문및정확비율변경·공시시각추가확보필요.12-10조회요구10:37을회사공시시각으로사용하지않음."
+    },
+    {
+      "id": "chg-003",
+      "reason": "최초8000억·11544011주와후속10840573주확인.후속소각공시의799999984300원은소각주식장부가액으로설명되므로실제매입대금동일여부는신탁해지결과보고서대조전미검증.02-06소각예정이지완료아님."
+    }
+  ],
+  "unittest": {
+    "tests": 152,
+    "passed": 146,
+    "known_failures": [
+      "test_entire_baseline_and_index_preserved_except_authorized (test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+      "test_other_rules_and_protected_data_preserved (test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+      "test_protected_inputs_and_index (test_review_41.Position41Regression.test_protected_inputs_and_index)",
+      "test_inputs_index_and_cli (test_review_4345.Review4345.test_inputs_index_and_cli)",
+      "test_all_preexisting_files_and_git_index (test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+      "test_original_data_hashes_preserved (test_scoring.ScoringRegression.test_original_data_hashes_preserved) (path='공시피처20개/README.txt')"
+    ],
+    "new_failures": [],
+    "prior_failures_exact_match": true,
+    "final_log": "unittest_recheck.txt",
+    "initial_run_failures": 8,
+    "initial_new_counting_bug_fixed": true
+  },
+  "schema_exit_code": 0,
+  "cli_verified": {
+    "total": 45,
+    "correct": 45,
+    "incorrect": 0,
+    "manual_review": 0,
+    "invalid_input": 0,
+    "automatic_coverage": 1.0,
+    "decided_accuracy": 1.0,
+    "correctness_lower_bound": 1.0
+  },
+  "cli_all": {
+    "total": 50,
+    "correct": 45,
+    "incorrect": 0,
+    "manual_review": 5,
+    "invalid_input": 0,
+    "automatic_coverage": 0.9,
+    "decided_accuracy": 1.0,
+    "correctness_lower_bound": 0.9
+  },
+  "preservation": {
+    "baseline_files": 1897,
+    "authorized_existing_changes": 5,
+    "unexpected": [],
+    "index_unchanged": true,
+    "other_47_rows_rules_unchanged": true,
+    "score_py_unchanged": true,
+    "original_csv7_unchanged": true
+  },
+  "revisions": "eval/revisions/20261113_close_num013_list001_002"
+}

@@ -1,0 +1,42 @@
+{
+  "eval/ev39_revision.py": {
+    "before_sha256": "56a0dfc4a176232afa0a886dea325c91aaebdb9f9d6efb71b22e05a57322d8f2",
+    "after_sha256": "71a82bb998364d3bc86039bd0b9e4f51199568b0c005dfbabff5c884a6863aa6",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "ced9cd56d3ccc34c93aa46ede35a1fb8824e882b75e15a2e649218d7b1e75f84",
+    "after_sha256": "7b3d37bd84a8e8116120620b6060e424bfb38054a8ca8b8fa721599061b6da82",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "322047fa1e0ece8aae73e93f8092ecb8bd5786d0c1f34873da53f2a28a3e8fa2",
+    "after_sha256": "4469b2b3e8cfb20002b17f3bea87aa6e863301b2e6358df2482e4ae53bfdf9bd",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "29134cc9782d195dfb38919a11e8bba91fe316a7ea927782edcd8ae533e702e8",
+    "after_sha256": "f8c234626a65796a1a2784c72bd7f34d9e000948c3845ccfc02f03ce0d2a1864",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/test_ev39_regular_session.py": {
+    "before_sha256": "e702fbfc898bdbf77abc4edf8c7e6d2962cff8a91aa897ce8eca85c1f7780d90",
+    "after_sha256": "ab0386201b1a15b93b7d7fafb709ab3a276e577181d46bc087f100db61e27833",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/test_scoring.py": {
+    "before_sha256": "0d62d1cf43d13cc2f54d7b3302a90a0971984b6c36f8fef7e0ab9c55b7211a72",
+    "after_sha256": "1ca82e7fd0f6bbbfc04f043915758fc1e1c6db89af4d7e0fc9bb128cc84155c4",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "eval/validate_review_update.py": {
+    "before_sha256": "d0f5f4d667d507761b649fa5915cc71c053ad624f7be32f91329a76f7b4e0003",
+    "after_sha256": "c2522cb29ff5dd87165459f9e567f589a038c00fbc7ca932643e1ebbf4ef22e4",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  },
+  "research/disclosure_features/event_market_review/current_review.json": {
+    "before_sha256": "bec0dc61fd79a8ab5864515efc7838b12b274077b950e8d9f7b81051ebad1f90",
+    "after_sha256": "694f409ec440acac67c3987b2418e67c22476ff8471c464bb0dff6e569b9cb8f",
+    "reason": "User-authorized position41 migration and versioned historical replay; original expected hashes unchanged"
+  }
+}

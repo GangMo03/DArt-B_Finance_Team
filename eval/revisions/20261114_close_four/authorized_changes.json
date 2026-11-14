@@ -1,0 +1,27 @@
+{
+  "eval/close_three_revision.py": {
+    "before_sha256": "04edb007d264f53f7491a64f5b52c1ec5ccad477b052cd4355814e8dad132382",
+    "after_sha256": "e3f165e5b9d99e05a0423461ade7f47a05331fb873c22292dbf7066bdaaebb18",
+    "reason": "Four-item source closure or explicit historical replay boundary; no expectation hashes rewritten"
+  },
+  "eval/golden_set.jsonl": {
+    "before_sha256": "c196b764d488cbe39d7a0a6663affafd832f133635731f7b728e42ae94f81b2d",
+    "after_sha256": "8cb82d107a439492a0c882fb370a2161e9b534822c0769317703b1f81c1b1ef8",
+    "reason": "Four-item source closure or explicit historical replay boundary; no expectation hashes rewritten"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "8d2c183ba6ab732ca648f7eae7d16b497c21586f58b9babba898eaba687f4678",
+    "after_sha256": "021652688ef998d4e458e93394c9fb82bd932e25d0c5bd30c937128a22855c9a",
+    "reason": "Four-item source closure or explicit historical replay boundary; no expectation hashes rewritten"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "cd8e16b70b243b20197b1896e8cf4d98beded29da675eb61302e6bfc1135fcd9",
+    "after_sha256": "e3584a00481ef87a6c826d12607fcc97d126d09b709fdce10f68080191ae0433",
+    "reason": "Four-item source closure or explicit historical replay boundary; no expectation hashes rewritten"
+  },
+  "eval/test_close_three.py": {
+    "before_sha256": "94d304eb17c810a58f32719cac3fe96b1433b2fb52996378284bb430c04f4e5a",
+    "after_sha256": "46c930c8dda26e3549b90e52e2dc7a447777c7bed5e51bb339a2ec3fa9786693",
+    "reason": "Four-item source closure or explicit historical replay boundary; no expectation hashes rewritten"
+  }
+}

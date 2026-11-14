@@ -1,0 +1,18 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 5,
+    "maxResults": 100,
+    "selectDate": "2026.08.14",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "document_id": "20260814002854",
+  "rows": [
+    "16:09 유 현대글로비스 반기보고서\r\n\t\t\t\t\t\t\t\t\t (2026.06) 현대글로비스 2026.08.14"
+  ],
+  "precision": "MINUTE"
+}

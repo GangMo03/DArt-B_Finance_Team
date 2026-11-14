@@ -1,0 +1,11 @@
+{
+  "version": "20261113_rej009_010",
+  "directory": "updates_20261113_rej009_010",
+  "event_count": 46,
+  "approved_materiality_events": 37,
+  "pending_materiality_events": 9,
+  "active_event_count": 46,
+  "previous_version": "updates_20261113_rej006_008",
+  "human_approval_scope": "SOURCE_CHECKS_SEPARATE_FROM_HUMAN_MATERIALITY",
+  "inherit_parent_tables": true
+}

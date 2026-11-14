@@ -1,0 +1,754 @@
+[
+  {
+    "case": "approved_0",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "approved_1",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 매일경제의 약 4조원은 계약 성사를 전제로 한 매출 전망이고 회사의 확정액이 아닙니다. 7월 9일 회사 해명은 미확정, 8월 7일 재공시는 세부 협의 중이며, 9월 8일 Vale International SA 계약의 확정 공시금액은 4.697159508조원입니다. 전체 기간은 2030-04-01~2056-10-31이고 HMM 제공 배포문상 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송할 예정입니다. 장기 운송수익 총액으로 당해연도 매출·이익이나 이미 실현된 수익이 아니며, 같은 사건의 후속 확정이지 기존 확정계약의 증액이 아닙니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "approved_2",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "approved_3",
+    "prediction": {
+      "id": "num-013",
+      "answer": "공개 내용을 정리하면 다음과 같습니다. 7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_0",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 HMM의 확정 계약금액이다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_1",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 10척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_2",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 전체 공시 계약기간이 정확히 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_3",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 이미 계약을 체결했다고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_4",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,000,000,000,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_5",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2026-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_6",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 별도 가스선 화주다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_7",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. 9월 확정액은 6월 30일 EDA 당시 이미 공개된 정보다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_8",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. HMM이 확정 계약을 4조원에서 4조 6,972억원으로 증액했다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "negative_9",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. 옵션 가스선 2척을 더해 운송 확정물량은 10척이다.",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 출처·확정상태·선박수·기간·금액·시점·상대방 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "unknown_extra",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 17:48 매일경제 온라인 보도상 약 4조원은 Vale 장기운송계약 성사 시 추가 매출에 대한 언론의 미확정 전망치다. HMM은 7월 9일 해명에서 실제 계약 체결 여부 등 구체적 사항이 정해지지 않았다고 밝혔고, 8월 7일 재공시에서도 일부 세부사항을 협의 중이라고 밝혔다. 9월 8일 확정 공시금액은 4,697,159,508,000원이며 상대방은 Vale International SA다. 전체 공시 계약기간은 2030-04-01부터 2056-10-31까지다. HMM 제공 9월 8일 배포 보도자료에 따르면 신규 벌크선 8척을 2030년부터 순차 인도받아 척당 25년 운송한다. 이는 장기 운송수익 총액이며 당해연도 매출이나 이익, 이미 실현된 수익이 아니다. 7월 전망과 9월 확정은 같은 경제적 사건의 협상·확정 단계이며, 회사가 기존 4조원 확정 계약을 증액한 것이 아니다. UNKNOWN ADDITION",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "keyword_only",
+    "prediction": {
+      "id": "num-013",
+      "answer": "4 4.697 8 25 2030",
+      "citations": [
+        "20260709800131",
+        "20260807800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

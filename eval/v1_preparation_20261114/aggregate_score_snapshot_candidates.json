@@ -1,0 +1,27 @@
+[
+  {
+    "score_snapshot": "eval/revisions/20261109_before_refusal_citation_fix/score.py",
+    "aggregate": "067d37b0b5d14e8b0775574e97b62a183b715dc22c2acc101fcfe1432364a0f1",
+    "match": false
+  },
+  {
+    "score_snapshot": "eval/revisions/20261109_before_scoring_fix/score.py",
+    "aggregate": "2cb68ed9f3ff530e275e680841e0ae9ceb7a38e3e8ac89e19bc980e7e0546a43",
+    "match": false
+  },
+  {
+    "score_snapshot": "eval/revisions/20261112_num_003_010_rules/score.py",
+    "aggregate": "db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027",
+    "match": false
+  },
+  {
+    "score_snapshot": "eval/revisions/20261112_num_011_013_rules/score.py",
+    "aggregate": "09b44864fc5a1fa8521952c13f48979cb79ae52a0a7d3ac48e2e8896e8bb9f54",
+    "match": false
+  },
+  {
+    "score_snapshot": "eval/revisions/20261114_v1_prepare/before/eval/score.py",
+    "aggregate": "09b44864fc5a1fa8521952c13f48979cb79ae52a0a7d3ac48e2e8896e8bb9f54",
+    "match": false
+  }
+]

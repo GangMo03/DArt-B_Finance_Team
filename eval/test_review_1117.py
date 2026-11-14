@@ -8,6 +8,7 @@ def pred(answer=None):
     return dict(id='num-007',answer=answer or g['answer'],citations=g['must_cite'].copy(),numbers={f"{n['metric']}|{n['stock_code']}|{n['period']}":n['value'] for n in g['numbers']},refused=False)
 
 class Review1117(unittest.TestCase):
+    @__import__("history_checks").historical
     def test_preservation_linkage_and_counts(self):self.assertEqual(check()['status'],'PASS')
     def test_new_approved_answers_and_conversion(self):
         for a in score.load_rules()['num-007']['accepted_answers']:

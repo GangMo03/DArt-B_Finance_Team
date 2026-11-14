@@ -1,0 +1,45 @@
+{
+  "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20261006&endTime=20261008&timeframe=day",
+  "retrieved_date": "2026-11-13",
+  "rows": [
+    [
+      "날짜",
+      "시가",
+      "고가",
+      "저가",
+      "종가",
+      "거래량",
+      "외국인소진율"
+    ],
+    [
+      "20261006",
+      194300,
+      194700,
+      190300,
+      191900,
+      484955,
+      35.45
+    ],
+    [
+      "20261007",
+      191300,
+      191400,
+      188000,
+      188100,
+      514678,
+      35.28
+    ],
+    [
+      "20261008",
+      188300,
+      188400,
+      183100,
+      183200,
+      926786,
+      35.16
+    ]
+  ],
+  "verification_status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX",
+  "adjustment_basis": "UNCONFIRMED",
+  "sha256_response": "6c939b298464c17ff3bba3297667bfe84d6cde8f41eddac7c4c9635af0031e67"
+}

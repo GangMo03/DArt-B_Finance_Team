@@ -1,0 +1,334 @@
+[
+  {
+    "id": "fact-001",
+    "document_id": "20240131001352",
+    "url": "https://kind.krx.co.kr/external/2024/01/31/000463/20240131001352/91370.htm",
+    "finding": "상부 구조물 1기; 1,533,700,000,000원; 16.96%; 종료 2028-04-15; 최근매출액은 2022년 연결 기준",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20240131001352.html",
+    "sha256": "5e5f84b097a6f3b4fb0ee6e9ebacb53f23be3caff5f251c96230e10024d63df7",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "2028-04-15",
+        "found": true,
+        "offset": 217
+      },
+      {
+        "term": "해상플랫폼",
+        "found": true,
+        "offset": 76
+      }
+    ],
+    "locator": "상부 구조물 1기; 1,533,700,000,000원; 16.96%; 종료 2028-04-15; 최근매출액은 2022년 연결 기준",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "fact-002",
+    "document_id": "20230823000965",
+    "url": "https://kind.krx.co.kr/external/2023/08/23/000283/20230823000965/10001.htm",
+    "finding": "89,485,500주; 예정가 22,350원; 예정 모집총액 2,000,000,925,000원; 확정금액 아님",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20230823000965.html",
+    "sha256": "46a517c1dae73cad285f8a3b50a362e594714136d95a836f6bad6e6a220ed130",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "89,485,500",
+        "found": true,
+        "offset": 174
+      },
+      {
+        "term": "22,350",
+        "found": true,
+        "offset": 19640
+      },
+      {
+        "term": "예정",
+        "found": true,
+        "offset": 8159
+      }
+    ],
+    "locator": "89,485,500주; 예정가 22,350원; 예정 모집총액 2,000,000,925,000원; 확정금액 아님",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "fact-005",
+    "document_id": "20260210001410",
+    "url": "https://kind.krx.co.kr/external/2026/02/10/000425/20260210001410/11334.htm",
+    "finding": "250,000,000,000원; 2026-02-10 결의; 2026-03-10~2026-09-09 계약기간; 취득분 전량 소각 목적",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20260210001410.html",
+    "sha256": "56c1c305814d1c9e984e37ea303e00a0ec472a4c4fdb10c9faf476375c686cf0",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "2026년03월10일",
+        "found": true,
+        "offset": 208
+      },
+      {
+        "term": "이사회결의일",
+        "found": true,
+        "offset": 425
+      }
+    ],
+    "locator": "250,000,000,000원; 2026-02-10 결의; 2026-03-10~2026-09-09 계약기간; 취득분 전량 소각 목적",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "fact-006",
+    "document_id": "20240717001446",
+    "url": "https://kind.krx.co.kr/external/2024/07/17/000575/20240717001446/11344.htm",
+    "finding": "SK이노베이션 존속, SK E&S 소멸; 보통주 비율 SK이노베이션:SK E&S=1:1.1917417",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20240717001446.html",
+    "sha256": "09954cc2df9f1f60b0313dc425bd029e6e9448eeb55467ce028bd4ebb11cd708",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "합병존속회사",
+        "found": true,
+        "offset": 222
+      },
+      {
+        "term": "합병소멸회사",
+        "found": true,
+        "offset": 260
+      },
+      {
+        "term": "에스케이이엔에스",
+        "found": true,
+        "offset": 205
+      }
+    ],
+    "locator": "SK이노베이션 존속, SK E&S 소멸; 보통주 비율 SK이노베이션:SK E&S=1:1.1917417",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "fact-008",
+    "document_id": "20250915000653",
+    "url": "https://kind.krx.co.kr/external/2025/09/30/000083/20250915000653/61382.htm",
+    "finding": "결정일 09-30. 인도법인 구주 101,815,859주 처분, 처분 후 지분 85%. 금액은 가격범위 확정 전이라 미기재. 15%는 100%-85%로 구분.",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20250915000653.html",
+    "sha256": "50ba0da3522cb57c8bb9c7084e46f66ea598bc50c58b4c0ceec82349508ded99",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "101,815,859",
+        "found": true,
+        "offset": 164
+      },
+      {
+        "term": "확정",
+        "found": true,
+        "offset": 704
+      }
+    ],
+    "locator": "결정일 09-30. 인도법인 구주 101,815,859주 처분, 처분 후 지분 85%. 금액은 가격범위 확정 전이라 미기재. 15%는 100%-85%로 구분.",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "fact-010",
+    "document_id": "20240514000918",
+    "url": "https://kind.krx.co.kr/external/2024/05/17/000071/20240514000918/91370.htm",
+    "finding": "4.8GWh ESS; Hanwha Q CELLS USA Corp.; 금액 경영상 비밀로 유보; 2026-10-01 유보기한",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/revisions/20261109_general_completion/sources/33e3f7d8fd37d9cd.html",
+    "sha256": "60a5a53ff23430e9450ef1286cca75a1c6ec32f8916ad56416bc98753b87d909",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "4.8",
+        "found": true,
+        "offset": 315
+      },
+      {
+        "term": "비밀",
+        "found": true,
+        "offset": 248
+      }
+    ],
+    "locator": "4.8GWh ESS; Hanwha Q CELLS USA Corp.; 금액 경영상 비밀로 유보; 2026-10-01 유보기한",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-002",
+    "document_id": "20250519000446",
+    "url": "https://kind.krx.co.kr/external/2025/05/19/000117/20250519000446/11306.htm",
+    "finding": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20250519000446.html",
+    "sha256": "426bfa4fe8c763c0375685652ee9e7224ca1aad1de3a790b5302787b2aaaa443",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "146,200",
+        "found": true,
+        "offset": 614
+      },
+      {
+        "term": "140,000",
+        "found": true,
+        "offset": 671
+      },
+      {
+        "term": "확정",
+        "found": true,
+        "offset": 184
+      }
+    ],
+    "locator": "11,821,000주; 예정가 146,200원에서 확정가 140,000원; 시설자금 354,100,000,000원 및 타법인취득 1,300,840,000,000원",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-003",
+    "document_id": "20241127000290",
+    "url": "https://kind.krx.co.kr/external/2024/11/27/000112/20241127000290/11332.htm",
+    "finding": "11-27 이사회 기준 약 7,000억원은 주주가치 제고, 약 3,000억원은 주식기준보상 등 목적. 합계 1조원 계획.",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20241127000290.html",
+    "sha256": "dd357cd7433426ad1be5652edcf905453564dae1b51f76ff32309ee4dc146443",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "7,000",
+        "found": true,
+        "offset": 1027
+      },
+      {
+        "term": "3,000",
+        "found": true,
+        "offset": 1047
+      },
+      {
+        "term": "주주가치",
+        "found": true,
+        "offset": 321
+      }
+    ],
+    "locator": "11-27 이사회 기준 약 7,000억원은 주주가치 제고, 약 3,000억원은 주식기준보상 등 목적. 합계 1조원 계획.",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-004",
+    "document_id": "20250320006488",
+    "url": "https://kind.krx.co.kr/external/2025/03/20/001597/20250320006488/11306.htm",
+    "finding": "5,950,500주, 예정가 605,000원. 시설자금 1,200,052,500,000원, 타법인증권취득자금 2,400,000,000,000원.",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20250320006488.html",
+    "sha256": "e70ed73ce76a235e32fcd019f01b101b6f42c03789cec77c5ca2bc3d7c5c416e",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "1,200,052,500,000",
+        "found": true,
+        "offset": 292
+      },
+      {
+        "term": "2,400,000,000,000",
+        "found": true,
+        "offset": 349
+      }
+    ],
+    "locator": "5,950,500주, 예정가 605,000원. 시설자금 1,200,052,500,000원, 타법인증권취득자금 2,400,000,000,000원.",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-004",
+    "document_id": "20250408000035",
+    "url": "https://kind.krx.co.kr/external/2025/04/08/000016/20250408000035/11306.htm",
+    "finding": "04-08 조건변경. 신주 4,267,200주, 예정가 539,000원. 시설자금 700,020,800,000원, 타법인증권취득자금 1,600,000,000,000원. 이 문서로 제3자배정 검토 문구 전체는 확인 못함.",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20250408000035.html",
+    "sha256": "b364f52b594bc201325895c7fd3ea851a82f7730fcb5c7b70dfa182ce24bc335",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "700,020,800,000",
+        "found": true,
+        "offset": 343
+      },
+      {
+        "term": "1,600,000,000,000",
+        "found": true,
+        "offset": 398
+      }
+    ],
+    "locator": "04-08 조건변경. 신주 4,267,200주, 예정가 539,000원. 시설자금 700,020,800,000원, 타법인증권취득자금 1,600,000,000,000원. 이 문서로 제3자배정 검토 문구 전체는 확인 못함.",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-005",
+    "document_id": "20251110000230",
+    "url": "https://kind.krx.co.kr/external/2025/11/10/000109/20251110000230/91370.htm",
+    "finding": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20251110000230.html",
+    "sha256": "b61a50c3b9ff611fd42c0d293f5390549da78f309b49c39761140764955bb216",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "132,910,198,720",
+        "found": true,
+        "offset": 117
+      },
+      {
+        "term": "BigTechDataCenter",
+        "found": true,
+        "offset": 80
+      }
+    ],
+    "locator": "Big Tech Data Center PJT(2차); 132,910,198,720원; 2.92%; 2024년 연결 매출 기준",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-005",
+    "document_id": "20251126000311",
+    "url": "https://kind.krx.co.kr/external/2025/11/26/000110/20251126000311/91370.htm",
+    "finding": "북미 신재생에너지 PJT; 459,802,988,265원; 10.10%; 데이터센터와 별도 계약",
+    "namespace": "KIND_document",
+    "source_snapshot": "eval/v1_preparation_20261114/sources/20251126000311.html",
+    "sha256": "dd20bf06113f8b3f3cb00f18818815d328942ecd1d6e5bbcf93a8ed42e3f7b36",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "459,802,988,265",
+        "found": true,
+        "offset": 104
+      },
+      {
+        "term": "북미신재생에너지",
+        "found": true,
+        "offset": 80
+      }
+    ],
+    "locator": "북미 신재생에너지 PJT; 459,802,988,265원; 10.10%; 데이터센터와 별도 계약",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  },
+  {
+    "id": "num-009",
+    "document_id": "20250326004522",
+    "url": "https://kind.krx.co.kr/external/2025/03/26/002043/20250326004522/61361.htm",
+    "finding": "확정 40대, 옵션 10대 별도; 29,785,272,479,000원은 Boeing 2024 List 가격 환산; 303.46%; 종료 2033-03-31",
+    "namespace": "KIND_document",
+    "source_snapshot": "research/disclosure_features/event_market_review/updates_20261113_num008_013/sources/korean_air.html",
+    "sha256": "4bec2e36a9a84d9d465829a3435976c2713e1ecf8a476e086835786c1ce59507",
+    "status": "BODY_RELATION_AND_HASH_CONFIRMED",
+    "term_checks": [
+      {
+        "term": "확정구매40대",
+        "found": true,
+        "offset": 346
+      },
+      {
+        "term": "Option행사10대",
+        "found": true,
+        "offset": 528
+      }
+    ],
+    "locator": "확정 40대, 옵션 10대 별도; 29,785,272,479,000원은 Boeing 2024 List 가격 환산; 303.46%; 종료 2033-03-31",
+    "relation_review": "기존 정답의 해당 날짜/수치/주체를 원문 계약표·정정표·공모개요에서 대조. 새 사건이나 DART 매핑을 추정하지 않음."
+  }
+]

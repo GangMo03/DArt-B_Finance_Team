@@ -1,0 +1,9 @@
+ eval/ev39_revision.py                                  |  6 ++++--
+ eval/golden_set.jsonl                                  |  2 +-
+ eval/review_revision.py                                |  5 +++--
+ eval/scoring_rules.json                                |  9 ++++-----
+ eval/test_ev39_regular_session.py                      | 10 ++++++----
+ eval/test_scoring.py                                   | 12 +++++++-----
+ eval/validate_review_update.py                         | 18 +++++++++++++-----
+ .../event_market_review/current_review.json            | 15 ++++++++-------
+ 8 files changed, 46 insertions(+), 31 deletions(-)

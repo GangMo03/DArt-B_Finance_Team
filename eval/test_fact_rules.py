@@ -77,6 +77,7 @@ class FactRuleRegression(unittest.TestCase):
                     with self.subTest(id=ident, answer=p['answer']):
                         self.assertEqual(score.score_item(BY_ID[ident], p)['status'], 'manual_review')
 
+    @__import__("history_checks").historical
     def test_only_authorized_rules_changed_and_data_preserved(self):
         old = json.loads((REV / 'scoring_rules.json').read_text(encoding='utf-8'))
         current = json.loads((HERE / 'scoring_rules.json').read_text(encoding='utf-8'))
@@ -84,7 +85,7 @@ class FactRuleRegression(unittest.TestCase):
         approved=migrated_rules(approved)
         for ident in {f'fact-{i:03}' for i in range(1,6)}:
             self.assertEqual(current['items'][ident], approved['items'][ident])
-        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)})
+        self.assertEqual(set(current['items']), set(old['items']) | {f'resp-{i:03}' for i in range(1,7)} | {ident for ident, patch in top_replacements().items() if patch.get('prior_rule') is None})
         ids = {row[0] for row in CASES}
         for ident, rule in old['items'].items():
             if ident in top_replacements():

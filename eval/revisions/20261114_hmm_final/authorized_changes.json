@@ -1,0 +1,27 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "8cb82d107a439492a0c882fb370a2161e9b534822c0769317703b1f81c1b1ef8",
+    "after_sha256": "0f969ca7d25d02af3816feadc4ccce097f80c83781aca02b5e7601bcac0f5cd9",
+    "reason": "HMM-only closure or actual archived historical replay boundary"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "e3584a00481ef87a6c826d12607fcc97d126d09b709fdce10f68080191ae0433",
+    "after_sha256": "a307405f809d1981ac90b19648d4cd724546163f1b3ee71d3e7beb303b01a3c1",
+    "reason": "HMM-only closure or actual archived historical replay boundary"
+  },
+  "eval/close_four_revision.py": {
+    "before_sha256": "89960539c4bfa8c97a66729350d550db7ff3d194a4b1f93d8001fe35ad4424d4",
+    "after_sha256": "116eb44d3c024c4869d959ba4833f0e761f13eb170a7e9d4468557bf685e6d11",
+    "reason": "HMM-only closure or actual archived historical replay boundary"
+  },
+  "eval/review_revision.py": {
+    "before_sha256": "021652688ef998d4e458e93394c9fb82bd932e25d0c5bd30c937128a22855c9a",
+    "after_sha256": "72f72b604ee5226a53f81742e50196f5be8b2cf9e905c6100ceeb409ecff4576",
+    "reason": "HMM-only closure or actual archived historical replay boundary"
+  },
+  "eval/test_close_four.py": {
+    "before_sha256": "4613a5057523003bf8045fe97b8cb6acadba7be358955209f68a31e7c31aa8af",
+    "after_sha256": "0b476ff0308b0c3969729403316a6a6c165a6a7c9dabf46db080469da6c22368",
+    "reason": "HMM-only closure or actual archived historical replay boundary"
+  }
+}

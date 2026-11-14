@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import score
+from portable_review_inputs import workspace_rows
 from review_revision import ROOT,REV,replacement,validate_current_replacement,assert_historical_hash
 from review_revision import current_before,current_verified_count
 
@@ -44,7 +45,7 @@ def check():
         o=obs[r['primary_observation_id']];assert r['event_id']==o['event_id']
         for field in ['stock_return','market_return','market_adjusted_return']:assert r[field]==o[field]
         assert r['car_status']=='NOT_CALCULATED' and r['unresolved_issues']
-    p={r['날짜']:r for r in read(ROOT.parent/'주가.csv')};ix={r['날짜']:r for r in read(ROOT.parent/'코스피_코스닥_지수.csv')}
+    p={r['날짜']:r for r in workspace_rows('주가.csv')};ix={r['날짜']:r for r in workspace_rows('코스피_코스닥_지수.csv')}
     for o in obs.values():
         a,b=o['start_date'],o['end_date'];assert a<b
         sr=(Decimal(p[b][o['company']])/Decimal(p[a][o['company']])-1)*100
@@ -77,15 +78,23 @@ def check():
     # Historical seven-event view stays fixed; current questions may reference
     # later explicitly registered events. Validate their registry, not old counts.
     current_directory=json.loads((BASE/'current_review.json').read_text(encoding='utf-8'))['directory']
-    extension=BASE/current_directory/'event_registry_additions.csv'
-    if extension.exists():all_events|={r['event_id'] for r in read(extension)}
+    # Incremental reviews explicitly inherit their parent's registry tables.
+    directories=[];cursor=current_directory
+    while cursor:
+        assert cursor not in directories, 'review inheritance cycle'
+        directories.append(cursor)
+        extension=BASE/cursor/'event_registry_additions.csv'
+        if extension.exists():all_events|={r['event_id'] for r in read(extension)}
+        manifest=BASE/cursor/'review_manifest.json'
+        cursor=json.loads(manifest.read_text(encoding='utf-8')).get('parent_directory') if manifest.exists() else None
     new_infos=read(OUT/'information_registry_additions.csv');assert len(new_infos)==2
     assert {r['information_id'] for r in new_infos}=={'EV21-I01','EV21-I02'}
     assert not ({r['information_id'] for r in new_infos}&set(history))
     new_info_by_id={r['information_id']:r for r in new_infos}
-    current_infos=BASE/current_directory/'information_registry_additions.csv'
-    if current_infos.exists():
-        for r in read(current_infos):new_info_by_id.setdefault(r['information_id'],r)
+    for directory in directories:
+        current_infos=BASE/directory/'information_registry_additions.csv'
+        if current_infos.exists():
+            for r in read(current_infos):new_info_by_id.setdefault(r['information_id'],r)
     samples={r['sample_id']:r for r in read(BASE.parent/'golden_samples.csv')}
     # Research-derived and supplementary GS IDs stay separate; do not invent CSV rows.
     supplemental={e['information_id']:e for g in golden.values() for e in g.get('evidence',[]) if e.get('information_id')}

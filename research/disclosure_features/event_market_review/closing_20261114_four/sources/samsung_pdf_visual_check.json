@@ -1,0 +1,15 @@
+{
+  "source_pdf": "samsung_valueup_2025.pdf",
+  "page_number": 15,
+  "image": "samsung_valueup_page15.png",
+  "image_sha256": "8eeef9c97455f8c17ff68d4a1129765a837e0effad81f39b25b1d709b2534e04",
+  "verification_method": "AI direct visual inspection of rendered official PDF; not OCR nor human approval",
+  "observed": {
+    "base_year": 2024,
+    "treasury_ratio": 15.9,
+    "target_year": 2028,
+    "target_ratio": "5.0 downward arrow; below5%",
+    "return_ratio_target": 50
+  },
+  "source_publication_date": "2025-01-31"
+}

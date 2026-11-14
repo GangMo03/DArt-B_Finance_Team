@@ -1,0 +1,19 @@
+{
+  "parent_directory": "updates_20261113_rej001",
+  "merge_key": "event_id",
+  "new_event_ids": [
+    "EV41",
+    "EV42",
+    "EV43"
+  ],
+  "question_ids": [
+    "rej-003",
+    "rej-004",
+    "rej-005"
+  ],
+  "importance_approved": "YES",
+  "distinct_investment_route_receipts": [
+    "20251124800444",
+    "20251223800003"
+  ]
+}

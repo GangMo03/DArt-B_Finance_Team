@@ -1,0 +1,11 @@
+test_before_after_positive_negative_and_manual (test_ev43_official_completion.EV43OfficialCompletion.test_before_after_positive_negative_and_manual) ... ok
+test_entire_baseline_and_index_preserved_except_authorized (test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized) ... ok
+test_official_facts_and_derived_cash_status (test_ev43_official_completion.EV43OfficialCompletion.test_official_facts_and_derived_cash_status) ... ok
+test_other_49_lines_and_rules_preserved (test_ev43_official_completion.EV43OfficialCompletion.test_other_49_lines_and_rules_preserved) ... ok
+test_same_event_chain_and_only_ev43_registry_rows_changed (test_ev43_official_completion.EV43OfficialCompletion.test_same_event_chain_and_only_ev43_registry_rows_changed) ... ok
+test_unobtained_regulator_original_is_not_required (test_ev43_official_completion.EV43OfficialCompletion.test_unobtained_regulator_original_is_not_required) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.074s
+
+OK

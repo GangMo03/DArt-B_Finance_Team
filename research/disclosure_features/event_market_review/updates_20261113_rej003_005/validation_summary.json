@@ -1,0 +1,39 @@
+{
+  "golden_count": 50,
+  "verified": 35,
+  "unverified": 15,
+  "changed_positions": [
+    43,
+    44,
+    45
+  ],
+  "other_47_rows_identical": true,
+  "other_rules_unchanged": true,
+  "index_unchanged": true,
+  "changed_existing_files": [
+    "eval/golden_set.jsonl",
+    "eval/review_41_revision.py",
+    "eval/review_revision.py",
+    "eval/scoring_rules.json",
+    "eval/test_review_41.py",
+    "eval/test_scoring.py",
+    "research/disclosure_features/event_market_review/current_review.json"
+  ],
+  "other_existing_files_preserved": 1060,
+  "active_events": 42,
+  "materiality_approved": 35,
+  "materiality_pending": 7,
+  "new_events": [
+    "EV41",
+    "EV42",
+    "EV43"
+  ],
+  "review_41_EV40_preserved": true,
+  "unittest_before": 108,
+  "unittest_after": 116,
+  "existing_hash_failures": 2,
+  "new_failures": 0,
+  "new_tests": 8,
+  "market_observations": 30,
+  "official_regulator_original_for_45": false
+}

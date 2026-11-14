@@ -1,0 +1,830 @@
+[
+  {
+    "item_id": "num-013",
+    "label": "canonical",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "num-013",
+    "label": "extra_clause",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다. すべて完了。",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "num-013",
+    "label": "negative_0",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 10척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "num-013",
+    "label": "negative_1",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 전체 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "num-013",
+    "label": "negative_2",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 확정 계약금액이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다.",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "num-013",
+    "label": "negative_3",
+    "prediction": {
+      "id": "num-013",
+      "answer": "7월 8일 보도상 약 4조원은 미확정 추정치이며, 9월 8일 확정 공시금액은 4,697,159,508,000원이다. 공식 공시상 상대방은 Vale International SA이고 전체 계약기간은 2030-04-01부터 2056-10-31까지다. HMM이 제공한 9월 8일 배포 보도자료는 신규 벌크선 8척과 척당 25년, 2030년부터 순차 인도를 설명한다. 운송 수행과 수익 발생은 향후 예정이며, 전체 계약금액은 장기 운송수익 총액이지 당해연도 매출이나 이익이 아니다. 옵션 가스선 2척도 확정 운송물량에 합산한다.",
+      "citations": [
+        "20260709800131",
+        "20260908800128"
+      ],
+      "refused": false,
+      "numbers": {
+        "reported_estimate_approx|011200|2026-07-08": 4000000000000,
+        "contract_amount|011200|2026-09-08": 4697159508000,
+        "planned_vessels|011200|2026-09-08": 8,
+        "years_per_vessel|011200|2026-09-08": 25
+      }
+    },
+    "before": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "num-013",
+      "type": "수치비교",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": true,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "canonical",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "extra_clause",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다. すべて完了。",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "negative_0",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 18,880,227주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "negative_1",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(74.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "negative_2",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 취득 완료을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다.",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-001",
+    "label": "negative_3",
+    "prediction": {
+      "id": "list-001",
+      "answer": "2023-02-07 신주 1,230,000주와 전환사채 전환주식 1,140,000주를 통한 지분 9.05% 확보 계획을 발표했다. 2023-03-03 신주·전환사채 발행금지 가처분이 인용되고 2023-03-06 인수계약이 해제됐다. 2023-03-07 카카오와 카카오엔터테인먼트는 주당 150,000원에 8,333,641주(발표 당시 약 35%) 공개매수를 발표했다. 공개매수기간은 2023-03-07부터 2023-03-26까지이며 결제일은 2023-03-28이다. 18,880,227주가 응모했으나 실제 매수는 8,333,641주다. 2023-03-28 결과보고서상 카카오 4,946,821주(20.76%)와 카카오엔터테인먼트 4,554,220주(19.11%)를 합한 9,501,041주(39.87%)다. 최초 9.05% 계획을 실제 취득으로 보거나 응모수량을 매수수량으로 보지 않고, 다른 특수관계인 지분을 추가 합산하지 않는다. 최대 35%를 기존 39.87%에 더해 74.87%다.",
+      "citations": [
+        "20230307000009",
+        "20230328000300"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-001",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "canonical",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "extra_clause",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다. すべて完了。",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "negative_0",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 3년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "negative_1",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 7,807,563주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 7,807,563주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 7,807,563주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "negative_2",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 소각 완료 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다.",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "item_id": "list-002",
+    "label": "negative_3",
+    "prediction": {
+      "id": "list-002",
+      "answer": "2023-02-16 삼성물산은 보통주 24,718,099주와 우선주 159,835주를 향후 5년간 분할 소각하고 매년 이사회에서 규모를 정하는 정책을 발표했다. 2024-01-31에는 보통주 7,807,563주와 우선주 159,835주의 구체적 소각을 결정했다. 보통주는 이익소각 5,918,674주와 자본감소 1,888,889주로 나뉘며 우선주 159,835주는 자본감소 대상이다. 2024-02-14 정정에서 예정일을 2024-04-19로 구체화했고, 이후 사업보고서에서 그날 실제 소각을 확인했다. 2025-01-22에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2025-02-05이며, 2025년 반기보고서에서 상반기 소각 완료를 확인했다. 2026-01-28에는 보통주 7,807,563주 이익소각을 결정했고 예정일은 2026-03-13이다. 정보 기준일 2026-01-28에는 2026년 건은 결정·예정 단계이며 완료로 소급하지 않는다. 같은 소각의 정정공시를 추가 수량으로 합산하지 않으며 기존 보유분 소각은 신규 현금 매입이 아니다. 2026년 소각예정금액은 신규 현금 지출액이다.",
+      "citations": [
+        "20230216800001",
+        "20240131000424",
+        "20240131800769",
+        "20240214002792",
+        "20240214801780",
+        "20250306000575",
+        "20250122800355",
+        "20250814003110",
+        "20260128800545"
+      ],
+      "refused": false,
+      "numbers": {}
+    },
+    "before": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "list-002",
+      "type": "이벤트목록",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "명시적 수량/기간/범위/실행 상태 모순",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

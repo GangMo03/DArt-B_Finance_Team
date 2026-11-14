@@ -1,0 +1,13 @@
+test_answers_wrong_scopes_missing_and_extra (test_review_4042.Review4042.test_answers_wrong_scopes_missing_and_extra) ... ok
+test_capital_investment_actual_and_commitments (test_review_4042.Review4042.test_capital_investment_actual_and_commitments) ... ok
+test_contract_connection_and_date_ambiguity (test_review_4042.Review4042.test_contract_connection_and_date_ambiguity) ... ok
+test_existing_files_and_staging_preserved (test_review_4042.Review4042.test_existing_files_and_staging_preserved) ... ok
+test_market_and_publication_time (test_review_4042.Review4042.test_market_and_publication_time) ... ok
+test_no_duplicate_ids_and_eda_not_rewritten (test_review_4042.Review4042.test_no_duplicate_ids_and_eda_not_rewritten) ... ok
+test_official_source_bytes_and_identifiers (test_review_4042.Review4042.test_official_source_bytes_and_identifiers) ... ok
+test_other_48_rows_rules_and_total (test_review_4042.Review4042.test_other_48_rows_rules_and_total) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.916s
+
+OK

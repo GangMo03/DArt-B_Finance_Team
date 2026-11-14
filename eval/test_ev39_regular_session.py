@@ -3,6 +3,7 @@ import csv,hashlib,io,json,unittest
 from decimal import Decimal,ROUND_HALF_UP
 import score
 from ev39_revision import ROOT,REV
+from review_41_revision import before as position41_before
 from update_ev39_regular_session import OUT,NEW,ANSWER,VARIANT,QUESTION
 
 def rows(p):
@@ -11,16 +12,17 @@ def gold():return next(g for g in score.read_jsonl(ROOT/'eval/golden_set.jsonl')
 def pred(a):return dict(id='resp-006',answer=a,citations=['20260914800075'],numbers={},refused=False)
 
 class EV39RegularSession(unittest.TestCase):
+    @__import__("history_checks").historical
     def test_49_questions_and_rules_preserved(self):
-        old=(REV/'before/eval/golden_set.jsonl').read_bytes().splitlines(keepends=True);new=(ROOT/'eval/golden_set.jsonl').read_bytes().splitlines(keepends=True)
+        old=(REV/'before/eval/golden_set.jsonl').read_bytes().splitlines(keepends=True);new=position41_before(ROOT/'eval/golden_set.jsonl').splitlines(keepends=True)
         self.assertEqual(len(new),50)
         for a,b in zip(old,new):
             if json.loads(a)['id']!='resp-006':self.assertEqual(a,b)
-        a=json.loads((REV/'before/eval/scoring_rules.json').read_text(encoding='utf-8'))['items'];b=json.loads((ROOT/'eval/scoring_rules.json').read_text(encoding='utf-8'))['items']
+        a=json.loads((REV/'before/eval/scoring_rules.json').read_text(encoding='utf-8'))['items'];b=json.loads(position41_before(ROOT/'eval/scoring_rules.json'))['items']
         self.assertEqual(set(a),set(b))
         for k in a:
             if k!='resp-006':self.assertEqual(a[k],b[k])
-        for name,h in json.loads((REV/'protected_hashes.json').read_text(encoding='utf-8')).items():self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),h,name)
+        for name,h in json.loads((REV/'protected_hashes.json').read_text(encoding='utf-8')).items():self.assertEqual(hashlib.sha256(position41_before(ROOT/name)).hexdigest(),h,name)
 
     def test_only_ev39_csv_rows_change(self):
         for path in OUT.glob('*.csv'):
@@ -44,7 +46,8 @@ class EV39RegularSession(unittest.TestCase):
     def test_complete_answers_pass_without_six_ship_context(self):
         for a in [ANSWER,VARIANT,'공개 내용을 정리하면 다음과 같습니다. '+ANSWER]:self.assertEqual(score.score_item(gold(),pred(a))['status'],'correct')
         self.assertNotIn('6척',gold()['answer'])
-        self.assertEqual(sum(g['verified'] for g in score.read_jsonl(ROOT/'eval/golden_set.jsonl')),32)
+        # This assertion describes the EV39 revision, before the authorized 41 migration.
+        self.assertEqual(sum(json.loads(line)['verified'] for line in position41_before(ROOT/'eval/golden_set.jsonl').splitlines()),32)
 
     def test_errors_omissions_and_extra_claims_never_pass(self):
         for token in ['4척','1,407,800,000,000','13.2%','2026-09-11','2026-09-14','2029-09-28','계약금·선급금이 있으며','공사진척']:

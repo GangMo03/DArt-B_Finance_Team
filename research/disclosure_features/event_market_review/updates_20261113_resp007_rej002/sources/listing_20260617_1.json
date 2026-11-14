@@ -1,0 +1,18 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 1,
+    "maxResults": 100,
+    "selectDate": "2026.06.17",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "document_id": "20260617000374",
+  "rows": [
+    "15:47 유 현대글로비스 특수관계인에대한출자 현대글로비스 2026.06.17 공"
+  ],
+  "precision": "MINUTE"
+}

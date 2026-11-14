@@ -1,0 +1,37 @@
+{
+  "same_event_ids": [
+    "EV13",
+    "EV26",
+    "EV27"
+  ],
+  "new_event_ids": [],
+  "excluded": [
+    {
+      "source": "20230331000473",
+      "reason": "국민연금의 카카오 보유 보고; SM 공개매수결과 아님"
+    },
+    {
+      "source": "20250515001541 sections6/7",
+      "reason": "분기보고서 기재 생략: 완료 증빙으로 사용 안 함"
+    },
+    {
+      "source": "20260312000856",
+      "reason": "기준일2026-01-28 이후 제출; 필수 정답 근거에서 제외"
+    }
+  ],
+  "failed_or_unavailable": [
+    {
+      "source": "HMM company newsList.do",
+      "result": "https www timeout / other redirect or403; 회사 직접 호스팅 원문 미확보"
+    },
+    {
+      "source": "HYBE official news/announcement pages",
+      "result": "403 및 검색 원문 미확보; 3/12 발표를 필수 정답에서 제외"
+    }
+  ],
+  "limitations": [
+    "No assertion that unlocated later corrections do not exist.",
+    "No CAR or market-return work performed.",
+    "Current review pointer/base event tables unchanged; this supplement is linked from the three golden evidence records."
+  ]
+}

@@ -1,0 +1,13 @@
+test_all_existing_inputs_and_current_index_preserved (test_review_4950.Review4950.test_all_existing_inputs_and_current_index_preserved) ... ok
+test_approved_rejected_and_manual_variants (test_review_4950.Review4950.test_approved_rejected_and_manual_variants) ... ok
+test_bad_eda_chain_and_unique_ids (test_review_4950.Review4950.test_bad_eda_chain_and_unique_ids) ... ok
+test_market_returns_and_publication_time (test_review_4950.Review4950.test_market_returns_and_publication_time) ... ok
+test_only_last_two_rows_and_rules_changed (test_review_4950.Review4950.test_only_last_two_rows_and_rules_changed) ... ok
+test_sale_receivable_and_cash_difference_not_invented (test_review_4950.Review4950.test_sale_receivable_and_cash_difference_not_invented) ... ok
+test_scope_total_and_tax_basis (test_review_4950.Review4950.test_scope_total_and_tax_basis) ... ok
+test_source_hashes_and_namespaces (test_review_4950.Review4950.test_source_hashes_and_namespaces) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.828s
+
+OK

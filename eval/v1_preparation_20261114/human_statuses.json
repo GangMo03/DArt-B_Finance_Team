@@ -1,0 +1,402 @@
+[
+  {
+    "id": "fact-001",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-002",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-003",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-004",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-005",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-006",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-007",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "fact-008",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-009",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "fact-010",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-001",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-002",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-003",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-004",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-005",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-006",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-007",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "num-008",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-009",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "num-010",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "num-011",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "num-012",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "num-013",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "list-001",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "list-002",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "list-003",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "list-004",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "list-005",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "chg-001",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "chg-002",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "chg-003",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "chg-004",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "chg-005",
+    "verified": true,
+    "importance_approved": null,
+    "human_materiality_approved": null,
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": true
+  },
+  {
+    "id": "resp-001",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-002",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-003",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-004",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-005",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-006",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "resp-007",
+    "verified": true,
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-001",
+    "verified": true,
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-002",
+    "verified": true,
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-003",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-004",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-005",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-006",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-007",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-008",
+    "verified": true,
+    "importance_approved": "YES",
+    "human_materiality_approved": "YES",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-009",
+    "verified": true,
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  },
+  {
+    "id": "rej-010",
+    "verified": true,
+    "importance_approved": "PENDING",
+    "human_materiality_approved": "PENDING",
+    "human_final_answer_review_status": "PENDING",
+    "filled_missing": false
+  }
+]

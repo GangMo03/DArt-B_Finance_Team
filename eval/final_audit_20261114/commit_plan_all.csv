@@ -1,0 +1,919 @@
+﻿path,group,bytes,reason
+actual_eda.html,B,31030724,Current tests hash this file and one-shot review scripts parse embedded dataset; large dependency blocker
+eval/close_four.py,A,15140,Golden review/scoring/test source or core verification record
+eval/close_four_revision.py,A,884,Golden review/scoring/test source or core verification record
+eval/close_three.py,A,18335,Golden review/scoring/test source or core verification record
+eval/close_three_revision.py,A,941,Golden review/scoring/test source or core verification record
+eval/complete_ev43_official.py,A,7525,Golden review/scoring/test source or core verification record
+eval/ev39_revision.py,A,970,Golden review/scoring/test source or core verification record
+eval/finalize_hmm.py,A,11511,Golden review/scoring/test source or core verification record
+eval/golden_set.jsonl,A,456940,Golden review/scoring/test source or core verification record
+eval/hmm_final_revision.py,A,937,Golden review/scoring/test source or core verification record
+eval/review_4042.py,A,18819,Golden review/scoring/test source or core verification record
+eval/review_4042_revision.py,A,895,Golden review/scoring/test source or core verification record
+eval/review_41_revision.py,A,872,Golden review/scoring/test source or core verification record
+eval/review_4345.py,A,33651,Golden review/scoring/test source or core verification record
+eval/review_4345_revision.py,A,923,Golden review/scoring/test source or core verification record
+eval/review_45_revision.py,A,898,Golden review/scoring/test source or core verification record
+eval/review_4648.py,A,23983,Golden review/scoring/test source or core verification record
+eval/review_4648_revision.py,A,841,Golden review/scoring/test source or core verification record
+eval/review_4950.py,A,17195,Golden review/scoring/test source or core verification record
+eval/review_4950_revision.py,A,880,Golden review/scoring/test source or core verification record
+eval/review_revision.py,A,9221,Golden review/scoring/test source or core verification record
+eval/revisions/20261113_close_num013_list001_002/authorized_changes.json,B,1644,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before/eval/golden_set.jsonl,B,408083,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before/eval/review_4042_revision.py,B,830,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before/eval/review_revision.py,B,8602,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before/eval/scoring_rules.json,B,143911,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before/eval/test_review_4042.py,B,6425,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/before_hashes.json,B,296828,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/candidate_metadata.json,B,9716,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/git_diff_before_stat.txt,B,812,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/git_status_before.txt,B,34216,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/index_before_sha256.txt,B,64,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_close_num013_list001_002/replacements.json,B,103698,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/authorized_changes.json,B,2053,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before/eval/golden_set.jsonl,B,260921,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before/eval/review_4345_revision.py,B,771,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before/eval/scoring_rules.json,B,115870,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before/eval/test_review_4345.py,B,8159,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before/research/disclosure_features/event_market_review/updates_20261113_rej003_005/review_report.md,B,15928,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/before_hashes.json,B,236099,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/index_before.patch,B,1333931,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted; WORKTREE_INDEX_SNAPSHOT_NOT_PORTABLE
+eval/revisions/20261113_ev43_official_completion/replacement.json,B,75844,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_ev43_official_completion/status_before.txt,B,5517,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/authorized_changes.json,B,2441,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/golden_set.jsonl,B,377005,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/review_4950_revision.py,B,823,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/review_revision.py,B,8503,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/scoring_rules.json,B,135402,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_fact_006_010_rules.py,B,9546,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_fact_rules.py,B,7941,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_num_003_010_rules.py,B,14043,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_num_rules.py,B,13143,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_review_4950.py,B,6107,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/eval/test_scoring.py,B,24540,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before/research/disclosure_features/event_market_review/current_review.json,B,378,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before_after_cases.json,B,34516,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/before_hashes.json,B,281346,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/cli_all.json,B,19479,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/cli_all.md,B,4088,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/cli_predictions.jsonl,B,33832,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/cli_verified.json,B,16697,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/cli_verified.md,B,3406,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/eda_candidates.json,B,7288,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/file_manifest.json,B,10053,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/git_diff_before_stat.txt,B,568,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/git_diff_check.txt,B,654,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/git_diff_stat.txt,B,812,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/git_status_after.txt,B,34163,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/git_status_before.txt,B,33873,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/index_before_sha256.txt,B,64,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/known_failure_comparison.json,B,1880,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/replacements.json,B,52964,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/schema_validation.txt,B,643,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/unittest_final.txt,B,25524,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/unittest_full.txt,B,27707,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/unittest_new_final.txt,B,1071,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4042/validation_summary.md,B,6846,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/authorized_changes.json,B,2770,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/ev39_revision.py,B,891,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/golden_set.jsonl,B,154156,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/review_revision.py,B,8096,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/scoring_rules.json,B,104604,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/test_ev39_regular_session.py,B,5590,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/test_scoring.py,B,24115,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/eval/validate_review_update.py,B,8683,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before/research/disclosure_features/event_market_review/current_review.json,B,350,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/before_hashes.json,B,157733,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/git_status_before.txt,B,4969,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/index_before.patch,B,1333931,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted; WORKTREE_INDEX_SNAPSHOT_NOT_PORTABLE
+eval/revisions/20261113_review_41/replacement.json,B,13110,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_41/unittest_before.txt,B,16416,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/authorized_changes.json,B,3068,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/golden_set.jsonl,B,160217,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/review_41_revision.py,B,787,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/review_revision.py,B,8206,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/scoring_rules.json,B,105456,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/test_ev39_regular_session.py,B,5768,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/test_review_41.py,B,4508,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/test_scoring.py,B,24278,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/eval/validate_review_update.py,B,9132,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before/research/disclosure_features/event_market_review/current_review.json,B,371,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/before_hashes.json,B,163362,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/git_status_before.txt,B,5300,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/index_before.patch,B,1333931,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted; WORKTREE_INDEX_SNAPSHOT_NOT_PORTABLE
+eval/revisions/20261113_review_4345/replacements.json,B,132281,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/unittest_before.txt,B,16912,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4345/worktree_before.patch,B,36787,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/authorized_changes.json,B,1791,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/golden_set.jsonl,B,262041,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/review_45_revision.py,B,841,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/review_revision.py,B,8305,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/scoring_rules.json,B,115756,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/test_ev43_official_completion.py,B,7335,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/test_review_4345.py,B,8331,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/eval/test_scoring.py,B,24278,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before/research/disclosure_features/event_market_review/current_review.json,B,374,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/before_hashes.json,B,242589,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/eda_candidates.json,B,12218,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/index_before.patch,B,1333931,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted; WORKTREE_INDEX_SNAPSHOT_NOT_PORTABLE
+eval/revisions/20261113_review_4648/replacements.json,B,92643,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4648/status_before.txt,B,5662,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/authorized_changes.json,B,1563,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/golden_set.jsonl,B,321581,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/review_4648_revision.py,B,784,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/review_revision.py,B,8404,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/scoring_rules.json,B,128292,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/test_review_4648.py,B,7753,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/eval/test_scoring.py,B,24278,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before/research/disclosure_features/event_market_review/current_review.json,B,378,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before_after_cases.json,B,10388,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/before_hashes.json,B,262498,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/cli_all.json,B,19512,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/cli_all.md,B,4123,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/cli_predictions.jsonl,B,31497,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/cli_verified.json,B,15975,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/cli_verified.md,B,3279,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/eda_candidates.json,B,11848,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/file_manifest.json,B,12780,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/git_diff_stat.txt,B,577,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/git_status_after.txt,B,34179,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/git_status_before.txt,B,33669,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/index_before_sha256.txt,B,64,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/replacements.json,B,75926,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/schema_validation.txt,B,643,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/unittest_final.txt,B,24556,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/unittest_first.txt,B,12556,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/unittest_new_final.txt,B,1071,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261113_review_4950/validation_summary.md,B,5906,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/authorized_changes.json,B,1664,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before/eval/close_three_revision.py,B,883,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before/eval/golden_set.jsonl,B,430148,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before/eval/review_revision.py,B,9060,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before/eval/scoring_rules.json,B,159570,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before/eval/test_close_three.py,B,5929,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/before_hashes.json,B,313928,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/index_sha256.txt,B,64,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_close_four/replacements.json,B,102445,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/authorized_changes.json,B,1492,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before/eval/close_four_revision.py,B,829,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before/eval/golden_set.jsonl,B,448401,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before/eval/review_revision.py,B,9142,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before/eval/scoring_rules.json,B,174936,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before/eval/test_close_four.py,B,4739,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/before_hashes.json,B,329147,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/cached_stat_before.txt,B,20288,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/diff_stat_before.txt,B,806,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/index_sha256.txt,B,64,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/replacements.json,B,74343,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/session_diff.patch,B,92640,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/revisions/20261114_hmm_final/status_before.txt,B,34724,Historical replay fixture; preserve conservatively until portable fixture dependency graph is extracted
+eval/scoring_rules.json,A,187893,Golden review/scoring/test source or core verification record
+eval/test_close_four.py,A,4830,Golden review/scoring/test source or core verification record
+eval/test_close_three.py,A,6097,Golden review/scoring/test source or core verification record
+eval/test_ev39_regular_session.py,A,5768,Golden review/scoring/test source or core verification record
+eval/test_ev43_official_completion.py,A,7430,Golden review/scoring/test source or core verification record
+eval/test_fact_006_010_rules.py,A,9638,Golden review/scoring/test source or core verification record
+eval/test_fact_rules.py,A,8033,Golden review/scoring/test source or core verification record
+eval/test_hmm_final.py,A,5684,Golden review/scoring/test source or core verification record
+eval/test_num_003_010_rules.py,A,14135,Golden review/scoring/test source or core verification record
+eval/test_num_rules.py,A,13235,Golden review/scoring/test source or core verification record
+eval/test_review_4042.py,A,6534,Golden review/scoring/test source or core verification record
+eval/test_review_41.py,A,4637,Golden review/scoring/test source or core verification record
+eval/test_review_4345.py,A,8427,Golden review/scoring/test source or core verification record
+eval/test_review_4648.py,A,7916,Golden review/scoring/test source or core verification record
+eval/test_review_4950.py,A,6270,Golden review/scoring/test source or core verification record
+eval/test_scoring.py,A,24633,Golden review/scoring/test source or core verification record
+eval/update_review_41.py,A,11073,Golden review/scoring/test source or core verification record
+eval/validate_review_update.py,A,9132,Golden review/scoring/test source or core verification record
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.json,B,19405,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.md,A,4018,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.json,B,17425,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.md,A,3534,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/fact_evidence.csv,A,3605,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_diff_check_final.txt,B,659,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_diff_stat_final.txt,B,1480,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_status_final.txt,B,34748,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/grading_comparison.json,B,37552,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/review_report.md,A,15500,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/schema.txt,B,643,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/session_changes.json,B,26459,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/source_attempts_and_exclusions.json,B,1172,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230201000348.html,B,17906,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230201000348.json,B,6366,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230215001493.html,B,22416,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230215001493.json,B,7411,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230216800001.html,B,9439,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230216800001.json,B,2247,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230328000300.html,B,13006,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230328000300.json,B,4384,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230331000473.html,B,32241,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230331000473.json,B,7804,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131000424.html,B,17847,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131000424.json,B,6324,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131800769.html,B,9032,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131800769.json,B,2348,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214002792.html,B,22399,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214002792.json,B,7384,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214801780.html,B,12380,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214801780.json,B,2670,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250122800355.html,B,8728,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250122800355.json,B,2067,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_main.html,B,108238,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section6.html,B,6339,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section6.json,B,1847,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section7.html,B,30935,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section7.json,B,7405,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_tree.json,B,22192,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_main.html,B,104666,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section6.html,B,775,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section6.json,B,753,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section7.html,B,869,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section7.json,B,748,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_tree.json,B,22300,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_main.html,B,106104,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section6.html,B,6736,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section6.json,B,1995,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section7.html,B,32097,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section7.json,B,7137,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_tree.json,B,22682,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128000368.html,B,18631,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128000368.json,B,6264,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128800545.html,B,8730,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128800545.json,B,2069,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_main.html,B,116411,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section6.html,B,6417,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section6.json,B,1950,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section7.html,B,42917,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section7.json,B,8015,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_tree.json,B,25583,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260624800682.html,B,8487,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260624800682.json,B,2312,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260709800131.html,B,4577,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260709800131.json,B,1573,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260807800131.html,B,4842,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260807800131.json,B,1645,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260908800128.html,B,9338,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260908800128.json,B,2547,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/hmm_company_release_distributed.html,B,95892,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/hmm_company_release_distributed.json,B,8929,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_initial.html,B,83672,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_initial.json,B,6594,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_offer.html,B,750563,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_offer.json,B,188453,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230216_2.json,B,487,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230328_K_4.json,B,406,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230328__11.json,B,406,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/unittest_final.txt,B,27870,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/unittest_recheck.txt,B,26224,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/validation_summary.json,B,3701,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/verification_inventory.csv,A,3020,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_four/answer_element_checks.csv,A,14812,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_four/cli_all.json,B,19263,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/cli_all.md,A,3878,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_four/cli_all.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/cli_verified.json,B,18872,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/cli_verified.md,A,3787,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_four/cli_verified.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/git_cached_stat_final.txt,B,20613,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/git_diff_check.txt,B,659,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/git_diff_stat_final.txt,B,1478,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/git_status_final.txt,B,34947,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/grading_comparison.json,B,37640,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/review_report.md,A,15755,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_four/schema.txt,B,643,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/session_changes.json,B,11182,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240711000263.html,B,281856,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240711000263.json,B,49808,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240715000409.html,B,285797,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240715000409.json,B,51772,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240806000298.html,B,292298,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240806000298.json,B,113181,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829001253.html,B,405837,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829001253.json,B,65818,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829800492.html,B,44240,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829800492.json,B,26553,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240910000559.html,B,263085,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240910000559.json,B,58172,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240925000572.html,B,250366,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20240925000572.json,B,54232,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241021000165.html,B,159090,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241021000165.json,B,76415,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241108000504.html,B,111590,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241108000504.json,B,51800,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241210000298.html,B,117443,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20241210000298.json,B,56258,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000650.html,B,20132,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000650.json,B,4519,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693.html,B,6646,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693.json,B,2242,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_main.html,B,40181,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section10.html,B,1876,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section10.json,B,890,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section11.html,B,4343,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section11.json,B,1551,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section5.html,B,1242,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section5.json,B,782,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section8.html,B,1581,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section8.json,B,741,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section9.html,B,7036,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section9.json,B,1768,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_tree.json,B,1377,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130801379.html,B,16494,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130801379.json,B,5547,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260710800969.html,B,17580,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/20260710800969.json,B,6256,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/daily_20241210.html,B,176492,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/daily_20250131.html,B,174936,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/daily_20250131_p2.html,B,96834,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/daily_20250131_p3.html,B,45796,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/dart_20260130_Y_page1.html,B,175972,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/doosan_final_main.html,B,54095,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_2025_annual_result.html,B,196178,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_2025_annual_result.json,B,18421,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_2025_official.json,B,19445,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_2025_official.pdf,B,281106,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_ir_notice.html,B,6796,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_ir_notice.json,B,1269,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_pdf_visual_check.json,B,540,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_2025.json,B,17984,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_2025.pdf,B,2639148,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_2025_en.json,B,20162,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_2025_en.pdf,B,2971573,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_index.html,B,2442,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_index.json,B,346,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_page15.png,B,135271,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/unittest_full.txt,B,26901,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/closing_20261114_four/validation_summary.json,B,2924,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_four/verification_inventory.csv,A,1572,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_hmm/answer_element_checks.csv,A,3020,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_hmm/cached_stat_after.txt,C,20288,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/canonical_cli.json,B,19230,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/canonical_cli.md,A,3850,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_hmm/canonical_cli_stdout.txt,C,170,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/diff_check.txt,C,654,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/diff_stat_after.txt,C,805,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/eda_scope_check.json,B,3782,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/grading_comparison.json,B,34942,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/preservation_check.json,B,4469,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/review_report.md,A,10841,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_hmm/schema.txt,C,662,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/session_files.json,B,4571,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260624800682.html,B,8487,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260624800682.json,B,2297,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260709800131.html,B,4577,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260709800131.json,B,1558,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260807800131.html,B,4842,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260807800131.json,B,1630,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260908800128.html,B,9338,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/20260908800128.json,B,2532,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/hmm_distributed.html,B,95892,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/hmm_distributed.json,B,8800,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/maeil_online.html,B,93921,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/sources/maeil_online.json,B,8834,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/status_after.txt,C,34774,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/unittest_full.txt,C,56040,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/closing_20261114_hmm/validation_summary.json,B,6569,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/wrong_hmm_cli.json,B,19282,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/closing_20261114_hmm/wrong_hmm_cli.md,A,3897,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/closing_20261114_hmm/wrong_hmm_cli_stdout.txt,C,172,"Intermediate run log, reproducible from retained inputs"
+research/disclosure_features/event_market_review/current_review.json,B,387,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/all_cli.json,B,19464,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/all_cli.md,A,4123,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/all_cli_log.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/before_after_cases.json,B,10826,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/economic_event_links.csv,A,504,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/eda_linkage.json,B,7718,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/event_market_review.csv,A,682,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/event_registry_additions.csv,A,363,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/git_diff_stat.txt,B,625,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/git_status_final.txt,B,5260,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/information_registry_additions.csv,A,917,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/market_observations.csv,A,911,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/publication_timeline.csv,A,2367,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/review_manifest.json,B,254,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/review_report.md,A,6998,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/schema.txt,B,664,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/schema_final.txt,B,664,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20250507800786.json,B,587,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20250508800713.json,B,506,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260522800002.json,B,604,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260522800906.json,B,500,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/20260623800004.json,B,591,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/sources/ownership.json,B,346,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/unittest_after.txt,B,19950,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/unittest_after_migration.txt,B,16912,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/unittest_final.txt,B,16912,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej001/validation_summary.json,B,620,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/verified_cli.json,B,13087,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej001/verified_cli.md,A,2775,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej001/verified_cli_log.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/active_event_mapping.csv,A,423,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/all_cli.json,B,19518,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/all_cli.md,A,4158,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/all_cli_log.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/before_after_cases.json,B,101275,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/economic_event_links.csv,A,3622,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/eda_linkage.json,B,28727,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/all_cli.json,B,19482,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/all_cli.md,A,4123,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/all_cli_log.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/before_after.json,B,3551,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/before_after_cases.json,B,19110,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/git_diff_check.txt,B,593,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/git_diff_stat.txt,B,1154,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/git_status_final.txt,B,5622,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/new_files.json,B,4045,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/official_recheck.json,B,508646,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/review_report.md,A,14927,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/schema_validation.txt,B,664,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/session_diff.patch,B,160004,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/unittest_full.txt,B,18894,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/unittest_targeted_final.txt,B,1079,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/validation_summary.json,B,1340,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/verified_cli.json,B,14170,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/verified_cli.md,A,2964,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/ev43_official_completion/verified_cli_log.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_market_review.csv,A,2014,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_registry_additions.csv,A,1295,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/file_manifest.json,B,24986,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/git_diff_check.txt,B,593,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/git_diff_stat.txt,B,1154,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/git_status_final.txt,B,5464,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/information_registry_additions.csv,A,4025,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/market_observations.csv,A,26645,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/market_verification.json,B,563,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/publication_timeline.csv,A,89614,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/question_importance_approvals.csv,A,180,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/review_manifest.json,B,350,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/review_report.md,A,16101,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/schema_final.txt,B,664,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/schema_validation.txt,B,664,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/session_diff.patch,B,145736,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/source_checks.json,B,23779,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000098.html,B,30538,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000098.json,B,15463,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000113.html,B,1071698,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000113.json,B,460484,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241108000441.html,B,18938,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241108000441.json,B,4087,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000148.html,B,20807,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000148.json,B,9312,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000165.html,B,6602,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000165.json,B,4612,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241114000001.html,B,21982,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241114000001.json,B,9917,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241122800600.html,B,5932,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241122800600.json,B,1937,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241211800806.html,B,7884,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241211800806.json,B,2131,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20250925800158.html,B,4664,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20250925800158.json,B,1706,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251024800404.html,B,4927,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251024800404.json,B,1764,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800400.html,B,17810,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800400.json,B,3878,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800414.html,B,17655,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800414.json,B,3452,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800431.html,B,6440,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800431.json,B,2555,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800444.html,B,17556,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800444.json,B,3598,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800479.html,B,27992,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800479.json,B,15264,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800699.html,B,32396,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800699.json,B,17409,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251127800001.html,B,31532,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251127800001.json,B,15792,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251222800282.html,B,21632,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251222800282.json,B,4406,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800003.html,B,21379,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800003.json,B,4128,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800556.html,B,21061,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800556.json,B,3887,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260330801993.html,B,37259,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260330801993.json,B,20008,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260415800586.html,B,37847,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260415800586.json,B,22018,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260706800561.html,B,37777,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260706800561.json,B,20239,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20261007800306.html,B,37878,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20261007800306.json,B,20259,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/hanwha_2025_related_parties.html,B,16115,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/hanwha_2025_related_parties.json,B,10178,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/krx_attempt.json,B,744,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241029_20241031.json,B,908,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241105_20241107.json,B,910,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241112_20241115.json,B,1029,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241210_20241213.json,B,1033,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20250924_20250926.json,B,902,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20251023_20251027.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20251125_20251128.json,B,1025,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260327_20260331.json,B,900,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260414_20260416.json,B,900,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260703_20260707.json,B,902,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20261006_20261008.json,B,900,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_272210_20251121_20251125.json,B,886,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_272210_20251219_20251224.json,B,1006,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241029_20241031.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241105_20241107.json,B,904,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241112_20241115.json,B,1029,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241210_20241213.json,B,1029,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20250924_20250926.json,B,905,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251023_20251027.json,B,905,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251121_20251125.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251125_20251128.json,B,1027,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251219_20251224.json,B,1027,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260327_20260331.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260414_20260416.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260703_20260707.json,B,903,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20261006_20261008.json,B,904,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241030000098.html,B,16208,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241030000098.json,B,2348,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241113000148.html,B,72,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241113000148.json,B,543,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251124800400.html,B,16450,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251124800400.json,B,2586,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251126800479.html,B,72,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251126800479.json,B,543,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_request_news.html,B,162077,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_request_news.json,B,19839,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_withdrawal_news.html,B,158449,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_withdrawal_news.json,B,13794,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/unittest_after.txt,B,18600,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/unittest_final.txt,B,17918,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/unittest_final_with_calendar.txt,B,17918,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/validation_summary.json,B,957,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/verified_cli.json,B,13809,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/verified_cli.md,A,2901,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej003_005/verified_cli_log.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_cli.json,B,19500,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_cli.md,A,4123,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_cli_log.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_resume.json,B,19500,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_resume.md,A,4123,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/all_resume_log.txt,B,172,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/before_after_cases.json,B,24151,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/economic_event_links.csv,A,1973,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/eda_linkage.json,B,12333,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/event_market_review.csv,A,2452,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/event_registry_additions.csv,A,906,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/git_diff_cached_stat.txt,B,20288,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/git_diff_check.txt,B,186,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/git_diff_stat.txt,B,315,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/git_status_final.txt,B,33131,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/hd_20260630_pending_link.json,B,629,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/information_registry_additions.csv,A,2772,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/kal_correction_audit.csv,A,2535,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/market_observations.csv,A,7072,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/new_files.json,B,12092,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/publication_timeline.csv,A,59604,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/question_importance_approvals.csv,A,180,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/resume_start.json,B,633,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/review_manifest.json,B,293,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/review_report.md,A,22429,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/schema_resume.txt,B,654,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/schema_validation.txt,B,654,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/session_diff.patch,B,201357,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230220800821.html,B,20090,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230220800821.json,B,3876,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230220800826.html,B,17355,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230220800826.json,B,3641,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230220800826_main.html,B,37681,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230331801322.html,B,21828,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230331801322.json,B,5037,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230630800435.html,B,21828,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230630800435.json,B,5037,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230927800375.html,B,21894,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20230927800375.json,B,5129,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20231102800174.html,B,28740,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20231102800174.json,B,10814,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20231227800685.html,B,25635,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20231227800685.json,B,8062,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240214800002.html,B,25644,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240214800002.json,B,8067,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_main.html,B,126253,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section120.html,B,155643,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section120.json,B,17597,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section145.html,B,9320,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section145.json,B,2019,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section89.html,B,80585,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_section89.json,B,13070,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240313001650_tree.json,B,27831,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240617800434.html,B,17339,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240617800434.json,B,3614,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240717000415.html,B,888351,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240717000415.json,B,260787,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20240717000415_main.html,B,40859,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241011000438.html,B,44696,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241011000438.json,B,16228,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241011000438_main.html,B,40087,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241104000246.html,B,71716,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241104000246.json,B,19851,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241108000353.html,B,85401,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20241108000353.json,B,18822,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20250319001012_main.html,B,124078,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20250319001012_section123.html,B,135413,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20250319001012_section123.json,B,27363,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20250319001012_tree.json,B,26792,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20260701800627.html,B,29148,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/20260701800627.json,B,2882,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/hd_20260630_official_list_matches.json,B,2,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/hd_20260630_official_y_list.json,B,11024,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/hd_20260701_03_owner_search.json,B,991,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/hd_20260706_08_owner_search.json,B,585,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/initial_publication_times_and_same_day.json,B,12311,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/kind_20251113002333.html,B,19116,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/kind_20251113002333.json,B,3943,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_003490_20230217_20230222.json,B,999,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_003490_20240614_20240619.json,B,999,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_096770_20240716_20240719.json,B,1018,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_267250_20241010_20241015.json,B,999,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_267250_20251112_20251114.json,B,892,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_KOSPI_20230217_20230222.json,B,1021,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_KOSPI_20240614_20240619.json,B,1020,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_KOSPI_20240716_20240719.json,B,1021,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_KOSPI_20241010_20241015.json,B,1022,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/sources/price_KOSPI_20251112_20251114.json,B,897,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/unittest_full.txt,B,19958,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/unittest_resume.txt,B,23588,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/validation_summary.json,B,2982,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_cli.json,B,15253,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_cli.md,A,3153,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_cli_log.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_resume.json,B,15253,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_resume.md,A,3153,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej006_008/verified_resume_log.txt,B,170,Referenced by historical preservation test manifests; cannot exclude without separating portable tests from session audit
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/economic_event_links.csv,A,2223,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/eda_linkage.json,B,11963,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/event_market_review.csv,A,1281,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/event_registry_additions.csv,A,976,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/information_registry_additions.csv,A,2393,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/market_observations.csv,A,4013,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/publication_timeline.csv,A,47429,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/question_importance_approvals.csv,A,192,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/review_manifest.json,B,300,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/review_report.md,A,14453,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/simultaneous_filings.json,B,8370,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230228801346.html,B,5801,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230228801346.json,B,1802,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230302800003.html,B,16414,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230302800003.json,B,3987,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230331802978.html,B,18286,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230331802978.json,B,3535,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230619800601.html,B,20957,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230619800601.json,B,5007,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230630800856.html,B,21635,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230630800856.json,B,4680,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230712800619.html,B,21923,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230712800619.json,B,4657,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230720800143.html,B,22914,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230720800143.json,B,5993,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230720800162.html,B,19923,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230720800162.json,B,4191,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230811800978.html,B,20569,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20230811800978.json,B,4409,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_main.html,B,111648,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section116.html,B,25192,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section116.json,B,4967,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section63.html,B,31777,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section63.json,B,4472,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section74.html,B,16676,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section74.json,B,2696,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section75.html,B,60506,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section75.json,B,11466,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section94.html,B,83190,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section94.json,B,10165,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section96.html,B,26746,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_section96.json,B,3495,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240320001748_tree.json,B,22611,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240419000675_main.html,B,108832,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240419000675_section77.html,B,60506,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240419000675_section77.json,B,11433,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240723800158.html,B,7944,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20240723800158.json,B,1922,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20250620800077.html,B,7073,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20250620800077.json,B,1674,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260312001230_main.html,B,121855,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260312001230_section12.html,B,24444,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260312001230_section12.json,B,4189,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260312001230_tree.json,B,26605,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_main.html,B,115905,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section124.html,B,15594,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section124.json,B,3633,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section74.html,B,12712,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section74.json,B,3711,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section75.html,B,28478,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section75.json,B,11962,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section95.html,B,37113,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section95.json,B,8995,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section97.html,B,18854,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_section97.json,B,3945,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260317000830_tree.json,B,24217,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260515001572_main.html,B,117530,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260515001572_section12.html,B,24329,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/20260515001572_section12.json,B,4061,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/listing_20230302_3.json,B,410,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/listing_20250620_2.json,B,407,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_042700_20250619_20250624.json,B,847,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_402340_20230228_20230306.json,B,847,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_402340_20230616_20230620.json,B,729,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_402340_20230719_20230721.json,B,729,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_KOSPI_20230228_20230306.json,B,869,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_KOSPI_20230616_20230620.json,B,745,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_KOSPI_20230719_20230721.json,B,746,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/price_KOSPI_20250619_20250624.json,B,869,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/sksquare_2025Q2.json,B,8818,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_rej009_010/sources/sksquare_2025Q2.pdf,B,902315,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/economic_event_links.csv,A,1102,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/eda_linkage.json,B,7403,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/event_market_review.csv,A,2082,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/event_registry_additions.csv,A,860,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/golden_verification_inventory.csv,A,13595,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/information_registry_additions.csv,A,1508,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/market_observations.csv,A,5979,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/publication_timeline.csv,A,26089,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/question_importance_approvals.csv,A,158,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/review_manifest.json,B,301,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/review_report.md,A,15179,"Event linkage, review facts or review report"
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/simultaneous_filings.json,B,6137,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260102800499.html,B,8382,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260102800499.json,B,1955,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260417800636.html,B,10396,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260417800636.json,B,2252,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260520800548.html,B,17827,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260520800548.json,B,3913,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260521800606.html,B,22325,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260521800606.json,B,5803,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260617000374.html,B,4906,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260617000374.json,B,2220,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_main.html,B,111084,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section110.html,B,768,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section110.json,B,737,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section111.html,B,744,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section111.json,B,689,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section125.html,B,31167,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section125.json,B,6723,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section36.html,B,43194,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section36.json,B,10665,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section52.html,B,58961,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section52.json,B,12581,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section53.html,B,33839,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section53.json,B,9323,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section77.html,B,15259,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section77.json,B,5317,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section94.html,B,20840,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_section94.json,B,8086,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/20260814002854_tree.json,B,24409,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260102_1.json,B,441,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260417_1.json,B,441,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260520_1.json,B,460,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260521_2.json,B,471,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260617_1.json,B,444,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/listing_20260814_5.json,B,457,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_086280_20260519_20260522.json,B,871,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_086280_20260616_20260619.json,B,871,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_086280_20260813_20260818.json,B,748,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_298040_20251230_20260106.json,B,884,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_298040_20260416_20260421.json,B,883,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_KOSPI_20251230_20260106.json,B,877,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_KOSPI_20260416_20260421.json,B,878,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_KOSPI_20260519_20260522.json,B,878,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_KOSPI_20260616_20260619.json,B,877,Source evidence or historical replay input; conservative dependency retention
+research/disclosure_features/event_market_review/updates_20261113_resp007_rej002/sources/price_KOSPI_20260813_20260818.json,B,754,Source evidence or historical replay input; conservative dependency retention
+eval/final_integration_audit_20261114.py,A,15182,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/adversarial_results.csv,C,17769,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/adversarial_results.json,A,22155,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/audit_artifact_inventory.csv,A,19080,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/audit_console.txt,C,3626,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/before_file_hashes.json,B,133633,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/cached_stat.txt,C,20288,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/citation_gap_cli.json,A,5253,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/cli/cancellation_as_loss/predictions.jsonl,C,36302,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/predictions.jsonl,C,36296,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/predictions.jsonl,C,36334,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/predictions.jsonl,C,36319,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/result.json,C,19282,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/result.md,C,3897,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/predictions.jsonl,C,36274,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/result.json,C,19227,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/result.md,C,3842,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/predictions.jsonl,C,36290,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/predictions.jsonl,C,36297,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/predictions.jsonl,C,36311,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/predictions.jsonl,C,36339,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/predictions.jsonl,C,36305,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/result.json,C,19282,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/result.md,C,3897,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/result.json,C,19269,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/result.md,C,3884,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/predictions.jsonl,C,36322,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/predictions.jsonl,C,36255,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/predictions.jsonl,C,36312,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/predictions.jsonl,C,36254,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/predictions.jsonl,C,36298,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/predictions.jsonl,C,36206,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/predictions.jsonl,C,36247,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/result.json,C,19251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/result.md,C,3866,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/commit_A.csv,A,22358,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_allowlist.nul,A,75291,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_B.csv,A,183288,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_C.csv,A,1947,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_excluded_paths.txt,A,7268,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_inventory.csv,A,207425,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_plan_all.csv,A,165182,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_plan_totals.json,A,568,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_summary.json,A,769,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/dependency_portability_summary.json,A,189,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/diff_check.txt,C,654,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/diff_stat.txt,C,805,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/eda_absence_simulation.json,A,12976,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/eda_dependencies.csv,B,4130,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/evidence_checks.csv,B,242041,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/final_preservation.json,A,1392,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/git_before.json,B,114643,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/hash_manifest_dependencies.csv,B,1484419,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/items_50.csv,A,46688,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/link_checks.json,A,46,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/readme_line_endings.json,A,306,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/report.md,A,21734,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/schema.txt,A,662,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/snapshot_reference_gaps.json,B,10148,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/status_before.txt,C,34848,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/status_final.txt,C,34848,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/structural_summary.json,A,10678,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/unbundled_local_dependencies.csv,B,8481,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/unittest_full.txt,A,56040,"New final audit code, core findings, validation record or exact commit plan"

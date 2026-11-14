@@ -1,0 +1,13 @@
+{
+  "expected": "14787f00e4251811e47d776ec397b38d1efc8b4ada052163f38f24cddb559015",
+  "variants": {
+    "as_test": "db6056fe56ff30298986c28502e1b6b546fb388221b8c760a88097198994e027",
+    "readme_LF": "97ea6a9cae855851b8335dd061671bd51cc0f54f0acc64577b6d6a03e07e4681",
+    "all_LF": "fecfbaecf296e2c683902900e78db416fbac0fe951c87495e4062e85ca374dad",
+    "posix_names": "8f8a130f9b06999b74551258d293b7c786ed60fc842d46e50b24c05c4f26a13a",
+    "posix_names_readme_LF": "999b66ebf1424138365bb7a8d8ba5cda5029487112979439f824dbeb6e550a1f",
+    "posix_names_all_LF": "a174e7d7cea8d8bd9ff00f999d2da54d2b12f4e2130253b78b1abc3450a91056"
+  },
+  "original_per_file_hashes_available": false,
+  "matching_variant": []
+}

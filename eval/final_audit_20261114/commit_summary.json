@@ -1,0 +1,30 @@
+{
+  "groups": {
+    "A": {
+      "files": 105,
+      "bytes": 1500434
+    },
+    "B": {
+      "files": 672,
+      "bytes": 67214109
+    },
+    "C": {
+      "files": 8,
+      "bytes": 113565
+    }
+  },
+  "large_files": [
+    {
+      "path": "actual_eda.html",
+      "group": "B",
+      "bytes": 31030724,
+      "exists": true,
+      "reason": "Current tests hash this file and one-shot review scripts parse embedded dataset; large dependency blocker",
+      "large_over_10MiB": true,
+      "sha256": "4d78e05e43c5ba12b984da7f9a21edebd1e98d9d4cfe6142ac7de557ad03362f"
+    }
+  ],
+  "sensitive_findings": [],
+  "scope": "All pre-existing changed paths, including expanded untracked files; HEAD comparison",
+  "not_a_stage_instruction": true
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "test": "test_entire_baseline_and_index_preserved_except_authorized(test_ev43_official_completion.EV43OfficialCompletion.test_entire_baseline_and_index_preserved_except_authorized)",
+    "assertion": "AssertionError: b'diff --git a/actual_eda.html b/actual_eda.html\\nnew fi[78523383 chars]0}\\n' != b'diff --git a/eval/co\nrrect_review_3439.py b/eval/correc[2280540 chars] ]\\n'\n\n======================================================================\n"
+  },
+  {
+    "test": "test_other_rules_and_protected_data_preserved(test_fact_006_010_rules.Fact006010Regression.test_other_rules_and_protected_data_preserved)",
+    "assertion": "AssertionError: {'fin[1207 chars]pass', 'required_source_groups': [['https://ww[60 chars]9']]} != {'fin[1207 chars]pass\n'}\nDiff is 1768 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_only_authorized_rules_changed_and_data_preserved(test_fact_rules.FactRuleRegression.test_only_authorized_rules_changed_and_data_preserved)",
+    "assertion": "AssertionError: {'fin[1207 chars]pass', 'required_source_groups': [['https://ww[60 chars]9']]} != {'fin[1207 chars]pass\n'}\nDiff is 1768 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_before_after_and_protected_files_index(test_hmm_final.HMMFinal.test_before_after_and_protected_files_index)",
+    "assertion": "AssertionError: '15f903f8f6fe308c8df9c94dcf157fc561ff4c7520115ef9de793573f561f987' != '0f969ca7d25d02af3816feadc4ccce09\n7f80c83781aca02b5e7601bcac0f5cd9'\n- 15f903f8f6fe308c8df9c94dcf157fc561ff4c7520115ef9de793573f561f987\n+ 0f969ca7d25d02af3816feadc4ccce097f80c83781aca02b5e7601bcac0f5cd9\n : eval/golden_set.jsonl\n\n======================================================================\n"
+  },
+  {
+    "test": "test_only_eight_rules_and_no_original_data_changed(test_num_003_010_rules.Num003010Regression.test_only_eight_rules_and_no_original_data_changed)",
+    "assertion": "AssertionError: {'ver[15782 chars]pass', 'required_source_groups': [['https://ww[79325 chars]}]}}} != {'ver[15782 chars\n]pass'}, 'list-001': {'fingerprint': 'd4f53edc9[78589 chars]}]}}}\nDiff is 203712 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_scorer_delta_is_only_the_authorized_numeric_hook(test_num_003_010_rules.Num003010Regression.test_scorer_delta_is_only_the_authorized_numeric_hook)",
+    "assertion": "AssertionError: '#!/u[6601 chars]n    from citation_sources import check as che[14235 chars]))\\n' != '#!/u[6601 chars]n\n    groups, urls = {}, {}\\n    for e in g.get[13776 chars]))\\n'\nDiff is 20621 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_exactly_three_rule_changes_and_protected_inputs(test_num_011_013_rules.Num011013Regression.test_exactly_three_rule_changes_and_protected_inputs)",
+    "assertion": "AssertionError: {'ver[15782 chars]pass', 'required_source_groups': [['https://ww[79325 chars]}]}}} != {'ver[15782 chars\n]pass'}, 'list-001': {'fingerprint': 'd4f53edc9[78589 chars]}]}}}\nDiff is 203712 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_previous_twenty_identical_and_score_unchanged(test_num_011_013_rules.Num011013Regression.test_previous_twenty_identical_and_score_unchanged)",
+    "assertion": "AssertionError: b'#!/[9715 chars]n    from citation_sources import check as che[19396 chars]))\\n' != b'#!/[9715 chars]n\n    groups, urls = {}, {}\\n    for e in g.get[18750 chars]))\\n'\n\n======================================================================\n"
+  },
+  {
+    "test": "test_other_rules_and_original_data_unchanged(test_num_rules.NumericalRuleRegression.test_other_rules_and_original_data_unchanged)",
+    "assertion": "AssertionError: {'ver[15782 chars]pass', 'required_source_groups': [['https://ww[79325 chars]}]}}} != {'ver[15782 chars\n]pass'}, 'list-001': {'fingerprint': 'd4f53edc9[78589 chars]}]}}}\nDiff is 203712 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_preservation_linkage_and_counts(test_review_1117.Review1117.test_preservation_linkage_and_counts)",
+    "assertion": "\n"
+  },
+  {
+    "test": "test_integrity_46_questions_and_prior17_preserved(test_review_1823.Review1823.test_integrity_46_questions_and_prior17_preserved)",
+    "assertion": "\n"
+  },
+  {
+    "test": "test_nine_approvals_and_ktg_preserved(test_review_2432.Review2432Regression.test_nine_approvals_and_ktg_preserved)",
+    "assertion": "AssertionError: '{\"id[3514 chars] \"2025-09-23\"}}' != '{\"id[3514 chars] \"2025-09-23\"}, \"human_final_answer_review_status\n\": \"PENDING\"}'\nDiff is 10702 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_protected_inputs_and_index(test_review_41.Position41Regression.test_protected_inputs_and_index)",
+    "assertion": "AssertionError: b'diff --git a/actual_eda.html b/actual_eda.html\\nnew fi[78523383 chars]0}\\n' != b'diff --git a/eval/co\nrrect_review_3439.py b/eval/correc[2280540 chars] ]\\n'\n\n======================================================================\n"
+  },
+  {
+    "test": "test_inputs_index_and_cli(test_review_4345.Review4345.test_inputs_index_and_cli)",
+    "assertion": "AssertionError: b'diff --git a/actual_eda.html b/actual_eda.html\\nnew fi[78523383 chars]0}\\n' != b'diff --git a/eval/co\nrrect_review_3439.py b/eval/correc[2280540 chars] ]\\n'\n\n======================================================================\n"
+  },
+  {
+    "test": "test_all_preexisting_files_and_git_index(test_review_4648.Review4648.test_all_preexisting_files_and_git_index)",
+    "assertion": "AssertionError: b'diff --git a/actual_eda.html b/actual_eda.html\\nnew fi[78523383 chars]0}\\n' != b'diff --git a/eval/co\nrrect_review_3439.py b/eval/correc[2280540 chars] ]\\n'\n\n======================================================================\n"
+  },
+  {
+    "test": "test_current_consistency_and_original_preservation(test_review_update.ReviewUpdateRegression.test_current_consistency_and_original_preservation)",
+    "assertion": "AssertionError: fact-001\n\n======================================================================\n"
+  },
+  {
+    "test": "test_approved_30_items_and_rules_preserved(test_scoring.ScoringRegression.test_approved_30_items_and_rules_preserved)",
+    "assertion": "AssertionError: {'fin[1207 chars]pass', 'required_source_groups': [['https://ww[60 chars]9']]} != {'fin[1207 chars]pass\n'}\nDiff is 1768 characters long. Set self.maxDiff to None to see it.\n\n======================================================================\n"
+  },
+  {
+    "test": "test_general_completion_13_rules_evidence_and_contradictions(test_scoring.ScoringRegression.test_general_completion_13_rules_evidence_and_contradictions)",
+    "assertion": "AssertionError: fact-001\n\n======================================================================\n"
+  },
+  {
+    "test": "test_original_data_hashes_preserved(test_scoring.ScoringRegression.test_original_data_hashes_preserved)(path='공시피처20개/README.txt')",
+    "assertion": "AssertionError: '85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389' != '5b7ae86892340faf7ecd7e1047bf08cd\n0b232964476b9d1e0830edd2096bf6d1'\n- 85e79850485df2a7d2401c43e2013bc8611ceba643a668971b34964e28849389\n+ 5b7ae86892340faf7ecd7e1047bf08cd0b232964476b9d1e0830edd2096bf6d1\n\n\n======================================================================\n"
+  },
+  {
+    "test": "test_original_data_hashes_preserved(test_scoring.ScoringRegression.test_original_data_hashes_preserved)",
+    "assertion": "AssertionError: fact-001\n\n----------------------------------------------------------------------\nRan 25 tests in 72.759s\n\nFAILED (failures=20)\n"
+  }
+]

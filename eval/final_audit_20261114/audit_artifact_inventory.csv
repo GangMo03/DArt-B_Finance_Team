@@ -1,0 +1,134 @@
+﻿path,group,bytes,reason
+eval/final_integration_audit_20261114.py,A,15182,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/adversarial_results.csv,C,17769,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/adversarial_results.json,A,22155,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/audit_artifact_inventory.csv,A,19080,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/audit_console.txt,C,3626,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/before_file_hashes.json,B,133633,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/cached_stat.txt,C,20288,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/citation_gap_cli.json,A,5253,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/cli/cancellation_as_loss/predictions.jsonl,C,36302,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/cancellation_as_loss/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/predictions.jsonl,C,36296,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/correct_plus_future_prediction/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/predictions.jsonl,C,36334,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/EB_as_CB/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/predictions.jsonl,C,36319,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/result.json,C,19282,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/result.md,C,3897,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_info_as_june/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/predictions.jsonl,C,36274,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/result.json,C,19227,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/result.md,C,3842,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_prediction_no_citation/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/predictions.jsonl,C,36290,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/future_price_unsupported/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/predictions.jsonl,C,36297,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/goal_as_achieved/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/predictions.jsonl,C,36311,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/internal_cash_as_loss/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/predictions.jsonl,C,36339,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/intragroup_double_count/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/predictions.jsonl,C,36305,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/media_as_official/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/result.json,C,19282,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/result.md,C,3897,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/negotiation_as_confirmed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-001/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_chg-004/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_fact-007/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_list-004/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/result.json,C,19230,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/result.md,C,3850,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/no_citation_num-012/stdout.txt,C,170,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/predictions.jsonl,C,36251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/result.json,C,19269,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/result.md,C,3884,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/original_correction_reversed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/predictions.jsonl,C,36322,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_as_paid/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/predictions.jsonl,C,36255,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/planned_shares_as_acquired/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/predictions.jsonl,C,36312,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/post_date_backdating/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/predictions.jsonl,C,36254,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/unit_error/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/predictions.jsonl,C,36298,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/withdrawn_as_completed/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/predictions.jsonl,C,36206,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/result.json,C,19289,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/result.md,C,3904,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_counterparty/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/predictions.jsonl,C,36247,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/result.json,C,19251,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/result.md,C,3866,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/cli/wrong_merger_roles/stdout.txt,C,172,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/commit_A.csv,A,22358,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_allowlist.nul,A,75291,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_B.csv,A,183288,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_C.csv,A,1947,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_excluded_paths.txt,A,7268,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_inventory.csv,A,207425,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_plan_all.csv,A,165182,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_plan_totals.json,A,568,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/commit_summary.json,A,769,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/dependency_portability_summary.json,A,189,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/diff_check.txt,C,654,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/diff_stat.txt,C,805,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/eda_absence_simulation.json,A,12976,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/eda_dependencies.csv,B,4130,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/evidence_checks.csv,B,242041,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/final_preservation.json,A,1392,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/git_before.json,B,114643,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/hash_manifest_dependencies.csv,B,1484419,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/items_50.csv,A,46688,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/link_checks.json,A,46,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/readme_line_endings.json,A,306,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/report.md,A,21734,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/schema.txt,A,662,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/snapshot_reference_gaps.json,B,10148,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/status_before.txt,C,34848,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/status_final.txt,C,34848,Reproducible raw audit output or duplicate log; no existing test dependency
+eval/final_audit_20261114/structural_summary.json,A,10678,"New final audit code, core findings, validation record or exact commit plan"
+eval/final_audit_20261114/unbundled_local_dependencies.csv,B,8481,Audit evidence/dependency manifest supporting the current report
+eval/final_audit_20261114/unittest_full.txt,A,56040,"New final audit code, core findings, validation record or exact commit plan"

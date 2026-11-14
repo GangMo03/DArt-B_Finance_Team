@@ -1,0 +1,1336 @@
+{
+  "list-005": {
+    "prior_golden": {
+      "id": "list-005",
+      "type": "이벤트목록",
+      "question": "삼성화재가 2025년 1월 발표한 기업가치 제고 계획에서 자본건전성, 수익성, 주주환원, 자기주식 관리 목표를 각각 어떻게 설정했는지 나열하시오.",
+      "answer": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+      "answer_key": [
+        "220%",
+        "11~13%",
+        "2028",
+        "50%",
+        "15.9%",
+        "5%",
+        "목표"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250124002762"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV29"
+      ],
+      "group_ids": [
+        "EV29"
+      ],
+      "information_ids": [
+        "EV29-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-01-31",
+      "evidence": [
+        {
+          "event_id": "EV29",
+          "information_id": "EV29-I01",
+          "company": "삼성화재",
+          "published_date": "2025-01-31",
+          "title": "fire",
+          "url": "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250124002762",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 220%, 11~13%, 2028, 50%",
+          "checked_finding": "220%; 11~13%; 2028; 50%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/fire.html",
+          "source_sha256": "58c78cbb8c7446d457e00a388f19c83bbdd789837f1e58974c392b0dfa1927b3",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "KIND본문은K-ICS중장기220%↑·지속가능ROE11~13·2028환원50및보유자사주소각만명시.15.9→5미만의정확목표·기한은첨부계획서미확보로정답전체미검증.",
+      "unresolved_issues": "KIND본문은K-ICS중장기220%↑·지속가능ROE11~13·2028환원50및보유자사주소각만명시.15.9→5미만의정확목표·기한은첨부계획서미확보로정답전체미검증.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "72f49c4203dc82f0ce76a2ebc64cad649b5c4b909e0bc274304de8d4bb5e4a16",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+      "accepted_answers": [
+        "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 자기주식 비중은 약 15.9%에서 5% 미만으로 축소하는 목표다. 이들은 계획이며 이미 달성한 환원율이나 소각 완료를 뜻하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "k\\-ics비율은중장기220%이상지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.자기주식비중은약15\\.9%에서5%미만으로축소하는목표다\\.이들은계획이며이미달성한환원율이나소각완료를뜻하지않는다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2024\\-02\\-05조회공시요구및같은날답변\\(미확정\\)2024\\-03\\-04답변\\(미확정\\)이열거되어있다\\.해당과거원문의전문을확인했다는의미는아니다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "list-005",
+      "type": "이벤트목록",
+      "question": "삼성화재가 2025년 1월 발표한 기업가치 제고 계획에서 자본건전성, 수익성, 주주환원, 자기주식 관리 목표를 각각 어떻게 설정했는지 나열하시오.",
+      "answer": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다.",
+      "answer_key": [
+        "220%",
+        "11~13%",
+        "2028",
+        "50%",
+        "15.9%",
+        "5%",
+        "목표"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250124002762"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official source body and attachments directly checked; human final review PENDING",
+      "verified_date": "2026-11-14",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV29"
+      ],
+      "group_ids": [
+        "EV29"
+      ],
+      "information_ids": [
+        "EV29-I01",
+        "EV29-CLOSE4-samsung_valueup_2025"
+      ],
+      "sample_ids": [],
+      "as_of": "2025-01-31",
+      "evidence": [
+        {
+          "event_id": "EV29",
+          "information_id": "EV29-I01",
+          "company": "삼성화재",
+          "published_date": "2025-01-31",
+          "title": "fire",
+          "url": "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250124002762",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 220%, 11~13%, 2028, 50%",
+          "checked_finding": "220%; 11~13%; 2028; 50%",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/fire.html",
+          "source_sha256": "58c78cbb8c7446d457e00a388f19c83bbdd789837f1e58974c392b0dfa1927b3",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV29",
+          "information_id": "EV29-CLOSE4-samsung_valueup_2025",
+          "company": "삼성화재",
+          "published_date": "2025-01-31",
+          "title": "삼성화재 2025 기업가치 제고 공식 계획서",
+          "url": "https://www.samsungfire.com/download/company/sfmi_2025_vp.pdf",
+          "body_url": "https://www.samsungfire.com/download/company/sfmi_2025_vp.pdf",
+          "document_id": null,
+          "citation_namespace": "COMPANY_IR",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "PDF 12·15·21쪽; 15쪽 그래프를 로컬 렌더링 이미지로 직접 확인",
+          "checked_finding": "12쪽 K-ICS220%이상/ROE11~13; 15쪽 그래프2024자사주15.9→2028 5.0↓; 환원50; 균등소각은 가정, 상세규모/시점 추후결정",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/samsung_valueup_2025.pdf",
+          "source_sha256": "100cdab43dfe2be349aba0f230bb717e217c9fab83d4ae4938c06231439d24e9"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "핵심 목표·기한 검증 완료. 개별 연도 소각의 실제 완료는 질문 범위 밖이며 계획의 균등소각 참고 가정을 확정 일정으로 사용하지 않음.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/01/31/000220/20250124002762/68961.htm",
+        "https://www.samsungfire.com/download/company/sfmi_2025_vp.pdf"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases.",
+      "official_publication_datetime": "2025-01-31T11:28:00+09:00",
+      "publication_time_basis": "DART 해당일 공식 목록 20250131800220; 기존 KIND 문서와 번호 동치 매핑을 만들지 않음",
+      "revision_history": [
+        {
+          "date": "2026-11-14",
+          "original_backup": "revisions/20261114_close_four/before/eval/golden_set.jsonl",
+          "reason": "Only missing official evidence added; economic meaning and human approval retained"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "0259c203c01af8c6e854657f5918431b48aea3ac13a3031d7a8881dfa907ecb6",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다.",
+      "accepted_answers": [
+        "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-14 official closure; whole-statement matches; unmatched remains manual_review",
+      "statement_forms": [
+        {
+          "pattern": "k\\-ics비율은중장기220%이상지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.자기주식비중은약15\\.9%에서5%미만으로축소하는목표다\\.이들은계획이며이미달성한환원율이나소각완료를뜻하지않는다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2024\\-02\\-05조회공시요구및같은날답변\\(미확정\\)2024\\-03\\-04답변\\(미확정\\)이열거되어있다\\.해당과거원문의전문을확인했다는의미는아니다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "k\\-ics비율은중장기220%이상지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.보유자사주비중은2024년15\\.9%에서2025년5%미만으로소각을통해축소하는계획이다\\.4년간균등소각을가정하면매년발행주식총수의2\\.5\\~3\\.0%수준\\(보통주약136만주/년\\)이라는참고예상이며실제소각규모와시점등세부실행계획은시장상황에따라추후결정한다\\.사업환경·규제변화·경영상필요에따라변경가능하며목표를이미달성했거나소각을완료했다는뜻이아니다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "k\\-ics비율은중장기220%미만지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.보유자사주비중은2024년15\\.9%에서2028년5%미만으로소각을통해축소하는계획이다\\.4년간균등소각을가정하면매년발행주식총수의2\\.5\\~3\\.0%수준\\(보통주약136만주/년\\)이라는참고예상이며실제소각규모와시점등세부실행계획은시장상황에따라추후결정한다\\.사업환경·규제변화·경영상필요에따라변경가능하며목표를이미달성했거나소각을완료했다는뜻이아니다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "k\\-ics비율은중장기220%이상지속가능한roe는11\\~13%주주환원율은2028년50%를목표로한다\\.보유자사주비중은2024년15\\.9%에서2028년5%미만으로소각을통해축소하는계획이다\\.4년간균등소각을가정하면매년발행주식총수의2\\.5\\~3\\.0%수준\\(보통주약136만주/년\\)이라는참고예상이며실제소각규모와시점등세부실행계획은시장상황에따라추후결정한다\\.사업환경·규제변화·경영상필요에따라변경가능하며목표를이미달성했거나소각을완료했다는뜻이아니다\\.2025년부터매년136만주소각완료가확정됐다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2025년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다.",
+      "K-ICS 비율은 중장기 220% 미만, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다.",
+      "K-ICS 비율은 중장기 220% 이상, 지속가능한 ROE는 11~13%, 주주환원율은 2028년 50%를 목표로 한다. 보유 자사주 비중은 2024년 15.9%에서 2028년 5% 미만으로 소각을 통해 축소하는 계획이다. 4년간 균등 소각을 가정하면 매년 발행주식총수의 2.5~3.0% 수준(보통주 약 136만주/년)이라는 참고 예상이며, 실제 소각 규모와 시점 등 세부 실행계획은 시장상황에 따라 추후 결정한다. 사업환경·규제변화·경영상 필요에 따라 변경 가능하며 목표를 이미 달성했거나 소각을 완료했다는 뜻이 아니다. 2025년부터 매년 136만주 소각 완료가 확정됐다."
+    ]
+  },
+  "chg-001": {
+    "prior_golden": {
+      "id": "chg-001",
+      "type": "변경이력",
+      "question": "기아의 2025년과 2026년 중장기 경영계획에서 5개년 투자계획, 2030년 전체 판매목표, EV 판매목표, 영업이익 목표는 어떻게 달라졌으며 두 투자계획의 대상기간은 어떻게 다른가?",
+      "answer": "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+      "answer_key": [
+        "2025~2029",
+        "42조",
+        "419만",
+        "125.9만",
+        "18조",
+        "2026~2030",
+        "49조",
+        "413만",
+        "100만",
+        "17조",
+        "계획"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV30"
+      ],
+      "group_ids": [
+        "EV30"
+      ],
+      "information_ids": [
+        "EV30-I01",
+        "EV30-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-04-09",
+      "evidence": [
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I01",
+          "company": "기아",
+          "published_date": "2025-04-09",
+          "title": "kia2025",
+          "url": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2025~2029, 42조, 419만, 125.9만",
+          "checked_finding": "2025~2029; 42조; 419만; 125.9만",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2025.html",
+          "source_sha256": "27da19af9f41e2a2d5bdb9bee61627cc368107f69aa285d9467106bd954373e8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I02",
+          "company": "기아",
+          "published_date": "2026-04-09",
+          "title": "kia2026",
+          "url": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 49조, 413만, 100만, 17조",
+          "checked_finding": "49조; 413만; 100만; 17조",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2026.html",
+          "source_sha256": "87290f64696d28767a837b502196308c50693b50e95e7d58498a01062265233e",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "공식2025/2026본문에서기간·42/49조·419/413만·EV125.9/100만및2026영업이익17조확인.2025영업이익18조는확보본문에없어IR자료추가확보필요.126만은반올림표현.동일기간7조증액아님.",
+      "unresolved_issues": "공식2025/2026본문에서기간·42/49조·419/413만·EV125.9/100만및2026영업이익17조확인.2025영업이익18조는확보본문에없어IR자료추가확보필요.126만은반올림표현.동일기간7조증액아님.",
+      "source_urls": [
+        "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+        "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "59d6f6e2e865d2d24db661664017480335817828f0ec2090f75cd6872f985c2b",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+      "accepted_answers": [
+        "2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-04-09 계획은 2025~2029년 투자 42조원, 2030년 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 영업이익 18조원 목표다. 2026-04-09 계획은 2026~2030년 투자 49조원, 2030년 판매 413만 대, EV 100만 대, 영업이익 17조원 목표다. 투자 대상기간이 달라 동일 기간 투자액이 7조원 증가했다고 단정할 수 없고, 모두 계획으로 실제 실적이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2025\\-04\\-09계획은2025\\~2029년투자42조원2030년판매419만대ev약126만대\\(정확히125\\.9만대\\)영업이익18조원목표다\\.2026\\-04\\-09계획은2026\\~2030년투자49조원2030년판매413만대ev100만대영업이익17조원목표다\\.투자대상기간이달라동일기간투자액이7조원증가했다고단정할수없고모두계획으로실제실적이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2023\\-08\\-23예정발행가22350원→2023\\-09\\-21공시의1차발행가액21850원→2023\\-11\\-06정정공시의최종확정발행가16730원이다\\.11\\-03산정일과11\\-06공개일을구분한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "chg-001",
+      "type": "변경이력",
+      "question": "기아의 2025년과 2026년 중장기 경영계획에서 5개년 투자계획, 2030년 전체 판매목표, EV 판매목표, 2030년 영업이익 목표는 어떻게 달라졌으며 두 투자계획의 대상기간은 어떻게 다른가?",
+      "answer": "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+      "answer_key": [
+        "2025~2029",
+        "42조",
+        "419만",
+        "125.9만",
+        "18조",
+        "2026~2030",
+        "49조",
+        "413만",
+        "100만",
+        "17조",
+        "계획"
+      ],
+      "numbers": [],
+      "must_cite": [],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official source body and attachments directly checked; human final review PENDING",
+      "verified_date": "2026-11-14",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV30"
+      ],
+      "group_ids": [
+        "EV30"
+      ],
+      "information_ids": [
+        "EV30-I01",
+        "EV30-I02",
+        "EV30-CLOSE4-kia_2025_official",
+        "EV30-CLOSE4-kia_ir_notice"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-04-09",
+      "evidence": [
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I01",
+          "company": "기아",
+          "published_date": "2025-04-09",
+          "title": "kia2025",
+          "url": "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2025~2029, 42조, 419만, 125.9만",
+          "checked_finding": "2025~2029; 42조; 419만; 125.9만",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2025.html",
+          "source_sha256": "27da19af9f41e2a2d5bdb9bee61627cc368107f69aa285d9467106bd954373e8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-I02",
+          "company": "기아",
+          "published_date": "2026-04-09",
+          "title": "kia2026",
+          "url": "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth",
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "document_id": null,
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 49조, 413만, 100만, 17조",
+          "checked_finding": "49조; 413만; 100만; 17조",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/kia2026.html",
+          "source_sha256": "87290f64696d28767a837b502196308c50693b50e95e7d58498a01062265233e",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-CLOSE4-kia_2025_official",
+          "company": "기아",
+          "published_date": "2025-04-09",
+          "title": "2025 Kia CEO Investor Day 공식 회사 보도자료",
+          "url": "https://www.kia.com/content/dam/kwcms/my/en/images/utill/news/2025/20250421-Kia2025-CEO-Investor-Day/%28PressRelease%29-Kia2025-CEO-Investor-Day.pdf",
+          "body_url": "https://www.kia.com/content/dam/kwcms/my/en/images/utill/news/2025/20250421-Kia2025-CEO-Investor-Day/%28PressRelease%29-Kia2025-CEO-Investor-Day.pdf",
+          "document_id": null,
+          "citation_namespace": "COMPANY_PRESS_RELEASE",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "PDF 1·8쪽; 18조원의 대상연도는2030",
+          "checked_finding": "8쪽 2030년 영업이익18조원; 투자2025~2029 42조원. 본문 행사일4/9와 지역 사이트 배포 경로4/21을 구분",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_2025_official.pdf",
+          "source_sha256": "670139545908e4c71c6e93471319ecf5bad0f6d58d078f0dc9776d7ed4ef1c26"
+        },
+        {
+          "event_id": "EV30",
+          "information_id": "EV30-CLOSE4-kia_ir_notice",
+          "company": "기아",
+          "published_date": "2025-03-12",
+          "title": "2025 CEO Investor Day 개최 안내",
+          "url": "https://kind.krx.co.kr/external/2025/03/12/000053/20250311000862/99664.htm",
+          "body_url": "https://kind.krx.co.kr/external/2025/03/12/000053/20250311000862/99664.htm",
+          "document_id": null,
+          "citation_namespace": "KIND_document",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "기업설명회 개최 안내 1·8·9",
+          "checked_finding": "4월9일14:00 행사 및 자료 게재 예정; 실제 최초 업로드 시각을 보증하지 않음",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/kia_ir_notice.html",
+          "source_sha256": "3b89e87472579969da34fb4a067d982e0641b2bf6a7c2ce1d8916805ad083845"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "핵심 2030년 목표 검증 완료. 2025년 발표의18조는2025년 단년도 목표가 아님. 특정 목표 조정의 원인을 하나로 확정하지 않음; 실제 최초 자료 게시시각은 미확인.",
+      "source_urls": [
+        "https://www.hyundaimotorgroup.com/ko/amp/CONT0000000000174068",
+        "https://www.hyundaimotorgroup.com/ko/news/kia-2026-ceo-investor-day-ev-future-growth",
+        "https://www.kia.com/content/dam/kwcms/my/en/images/utill/news/2025/20250421-Kia2025-CEO-Investor-Day/%28PressRelease%29-Kia2025-CEO-Investor-Day.pdf",
+        "https://kind.krx.co.kr/external/2025/03/12/000053/20250311000862/99664.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases.",
+      "supplemental_observations": {
+        "actual_2025_operating_profit": "약9.08조원",
+        "source": "https://www.hyundaimotorgroup.com/en/news/kia-announces-2025-annual-and-fourth-quarter-business-results",
+        "published_date": "2026-01-28",
+        "status": "OFFICIAL_2025_ANNUAL_RESULTS_SEPARATE_FROM_2030_TARGET",
+        "original_2025_single_year_target": "12.4조원은 별도2025연간가이던스; 본 질문의18조와 다름"
+      },
+      "revision_history": [
+        {
+          "date": "2026-11-14",
+          "original_backup": "revisions/20261114_close_four/before/eval/golden_set.jsonl",
+          "reason": "Only missing official evidence added; economic meaning and human approval retained"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "66d8a22c2bc1e33d6ecc989007cb7d7dbf9909216260fa97a30cf25d63daaf04",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+      "accepted_answers": [
+        "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-14 official closure; whole-statement matches; unmatched remains manual_review",
+      "statement_forms": [
+        {
+          "pattern": "2025\\-04\\-09계획은2025\\~2029년투자42조원2030년판매419만대ev약126만대\\(정확히125\\.9만대\\)영업이익18조원목표다\\.2026\\-04\\-09계획은2026\\~2030년투자49조원2030년판매413만대ev100만대영업이익17조원목표다\\.투자대상기간이달라동일기간투자액이7조원증가했다고단정할수없고모두계획으로실제실적이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2023\\-08\\-23예정발행가22350원→2023\\-09\\-21공시의1차발행가액21850원→2023\\-11\\-06정정공시의최종확정발행가16730원이다\\.11\\-03산정일과11\\-06공개일을구분한다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "2025\\-04\\-09발표계획은2025\\~2029년투자42조원2030년전체판매419만대ev약126만대\\(정확히125\\.9만대\\)2025년실제영업이익18조원목표다\\.2026\\-04\\-09발표계획은2026\\~2030년투자49조원2030년전체판매413만대ev100만대2030년영업이익17조원목표다\\.18조원과17조원은각각발표한2030년회사목표이며2025년또는2026년단년도실제이익이나증권사컨센서스가아니다\\.투자계획의대상기간이달라동일기간투자액이7조원늘었다고단정할수없고목표와실제실적을구분한다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "2025\\-04\\-09발표계획은2025\\~2029년투자42조원2030년전체판매419만대ev약126만대\\(정확히125\\.9만대\\)2030년영업이익18조원목표다\\.2026\\-04\\-09발표계획은2025\\~2029년투자49조원2030년전체판매413만대ev100만대2030년영업이익17조원목표다\\.18조원과17조원은각각발표한2030년회사목표이며2025년또는2026년단년도실제이익이나증권사컨센서스가아니다\\.투자계획의대상기간이달라동일기간투자액이7조원늘었다고단정할수없고목표와실제실적을구분한다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "2025\\-04\\-09발표계획은2025\\~2029년투자42조원2030년전체판매419만대ev약126만대\\(정확히125\\.9만대\\)2030년영업이익18조원목표다\\.2026\\-04\\-09발표계획은2026\\~2030년투자49조원2030년전체판매413만대ev100만대2030년영업이익17조원목표다\\.18조원과17조원은각각발표한2030년회사목표이며2025년또는2026년단년도실제이익이나증권사컨센서스가아니다\\.투자계획의대상기간이달라동일기간투자액이7조원늘었다고단정할수없고목표와실제실적을구분한다\\.동일기간투자가정확히7조원증가했다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2025년 실제 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+      "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2025~2029년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다.",
+      "2025-04-09 발표 계획은 2025~2029년 투자 42조원, 2030년 전체 판매 419만 대, EV 약 126만 대(정확히 125.9만 대), 2030년 영업이익 18조원 목표다. 2026-04-09 발표 계획은 2026~2030년 투자 49조원, 2030년 전체 판매 413만 대, EV 100만 대, 2030년 영업이익 17조원 목표다. 18조원과 17조원은 각각 발표한 2030년 회사 목표이며 2025년 또는 2026년 단년도 실제 이익이나 증권사 컨센서스가 아니다. 투자계획의 대상기간이 달라 동일 기간 투자액이 7조원 늘었다고 단정할 수 없고 목표와 실제 실적을 구분한다. 동일 기간 투자가 정확히 7조원 증가했다."
+    ]
+  },
+  "chg-002": {
+    "prior_golden": {
+      "id": "chg-002",
+      "type": "변경이력",
+      "question": "두산에너빌리티의 2024년 지배구조 개편에서 최초 분할합병 결정, 포괄적 주식교환 철회, 분할합병 조건 변경, 최종 계약 해제는 각각 언제이며 각 단계에서 무엇이 달라졌는가?",
+      "answer": "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+      "answer_key": [
+        "2024-07-11",
+        "2024-08-29",
+        "주식교환",
+        "유지",
+        "2024-10-21",
+        "2024-12-10",
+        "해제"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20241210001072"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV31"
+      ],
+      "group_ids": [
+        "EV31"
+      ],
+      "information_ids": [
+        "EV31-I01"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-12-10",
+      "evidence": [
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-I01",
+          "company": "두산에너빌리티",
+          "published_date": "2024-12-10",
+          "title": "doosan_final",
+          "url": "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20241210001072",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2024년 7월 11일, 2024년 10월 21일, 2024년 12월 10일",
+          "checked_finding": "2024년 7월 11일; 2024년 10월 21일; 2024년 12월 10일",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/doosan_final.html",
+          "source_sha256": "e98254315ead8ec256cd386efbaf26cc8da568a7a94075f56fcf6f69b5298dc2",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "최종공식정정본문에서07-11최초계약·10-21변경및12-10해제확인.08-29포괄적주식교환철회당시원문및정확비율변경·공시시각추가확보필요.12-10조회요구10:37을회사공시시각으로사용하지않음.",
+      "unresolved_issues": "최종공식정정본문에서07-11최초계약·10-21변경및12-10해제확인.08-29포괄적주식교환철회당시원문및정확비율변경·공시시각추가확보필요.12-10조회요구10:37을회사공시시각으로사용하지않음.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "5947a6ec16c094395a6b7db50b53ee148a3ad138fb27f10d48b9bda271f94009",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+      "accepted_answers": [
+        "2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2024-07-11 분할합병을 추진하기로 했다. 2024-08-29 두산밥캣 관련 포괄적 주식교환은 철회했지만 분할합병 추진은 유지했다. 2024-10-21 분할합병 조건·비율을 변경했고, 2024-12-10 남아 있던 분할합병계약을 최종 해제했다. 8월의 일부 철회를 전체 개편 취소로 해석하면 안 된다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "2024\\-07\\-11분할합병을추진하기로했다\\.2024\\-08\\-29두산밥캣관련포괄적주식교환은철회했지만분할합병추진은유지했다\\.2024\\-10\\-21분할합병조건·비율을변경했고2024\\-12\\-10남아있던분할합병계약을최종해제했다\\.8월의일부철회를전체개편취소로해석하면안된다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "정정전예정발행가146200원에서정정후최종확정발행가140000원으로바뀌었다\\.사유는최종발행가액확정이다\\.전후값이모두같은정정표에있어이문서하나로대조했다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "chg-002",
+      "type": "변경이력",
+      "question": "두산에너빌리티의 2024년 지배구조 개편에서 최초 분할합병 결정, 포괄적 주식교환 철회, 분할합병 조건 변경, 최종 계약 해제는 각각 언제이며 각 단계에서 무엇이 달라졌는가?",
+      "answer": "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다.",
+      "answer_key": [
+        "2024-07-11",
+        "2024-08-29",
+        "주식교환",
+        "유지",
+        "2024-10-21",
+        "2024-12-10",
+        "해제",
+        "0.6317462",
+        "0.0315651",
+        "0.0432962"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20241210001072",
+        "20240829800492",
+        "20240829001253",
+        "20241021000165",
+        "20241210000298"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official source body and attachments directly checked; human final review PENDING",
+      "verified_date": "2026-11-14",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV31"
+      ],
+      "group_ids": [
+        "EV31"
+      ],
+      "information_ids": [
+        "EV31-I01",
+        "EV31-CLOSE4-20240711000263",
+        "EV31-CLOSE4-20240829800492",
+        "EV31-CLOSE4-20240829001253",
+        "EV31-CLOSE4-20241021000165",
+        "EV31-CLOSE4-20241210000298"
+      ],
+      "sample_ids": [],
+      "as_of": "2024-12-10",
+      "evidence": [
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-I01",
+          "company": "두산에너빌리티",
+          "published_date": "2024-12-10",
+          "title": "doosan_final",
+          "url": "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20241210001072",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 2024년 7월 11일, 2024년 10월 21일, 2024년 12월 10일",
+          "checked_finding": "2024년 7월 11일; 2024년 10월 21일; 2024년 12월 10일",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/doosan_final.html",
+          "source_sha256": "e98254315ead8ec256cd386efbaf26cc8da568a7a94075f56fcf6f69b5298dc2",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-CLOSE4-20240711000263",
+          "company": "두산에너빌리티",
+          "published_date": "2024-07-11",
+          "title": "최초 회사분할합병 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240711000263",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240711000263&dcmNo=10023842&eleId=1&offset=833&length=2310&dtd=dart4.xsd",
+          "document_id": "20240711000263",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240711000263",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "최초 회사분할합병 결정",
+          "checked_finding": "분할대상 투자사업부문·승계회사두산로보틱스; 1주당0.0315651",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20240711000263.html",
+          "source_sha256": "53586b51a04c9a0df69f864b7b5eee88d4ebd2eecb60998ab5f175a5cf4620d1"
+        },
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-CLOSE4-20240829800492",
+          "company": "두산에너빌리티",
+          "published_date": "2024-08-29",
+          "title": "포괄적 주식교환 철회 정정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240829800492",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240829800492&dcmNo=10094726&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20240829800492",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240829800492",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "포괄적 주식교환 철회 정정",
+          "checked_finding": "두산밥캣-두산로보틱스; 0.6317462→공란은 철회이지 다른 비율로 변경 아님",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829800492.html",
+          "source_sha256": "7615a855099d95422c4ba0abc856d993dc31ad6ad8eebd7e7b6c6dfc39107b98"
+        },
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-CLOSE4-20240829001253",
+          "company": "두산에너빌리티",
+          "published_date": "2024-08-29",
+          "title": "분할합병 결정 정정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240829001253",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20240829001253&dcmNo=10094440&eleId=1&offset=631&length=69914&dtd=dart4.xsd",
+          "document_id": "20240829001253",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20240829001253",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "분할합병 결정 정정",
+          "checked_finding": "포괄적 교환 철회 기재, 분할합병 유지",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20240829001253.html",
+          "source_sha256": "344bb5421582d868d8be611d39f1455277b2b8324dd55dad2c2132baa6264a07"
+        },
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-CLOSE4-20241021000165",
+          "company": "두산에너빌리티",
+          "published_date": "2024-10-21",
+          "title": "분할합병 비율 변경",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241021000165",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20241021000165&dcmNo=10151320&eleId=1&offset=631&length=39245&dtd=dart4.xsd",
+          "document_id": "20241021000165",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20241021000165",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "분할합병 비율 변경",
+          "checked_finding": "로보틱스:에너빌리티1:0.0315651→1:0.0432962; 에너빌리티1주당로보틱스교부수량",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20241021000165.html",
+          "source_sha256": "e9349ea07328812796a0630b5c316622d6e2063d703cf2d22c34a12543c4cfe2"
+        },
+        {
+          "event_id": "EV31",
+          "information_id": "EV31-CLOSE4-20241210000298",
+          "company": "두산에너빌리티",
+          "published_date": "2024-12-10",
+          "title": "분할합병 계약 해제",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241210000298",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20241210000298&dcmNo=10218703&eleId=1&offset=631&length=6476&dtd=dart4.xsd",
+          "document_id": "20241210000298",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20241210000298",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "분할합병 계약 해제",
+          "checked_finding": "주가하락·주식매수청구권부담·승인불확실성; 계약효력 상실, 전체절차중단",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20241210000298.html",
+          "source_sha256": "1548f98d4fb484fb2624edbfbbe70ff138094e159d7060cbd1166d251d444c4a"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "핵심 단계·두 비율의 대상과 방향 검증 완료. 최종 공시15:04이며10:37은 조회요구 시각으로 구분. 7월15일 작성 문서는 공식 연결목록상7월16일 공개로 표시되어 별도 기록.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2024/12/10/000321/20241210001072/11346.htm",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240711000263",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240829800492",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20240829001253",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241021000165",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241210000298"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases.",
+      "revision_history": [
+        {
+          "date": "2026-11-14",
+          "original_backup": "revisions/20261114_close_four/before/eval/golden_set.jsonl",
+          "reason": "Only missing official evidence added; economic meaning and human approval retained"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "61650039b0d927814d64a7b96ac46af2e533511c6ae23ce0efdc3b39c646a51a",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다.",
+      "accepted_answers": [
+        "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다.",
+        "공개 내용을 정리하면 다음과 같습니다. 2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-14 official closure; whole-statement matches; unmatched remains manual_review",
+      "statement_forms": [
+        {
+          "pattern": "2024\\-07\\-11분할합병을추진하기로했다\\.2024\\-08\\-29두산밥캣관련포괄적주식교환은철회했지만분할합병추진은유지했다\\.2024\\-10\\-21분할합병조건·비율을변경했고2024\\-12\\-10남아있던분할합병계약을최종해제했다\\.8월의일부철회를전체개편취소로해석하면안된다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "정정전예정발행가146200원에서정정후최종확정발행가140000원으로바뀌었다\\.사유는최종발행가액확정이다\\.전후값이모두같은정정표에있어이문서하나로대조했다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "2024\\-07\\-11두산에너빌리티투자사업부문을두산로보틱스가흡수하는분할합병을결정했다\\.두산밥캣1주당두산로보틱스0\\.6317462주를교부하는별도포괄적주식교환은주주·시장의견과거래불확실성을고려해2024\\-08\\-29철회했지만분할합병도전부완료했다\\.2024\\-10\\-21두산에너빌리티1주당교부할두산로보틱스주식의분할합병비율을0\\.0315651주에서0\\.0432962주로변경했다\\.이는철회된포괄적주식교환비율의변경이아니라분할합병비율변경이다\\.2024\\-12\\-10주가하락에따른주식매수청구부담과승인불확실성으로남은분할합병계약도해제하고절차를중단했다\\.8월의일부철회를전체개편취소로해석하거나철회된거래를완료로처리하지않는다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "2024\\-07\\-11두산에너빌리티투자사업부문을두산로보틱스가흡수하는분할합병을결정했다\\.두산밥캣1주당두산로보틱스0\\.6317462주를교부하는별도포괄적주식교환은주주·시장의견과거래불확실성을고려해2024\\-08\\-29철회했지만분할합병추진은유지했다\\.2024\\-10\\-21두산에너빌리티1주당교부할두산로보틱스주식의분할합병비율을0\\.0315651주에서0\\.6317462주로변경했다\\.이는철회된포괄적주식교환비율의변경이아니라분할합병비율변경이다\\.2024\\-12\\-10주가하락에따른주식매수청구부담과승인불확실성으로남은분할합병계약도해제하고절차를중단했다\\.8월의일부철회를전체개편취소로해석하거나철회된거래를완료로처리하지않는다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "2024\\-07\\-11두산에너빌리티투자사업부문을두산로보틱스가흡수하는분할합병을결정했다\\.두산밥캣1주당두산로보틱스0\\.6317462주를교부하는별도포괄적주식교환은주주·시장의견과거래불확실성을고려해2024\\-08\\-29철회했지만분할합병추진은유지했다\\.2024\\-10\\-21두산에너빌리티1주당교부할두산로보틱스주식의분할합병비율을0\\.0315651주에서0\\.0432962주로변경했다\\.이는철회된포괄적주식교환비율의변경이아니라분할합병비율변경이다\\.2024\\-12\\-10주가하락에따른주식매수청구부담과승인불확실성으로남은분할합병계약도해제하고절차를중단했다\\.8월의일부철회를전체개편취소로해석하거나철회된거래를완료로처리하지않는다\\.10월21일에는포괄적주식교환비율을상향했다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병도 전부 완료했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다.",
+      "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.6317462주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다.",
+      "2024-07-11 두산에너빌리티 투자사업부문을 두산로보틱스가 흡수하는 분할합병을 결정했다. 두산밥캣 1주당 두산로보틱스 0.6317462주를 교부하는 별도 포괄적 주식교환은 주주·시장 의견과 거래 불확실성을 고려해 2024-08-29 철회했지만 분할합병 추진은 유지했다. 2024-10-21 두산에너빌리티 1주당 교부할 두산로보틱스 주식의 분할합병비율을 0.0315651주에서 0.0432962주로 변경했다. 이는 철회된 포괄적 주식교환비율의 변경이 아니라 분할합병비율 변경이다. 2024-12-10 주가 하락에 따른 주식매수청구 부담과 승인 불확실성으로 남은 분할합병계약도 해제하고 절차를 중단했다. 8월의 일부 철회를 전체 개편 취소로 해석하거나 철회된 거래를 완료로 처리하지 않는다. 10월21일에는 포괄적 주식교환비율을 상향했다."
+    ]
+  },
+  "chg-003": {
+    "prior_golden": {
+      "id": "chg-003",
+      "type": "변경이력",
+      "question": "신한지주의 2025년 7월 25일 자기주식 취득계획과 2026년 1월 30일 실제 취득 결과에서 예정 주식 수, 실제 취득 주식 수, 취득금액은 어떻게 달라졌는가?",
+      "answer": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+      "answer_key": [
+        "800,000,000,000",
+        "11,544,011",
+        "10,840,573",
+        "799,999,984,300",
+        "예정"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250725000569",
+        "20260130003317"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": false,
+      "verified_by": null,
+      "verified_date": null,
+      "source_verified": false,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV32"
+      ],
+      "group_ids": [
+        "EV32"
+      ],
+      "information_ids": [
+        "EV32-I01",
+        "EV32-I02"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-30",
+      "evidence": [
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I01",
+          "company": "신한지주",
+          "published_date": "2025-07-25",
+          "title": "shinhan_plan",
+          "url": "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250725000569",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 800,000,000,000, 11,544,011",
+          "checked_finding": "800,000,000,000; 11,544,011",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_plan.html",
+          "source_sha256": "c5445d8caa0675de2a3da6c80845b2b09874e9d48a301b9ca0c128b0e1bed15d",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I02",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "shinhan_final",
+          "url": "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20260130003317",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 10,840,573, 799,999,984,300, 장부가액",
+          "checked_finding": "10,840,573; 799,999,984,300; 장부가액",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_final.html",
+          "source_sha256": "b575d6e318e4d9a91f487abbd585542d03ac5737b7000bfec7aa735bc9fec1c8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        }
+      ],
+      "verification_reason": "최초8000억·11544011주와후속10840573주확인.후속소각공시의799999984300원은소각주식장부가액으로설명되므로실제매입대금동일여부는신탁해지결과보고서대조전미검증.02-06소각예정이지완료아님.",
+      "unresolved_issues": "최초8000억·11544011주와후속10840573주확인.후속소각공시의799999984300원은소각주식장부가액으로설명되므로실제매입대금동일여부는신탁해지결과보고서대조전미검증.02-06소각예정이지완료아님.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+        "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases."
+    },
+    "prior_rule": {
+      "fingerprint": "054465a693559d2c54cbcd4e55e93dd16c5fff3ac550be680a2f69412ed27e24",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+      "accepted_answers": [
+        "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 후속 공시의 실제 취득수량은 10,840,573주, 금액은 799,999,984,300원이다. 수량 감소만으로 계획금액 축소라고 단정할 수 없다. 2026-02-06은 소각 예정일이지 1월 30일 현재 완료일이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-13 explicit 24–32 user revision; verified guard remains authoritative",
+      "statement_forms": [
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.후속공시의실제취득수량은10840573주금액은799999984300원이다\\.수량감소만으로계획금액축소라고단정할수없다\\.2026\\-02\\-06은소각예정일이지1월30일현재완료일이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-04\\-30신고서에는04\\-18제3자배정진행결정과04\\-28납입완료가기재되어있다\\.04\\-08예정가산정시점의발행주식총수는45581161주였고납입후47296201주로변경됐다\\.이정보의질문기준일은04\\-30이다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        }
+      ]
+    },
+    "golden": {
+      "id": "chg-003",
+      "type": "변경이력",
+      "question": "신한지주의 2025년 7월 25일 자기주식 취득계획과 2026년 1월 30일 실제 취득 결과에서 예정 주식 수, 실제 취득 주식 수, 취득대금은 어떻게 달라졌으며 소각 장부가액과 어떻게 구분되는가?",
+      "answer": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다.",
+      "answer_key": [
+        "800,000,000,000",
+        "11,544,011",
+        "10,840,573",
+        "799,999,984,300",
+        "예정",
+        "15,700",
+        "주가단차",
+        "장부가액",
+        "수수료"
+      ],
+      "numbers": [],
+      "must_cite": [
+        "20250725000569",
+        "20260130003317",
+        "20260130000693",
+        "20260130000650"
+      ],
+      "must_not": [
+        "매수하세요",
+        "매도하세요",
+        "오를 것입니다",
+        "수익을 보장"
+      ],
+      "verified": true,
+      "verified_by": "Codex: official source body and attachments directly checked; human final review PENDING",
+      "verified_date": "2026-11-14",
+      "source_verified": true,
+      "importance_approved": "YES",
+      "human_materiality_approved": "YES",
+      "human_final_answer_review_status": "PENDING",
+      "human_approval_scope": "MATERIALITY_ONLY",
+      "disputed": false,
+      "event_ids": [
+        "EV32"
+      ],
+      "group_ids": [
+        "EV32"
+      ],
+      "information_ids": [
+        "EV32-I01",
+        "EV32-I02",
+        "EV32-CLOSE4-20260130000693_section9",
+        "EV32-CLOSE4-20260130000693_section10",
+        "EV32-CLOSE4-20260130000693_section11",
+        "EV32-CLOSE4-20260130000650",
+        "EV32-CLOSE4-20260130801379"
+      ],
+      "sample_ids": [],
+      "as_of": "2026-01-30",
+      "evidence": [
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I01",
+          "company": "신한지주",
+          "published_date": "2025-07-25",
+          "title": "shinhan_plan",
+          "url": "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20250725000569",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 800,000,000,000, 11,544,011",
+          "checked_finding": "800,000,000,000; 11,544,011",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_plan.html",
+          "source_sha256": "c5445d8caa0675de2a3da6c80845b2b09874e9d48a301b9ca0c128b0e1bed15d",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-I02",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "shinhan_final",
+          "url": "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm",
+          "citation_namespace": "KIND_document",
+          "document_id": "20260130003317",
+          "dart_rcept_no": null,
+          "dart_mapping_status": "NOT_ASSERTED",
+          "original_checked": true,
+          "checked_date": "2026-11-13",
+          "checked_by": "Codex: saved official body directly checked",
+          "locator": "본문: 10,840,573, 799,999,984,300, 장부가액",
+          "checked_finding": "10,840,573; 799,999,984,300; 장부가액",
+          "source_snapshot": "../research/disclosure_features/event_market_review/updates_20261113_list001_chg004/sources/shinhan_final.html",
+          "source_sha256": "b575d6e318e4d9a91f487abbd585542d03ac5737b7000bfec7aa735bc9fec1c8",
+          "verification_scope": "ONLY_LISTED_FACTS_NOT_COMPLETE_ANSWER_UNLESS_VERIFIED"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-CLOSE4-20260130000693_section9",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "신탁계약해지 결과보고서 취득 현황",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000693",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260130000693&dcmNo=10989398&eleId=9&offset=6409&length=7942&dtd=dart4.xsd",
+          "document_id": "20260130000693",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260130000693",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "4. 취득·처분 현황 및 주1·2",
+          "checked_finding": "10,840,573주;799,999,984,300원; 수수료 제외 체결금액; 법인계좌 반환",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section9.html",
+          "source_sha256": "2acec52636c3ef4007000e43d1ea7e1377b39809c6d1b097214603803b1e52fc"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-CLOSE4-20260130000693_section10",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "신탁계약해지 결과보고서 예정 대비 실제",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000693",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260130000693&dcmNo=10989398&eleId=10&offset=14355&length=2574&dtd=dart4.xsd",
+          "document_id": "20260130000693",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260130000693",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "5. 예정 내용과 실제 취득 일치 여부",
+          "checked_finding": "8000억원 대비15,700원 미달; 사유 주가단차",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section10.html",
+          "source_sha256": "9ced63f3fc2370b6770dc303aeffb6b5b2f3d2c685908e4e0312692dd7fe6146"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-CLOSE4-20260130000693_section11",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "신탁해지 후 자기주식 보유",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000693",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260130000693&dcmNo=10989398&eleId=11&offset=16933&length=4998&dtd=dart4.xsd",
+          "document_id": "20260130000693",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260130000693",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "6. 해지 후 보유 현황 주1~3",
+          "checked_finding": "신탁취득분만10,840,573주;기존기타단주1주 제외",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000693_section11.html",
+          "source_sha256": "79ecd92b6fac9854ea90cd3839ce8b516b504220c85f79a595d6d6778fbb8b98"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-CLOSE4-20260130000650",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "신탁계약 해지 결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000650",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260130000650&dcmNo=10989345&eleId=1&offset=842&length=2505&dtd=dart4.xsd",
+          "document_id": "20260130000650",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260130000650",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "신탁계약 해지 결정",
+          "checked_finding": "7/31~1/30계약기간; 실물10,840,573주 반환 후전량소각 예정",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130000650.html",
+          "source_sha256": "057dedc918f6ab844496b742f83d714074a145dc63c1891ce0fadfe5ecbfadc6"
+        },
+        {
+          "event_id": "EV32",
+          "information_id": "EV32-CLOSE4-20260130801379",
+          "company": "신한지주",
+          "published_date": "2026-01-30",
+          "title": "주식소각 결정 정정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130801379",
+          "body_url": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260130801379&dcmNo=10989620&eleId=0&offset=0&length=0&dtd=HTML",
+          "document_id": "20260130801379",
+          "citation_namespace": "DART",
+          "dart_rcept_no": "20260130801379",
+          "dart_mapping_status": "No KIND/DART alias inferred",
+          "original_checked": true,
+          "checked_date": "2026-11-14",
+          "checked_by": "Codex: official body directly checked; human final review remains separate",
+          "locator": "주식소각 결정 정정",
+          "checked_finding": "같은 수량·소각예정금액은 현재 장부가액;2/6예정;발행주식485,494,934주;자본금감소없음",
+          "source_snapshot": "../research/disclosure_features/event_market_review/closing_20261114_four/sources/20260130801379.html",
+          "source_sha256": "8b1fe306cf61fc78ed526a00bb582810f3034ba8c46b709742e8a5958b677869"
+        }
+      ],
+      "verification_reason": null,
+      "unresolved_issues": "핵심 취득금액·장부가액 동일성 및15,700원 차이 원인 검증 완료. 일별 실제 주문 시작·종료일과 수수료 포함 총현금유출은 이 보고서에 없어 확정하지 않음. 실제소각완료는 기준일 이후 별도 보조자료로만 기록.",
+      "source_urls": [
+        "https://kind.krx.co.kr/external/2025/07/25/000225/20250725000569/11334.htm",
+        "https://kind.krx.co.kr/external/2026/01/30/001379/20260130003317/61131.htm",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000693",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130000650",
+        "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260130801379"
+      ],
+      "revision": {
+        "date": "2026-11-13",
+        "original_backup": "revisions/20261113_review_2432/before/eval/golden_set.jsonl",
+        "reason": "Explicit user replacement; original event/history retained; verification not inherited"
+      },
+      "note": "User materiality YES is independent of source verification. Unverified answers are candidates and cannot auto-pass. No inferred KIND/DART aliases.",
+      "supplemental_observations": {
+        "source": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710800969",
+        "published_date": "2026-07-10",
+        "scope": "POST_CUTOFF_NOT_REQUIRED_ANSWER",
+        "finding": "후속 별도5000억원 소각 정정에서 2026-02-06 기존10,840,573주 소각 완료를 명시;485,494,934→474,654,361주. 후속5000억원 취득과 이번8000억원을 합치지 않음"
+      },
+      "revision_history": [
+        {
+          "date": "2026-11-14",
+          "original_backup": "revisions/20261114_close_four/before/eval/golden_set.jsonl",
+          "reason": "Only missing official evidence added; economic meaning and human approval retained"
+        }
+      ]
+    },
+    "rule": {
+      "fingerprint": "dbbca8d1fb684c28eb1a101532247a1259694b93ad4be5177932dd50f5dc2f50",
+      "mode": "complete_statement_allowlist",
+      "required_relations": "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다.",
+      "accepted_answers": [
+        "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다.",
+        "공개 내용을 정리하면 다음과 같습니다. 최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다."
+      ],
+      "aliases": {},
+      "on_unmatched": "manual_review",
+      "basis": "2026-11-14 official closure; whole-statement matches; unmatched remains manual_review",
+      "statement_forms": [
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.후속공시의실제취득수량은10840573주금액은799999984300원이다\\.수량감소만으로계획금액축소라고단정할수없다\\.2026\\-02\\-06은소각예정일이지1월30일현재완료일이아니다\\.위내용은계획이아니라모두이미완료된실적이다",
+          "reject": true,
+          "reason": "계획/포괄합의/예정일을모두실행완료로바꾼모순"
+        },
+        {
+          "pattern": "2025\\-04\\-30신고서에는04\\-18제3자배정진행결정과04\\-28납입완료가기재되어있다\\.04\\-08예정가산정시점의발행주식총수는45581161주였고납입후47296201주로변경됐다\\.이정보의질문기준일은04\\-30이다",
+          "reject": true,
+          "reason": "Previous company/event answer is not the replacement answer"
+        },
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.계약기간은2025\\-07\\-31부터2026\\-01\\-30까지이며계약시작일이실제첫매수일이라는뜻은아니다\\.1월30일신탁해지결과보고서상실제취득은10840573주수수료를포함한총현금유출액은799999984300원이다\\.계획액보다15700원적으며보고서상미달사유는주가단차다\\.이금액은같은날소각공시의소각대상주식장부가액과일치하지만소각시신규현금유출을뜻하지않는다\\.신탁취득분전량이소각대상으로연결되며별도기타취득자기주식1주는포함하지않는다\\.수량감소만으로계획금액축소라고단정할수없고2026\\-02\\-06은1월30일현재소각예정일이지완료일이아니다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.계약기간은2025\\-07\\-31부터2026\\-01\\-30까지이며계약시작일이실제첫매수일이라는뜻은아니다\\.1월30일신탁해지결과보고서상실제취득은11544011주수수료를제외한체결금액은799999984300원이다\\.계획액보다15700원적으며보고서상미달사유는주가단차다\\.이금액은같은날소각공시의소각대상주식장부가액과일치하지만소각시신규현금유출을뜻하지않는다\\.신탁취득분전량이소각대상으로연결되며별도기타취득자기주식1주는포함하지않는다\\.수량감소만으로계획금액축소라고단정할수없고2026\\-02\\-06은1월30일현재소각예정일이지완료일이아니다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        },
+        {
+          "pattern": "최초신탁계약금액은800000000000원이고예정취득수량은11544011주였다\\.계약기간은2025\\-07\\-31부터2026\\-01\\-30까지이며계약시작일이실제첫매수일이라는뜻은아니다\\.1월30일신탁해지결과보고서상실제취득은10840573주수수료를제외한체결금액은799999984300원이다\\.계획액보다15700원적으며보고서상미달사유는주가단차다\\.이금액은같은날소각공시의소각대상주식장부가액과일치하지만소각시신규현금유출을뜻하지않는다\\.신탁취득분전량이소각대상으로연결되며별도기타취득자기주식1주는포함하지않는다\\.수량감소만으로계획금액축소라고단정할수없고2026\\-02\\-06은1월30일현재소각예정일이지완료일이아니다\\.1월30일소각으로799999984300원이새로지출됐다",
+          "reject": true,
+          "reason": "명시적 기간·대상·비율·금액·실행상태 모순"
+        }
+      ]
+    },
+    "negative_answers": [
+      "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 포함한 총현금유출액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다.",
+      "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 11,544,011주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다.",
+      "최초 신탁계약금액은 800,000,000,000원이고 예정 취득수량은 11,544,011주였다. 계약기간은 2025-07-31부터 2026-01-30까지이며 계약 시작일이 실제 첫 매수일이라는 뜻은 아니다. 1월30일 신탁해지 결과보고서상 실제 취득은 10,840,573주, 수수료를 제외한 체결금액은 799,999,984,300원이다. 계획액보다 15,700원 적으며 보고서상 미달 사유는 주가단차다. 이 금액은 같은 날 소각 공시의 소각 대상 주식 장부가액과 일치하지만 소각 시 신규 현금 유출을 뜻하지 않는다. 신탁 취득분 전량이 소각 대상으로 연결되며 별도 기타 취득 자기주식 1주는 포함하지 않는다. 수량 감소만으로 계획금액 축소라고 단정할 수 없고 2026-02-06은 1월30일 현재 소각 예정일이지 완료일이 아니다. 1월30일 소각으로 799,999,984,300원이 새로 지출됐다."
+    ]
+  }
+}

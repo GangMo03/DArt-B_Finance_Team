@@ -1,0 +1,6419 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+
+
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="ko" lang="ko">
+	<head>
+		<title>최근공시</title>
+		<meta charset="UTF-8">
+		<meta id="Viewport" name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=yes">
+		<meta http-equiv="X-UA-Compatible" content="ie=edge">
+		
+
+	
+<script type="text/javascript" src="/js/public/jquery/jquery-3.7.1.min.js"></script>
+
+<link rel="stylesheet" href="/js/public/jquery-ui/jquery-ui.min.css">
+<script type="text/javascript" src="/js/public/jquery-ui/jquery-ui.min.js"></script>
+
+<script type="text/javascript" src="/js/xjs.js?ver=7"></script>
+<script type="text/javascript" src="/js/gotop.js"></script>
+
+<!-- 추가 되는 js, css 시작 -->
+<link rel="stylesheet" href="/js/public/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="/js/public/bootstrap/bootstrap-datepicker3.css?">
+<link rel="stylesheet" href="/js/public/slick/slick.css">
+<link rel="stylesheet" href="/js/public/jsTree/default/style.css" />
+
+<script type="text/javascript" src="/js/public/bootstrap/bootstrap.bundle.min.js"></script>
+<script type="text/javascript" src="/js/public/bootstrap/bootstrap-datepicker.js"></script>
+<script type="text/javascript" src="/js/public/bootstrap/bootstrap-datepicker.ko.min.js"></script>
+<script type="text/javascript" src="/js/public/slick/slick.min.js"></script>
+<script type="text/javascript" src="/js/public/jsTree/jstree.js"></script>
+
+<script type="text/javascript" src="/js/idart/idart.js"></script><!-- idart용 -->
+<!-- 추가 되는 js, css 끝 -->
+
+<!-- 웹표준화적용사항 위반으로 DSAB001L.jsp에서 헤드로 위치 이동 -->
+<style type="text/css">
+.checked-icon {background-image: url(/images/temp/add.gif);}
+.ui-autocomplete {max-height: 100px; overflow-y: auto; overflow-x: hidden;}
+.ui-menu-item .ui-menu-item-wrapper.ui-state-active {background: #eaeaea !important; border: none; color:#333;}
+</style>
+<!--end -->
+
+<script type="text/javascript">
+function loadHistoryContents() {
+	xajax.initParameter();
+	xajax.blockUI = false;
+	xajax.simpleSend("/dsaf001/history.ax", function(html) {
+		$j("#wingWrap").html(html);
+	});
+}
+
+</script>
+<script type="text/javascript">
+(
+	function(){
+		var s=function(){
+				__flash__removeCallback=function(i,n){if(i)i[n]=null;
+			};window.setTimeout(s,10);
+		};s();
+	}
+)();
+</script>
+
+<script type="text/javascript">
+function otherGongsi(){
+	var f_select = document.getElementById("f_select");
+	var link = f_select.options[f_select.selectedIndex].value;
+	if(link != "f_slt_1"){
+		window.open(link);
+	}
+	if(link == "f_slt_1"){
+		alert("해외전자공시를 선택해주세요");
+	}
+}
+</script>
+		
+
+	
+<link id="commonCss" rel="stylesheet" href="/css/common.css?ver=1.13" />
+<link id="userCssWeb" rel="stylesheet" href="/css/web.css?ver=25" />
+<link id="userCssTab" rel="stylesheet" href="/css/tablet.css?ver=11" />
+<link id="userCssMob" rel="stylesheet" href="/css/mobile.css?ver=14" />
+<link id="userCssFnt" rel="stylesheet" href="/css/fonts.css?ver=1.13" />
+
+<script type="text/javascript" src="/js/common.js?ver=8"></script>
+
+		<script type="text/javascript">
+		//localStorage
+		/* 향후 다크모드 적용발전을 위한 테스트
+		darkModeToggle('init');
+		function darkModeToggle(type){
+			var mode = localStorage.getItem('dartMode');
+			
+			if(!(type && type == 'init')){
+				if(mode && mode == 'on'){
+					//현재 dark 모드
+					localStorage.setItem('dartMode','off');
+				}else{
+					//현재 dark 모드
+					localStorage.setItem('dartMode','on');
+				}
+				
+				mode = localStorage.getItem('dartMode');
+			}
+			
+			if(mode && mode == 'on'){
+				$j('html').addClass('theme-dark');
+			}else{
+				$j('html').removeClass('theme-dark');
+			}
+		}
+		*/
+		
+		var word = fn_getLocalStorage('defaultSearchWord');
+		var val  = fn_getLocalStorage('defaultSearchValue');
+		
+		$j(document).ready(function() {				
+			
+			if(word && val){
+				var optionVal = val.replace(/\"/gi,'');
+				
+				if(optionVal=="corp"){
+					getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp' selected>회사명</option><option value='report'>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents'>본문내용</option><option value='high'>고급검색</option>";
+				}else if(optionVal=="report"){
+					getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp'>회사명</option><option value='report' selected>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents'>본문내용</option><option value='high'>고급검색</option>";
+				}else if(optionVal=="reportList"){
+					getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp'>회사명</option><option value='report'>보고서명</option><option value='reportList' selected>보고서 목차명</option><option value='contents'>본문내용</option><option value='high'>고급검색</option>";
+				}else if(optionVal=="contents"){
+					getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp'>회사명</option><option value='report'>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents' selected>본문내용</option><option value='high'>고급검색</option>";
+				}else if(optionVal=="contents"){
+					getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp'>회사명</option><option value='report'>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents'>본문내용</option><option value='high' selected>고급검색</option>";
+				}else{
+					getRef("headOption").innerHTML = "<option value=''' selected>전체</option><option value='corp'>회사명</option><option value='report'>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents'>본문내용</option><option value='high'>고급검색</option>";
+				}
+					
+			}else{
+				getRef("headOption").innerHTML = "<option value='''>전체</option><option value='corp' selected>회사명</option><option value='report'>보고서명</option><option value='reportList'>보고서 목차명</option><option value='contents'>본문내용</option><option value='high'>고급검색</option>";
+			}
+			
+			fn_headOptionChange();
+			fn_scrollWingWrapSub();
+		});
+		/* wingWrap */
+		function fn_scrollWingWrapSub(){
+			$j(window).scroll(function(){
+				var scrollTop = $j(document).scrollTop()+50;
+				if(scrollTop < 266){
+					scrollTop = 162;
+				}
+				$j('#wingWrap').stop();
+				$j('#wingWrap').animate({'top':scrollTop});
+			});
+		}
+	</script>
+	</head>
+	<body>
+	
+	<!-- 본문 바로가기 -->
+		<!-- skipMenu -->
+		<div class="skipMenu"><a href="#contents">본문 바로가기</a></div>
+		
+		<div class="wrapper subPageBg">
+			
+
+<script type="text/javascript">
+function openReportViewerEng(rcpNo, dcmNo){
+	var url = "/dsbh001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+
+	var size = getOpenSize(1024, 768);
+	window.open(url, rcpNo, size+",resizable=yes");
+	$j("#r_"+rcpNo).css("color","#cd0093");
+}
+
+var win_num = 1;
+function openReportViewer(rcpNo, dcmNo){
+	var url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, rcpNo+win_num, size+",resizable=yes");
+	win_num++;
+	if (dcmNo) {
+		$j("#r_"+rcpNo+dcmNo).css("color","#cd0093");
+	}else{
+		$j("#r_"+rcpNo).css("color","#cd0093");
+	}
+}
+
+function openReportViewerParam(rcpNo, dcmNo, params){
+	var url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+	if (params) {
+		//<![CDATA[
+		url += params;
+		//]]>
+	}
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, rcpNo+win_num, size+",resizable=yes");
+	win_num++;
+	if (dcmNo) {
+		$j("#r_"+rcpNo+dcmNo).css("color","#cd0093");
+	}else{
+		$j("#r_"+rcpNo).css("color","#cd0093");
+	}
+}
+
+function openReportListViewer(rcpNo, dcmNo, eleId){
+
+	var url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+		if(eleId) {
+			url += "&eleId=" + eleId;
+		}
+	}
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, rcpNo+win_num, size+",resizable=yes");
+	win_num++;
+	if (dcmNo) {
+		$j("#r_"+rcpNo+dcmNo).css("color","#cd0093");
+	}else{
+		$j("#r_"+rcpNo).css("color","#cd0093");
+	}
+}
+
+/*
+ * 통합검색용 문서뷰어 팝업 호출
+ * nrseo 2010. 10. 20
+ * 2016.09.30 jsp에 직접 명시 하여 미사용(DSAB007A.jsp)
+ * - a:visited 미작동으로 인한 조치
+ */
+function openReportViewerKeyword(rcpNo, dcmNo, keyword){
+	var url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+	//<![CDATA[
+	url += "&keyword=" + encodeURIComponent(keyword);
+	//]]>
+
+	var size = getOpenSize(1024, 768);
+	window.open(url, rcpNo+win_num, size+",resizable=yes");
+	win_num++;
+	if (dcmNo) {
+		$j("#r_"+rcpNo+dcmNo).css("color","#cd0093");
+	}else{
+		$j("#r_"+rcpNo).css("color","#cd0093");
+	}
+}
+
+/*
+ * 메인화면 전용
+ */
+function openReportViewerMain(rcpNo, dcmNo){
+	var url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, rcpNo+win_num, size+",resizable=yes");
+	win_num++;
+}
+
+/*
+ * 사용(xbrl 미리보기)
+ */
+function openXbrlViewer(rcpNo, dcmNo, lang){
+	var url = "";
+	if (lang == "en") url = "https://englishdart.fss.or.kr/dsbh002/main.do?rcpNo=" + rcpNo;
+	else url = "/dsaf002/main.do?rcpNo=" + rcpNo;
+	
+	if (dcmNo) {
+		//<![CDATA[
+		url += "&dcmNo=" + dcmNo;
+		//]]>
+	}
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, "_blank", size+",resizable=yes");
+}
+
+/*
+ * 사용(xbrl뷰어 열기 팝업(opendart link))
+ */
+function openXbrlViewerNew(opendartUrl, rcpNo, stat, preview) {
+	if (stat == "Y") {
+		var url = opendartUrl + "/xbrl/viewer/main.do?rcpNo=" + rcpNo;
+
+		var size = getOpenSize(1200, 810);
+		window.open( url, rcpNo+win_num, size+",resizable=yes" );
+		win_num++;
+	} else if (stat == "N") {
+		if (preview == "Y") {
+			openXbrlViewer(rcpNo, "", "");
+		} else {
+			alert( '문서 생성중 입니다.\n잠시 후 다시 조회 하시기 바랍니다.' );
+		}
+	} else {
+		alert( '생성된 문서가 없습니다.' );
+	}
+}
+
+//영문보기
+function openViewer(rcpNo, lang){
+	var url = "";
+	if (lang == "en") url = "https://englishdart.fss.or.kr/dsbh001/main.do?rcpNo=" + rcpNo;
+	else url = "/dsaf001/main.do?rcpNo=" + rcpNo;
+
+	var size = getOpenSize(1200, 810);
+	window.open(url, "_blank", size+",resizable=yes");
+}
+
+function openHelp(menu) {
+	var url = "/guide/main.jsp";
+	if (menu) {
+		url += "?menu=" + menu;
+	}
+	var size = getOpenSize(1100, 761);
+	var win = window.open(url, "DartGuide", size + ",resizable=yes,scrollbars=no");
+	if (win == null) {
+		alert("팝업차단을 해제하시기 바랍니다.");
+	} else {
+		win.focus();
+	}
+}
+
+</script>
+<form name="reportForm" method="post" action="/dsaf001/main.do">
+	<input type="hidden" name="rcpNo" />
+	<input type="hidden" name="dcmNo" />
+	<input type="hidden" name="keyword" />
+	<input type="submit" style="display:none;" />
+</form>
+
+			<!-- TOP LAYOUT START -->
+			<div class="headerWrap">
+				<div class="header">
+					
+
+
+<!--  jsp:include flush="true"	page="/WEB-INF/jsp/include/includeTopLink.jsp" />-->
+<button class="btnMenu" title="메뉴 열기 버튼"></button>
+<div class="headerTop">
+	<h1 class="logo" title="DART시스템 "><a href="/main.do">홈으로 가기</a></h1>
+</div>
+<div class="headerBottom">
+	<div class="utilMenu">		
+		<form name="headSearchForm" id="headSearchForm" method="post" onsubmit="return false">
+			<input type="hidden" name="autoSearch" value="Y" />
+			<input type="hidden" name="selDate" id="headSelDate" value="4"/>
+			<input type="hidden" name="startDate" id="headStartDate" value=""/>
+			<input type="hidden" name="endDate" id="headEndDate" value=""/>
+			<input type="hidden" name="lateKeyword" id="headLateKeyword" value="0"/>
+			 
+			<div class="topSearchWrap dpfl">
+				<span class="frmSelect mgR5">
+					<label for="headOption">선택</label>
+					<select id="headOption" name="option" title="목록선택" onchange="fn_headOptionChange();">
+					</select>
+				</span>	
+				<span class="topSearch dpfl">					
+					<input type="text" name="keyword" id="headKeyword" title="검색어 입력" class="dpno" placeholder="검색어 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}"/><label for="headKeyword">선택</label>
+					<input type="text" name="textCrpNm" id="headTextCrpNm" title="회사명/종목코드 입력" class="dpno" placeholder="회사명/종목코드 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}" style="display:none"/><label for="headTextCrpNm">선택</label>
+					<input type="text" name="reportName" id="headReportName" title="보고서명 입력" class="dpno" placeholder="보고서명 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}" style="display:none"/><label for="headReportName">선택</label>
+					<input type="text" name="tocSrch" id="headTocSrch" title="보고서목차명 입력" class="dpno" placeholder="보고서목차명 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}" style="display:none"/><label for="headTocSrch">선택</label>
+					<input type="text" name="searchWord" id="headSearchWord" class="w01" title="회사명 보고서명 입력" placeholder="회사명 보고서명 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}" style="display:none" /><label for="headSearchWord">선택</label>
+					<input type="text" name="contentWord" id="headContentWord" title="본문내용 입력" placeholder="본문내용 입력" onkeypress="if(event.keyCode==13){headSearch(1); return false;}" style="display:none" /><label for="headContentWord">선택</label>
+					<button onclick="headSearch()">검색</button>
+				</span>
+			</div>
+			<div class="languageChoice">
+			<ul>
+				<li><a href="https://englishdart.fss.or.kr" target="_blank">ENGLISH</a></li>
+			</ul>
+		</div>
+		</form>
+	</div>
+
+	<div class="gnb">
+		<ul>
+			<li id="menu_1">
+				<a data-click="/dsac001/mainY.do" href="javascript:void(0);">최근공시</a>
+				<ul>
+					<li><a onClick="goMenu('/dsac001/mainY.do', '');" href="javascript:void(0);">유가증권시장</a></li>
+					<li><a onClick="goMenu('/dsac001/mainK.do', '');" href="javascript:void(0);">코스닥시장</a></li>
+					<li><a onClick="goMenu('/dsac001/mainN.do', '');" href="javascript:void(0);">코넥스시장</a></li>
+					<li><a onClick="goMenu('/dsac001/mainG.do', '');" href="javascript:void(0);">기타법인</a></li>
+					<li><a onClick="goMenu('/dsac001/mainAll.do', '');" href="javascript:void(0);">전체</a></li>
+					<li><a onClick="goMenu('/dsac001/mainO.do', '');" href="javascript:void(0);">5%ㆍ임원보고</a></li>
+					<li><a onClick="goMenu('/dsac001/mainF.do', '');" href="javascript:void(0);">펀드공시</a></li>
+					<li><a onClick="goMenu('/dsac001/mainMy.do', '');" href="javascript:void(0);">My공시</a></li>
+				</ul>
+			</li>
+			<li id="menu_2" >
+				<a data-click="/dsab007/main.do?option=corp" href="javascript:void(0);">공시서류검색</a>
+				<ul>
+					<li><a onClick="goMenu('/dsab007/main.do?option=corp', '');" href="javascript:void(0);">공시통합검색</a></li>
+					<li><a onClick="goMenu('/dsab001/main.do', '');" href="javascript:void(0);">회사별검색</a></li>
+					
+					<li><a onClick="goMenu('/dsab005/main.do', '');" href="javascript:void(0);">펀드공시상세검색</a></li>
+					<li><a onClick="goMenu('/dsac003/mainY.do', '');" href="javascript:void(0);">최근정정보고서</a></li>
+					<li><a onClick="goMenu('/dsac004/main.do', '');" href="javascript:void(0);">최근삭제보고서</a></li>
+					<li><a onClick="goMenu('/dsab009/main.do', '');" href="javascript:void(0);">고급검색</a></li>
+				</ul>
+			</li>
+			
+			<li id="menu_3">
+				<a data-click="/dsae001/main.do" href="javascript:void(0);">기업개황</a>
+				<ul>
+					<li><a onClick="goMenu('/dsae001/main.do', '');" href="javascript:void(0);">기업개황</a></li>
+				</ul>
+			</li>
+	
+			 
+			<li id="menu_4">
+				<a data-click="/dsac005/main.do" href="javascript:void(0);">공모정보</a>
+				<ul>
+					<li><a onClick="goMenu('/dsac005/main.do', '');" href="javascript:void(0);">공모게시판</a></li>
+					<li><a onClick="goMenu('/dsac006/main.do', '');" href="javascript:void(0);">발행공시 검색</a></li>
+					<li><a onClick="goMenu('/dsac007/main.do', '');" href="javascript:void(0);">모집ㆍ매출 실적</a></li>
+					<li><a onClick="goMenu('/dsac008/main.do', '');" href="javascript:void(0);">청약달력(지분증권)</a></li>
+				</ul>
+			</li>
+			
+			<li>
+				<a data-click="https://opendart.fss.or.kr/disclosureinfo/biz/main.do" href="javascript:void(0);" data-gubun="open">OpenDART</a>
+				<ul>
+					<li><a href="https://opendart.fss.or.kr/disclosureinfo/biz/main.do" target="_blank">공시정보활용마당<i class="outsideLink">외부링크</i></a></li>
+					<li><a href="https://opendart.fss.or.kr/intro/infoApiList.do" target="_blank">오픈API<i class="outsideLink">외부링크</i></a></li>
+				</ul>
+			</li>
+			<li><a data-click="/info/main.do" href="javascript:void(0);" data-gubun="open">공시업무ㆍ제도</a>
+				<ul>
+					<li><a href="/info/main.do" target="_blank">기업공시길라잡이<i class="outsideLink">외부링크</i></a></li>
+					<li><a href="/info/searchGuide.do" target="_blank">기업공시제도일반<i class="outsideLink">외부링크</i></a></li>
+					<li><a href="/info/searchBodo.do" target="_blank">보도자료<i class="outsideLink">외부링크</i></a></li>
+					<li><a href="/info/main.do?menu=410" target="_blank">정기보고서 제출기한<i class="outsideLink">외부링크</i></a></li>
+				</ul>
+			</li>
+			<li><a data-click="/introduction/content1.do" href="javascript:void(0);">DART 소개</a>
+				<ul class="last">
+					<li><a onClick="goMenu('/introduction/content1.do', '');" href="javascript:void(0);">전자공시시스템이란</a></li>
+					<li><a onClick="goMenu('/introduction/content2.do', '');" href="javascript:void(0);">보고서정보</a></li>
+					<li><a onClick="goMenu('/introduction/content3.do', '');" href="javascript:void(0);">관계법규 등</a></li>
+					<li><a onClick="goMenu('/introduction/content4.do', '');" href="javascript:void(0);">정정신고서이용시 유의사항</a></li>
+					<li><a onClick="goMenu('/dsah004/main.do', '');" href="javascript:void(0);">DART알림마당</a></li>
+					<li><a onClick="goMenu('/introduction/content5.do', '');" href="javascript:void(0);">정보이용시 유의사항</a></li>
+					<li><a onClick="goMenu('/introduction/content6.do', '');" href="javascript:void(0);">RSS</a></li>
+				</ul>
+			</li>
+		</ul>
+	</div>
+	<button class="btnMenuAll" title="전체메뉴가기" onclick="location.href='/sitemap.do'">전체메뉴보기</button>
+	<button class="btnMenuClose" title="메뉴 닫기 버튼"></button>
+	<div class="subBg"></div>
+	<div class="mask"></div>
+</div>
+				</div>
+			</div>
+			<!-- TOP LAYOUT END -->
+			<!-- BODY LALYOUT START -->
+			<div id="container">
+				
+				<div id="contentsWrap">
+					<!-- LEFT LALYOUT START -->
+					
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+
+function menuOn(obj, url) {
+	/*자바스크립트를 제거 하더라도 이동이 가능하도록 a태그 안에 실제 URL맵핑함 2012/06/12 유영근*/
+	$j("#lnbWrap").find(".on").removeClass();
+	$j(obj).parent().addClass("on");
+	moveMenuAc001(url);
+	
+}
+
+function moveMenuAc001(url) {
+	/*자바스크립트를 제거 하더라도 이동이 가능하도록 a태그 안에 실제 URL맵핑함 2012/06/12 유영근*/
+	var amp = "&";
+	document.location.replace(url + "?selectDate=" + $j("#selectDate").val() + amp +"sort=" + $j("#sort").val() + amp+"series=" + $j("#series").val() +amp +"mdayCnt=" +$j("#mdayCnt").val());
+	//url에  & -> &amp; 적용시 타브라우저에서 기능 정상작동이 안됨. 
+}
+
+</script>
+<div id="lnbWrap">
+	<div id="lnb">
+		<h2>최근공시</h2>
+		<ul>
+			<li id="dsac001_mainY">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainY.do');">유가증권시장</a>	
+			</li>
+			<li id="dsac001_mainK">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainK.do');" >코스닥시장</a>	
+			</li>
+			<li id="dsac001_mainN">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainN.do');" >코넥스시장</a>	
+			</li>
+			<li id="dsac001_mainG">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainG.do');" >기타법인</a>
+			</li>
+			<li id="dsac001_mainAll">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainAll.do');" >전체</a>
+			</li>
+			<li id="dsac001_mainO">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainO.do');" >5%ㆍ임원보고</a>
+			</li>
+			<li id="dsac001_mainF">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainF.do');" >펀드공시</a> <!-- on은 select off에는  -->		
+			</li>
+			<li id="dsac001_mainMy">
+				<a href="#none" onclick="menuOn(this, '/dsac001/mainMy.do');" >My 공시</a>	
+			</li>
+		</ul>
+	</div>
+</div>
+
+
+
+					<!-- LEFT LAYOUT END -->
+					
+					<!-- MAIN LALYOUT START -->
+					<div id="contents" >
+						
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	$j(document).ready(function() {
+		
+		
+		var uri = "/dsac001/mainAll.do";
+		
+		var menuPath = uri.split("/");
+		var tempPath;
+		if(menuPath.length == 3){
+			tempPath = menuPath[2].split('.');
+			menuPath[2] = tempPath[0]
+		}
+		
+		var menuData = 
+		{
+			"dsac001":{
+				"mainY":{
+					"subTitle":"유가증권시장",
+					"path":["home" ,"최근공시", "유가증권시장"]
+				},
+				"mainK":{
+					"subTitle":"코스닥시장",
+					"path":["home" ,"최근공시", "코스닥시장"]
+				},	
+				"mainN":{
+					"subTitle":"코넥스시장",
+					"path":["home" ,"최근공시", "코넥스시장"]
+				},	
+				"mainG":{
+					"subTitle":"기타법인",
+					"path":["home" ,"최근공시", "기타법인"]
+				},	
+				"mainAll":{
+					"subTitle":"전체",
+					"path":["home" ,"최근공시", "전체"]
+				},	
+				"mainO":{
+					"subTitle":"5%ㆍ임원보고",
+					"path":["home" ,"최근공시", "5%ㆍ임원보고"]
+				},	
+				"mainF":{
+					"subTitle":"펀드공시",
+					"path":["home" ,"최근공시", "펀드공시"]
+				},	
+				"mainMy":{
+					"subTitle":"My 공시",
+					"path":["home" ,"최근공시", "My 공시"]
+				},
+			},  "dsac003":{
+				"mainY":{
+					"subTitle":"최근정정보고서",
+					"path":["home" ,"공시서류검색", "최근정정보고서"]
+				}
+			}, "dsac004":{
+				"main":{
+					"subTitle":"최근삭제보고서",
+					"path":["home" ,"공시서류검색", "최근삭제보고서"]
+				}
+			}, "dsab009":{
+				"main":{
+					"subTitle":"고급검색",
+					"path":["home" ,"공시서류검색", "고급검색"]
+				}			
+			}, "dsac005":{
+				"main":{
+					"subTitle":"공모게시판",
+					"path":["home" ,"공모정보", "공모게시판"]
+				}
+			}, "dsac006":{
+				"main":{
+					"subTitle":"발행공시 검색",
+					"path":["home" ,"공모정보", "발행공시 검색"]
+				}
+			}, "dsac007":{
+				"main":{
+					"subTitle":"모집ㆍ매출 실적",
+					"path":["home" ,"공모정보", "모집ㆍ매출 실적"]
+				}
+			}, "dsac008":{
+				"main":{
+					"subTitle":"청약 달력(지분증권)",
+					"path":["home" ,"공모정보", "청약 달력(지분증권)"]
+				}
+			}, "dsab005":{
+				"main":{
+					"subTitle":"펀드공시상세검색",
+					"path":["home" ,"공시서류검색", "펀드공시상세검색"]
+				}
+			}, "dsah004":{
+				"main":{
+					"subTitle":"DART알림마당",
+					"path":["home" ,"공시업무ㆍ제도", "DART알림마당"]
+				},
+				"select":{
+					"subTitle":"DART알림마당",
+					"path":["home" ,"공시업무ㆍ제도", "DART알림마당"]
+				}
+			}, "dsab007":{
+				"main":{
+					"subTitle":"공시통합검색",
+					"path":["home" ,"공시서류검색", "공시통합검색"]
+				}
+			}, "dsab001": {
+				"main":{
+					"subTitle":"회사별 검색",
+					"path":["home" ,"공시서류검색", "회사별검색"]
+				}
+			}, "dsae001":{
+				"main":{
+					"subTitle":"기업개황",
+					"path":["home" ,"기업개황",""]
+				}
+			}, "introduction":{
+				"content1":{
+					"subTitle":"전자공시시스템이란",
+					"path":["home" ,"DART 소개","전자공시시스템이란"]
+				},
+				"content2":{
+					"subTitle":"보고서정보",
+					"path":["home" ,"DART 소개","보고서정보"]
+				},
+				"content3":{
+					"subTitle":"관계법규 등",
+					"path":["home" ,"DART 소개","관계법규 등"]
+				},
+				"content4":{
+					"subTitle":"정정신고서이용시 유의사항",
+					"path":["home" ,"DART 소개","정정신고서이용시 유의사항"]
+				},
+				"content5":{
+					"subTitle":"정보이용시 유의사항",
+					"path":["home" ,"DART 소개","정보이용시 유의사항"]
+				},
+				"content6":{
+					"subTitle":"RSS",
+					"path":["home" ,"DART 소개","RSS"]
+				}
+			}, "sitemap":{
+				"sitemap":{
+					"subTitle":"사이트 맵",
+					"path":["home" ,"사이트 맵",""]
+				}
+			}
+		}	
+		
+		if(menuPath.length == 3){
+			var menu = menuData[menuPath[1]][menuPath[2]]
+			$j("#subTitle").text(menu.subTitle);
+			
+			var pathHTML = "";
+			var path = menu["path"];
+			path.forEach(function(data,key){
+				pathHTML += "<li>" + data + "</li>";
+			});
+			$j("#path").html(pathHTML);
+			
+			//상세화면 조건분리
+			if(menuPath[1] == 'dsah004' || menuPath[2] == 'select'){
+				menuPath[2] = 'main';
+			}
+			//menu on
+			$j("#"+menuPath[1] + '_' + menuPath[2]).addClass("on");
+		}
+		//상세화면 조건분리
+		if(menuPath[1] == 'sitemap.do'){
+			menuPath[1] = 'sitemap';
+			menuPath[2] = 'sitemap';
+			var menu = menuData[menuPath[1]][menuPath[2]]
+			$j("#subTitle").text(menu.subTitle);
+			
+			var pathHTML = "";
+			var path = menu["path"];
+			path.forEach(function(data,key){
+				pathHTML += "<li>" + data + "</li>";
+			});
+			$j("#path").html(pathHTML);
+		}
+	});
+</script>
+ <div class="headTitle">
+	<h3 id="subTitle"></h3>
+	<ul class="navy" id="path">
+	</ul>
+</div>
+						
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+	var calSelectDate;
+	var today = "20261114";
+	var fiveDateList = [
+		
+			"20260130",
+		
+			"20260129",
+		
+			"20260128",
+		
+			"20260127",
+		
+			"20260126"
+		
+	];
+	var mCnt = "0";
+	var selectedDay = fiveDateList[mCnt];
+	
+	$j(document).ready(function() {
+		initLayerNew('winCorpInfo');
+		
+		$j("#calDate").datepicker({
+			language : "ko",
+			format : "yyyy.mm.dd",
+			startDate: new Date(1999, 1-1, 1)
+		}).datepicker('setDate', new Date()).on("changeDate", function(selected){
+			var year = selected.date.getFullYear();
+			if(year <1999) {
+				alert("날짜가 올바르지 않습니다.");
+				$j("#calDate").datepicker('setDate', new Date());
+				return;
+			}
+			var month = (selected.date.getMonth()+1) >= 10?(selected.date.getMonth()+1):'0'+ (selected.date.getMonth()+1);
+			var day = selected.date.getDate()>= 10?selected.date.getDate():'0' + selected.date.getDate();
+			var selectedDate = year + '.' + month+'.'+day;
+			$j(".datepicker").hide();
+			$j("#selectDate").val(selectedDate);
+			$j("#mdayCnt").val("0");
+			moveMenuAc001("");
+			selected.stopPropagation();
+		});
+
+		// window 타이틀 세팅
+		var wTtitle="";
+		var rss = document.getElementById('rss');
+		switch("Y"){
+		case "Y":
+			wTtitle = "유가증권시장";
+			$j("#rss").show();
+			break;
+		case "K":
+			wTtitle = "코스닥시장";
+			$j("#rss").show();
+			break;
+		case "N":
+			wTtitle = "코넥스시장";
+			$j("#rss").show();
+			break;
+		case "G":
+			wTtitle = "기타법인";
+			$j("#rss").show();
+			break;
+		case "O":
+			wTtitle = "5%ㆍ임원보고";
+			$j("#rss").hide();
+			break;
+		case "F":
+			wTtitle = "펀드공시";
+			$j("#rss").hide();
+			break;
+		case "":
+			wTtitle = "전체";
+			$j("#rss").show();
+			break;
+		default:
+			wTtitle = "유가증권시장";
+		$j("#rss").show();
+			break;
+		}
+		
+		window.document.title ="전자공시시스템 | 최근공시 | " + wTtitle;
+		$j(".table_list tr:nth-child(even)").addClass("even");
+		
+		if(today == selectedDay){
+			$j("#goStop").parent().show();
+			latestGongsiTimer = null;
+		} else {
+			$j("#goStop").parent().hide();
+			latestGongsiTimer = null;
+		}
+	});
+	
+	var num=0;
+	var isAuto = true;
+	
+	function timer(a) {
+		if(!isAuto) return;
+		
+		setTimeout(function(){
+			if(!isAuto) return;
+			
+			var frm = findForm("searchForm");
+			num++;
+			var str = "timer('a-"+num+"')";
+			refreshSearch(frm.currentPage.value);
+			
+			latestGongsiTimer = setTimeout(str, 59000);
+		}, 1000);
+	}
+	
+	/*갱신용 검색단*/
+	function refreshSearch(page) {
+		var frm = findForm("searchForm");
+		if(page=='') page=1;
+	    frm.currentPage.value = page;
+	    xajax.blockUI = false;
+		xajax.blockTarget = "listContents";
+	    xajax.sendForm("searchForm", "/dsac001/search.ax", function(str) {
+	    	getRef("listContents").innerHTML = str;
+	    	$j(".table_list tr:nth-child(even)").addClass("even");
+	    	var totalCnt = comma($j("#totalCnt").val());
+	    	$j('#txtCB').text(totalCnt);
+	    });
+	}
+	
+	function setGongsiTimer() {
+		if ($j("#goStop").hasClass('iconPlay')) {
+			$j("#goStop").removeClass('iconPlay');
+			$j("#goStop").addClass('iconStop');
+			$j("#timer").text("자동갱신 ON");
+			$j("#timer").attr("title","자동갱신 ON");
+			isAuto = true;
+			latestGongsiTimer = setTimeout("timer('a-0')", 1000);
+		} else {
+			$j("#goStop").removeClass('iconStop');
+			$j("#goStop").addClass('iconPlay');
+			$j("#timer").text("자동갱신 OFF");
+			$j("#timer").attr("title","자동갱신 OFF");
+			isAuto = false;
+			if (latestGongsiTimer) {
+				clearTimeout(latestGongsiTimer);
+				latestGongsiTimer = null;
+			}
+		}
+	}
+	
+	/**
+	 * 검색단
+	 */
+	function search(page) {
+		var frm = findForm("searchForm");
+		if(page=='') page=1;
+	    frm.currentPage.value = page;
+	    xajax.blockUI = false;
+		xajax.blockTarget = "listContents";
+		window.scrollTo(0,0);
+	    xajax.sendForm("searchForm", "/dsac001/search.ax", function(str) {
+	    	getRef("listContents").innerHTML = str;
+	    	$j(".table_list tr:nth-child(even)").addClass("even");
+	    	var totalCnt = comma($j("#totalCnt").val());
+	    	$j('#txtCB').text(totalCnt);
+	    });
+	}
+	
+	function comma(num) {
+		return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	}
+	function searchDate(){
+		xajax.sendForm("searchForm", "/dsac001/searchDate.ax", function(str) {
+			getRef("date").innerHTML = str;
+			$j(".table_list tr:nth-child(even)").addClass("even");
+		});
+	}
+	
+	/**
+	 * 날짜탭버튼 변경
+	 */
+	function changeMdayCnt(obj, v){
+		if(today == fiveDateList[v]){
+			$j("#goStop").parent().show();
+			
+			if ($j("#goStop").hasClass('iconStop')) {
+				latestGongsiTimer = setTimeout("timer('a-0')", 60000);
+			} else {
+				clearTimeout(latestGongsiTimer);
+				latestGongsiTimer = null;
+			}
+		} else{
+			$j("#goStop").parent().hide();
+			
+			if (typeof latestGongsiTimer != 'undefine' && latestGongsiTimer != null) {
+				clearTimeout(latestGongsiTimer);
+				latestGongsiTimer = null;
+			}
+		}
+		
+		findForm("searchForm").mdayCnt.value = v;
+		$j(".dateChoice").find(".on").removeClass();
+		$j(obj).attr("class", "on");
+		search('1');
+	}
+	
+	
+	function pageGroupChg(key){
+		var frm = findForm("searchForm");
+		frm.pageGrouping.value = key;
+		frm.submit();
+	}
+	
+	
+	function selectDate2() {
+		//xcalendar.showWindow(calSelectDate);
+	}
+	
+	
+	function setAutoCompletionText(text) {
+		getRef("searchForm").textCrpNm.value = text;
+		clearAutoCompletion();
+	}
+	
+	
+	
+	/**
+	 * 엑셀다운로드
+	 */
+	function downloadExcel(){
+	
+		// 회사명을 지운다.
+		clearSearchCorpText();
+		xajax.queryString="";
+		xajax.addParameterForm("searchForm");
+		var quertyString = xajax.queryString;
+		xajax.queryString="";
+		var url = "/dsac001/ExcelDownload.do?"+quertyString;
+		location.href = url;
+	}
+
+	function setOrder(obj){
+		var series=document.searchForm.series;
+		var sort=document.searchForm.sort;
+		
+		var names=$j("a[name='sort']");
+		for(var i=0;i<names.length;i++){
+			if(names[i].id==obj.id){
+				var order = $j(names[i]).data('order');
+				sort.value=obj.id;
+				if(order=="asc"){
+					series.value="desc";
+					$j(names[i]).data('order', 'desc');
+				} else{
+					series.value="asc";
+					$j(names[i]).data('order', 'asc');
+				}
+			}
+		}
+		search('');
+	}
+	
+</script>
+<!-- helpWrap -->
+<div class="helpWrap">
+	<a class="btn" title="자동갱신 OFF" onclick="setGongsiTimer()" href="javascript:void(0);" style="display:none;"><i id="goStop" class="iconPlay"></i><span id="timer">자동갱신 OFF</span></a>
+	<a class="btn" title="RSS주소복사" id="rss" onclick="scrapFeed('today'); return false;" style="display:none;" href="javascript:void(0);"><i class="iconRss"></i>RSS주소복사</a>
+	<a class="btn" title="도움말" onclick="openHelp(110); return false;" href="javascript:void(0);"><i class="iconHelp"></i>도움말</a>
+</div>
+
+<form id="searchForm" name="searchForm" method="post" action="/dsac001/mainY.do" >
+	<input id="currentPage" name="currentPage" type="hidden" value=""/>
+	<input id="maxResults" name="maxResults" type="hidden" value=""/>
+	<input id="maxLinks" name="maxLinks" type="hidden" value=""/>
+	<input id="sort" name="sort" type="hidden" value=""/>
+	<input id="series" name="series" type="hidden" value=""/>
+	<input id="pageGrouping" name="pageGrouping" type="hidden" value="Y"/>
+	<input id="mdayCnt" name="mdayCnt" type="hidden" value="0"/>
+	<input id="selectDate" name="selectDate" type="hidden" value="2026.01.30"/>
+	<input id="textCrpCik" name="textCrpCik" type="hidden" value=""/>
+	<input type="submit" style="display:none" name="goAction" />
+	<!--날짜선택-->
+	<div class="dateChoice">
+		
+			
+				
+					
+					<div class="dateWrap">
+					
+					
+					<a href="#date" onclick="changeMdayCnt(this, '0'); return false;" style="cursor:pointer"
+						class="on" title="01월 30일">
+						01월 30일
+					</a>
+					
+					
+				
+					
+					
+					<a href="#date" onclick="changeMdayCnt(this, '1'); return false;" style="cursor:pointer"
+						 title="01월 29일">
+						01월 29일
+					</a>
+					
+					
+				
+					
+					
+					<a href="#date" onclick="changeMdayCnt(this, '2'); return false;" style="cursor:pointer"
+						 title="01월 28일">
+						01월 28일
+					</a>
+					
+					</div>
+					
+					
+				
+					
+					<div class="dateWrap">
+					
+					
+					<a href="#date" onclick="changeMdayCnt(this, '3'); return false;" style="cursor:pointer"
+						 title="01월 27일">
+						01월 27일
+					</a>
+					
+					
+				
+					
+					
+					<a href="#date" onclick="changeMdayCnt(this, '4'); return false;" style="cursor:pointer"
+						 title="01월 26일">
+						01월 26일
+					</a>
+					
+					
+					<a id="calDate" class="calDate" href="javascript:void(0);" title="날짜선택" >날짜선택</a>
+					</div>
+					
+				
+			
+		
+   	</div>
+</form>
+
+<div class="tbListWrap" id="listContents">
+	
+
+
+
+
+
+
+
+
+
+<!--목록 -->
+<div class="tbTitle">
+ 	<h4>
+		
+			유가증권시장 
+			
+			
+			
+	        
+	        
+			
+		
+		&nbsp;<span class="txtCB" id="txtCB">306</span>건
+		
+			
+				
+					
+					(2026년 01월 30일)
+				
+			
+				
+			
+				
+			
+				
+			
+				
+			
+		
+	</h4>
+	
+	<div class="sort" >
+		
+	    	
+			
+			
+		
+		
+			
+				<a id="time" name="sort" onclick="setOrder(this);" class="downOn" href="#none" data-order="desc" title="시간 내림차순">시간</a>
+				<a id="crp" name="sort"  onclick="setOrder(this);" class="upOff" href="#none" data-order="asc" title="회사명 올림차순">회사명</a>
+				<a id="rpt" name="sort"  onclick="setOrder(this);" class="upOff" href="#none" data-order="asc" title="보고서명 올림차순">보고서명</a>
+			
+			
+			
+			
+		
+	</div>
+</div>
+<div class="tbListInner" >
+	<table class="tbList" summary="시간,공시대상회사,보고서명,제출인,접수일자,비고 순으로 되어있습니다.">
+		<caption>유가증권시장 목록</caption>
+		<colgroup>
+			<col style="width:7%">
+			<col style="width:24%">
+			<col style="width:auto">
+			<col style="width:13%">
+			<col style="width:11%">
+			<col style="width:8%">
+		</colgroup>
+		<thead>
+			<tr>
+				<th scope="row"><label for="inpSample00">시간</label></th>
+				<th scope="row"><label for="inpSample00">공시대상회사</label></th>
+				<th scope="row"><label for="inpSample00">보고서명</label></th>
+				<th scope="row"><label for="inpSample00">제출인</label></th>
+				<th scope="row"><label for="inpSample00">접수일자</label></th>
+				<th scope="row"><label for="inpSample00">비고</label></th>
+			</tr>
+		</thead>
+		
+			
+				<tbody>
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								19:02
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00107598', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="남양유업 기업개황 새창" >
+										남양유업
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801451"  onclick="openReportViewer('20260130801451'); return false;" id="r_20260130801451"
+									title="횡령ㆍ배임사실확인 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>횡령ㆍ배임사실확인
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="남양유업">남양유업</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								18:16
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117188', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성 기업개황 새창" >
+										효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801441"  onclick="openReportViewer('20260130801441'); return false;" id="r_20260130801441"
+									title="타법인주식및출자증권처분결정 공시뷰어 새창" >타법인주식및출자증권처분결정(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성">효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								18:14
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316227', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성티앤씨 기업개황 새창" >
+										효성티앤씨
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801424"  onclick="openReportViewer('20260130801424'); return false;" id="r_20260130801424"
+									title="타법인주식및출자증권처분결정 공시뷰어 새창" >타법인주식및출자증권처분결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성티앤씨">효성티앤씨</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								18:04
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00155276', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="포스코퓨처엠 기업개황 새창" >
+										포스코퓨처엠
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801391"  onclick="openReportViewer('20260130801391'); return false;" id="r_20260130801391"
+									title="풍문또는보도에대한해명 공시뷰어 새창" >풍문또는보도에대한해명
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="포스코퓨처엠">포스코퓨처엠</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:59
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00130879', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="서울식품공업 기업개황 새창" >
+										서울식품공업
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801408"  onclick="openReportViewer('20260130801408'); return false;" id="r_20260130801408"
+									title="유상증자또는주식관련사채등의발행결과(자율공시) 공시뷰어 새창" >유상증자또는주식관련사채등의발행결과(자율공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="서울식품공업">서울식품공업</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:57
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01350869', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="우리금융지주 기업개황 새창" >
+										우리금융지주
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801400"  onclick="openReportViewer('20260130801400'); return false;" id="r_20260130801400"
+									title="최대주주등소유주식변동신고서 공시뷰어 새창" >최대주주등소유주식변동신고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="우리금융지주">우리금융지주</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:57
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00139214', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="삼성화재해상보험 기업개황 새창" >
+										삼성화재해상보험
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801374"  onclick="openReportViewer('20260130801374'); return false;" id="r_20260130801374"
+									title="매출액또는손익구조30%(대규모법인15%)미만변경(자율공시) 공시뷰어 새창" >매출액또는손익구조30%(대규모법인15%)미만변경(자율공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="삼성화재해상보험">삼성화재해상보험</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:57
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00139214', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="삼성화재해상보험 기업개황 새창" >
+										삼성화재해상보험
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801398"  onclick="openReportViewer('20260130801398'); return false;" id="r_20260130801398"
+									title="현금ㆍ현물배당결정 공시뷰어 새창" >현금ㆍ현물배당결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="삼성화재해상보험">삼성화재해상보험</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:56
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117601', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="유안타증권 기업개황 새창" >
+										유안타증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801372"  onclick="openReportViewer('20260130801372'); return false;" id="r_20260130801372"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="유안타증권">유안타증권</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:56
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00156150', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="엑시큐어하이트론 기업개황 새창" >
+										엑시큐어하이트론
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801368"  onclick="openReportViewer('20260130801368'); return false;" id="r_20260130801368"
+									title="기타시장안내(상장적격성 실질심사 결과 안내) 공시뷰어 새창" >기타시장안내
+									
+		  							(상장적격성 실질심사 결과 안내)
+								</a>
+							</td>
+							<td class="tL ellipsis" title="유가증권시장본부">유가증권시장본부</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:54
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000750"  onclick="openReportViewer('20260130000750'); return false;" id="r_20260130000750"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:52
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00382199', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="신한지주 기업개황 새창" >
+										신한지주
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801379"  onclick="openReportViewer('20260130801379'); return false;" id="r_20260130801379"
+									title="주식소각결정 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>주식소각결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="신한지주">신한지주</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:52
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316227', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성티앤씨 기업개황 새창" >
+										효성티앤씨
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801384"  onclick="openReportViewer('20260130801384'); return false;" id="r_20260130801384"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성티앤씨">효성티앤씨</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:51
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316227', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성티앤씨 기업개황 새창" >
+										효성티앤씨
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801351"  onclick="openReportViewer('20260130801351'); return false;" id="r_20260130801351"
+									title="연결재무제표기준영업(잠정)실적(공정공시) 공시뷰어 새창" >연결재무제표기준영업(잠정)실적(공정공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성티앤씨">효성티앤씨</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:48
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00422895', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="세이브존I&C 기업개황 새창" >
+										세이브존I&C
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801327"  onclick="openReportViewer('20260130801327'); return false;" id="r_20260130801327"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="세이브존I&C">세이브존I&C</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:46
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00203290', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="콜마홀딩스 기업개황 새창" >
+										콜마홀딩스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801363"  onclick="openReportViewer('20260130801363'); return false;" id="r_20260130801363"
+									title="영업양도결정(종속회사의주요경영사항) 공시뷰어 새창" >영업양도결정(종속회사의주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="콜마홀딩스">콜마홀딩스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:44
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00120872', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="MH머트리얼즈 기업개황 새창" >
+										MH머트리얼즈
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801357"  onclick="openReportViewer('20260130801357'); return false;" id="r_20260130801357"
+									title="최대주주등소유주식변동신고서(최대주주변경시) 공시뷰어 새창" >최대주주등소유주식변동신고서(최대주주변경시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="MH머트리얼즈">MH머트리얼즈</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:44
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117188', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성 기업개황 새창" >
+										효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801336"  onclick="openReportViewer('20260130801336'); return false;" id="r_20260130801336"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성">효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:43
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000735"  onclick="openReportViewer('20260130000735'); return false;" id="r_20260130000735"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:42
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00104856', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="삼성증권 기업개황 새창" >
+										삼성증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000733"  onclick="openReportViewer('20260130000733'); return false;" id="r_20260130000733"
+									title="증권신고서(채무증권) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 유가증권 발행조건이 확정되어 제출된 것임" class="txtCB">[발행조건확정]</span>증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="삼성증권">삼성증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:42
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000732"  onclick="openReportViewer('20260130000732'); return false;" id="r_20260130000732"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:42
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00129679', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="녹십자 기업개황 새창" >
+										녹십자
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801290"  onclick="openReportViewer('20260130801290'); return false;" id="r_20260130801290"
+									title="공정거래자율준수프로그램운영현황(안내공시) 공시뷰어 새창" >공정거래자율준수프로그램운영현황(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="녹십자">녹십자</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:42
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00105271', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="케이씨씨 기업개황 새창" >
+										케이씨씨
+									</a>
+								</span>
+								<a href="http://kccworld.irpage.co.kr" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000731"  onclick="openReportViewer('20260130000731'); return false;" id="r_20260130000731"
+									title="증권신고서(채무증권) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 유가증권 발행조건이 확정되어 제출된 것임" class="txtCB">[발행조건확정]</span>증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="케이씨씨">케이씨씨</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:41
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00136721', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="신영증권 기업개황 새창" >
+										신영증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000729"  onclick="openReportViewer('20260130000729'); return false;" id="r_20260130000729"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="신영증권">신영증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:41
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316227', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성티앤씨 기업개황 새창" >
+										효성티앤씨
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801308"  onclick="openReportViewer('20260130801308'); return false;" id="r_20260130801308"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성티앤씨">효성티앤씨</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:41
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000728"  onclick="openReportViewer('20260130000728'); return false;" id="r_20260130000728"
+									title="투자설명서(일괄신고) 공시뷰어 새창" >투자설명서(일괄신고)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:40
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00131832', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="SK디스커버리 기업개황 새창" >
+										SK디스커버리
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000727"  onclick="openReportViewer('20260130000727'); return false;" id="r_20260130000727"
+									title="증권신고서(채무증권) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 유가증권 발행조건이 확정되어 제출된 것임" class="txtCB">[발행조건확정]</span>증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="SK디스커버리">SK디스커버리</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:40
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00115612', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="동부건설 기업개황 새창" >
+										동부건설
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801334"  onclick="openReportViewer('20260130801334'); return false;" id="r_20260130801334"
+									title="중대재해발생 공시뷰어 새창" >중대재해발생
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="동부건설">동부건설</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:39
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01854763', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성 기업개황 새창" >
+										HS효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801315"  onclick="openReportViewer('20260130801315'); return false;" id="r_20260130801315"
+									title="주요사항보고서(자기주식처분결정) 공시뷰어 새창" >주요사항보고서(자기주식처분결정)(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성">HS효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:39
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801331"  onclick="openReportViewer('20260130801331'); return false;" id="r_20260130801331"
+									title="최대주주등소유주식변동신고서 공시뷰어 새창" >최대주주등소유주식변동신고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:38
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00136721', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="신영증권 기업개황 새창" >
+										신영증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000724"  onclick="openReportViewer('20260130000724'); return false;" id="r_20260130000724"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="신영증권">신영증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:37
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000722"  onclick="openReportViewer('20260130000722'); return false;" id="r_20260130000722"
+									title="일괄신고추가서류(파생결합사채-주가연계파생결합사채) 공시뷰어 새창" >일괄신고추가서류(파생결합사채-주가연계파생결합사채)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:37
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000721"  onclick="openReportViewer('20260130000721'); return false;" id="r_20260130000721"
+									title="투자설명서(일괄신고) 공시뷰어 새창" >투자설명서(일괄신고)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:36
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801303"  onclick="openReportViewer('20260130801303'); return false;" id="r_20260130801303"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:36
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000705"  onclick="openReportViewer('20260130000705'); return false;" id="r_20260130000705"
+									title="주요사항보고서(자기주식처분결정) 공시뷰어 새창" >주요사항보고서(자기주식처분결정)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:36
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00131850', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="SK증권 기업개황 새창" >
+										SK증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000718"  onclick="openReportViewer('20260130000718'); return false;" id="r_20260130000718"
+									title="독립이사의선임ㆍ해임또는중도퇴임에관한신고 공시뷰어 새창" >독립이사의선임ㆍ해임또는중도퇴임에관한신고
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="SK증권">SK증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:35
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117188', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성 기업개황 새창" >
+										효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801311"  onclick="openReportViewer('20260130801311'); return false;" id="r_20260130801311"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성">효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:34
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117188', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성 기업개황 새창" >
+										효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801236"  onclick="openReportViewer('20260130801236'); return false;" id="r_20260130801236"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성">효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:33
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00120562', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="롯데지주 기업개황 새창" >
+										롯데지주
+									</a>
+								</span>
+								<a href="http://www.lotte.co.kr" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801299"  onclick="openReportViewer('20260130801299'); return false;" id="r_20260130801299"
+									title="최대주주등소유주식변동신고서 공시뷰어 새창" >최대주주등소유주식변동신고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="롯데지주">롯데지주</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:31
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000707"  onclick="openReportViewer('20260130000707'); return false;" id="r_20260130000707"
+									title="특수관계인과의내부거래 공시뷰어 새창" >특수관계인과의내부거래
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span><span class="tagCom_gong_other" title="본 공시사항은 공정거래위원회 소관임" style="cursor:default">공</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:31
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01854763', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성 기업개황 새창" >
+										HS효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801264"  onclick="openReportViewer('20260130801264'); return false;" id="r_20260130801264"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성">HS효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:29
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00135917', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화손해보험 기업개황 새창" >
+										한화손해보험
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801285"  onclick="openReportViewer('20260130801285'); return false;" id="r_20260130801285"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화손해보험">한화손해보험</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:28
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117188', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성 기업개황 새창" >
+										효성
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801234"  onclick="openReportViewer('20260130801234'); return false;" id="r_20260130801234"
+									title="연결재무제표기준영업(잠정)실적(공정공시) 공시뷰어 새창" >연결재무제표기준영업(잠정)실적(공정공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성">효성</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:28
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00339391', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화시스템 기업개황 새창" >
+										한화시스템
+									</a>
+								</span>
+								<a href="http://www.hanwhasystems.com" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000697"  onclick="openReportViewer('20260130000697'); return false;" id="r_20260130000697"
+									title="증권신고서(채무증권) 공시뷰어 새창" >증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화시스템">한화시스템</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:27
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000696"  onclick="openReportViewer('20260130000696'); return false;" id="r_20260130000696"
+									title="일괄신고추가서류(파생결합사채-주가연계파생결합사채) 공시뷰어 새창" >일괄신고추가서류(파생결합사채-주가연계파생결합사채)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801235"  onclick="openReportViewer('20260130801235'); return false;" id="r_20260130801235"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00120182', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="NH투자증권 기업개황 새창" >
+										NH투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000694"  onclick="openReportViewer('20260130000694'); return false;" id="r_20260130000694"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="NH투자증권">NH투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00382199', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="신한지주 기업개황 새창" >
+										신한지주
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000693"  onclick="openReportViewer('20260130000693'); return false;" id="r_20260130000693"
+									title="신탁계약해지결과보고서 공시뷰어 새창" >신탁계약해지결과보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="신한지주">신한지주</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+								
+							
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:22
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00129989', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="코스모신소재 기업개황 새창" >
+										코스모신소재
+									</a>
+								</span>
+								<a href="https://www.cosmoamt.com/?page_id=11082" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801250"  onclick="openReportViewer('20260130801250'); return false;" id="r_20260130801250"
+									title="유상증자또는주식관련사채등의발행결과(자율공시) 공시뷰어 새창" >유상증자또는주식관련사채등의발행결과(자율공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="코스모신소재">코스모신소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:19
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00148610', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화투자증권 기업개황 새창" >
+										한화투자증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000683"  onclick="openReportViewer('20260130000683'); return false;" id="r_20260130000683"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화투자증권">한화투자증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:19
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00382199', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="신한지주 기업개황 새창" >
+										신한지주
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000650"  onclick="openReportViewer('20260130000650'); return false;" id="r_20260130000650"
+									title="주요사항보고서(자기주식취득신탁계약해지결정) 공시뷰어 새창" >주요사항보고서(자기주식취득신탁계약해지결정)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="신한지주">신한지주</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:16
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00852087', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="시디즈 기업개황 새창" >
+										시디즈
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801232"  onclick="openReportViewer('20260130801232'); return false;" id="r_20260130801232"
+									title="최대주주등소유주식변동신고서 공시뷰어 새창" >최대주주등소유주식변동신고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="시디즈">시디즈</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:16
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316254', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HS효성첨단소재 기업개황 새창" >
+										HS효성첨단소재
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801211"  onclick="openReportViewer('20260130801211'); return false;" id="r_20260130801211"
+									title="연결재무제표기준영업(잠정)실적(공정공시) 공시뷰어 새창" >연결재무제표기준영업(잠정)실적(공정공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HS효성첨단소재">HS효성첨단소재</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:15
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00481454', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="금호타이어 기업개황 새창" >
+										금호타이어
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801227"  onclick="openReportViewer('20260130801227'); return false;" id="r_20260130801227"
+									title="타인에대한채무보증결정 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>타인에대한채무보증결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="금호타이어">금호타이어</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:14
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00302926', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="현대로템 기업개황 새창" >
+										현대로템
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801210"  onclick="openReportViewer('20260130801210'); return false;" id="r_20260130801210"
+									title="단일판매ㆍ공급계약체결 공시뷰어 새창" >단일판매ㆍ공급계약체결
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="현대로템">현대로템</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:13
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00149354', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="종근당홀딩스 기업개황 새창" >
+										종근당홀딩스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801149"  onclick="openReportViewer('20260130801149'); return false;" id="r_20260130801149"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="종근당홀딩스">종근당홀딩스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:13
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316236', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성화학 기업개황 새창" >
+										효성화학
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801208"  onclick="openReportViewer('20260130801208'); return false;" id="r_20260130801208"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성화학">효성화학</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:13
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00503668', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="LIG디펜스앤에어로스페이스 기업개황 새창" >
+										LIG디펜스앤에어로스페이스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000676"  onclick="openReportViewer('20260130000676'); return false;" id="r_20260130000676"
+									title="증권신고서(채무증권) 공시뷰어 새창" >증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="LIG디펜스앤에어로스페이스">LIG디펜스앤에어로스페이스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:13
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00112378', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="다이나맥 기업개황 새창" >
+										다이나맥
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000640"  onclick="openReportViewer('20260130000640'); return false;" id="r_20260130000640"
+									title="주요사항보고서(타법인주식및출자증권양수결정) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>주요사항보고서(타법인주식및출자증권양수결정)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="다이나맥">다이나맥</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:12
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00102432', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="계룡건설산업 기업개황 새창" >
+										계룡건설산업
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801197"  onclick="openReportViewer('20260130801197'); return false;" id="r_20260130801197"
+									title="투자판단관련주요경영사항 공시뷰어 새창" >투자판단관련주요경영사항
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="계룡건설산업">계룡건설산업</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:08
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00110893', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대신증권 기업개황 새창" >
+										대신증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000666"  onclick="openReportViewer('20260130000666'); return false;" id="r_20260130000666"
+									title="투자설명서(일괄신고) 공시뷰어 새창" >투자설명서(일괄신고)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대신증권">대신증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:08
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00111704', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화오션 기업개황 새창" >
+										한화오션
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000664"  onclick="openReportViewer('20260130000664'); return false;" id="r_20260130000664"
+									title="증권신고서(채무증권) 공시뷰어 새창" >증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화오션">한화오션</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:07
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00160588', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화 기업개황 새창" >
+										한화
+									</a>
+								</span>
+								<a href="http://www.hanwhacorp.co.kr" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801152"  onclick="openReportViewer('20260130801152'); return false;" id="r_20260130801152"
+									title="중대재해발생(종속회사의주요경영사항) 공시뷰어 새창" >중대재해발생(종속회사의주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화">한화</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:06
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00120872', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="MH머트리얼즈 기업개황 새창" >
+										MH머트리얼즈
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801106"  onclick="openReportViewer('20260130801106'); return false;" id="r_20260130801106"
+									title="최대주주변경 공시뷰어 새창" >최대주주변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="MH머트리얼즈">MH머트리얼즈</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:06
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00125080', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="AK홀딩스 기업개황 새창" >
+										AK홀딩스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801102"  onclick="openReportViewer('20260130801102'); return false;" id="r_20260130801102"
+									title="금전대여결정 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>금전대여결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="AK홀딩스">AK홀딩스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:05
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00110893', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대신증권 기업개황 새창" >
+										대신증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000658"  onclick="openReportViewer('20260130000658'); return false;" id="r_20260130000658"
+									title="증권발행실적보고서 공시뷰어 새창" >증권발행실적보고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대신증권">대신증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:04
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00390055', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="종근당바이오 기업개황 새창" >
+										종근당바이오
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801091"  onclick="openReportViewer('20260130801091'); return false;" id="r_20260130801091"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="종근당바이오">종근당바이오</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:04
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00117337', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="동양 기업개황 새창" >
+										동양
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801084"  onclick="openReportViewer('20260130801084'); return false;" id="r_20260130801084"
+									title="단일판매ㆍ공급계약체결 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>단일판매ㆍ공급계약체결
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="동양">동양</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:03
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00112332', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="미래에셋생명 기업개황 새창" >
+										미래에셋생명
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801065"  onclick="openReportViewer('20260130801065'); return false;" id="r_20260130801065"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="미래에셋생명">미래에셋생명</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:02
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00126566', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화에어로스페이스 기업개황 새창" >
+										한화에어로스페이스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801137"  onclick="openReportViewer('20260130801137'); return false;" id="r_20260130801137"
+									title="중대재해발생(종속회사의주요경영사항) 공시뷰어 새창" >중대재해발생(종속회사의주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화에어로스페이스">한화에어로스페이스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:01
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00110893', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대신증권 기업개황 새창" >
+										대신증권
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000645"  onclick="openReportViewer('20260130000645'); return false;" id="r_20260130000645"
+									title="일괄신고추가서류(기타파생결합사채) 공시뷰어 새창" >일괄신고추가서류(기타파생결합사채)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대신증권">대신증권</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+								
+							
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								17:00
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00139889', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="SKC 기업개황 새창" >
+										SKC
+									</a>
+								</span>
+								<a href="http://www.skc.kr/" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000637"  onclick="openReportViewer('20260130000637'); return false;" id="r_20260130000637"
+									title="증권신고서(채무증권) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="SKC">SKC</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:56
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00109693', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="DL 기업개황 새창" >
+										DL
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801107"  onclick="openReportViewer('20260130801107'); return false;" id="r_20260130801107"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="DL">DL</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:56
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01205709', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HD현대 기업개황 새창" >
+										HD현대
+									</a>
+								</span>
+								<a href="http://www.hd.com" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801093"  onclick="openReportViewer('20260130801093'); return false;" id="r_20260130801093"
+									title="기업설명회(IR)개최(안내공시) 공시뷰어 새창" >기업설명회(IR)개최(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HD현대">HD현대</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:56
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01316236', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="효성화학 기업개황 새창" >
+										효성화학
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801060"  onclick="openReportViewer('20260130801060'); return false;" id="r_20260130801060"
+									title="연결재무제표기준영업(잠정)실적(공정공시) 공시뷰어 새창" >연결재무제표기준영업(잠정)실적(공정공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="효성화학">효성화학</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:55
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01497869', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="티와이홀딩스 기업개황 새창" >
+										티와이홀딩스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801052"  onclick="openReportViewer('20260130801052'); return false;" id="r_20260130801052"
+									title="단일판매ㆍ공급계약체결 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>단일판매ㆍ공급계약체결(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="티와이홀딩스">티와이홀딩스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:54
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00362238', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="휴비스 기업개황 새창" >
+										휴비스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801098"  onclick="openReportViewer('20260130801098'); return false;" id="r_20260130801098"
+									title="타인에대한채무보증결정 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>타인에대한채무보증결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="휴비스">휴비스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:51
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00983040', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한진칼 기업개황 새창" >
+										한진칼
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801064"  onclick="openReportViewer('20260130801064'); return false;" id="r_20260130801064"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한진칼">한진칼</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+						
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:51
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00299002', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HL홀딩스 기업개황 새창" >
+										HL홀딩스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801048"  onclick="openReportViewer('20260130801048'); return false;" id="r_20260130801048"
+									title="타인에대한채무보증결정 공시뷰어 새창" >타인에대한채무보증결정(자회사의 주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HL홀딩스">HL홀딩스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:50
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01205709', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HD현대 기업개황 새창" >
+										HD현대
+									</a>
+								</span>
+								<a href="http://www.hd.com" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801037"  onclick="openReportViewer('20260130801037'); return false;" id="r_20260130801037"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HD현대">HD현대</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:48
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00127042', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="SYTS 기업개황 새창" >
+										SYTS
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801068"  onclick="openReportViewer('20260130801068'); return false;" id="r_20260130801068"
+									title="최대주주등소유주식변동신고서 공시뷰어 새창" >최대주주등소유주식변동신고서
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="SYTS">SYTS</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:48
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00111704', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한화오션 기업개황 새창" >
+										한화오션
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801013"  onclick="openReportViewer('20260130801013'); return false;" id="r_20260130801013"
+									title="중대재해발생(종속회사의주요경영사항) 공시뷰어 새창" >중대재해발생(종속회사의주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한화오션">한화오션</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:47
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00540641', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="동양고속 기업개황 새창" >
+										동양고속
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800996"  onclick="openReportViewer('20260130800996'); return false;" id="r_20260130800996"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="동양고속">동양고속</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:47
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00113526', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대한항공 기업개황 새창" >
+										대한항공
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800992"  onclick="openReportViewer('20260130800992'); return false;" id="r_20260130800992"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대한항공">대한항공</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:47
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00111111', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대양금속 기업개황 새창" >
+										대양금속
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000600"  onclick="openReportViewer('20260130000600'); return false;" id="r_20260130000600"
+									title="독립이사의선임ㆍ해임또는중도퇴임에관한신고 공시뷰어 새창" >독립이사의선임ㆍ해임또는중도퇴임에관한신고
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대양금속">대양금속</td>
+							<td>2026.01.30</td>
+							<td></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:46
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00534598', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한컴라이프케어 기업개황 새창" >
+										한컴라이프케어
+									</a>
+								</span>
+								<a href="http://hancomlifecare.irpage.co.kr/#/main" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801033"  onclick="openReportViewer('20260130801033'); return false;" id="r_20260130801033"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한컴라이프케어">한컴라이프케어</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:46
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00127158', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="씨아이테크 기업개황 새창" >
+										씨아이테크
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000599"  onclick="openReportViewer('20260130000599'); return false;" id="r_20260130000599"
+									title="주식매수선택권부여에관한신고 공시뷰어 새창" >주식매수선택권부여에관한신고
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="씨아이테크">씨아이테크</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:45
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00111111', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="대양금속 기업개황 새창" >
+										대양금속
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801043"  onclick="openReportViewer('20260130801043'); return false;" id="r_20260130801043"
+									title="임시주주총회결과 공시뷰어 새창" >임시주주총회결과
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="대양금속">대양금속</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:44
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00153861', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="태영건설 기업개황 새창" >
+										태영건설
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801038"  onclick="openReportViewer('20260130801038'); return false;" id="r_20260130801038"
+									title="단일판매ㆍ공급계약체결 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>단일판매ㆍ공급계약체결
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="태영건설">태영건설</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:44
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00127158', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="씨아이테크 기업개황 새창" >
+										씨아이테크
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801021"  onclick="openReportViewer('20260130801021'); return false;" id="r_20260130801021"
+									title="신규시설투자등 공시뷰어 새창" >신규시설투자등
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="씨아이테크">씨아이테크</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:43
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00161116', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="HL D&I 기업개황 새창" >
+										HL D&I
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130801047"  onclick="openReportViewer('20260130801047'); return false;" id="r_20260130801047"
+									title="타인에대한채무보증결정 공시뷰어 새창" >타인에대한채무보증결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="HL D&I">HL D&I</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:43
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00131832', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="SK디스커버리 기업개황 새창" >
+										SK디스커버리
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000592"  onclick="openReportViewer('20260130000592'); return false;" id="r_20260130000592"
+									title="증권신고서(채무증권) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>증권신고서(채무증권)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="SK디스커버리">SK디스커버리</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:39
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00362238', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="휴비스 기업개황 새창" >
+										휴비스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800945"  onclick="openReportViewer('20260130800945'); return false;" id="r_20260130800945"
+									title="매출액또는손익구조30%(대규모법인은15%)이상변경 공시뷰어 새창" >매출액또는손익구조30%(대규모법인은15%)이상변경
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="휴비스">휴비스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:37
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('01412725', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="두산퓨얼셀 기업개황 새창" >
+										두산퓨얼셀
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800967"  onclick="openReportViewer('20260130800967'); return false;" id="r_20260130800967"
+									title="단일판매ㆍ공급계약체결 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>단일판매ㆍ공급계약체결
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="두산퓨얼셀">두산퓨얼셀</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:32
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00155276', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="포스코퓨처엠 기업개황 새창" >
+										포스코퓨처엠
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000572"  onclick="openReportViewer('20260130000572'); return false;" id="r_20260130000572"
+									title="특수관계인에대한증여 공시뷰어 새창" >특수관계인에대한증여
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="포스코퓨처엠">포스코퓨처엠</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_gong_other" title="본 공시사항은 공정거래위원회 소관임" style="cursor:default">공</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:29
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00156150', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="엑시큐어하이트론 기업개황 새창" >
+										엑시큐어하이트론
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130000538"  onclick="openReportViewer('20260130000538'); return false;" id="r_20260130000538"
+									title="주요사항보고서(유상증자결정) 공시뷰어 새창" ><span title="본 보고서명으로 이미 제출된 보고서의 기재내용이 변경되어 제출된 것임" class="txtCB">[기재정정]</span>주요사항보고서(유상증자결정)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="엑시큐어하이트론">엑시큐어하이트론</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+							
+								
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:27
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00170558', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="코웨이 기업개황 새창" >
+										코웨이
+									</a>
+								</span>
+								<a href="http://www.cowayir.co.kr" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800975"  onclick="openReportViewer('20260130800975'); return false;" id="r_20260130800975"
+									title="결산실적공시예고(안내공시) 공시뷰어 새창" >결산실적공시예고(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="코웨이">코웨이</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span><span class="tagCom_jung_other" title="본 보고서 제출 후 정정신고가 있으니 관련 보고서를 참조하시기 바람" style="cursor:default">정</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+						
+							
+								
+							
+							
+						
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrapTag">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00120030', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="GS건설 기업개황 새창" >
+										GS건설
+									</a>
+								</span>
+								<a href="https://www.gsenc.com/IR/Data/Schedule.aspx" target="new">
+										<span class="tagCom_ir" title="기업 IR페이지 연결">IR</span>
+									</a>
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800971"  onclick="openReportViewer('20260130800971'); return false;" id="r_20260130800971"
+									title="중대재해발생(종속회사의주요경영사항) 공시뷰어 새창" >중대재해발생(종속회사의주요경영사항)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="GS건설">GS건설</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00155276', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="포스코퓨처엠 기업개황 새창" >
+										포스코퓨처엠
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800944"  onclick="openReportViewer('20260130800944'); return false;" id="r_20260130800944"
+									title="현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정 공시뷰어 새창" >현금ㆍ현물배당을위한주주명부폐쇄(기준일)결정
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="포스코퓨처엠">포스코퓨처엠</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+					
+						
+							
+						
+						
+						
+						
+					
+					
+					
+					
+					
+					
+						<tr>
+							<td>
+								
+								
+								
+								16:26
+							</td>
+							<td class="tL">
+							    <span class="innerWrap">
+							    	<span class="tagCom_kospi" title="유가증권시장" style="cursor:default">유</span>
+									<a href="javascript:openCorpInfoNew('00161426', 'winCorpInfo', '/dsae001/selectPopup.ax');" title="한미사이언스 기업개황 새창" >
+										한미사이언스
+									</a>
+								</span>
+								
+							</td>
+							<td class="tL">
+								<a href="/dsaf001/main.do?rcpNo=20260130800936"  onclick="openReportViewer('20260130800936'); return false;" id="r_20260130800936"
+									title="결산실적공시예고(안내공시) 공시뷰어 새창" >결산실적공시예고(안내공시)
+									
+		  							
+								</a>
+							</td>
+							<td class="tL ellipsis" title="한미사이언스">한미사이언스</td>
+							<td>2026.01.30</td>
+							<td><span class="tagCom_kospi_other" title="본 공시사항은 한국거래소 유가증권시장본부 소관임" style="cursor:default">유</span></td>
+						</tr>
+					
+					
+					
+					
+					
+					
+					
+					
+				
+				</tbody>
+			
+			
+		
+		<input type="hidden" name="totalCnt" id="totalCnt" value="306">
+	</table>
+</div>
+
+	<div class = "psWrap">
+		<div class="pageInfo">[1/4] [총 306건]</div>
+		
+		<div class="pageSkip">
+			<ul>
+				<li class="on"><a onClick="javascript:void(0);">1</a></li><li><a href="javascript:search(2);">2</a></li><li><a href="javascript:search(3);">3</a></li><li><a href="javascript:search(4);">4</a></li>
+
+			</ul>
+		</div>
+	</div>
+
+
+</div>
+
+
+<!--아이콘 정보-->
+<div class="descWrap">
+	<div class="title">법인</div>
+	<ul>
+		<li><span class="tagCom_kospi" title="유가증권시장">유</span>유가증권시장</li>
+		<li><span class="tagCom_kosdaq" title="코스닥시장">코</span>코스닥시장</li>
+		<li><span class="tagCom_konex" title="코넥스시장">넥</span>코넥스시장</li>
+		<li><span class="tagCom_etc" title="기타법인">기</span>기타법인</li>
+	</ul>
+</div>
+<div class="descWrap2">
+	<div class="title">설명</div>
+	<ul>
+		<li><span class="tagCom_jung_other" title="제출 후 정정신고가 있으니 관련 보고서를 참조">정</span>제출 후 정정신고가 있으니 관련 보고서를 참조</li>
+		<li><span class="tagCom_kospi_other" title="한국거래소 유가증권시장본부 소관">유</span>한국거래소 유가증권시장본부 소관</li>
+		<li><span class="tagCom_kosdaq_other" title="본 공시사항은 한국거래소 코스닥시장본부 소관">코</span>한국거래소 코스닥시장본부 소관</li>
+		<li><span class="tagCom_konex_other" title="한국거래소 코넥스시장 소관">넥</span>한국거래소 코넥스시장 소관</li>
+		<li><span class="tagCom_chae_other" title="한국거래소 채권상장법인 공시사항">채</span>한국거래소 채권상장법인 공시사항</li>
+		<li><span class="tagCom_yeon_other" title="연결부분을 포함">연</span>연결부분을 포함</li>
+		<li><span class="tagCom_chul_other" title="철회 보고서">철</span>철회보고서</li>
+		<li><span class="tagCom_gong_other" title="공정거래위원회 소관">공</span>공정거래위원회 소관</li>
+	</ul>
+</div>
+
+					</div>
+					<!-- MAIN LALYOUT END -->
+				</div>
+				<div id="wingWrap" class="wingWrap">
+					
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+$j(document).ready(function() {
+	$j('.btnTop').click(function(){
+		 $j(document).scrollTop(0);
+	});
+	if(onlyWebCssMode != null && onlyWebCssMode == "on"){
+		$j('#onlyWebCssMode').prop('checked', true);
+	}
+});
+function clickUpHistory() {
+	var width = $j('#history').find('li').outerHeight(true);
+	document.getElementById("history").scrollTop = document.getElementById("history").scrollTop - width;
+}
+
+function clickDownHistory() {
+	var width = $j('#history').find('li').outerHeight(true);
+	document.getElementById("history").scrollTop = document.getElementById("history").scrollTop + width;
+}
+
+</script>
+<script type="text/javascript">initMoving(document.getElementById("historyContents"), 180, 100, 250);</script>
+<span class="uiCheck">
+	<label for="onlyWebCssMode">창크기변경시 UI고정</label>
+	<input type="checkbox" id="onlyWebCssMode" name="onlyWebCssMode" value="on" />
+</span>
+
+<div class="title">오늘본문서</div>
+<div class="wingBtn">
+	<div>
+		<!--데이타가 나올때-->
+		<div class="psNumber">
+			(총0건)
+		</div>
+		<div class="btnUp" onclick="clickUpHistory();">
+			<a onclick="clickUpHistory();" title="이전 문서" href="javascript:void(0);">위로</a>
+		</div>
+		
+		<ul  id="history" style="overflow: hidden; ">
+			
+		</ul>
+		<div class="btnDown" onclick="clickDownHistory();">
+			<a onclick="clickDownHistory();" title="다음 문서" href="javascript:void(0);">아래로</a>
+		</div>
+	</div>
+</div>
+<div class="survey">
+	<a class="btnSuvey" href="/dsah004/select.do?no=78&gubun=N&list_no=13" title="FAQ 바로가기"><span>홈페이지<br/>이용관련</span><span>FAQ</span></a>
+</div>
+<div class="valueUp">
+	<a class="btnValueUp" href="https://kind.krx.co.kr/main.do?method=loadInitPage&scrnmode=3" title="기업밸류업 바로가기" target="_blank"><span>VALUE</span><span>-UP</span></br><span>기업밸류업</span><span>통합페이지</span></a>
+</div>
+<a class="btnGuide" onclick="openHelp(100); return false;" href="javascript:void(0);" title="이용가이드 바로가기">이용가이드</a>
+<a class="btnTop" href="javascript:void(0);">위로</a>
+
+				</div>
+			
+			</div>
+		</div>
+		<!-- BOTTOM LAYOUT START -->
+		<!-- <div id="layoutBottom"> -->
+			
+
+<script type="text/javascript">
+	function altChange(){
+		var sIndex = document.getElementById("f_select").options.selectedIndex;
+		document.getElementById("go_confirm").alt = document.getElementById("f_select").options[sIndex].text + " 이동";
+		document.getElementById("go_confirm").title = document.getElementById("f_select").options[sIndex].text + " 이동";
+	}
+
+	function doPrsnInfoPolicy(){
+		var size = getOpenSize(730, 750);
+		var popWin = window.open('/jsp/popup/prsnInfoPolicy.jsp', 'PRSNINFOPOLICY', ''+size+', status=no, scrollbars=yes');
+	   	popWin.focus();
+	}
+
+	function openBanner(ban_type){
+		xajax.initParameter();
+		xajax.addParameter("ban_type", ban_type);
+		xajax.simpleSend("/banner/count.ax");
+	}
+</script>
+
+<a class="btnClose" onclick="fn_scrollTop();" href="javascript:void(0);"><div class="mBtnTop">맨위로</div></a>
+<div id="footerBannerWrap">
+	<div id="footerBanner">
+		<div class="leftCont">
+			<ul>
+				<li><a href="https://www.fss.or.kr" target="_blank" title="새창열림"><img src="../images/footer_banner_01.png" alt="금융감독원 바로가기"></a></li>
+				<li><a href="http://www.fsc.go.kr/" target="_blank" title="새창열림"><img src="../images/footer_banner_02.png" alt="금융위원회 바로가기"></a></li>
+				<li><a href="http://www.ftc.go.kr/" target="_blank" title="새창열림"><img src="../images/footer_banner_03.png" alt="공정거래위원회 바로가기"></a></li>
+			</ul>
+		</div>
+		<div class="rightCont">
+			<ul>
+				<li><a href="https://www.fss.or.kr/fss/job/lrgInfoMain/intro.do?menuNo=200485" target="_blank" title="새창열림"><img src="../images/footer_banner_04.png" alt="금융감독법규 바로가기"></a></li>
+				<li><a href="https://www.fss.or.kr/fss/main/contents.do?menuNo=200289" target="_blank" title="새창열림"><img src="../images/footer_banner_05.png" alt="불법금융신고센터 바로가기"></a></li>
+				<li><a href="https://www.fss.or.kr/fss/main/contents.do?menuNo=200427" target="_blank"  title="새창열림"><img src="../images/footer_banner_06.png" alt="금융감독원 회계포탈 바로가기"></a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+<div id="footerWrap">
+	<div id="footer">
+		<div class="logo"><img src="../images/footer_logo.png" alt="풋터 로고"></div>
+		<div class="fnbWrap">
+			<div class="fnb">
+				<ul>
+					<li><a href="/jsp/privacy.jsp" target="_blank" title="개인정보처리방침 새창"><b>개인정보 처리방침</b></a></li>
+					<li><a href="/introduction/content5.do">정보이용시 유의사항</a></li>
+					<li><a href="/introduction/content2.do">보고서정보</a></li>
+					<li><a href="/introduction/content6.do">RSS서비스</a></li>
+				</ul>
+			</div>
+			<div class="copy">
+				<p>서울특별시 영등포구 여의대로 38 대표전화 : 02) 3145-5114</p>
+				<p>Copyright ㉿FINANCIAL SUPERVISORY SERVICE ALL Rights Reserved.</p>
+			</div>
+		</div>
+		<div class="inquiry">
+			<p>홈페이지 이용문의 : (국번없이)1332 (5번-&gt;1번-&gt;1번)</p>
+			<p>기업공시 제도문의 : (국번없이)1332 (5번-&gt;1번-&gt;2,3,4,5번)</p>
+		</div>
+		<div class="footeMark"><img src="../images/footer_mark.png" alt="ISO 20000 인증" title="ISO 20000 인증"></div>
+	</div>
+</div>
+
+
+<!-- layer popup wrap -->
+<div id="winCommMsg" style="display:none">
+	<div class="mask" style="display:block"></div>
+	<!-- layer popup wrap -->
+</div>
+
+		<!-- </div> -->
+		<!-- BOTTOM LAYOUT END -->
+		<script type="text/javascript">
+			$j(document).ready(function() {
+				if( navigator.userAgent.match(/Android|iPhone|iPad/) == null) {
+					$j("#divMobileLink").css("display", "none");
+				} else {
+					$j("#divMobileLink").css("display", "block");
+				}
+			});
+		</script>
+	</body>
+</html>

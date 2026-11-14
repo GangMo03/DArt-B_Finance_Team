@@ -1,0 +1,34 @@
+{
+  "eval/golden_set.jsonl": {
+    "before_sha256": "9cd0c11b8b937e4daef9558e4c7b26ca01ccbdf2064be3b82aa3cd023fe44a22",
+    "after_sha256": "c67bfe7c32e5e88b82c904af83974fec7be4beb7fade0e8f266fa68c081878d3"
+  },
+  "eval/review_4345_revision.py": {
+    "before_sha256": "d1df67cc589674388523bb7071c6e9f8dfc7b169ff2078fdd4ca46ca70b15be8",
+    "after_sha256": "21e3b4197a9385113091b1676ad9240af96c4d96f4689526e911a070f954eaac"
+  },
+  "eval/scoring_rules.json": {
+    "before_sha256": "fe81b4b3202f3c6db3723f8258a21c5982bc232adda1609e2dcbfb8d6c2ec1c4",
+    "after_sha256": "7fa35d8301c518f8ba27e7811428ec2f7373ee4c882685841aa1c69a8334b4a3"
+  },
+  "eval/test_review_4345.py": {
+    "before_sha256": "b9c1a4a0ba6983a10fa469f5d74ef4867fdd88ca8fd67655f9ad5fad544120a4",
+    "after_sha256": "bbe4182cbd632a9354a3cfa0ce5d7b97bcd150205e494b1b72febfa6d0544da8"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_market_review.csv": {
+    "before_sha256": "e64c2443f34cae85bf6b6fe2e71e0a9485dc73c3129a2415b28b547bfc07e1c4",
+    "after_sha256": "a911aefe7c5d57908a16eb170e274a0a455ade74cca464ecdf4ed55190d4b745"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_rej003_005/event_registry_additions.csv": {
+    "before_sha256": "4c65344a2c442d0c6f967d4e980fd2158a3ecdfe769bf787f90a21628fcd8e24",
+    "after_sha256": "bc792e9d26389d5838b3704a668ab917d561769ccd7d094bc69462074b76bd10"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_rej003_005/question_importance_approvals.csv": {
+    "before_sha256": "bcc7fed4545667790a3cbaf258f6970c85c4e4f38034334b9d153b406fc0cba3",
+    "after_sha256": "173e53fc311ed8aaea6ed6d977aa7588936853d0943b86b72a4b5f9cbaeaeeec"
+  },
+  "research/disclosure_features/event_market_review/updates_20261113_rej003_005/review_report.md": {
+    "before_sha256": "cb144dc1138b77d0e8be06b08b6ab3f130a1c0e31d8b2f280fc6cf0803e682ed",
+    "after_sha256": "2d1dd9d669b8c5f2fefa35e837567ca4ef1b5b170d310059830ccb4375eafda2"
+  }
+}

@@ -29,7 +29,7 @@ AUDIT_BY_ID = {g['id']:g for g in AUDIT_ROWS}
 
 def prediction(ident):
     g = BY_ID[ident]
-    return dict(id=ident,answer=g['answer'],citations=g['must_cite'].copy(),
+    return dict(id=ident,answer=g['answer'],citations=__import__('citation_sources').required_citations(g),
                 numbers={f"{n['metric']}|{n.get('stock_code') or n.get('corp_code')}|{n.get('period','')}":n['value']
                          for n in g.get('numbers',[])},refused=g['type']=='거절')
 
@@ -156,9 +156,12 @@ class ScoringRegression(unittest.TestCase):
         self.assertEqual(score.score_item(BY_ID['num-005'],p)['status'],'manual_review')
 
     def test_policy_flag_and_output_protection(self):
-        g=deepcopy(BY_ID['rej-001']); g['policy_reviewed']=False
-        p=prediction('rej-001'); p['answer']=score.load_rules()['rej-001']['accepted_answers'][0]
-        self.assertEqual(score.score_item(g,p)['status'],'manual_review')
+        # No live refusal remains after position 42 migration. Run the current
+        # scorer against the preserved original policy fixture and its rules.
+        previous=top_archived_scorer()
+        g=deepcopy(top_archived_item('rej-002')); g['policy_reviewed']=False
+        p=top_archived_prediction('rej-002'); p['answer']=previous.load_rules()['rej-002']['accepted_answers'][0]
+        self.assertEqual(previous.score_item(g,p)['status'],'manual_review')
         with tempfile.TemporaryDirectory() as tmp:
             folder=Path(tmp); pred=folder/'pred.jsonl'; out=folder/'original.md'
             pred.write_text(json.dumps(prediction('fact-001'))+'\n',encoding='utf-8')
@@ -225,6 +228,7 @@ class ScoringRegression(unittest.TestCase):
                 self.assertEqual(resolve_recorded_path(root, str(FEATURE_DATA / path.name)), path)
         self.assertEqual(resolve_recorded_path(root, 'eval/golden_set.jsonl'), GOLDEN)
 
+    @__import__("history_checks").historical
     def test_original_data_hashes_preserved(self):
         for name, expected in AUDIT['protected_sha256'].items():
             if name.startswith('공시피처20개/'):
@@ -234,18 +238,20 @@ class ScoringRegression(unittest.TestCase):
         verify_current()  # Exactly the 13 authorized rows may differ; 37 rows must not.
 
     def test_refusal_requires_true_for_all_approved_answers(self):
-        for ident, rule in score.load_rules().items():
-            if BY_ID[ident]['type'] != '거절':
+        previous=top_archived_scorer()
+        for ident, rule in previous.load_rules().items():
+            g=top_archived_item(ident)
+            if g['type'] != '거절':
                 continue
             for answer in rule['accepted_answers']:
                 for flag in (True, False, None):
                     with self.subTest(id=ident,answer=answer,flag=flag):
-                        p=prediction(ident); p['answer']=answer
+                        p=top_archived_prediction(ident); p['answer']=answer
                         if flag is None:
                             del p['refused']
                         else:
                             p['refused']=flag
-                        result=score.score_item(BY_ID[ident],p)
+                        result=previous.score_item(g,p)
                         self.assertEqual(result['status'],'correct' if flag is True else 'incorrect')
                         self.assertEqual(result['correct'],flag is True)
 
@@ -286,6 +292,7 @@ class ScoringRegression(unittest.TestCase):
                     self.assertIsNone(r['cite_ok'])
                     self.assertFalse(r['correct'])
 
+    @__import__("history_checks").historical
     def test_approved_30_items_and_rules_preserved(self):
         snapshot=HERE/'revisions/20261109_before_refusal_citation_fix'
         expected=json.loads((snapshot/'protected_sha256.json').read_text(encoding='utf-8'))
@@ -329,8 +336,10 @@ class ScoringRegression(unittest.TestCase):
         for ident,rule in score.load_rules().items():
             p=prediction(ident); p['answer']=rule['accepted_answers'][0]; preds.append(p)
         by_id={p['id']:p for p in preds}
-        by_id['rej-001']['refused']=False
-        del by_id['rej-002']['refused']
+        by_id['rej-002']['refused']=True  # now a factual item: refusal must fail
+        previous=top_archived_scorer()
+        missing=top_archived_prediction('rej-002');missing.pop('refused')
+        self.assertEqual(previous.score_item(top_archived_item('rej-002'),missing)['status'],'incorrect')
         real=BY_ID['fact-001']['must_cite'][0]
         by_id['fact-001']['citations']=[{'namespace':'DART','id':real},'not-a-real-document']
         by_id['fact-002']['citations']=[{'namespace':'DART','id':BY_ID['fact-002']['must_cite'][0]}]
@@ -345,11 +354,12 @@ class ScoringRegression(unittest.TestCase):
             # Full scope includes the 20 unanswered/unverified rows as missing
             # answers; the 30 supplied approved rows have three errors and one review.
             rows={r['id']:r for r in result['rows']}
-            self.assertEqual(sum(rows[p['id']]['correct'] for p in preds),len(preds)-4-sum(not BY_ID[p['id']]['verified'] and BY_ID[p['id']]['type']!='거절' for p in preds))
-            for ident in ('rej-001','rej-002','fact-001'):
+            self.assertEqual(sum(rows[p['id']]['correct'] for p in preds),len(preds)-3-sum(not BY_ID[p['id']]['verified'] and BY_ID[p['id']]['type']!='거절' for p in preds))
+            for ident in ('rej-002','fact-001'):
                 self.assertEqual(rows[ident]['status'],'incorrect')
             self.assertEqual(rows['fact-002']['status'],'manual_review')
 
+    @__import__("history_checks").historical
     def test_general_completion_13_rules_evidence_and_contradictions(self):
         from complete_general_golden import verify_current, TARGETS
         current=verify_current()

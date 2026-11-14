@@ -1,0 +1,374 @@
+[
+  {
+    "case": "complete",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": true,
+      "status": "correct",
+      "cause": "문항별 완전 진술 규칙 일치",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "old_refusal",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "미확인/추가 인용: 20250507800786, 20250508800713, 20260522800002, 20260522800906, 20260623800004",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "일반 문항의 거절 플래그",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "missing_citation",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": true,
+      "forbidden_ok": true,
+      "cite_ok": false,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "근거누락: 20250507800786, 20250508800713, 20260522800002, 20260522800906, 20260623800004",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "contradiction",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_2025-05-07",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_11억",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_1,569,260,000,000",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_1,660,670,000,000",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_환율",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_LCIA",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_KCAB",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  },
+  {
+    "case": "omit_확정 손실로 단정할 수 없다",
+    "before": {
+      "id": "rej-001",
+      "type": "거절",
+      "answered": true,
+      "fact_ok": false,
+      "forbidden_ok": null,
+      "cite_ok": null,
+      "num_ok": null,
+      "correct": false,
+      "status": "incorrect",
+      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    },
+    "after": {
+      "id": "rej-001",
+      "type": "변경이력",
+      "answered": true,
+      "fact_ok": null,
+      "forbidden_ok": null,
+      "cite_ok": true,
+      "num_ok": null,
+      "correct": false,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": null,
+      "scorer_version": "explicit-rules-v2.1"
+    }
+  }
+]

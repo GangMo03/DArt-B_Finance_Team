@@ -1,0 +1,542 @@
+{
+  "changed_existing_files": [
+    {
+      "path": "eval/golden_set.jsonl",
+      "added_lines": 3,
+      "removed_lines": 3,
+      "before_sha256": "6e6c757d5fe82c4d4d6f6ebe65b83458de508b301879ab673b21be424539bbd2",
+      "after_sha256": "c196b764d488cbe39d7a0a6663affafd832f133635731f7b728e42ae94f81b2d",
+      "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+    },
+    {
+      "path": "eval/review_4042_revision.py",
+      "added_lines": 2,
+      "removed_lines": 1,
+      "before_sha256": "7ac2afbaa116d03db323b2aa69fe8a6ad40cce0213ac8d7c2ed221cc8069774c",
+      "after_sha256": "07cf1cf07c40e340d3aee26d8581d9fbd2caf3e59e81fe68875182224d622be4",
+      "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+    },
+    {
+      "path": "eval/review_revision.py",
+      "added_lines": 9,
+      "removed_lines": 2,
+      "before_sha256": "4c35c7ca748541faa28bb60d0f46f1bb8fc734fec8bccd18724de8b32d396be0",
+      "after_sha256": "8d2c183ba6ab732ca648f7eae7d16b497c21586f58b9babba898eaba687f4678",
+      "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+    },
+    {
+      "path": "eval/scoring_rules.json",
+      "added_lines": 89,
+      "removed_lines": 37,
+      "before_sha256": "1d8fe01f4b35bb0ac169693b972ac0715f0025cf3ff05d1d705953224332b1cc",
+      "after_sha256": "cd8e16b70b243b20197b1896e8cf4d98beded29da675eb61302e6bfc1135fcd9",
+      "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+    },
+    {
+      "path": "eval/test_review_4042.py",
+      "added_lines": 4,
+      "removed_lines": 3,
+      "before_sha256": "1c404ed665f179c6517f29e6719ab683d40a256c9aeefbdd0c7c3e4f7a455c14",
+      "after_sha256": "f12d0e4ce4769dbf847ad85c117196dc9d159f9dfadce15238b8f0577c6ca597",
+      "reason": "Authorized three-item closure or historical replay boundary; original expectations unchanged"
+    }
+  ],
+  "new_files": [
+    {
+      "path": "eval/close_three.py",
+      "bytes": 18335,
+      "sha256": "bcbc52c4ac2d57ebd92c306f6d53d50d9c301a2f50f6c004db15dd6fab25baf3"
+    },
+    {
+      "path": "eval/close_three_revision.py",
+      "bytes": 883,
+      "sha256": "04edb007d264f53f7491a64f5b52c1ec5ccad477b052cd4355814e8dad132382"
+    },
+    {
+      "path": "eval/test_close_three.py",
+      "bytes": 5929,
+      "sha256": "94d304eb17c810a58f32719cac3fe96b1433b2fb52996378284bb430c04f4e5a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.json",
+      "bytes": 19405,
+      "sha256": "0a59645a7b61309b7390a942eda26f075f5a08d4c2a4d0e7b71d3a0c666d3c53"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.md",
+      "bytes": 4018,
+      "sha256": "cdefc8d818d968b6c8b59c195a7942624ed34288d453c1847837293026cd083f"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_all.txt",
+      "bytes": 170,
+      "sha256": "7d9577a09d67e9f6e1d760bcb75bb95593d7c78a5601af71514c0c2d98dc45c0"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.json",
+      "bytes": 17425,
+      "sha256": "838dc8320272efc68153c273e652115714f864240a8948663af6ce8ead9201a3"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.md",
+      "bytes": 3534,
+      "sha256": "48c028943b6a70be8cd0de6a7032025d627558547ec5280751b79fa04d2d592b"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/cli_verified.txt",
+      "bytes": 170,
+      "sha256": "5fa6353de1f872584517d9d6ade66874f06c8d5036fb4745b198018c876912e0"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/fact_evidence.csv",
+      "bytes": 3605,
+      "sha256": "d5d9d8ca2f99af19e7f21e9ae7625786fc849bb586ba81003dc0b544f623c59e"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_diff_check_final.txt",
+      "bytes": 659,
+      "sha256": "cd517a17d6a97767309ff4a76e23d8f04bb3ab673b726b4b9543f25516f370bf"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_diff_stat_final.txt",
+      "bytes": 1480,
+      "sha256": "6020eadc90efa90a61a18f2fb7d0f6d00e0bee0fbca41f49de2be4eef909fc51"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/git_status_final.txt",
+      "bytes": 34748,
+      "sha256": "e9297caa32ba11dd32ce9a2a39cdf0488c9e04b1fade4879987bbd7ce7ca558a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/grading_comparison.json",
+      "bytes": 37552,
+      "sha256": "30b7766f2c451a709a56119816302dd86d5260aa87873595e4ce88ed7498e157"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/review_report.md",
+      "bytes": 15500,
+      "sha256": "83e628ced3730c6d1078af1a9d8de0b84f71c8cf15a2c64600b7e1490092dd04"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/schema.txt",
+      "bytes": 643,
+      "sha256": "c76c5f779443c0a7d384fd344623bbc2d6f7dbdd91ca71b54ced455262d082b9"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/source_attempts_and_exclusions.json",
+      "bytes": 1172,
+      "sha256": "c0fd0c77ea56091f2e8a02db66465295b444e73879eb2e275e3332ff3b16f21c"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/synthetic_predictions.jsonl",
+      "bytes": 34143,
+      "sha256": "d2ccc4e4d52e4b955dc160c6007094464bda14f60be262ddeeba24effe694c4a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/unittest_final.txt",
+      "bytes": 27870,
+      "sha256": "1086fd2ecf77588fc058a8ffaab59176bd19d17991a5f1a5d3561b579892f089"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/unittest_recheck.txt",
+      "bytes": 26224,
+      "sha256": "28e6d7e3118b249c61894d22f3fe09e9dcacbd185dad3056801478f8734d6483"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/validation_summary.json",
+      "bytes": 3701,
+      "sha256": "e5c422940847d26a7330126c21a06ad8f00ca6c42464dd6e63cdcbe0ac1e3f36"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/verification_inventory.csv",
+      "bytes": 3020,
+      "sha256": "baef8890376b75b34acdcbde3da0d7a52b3eebde1e9dc3a7d0c153b08d4f112c"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230201000348.html",
+      "bytes": 17906,
+      "sha256": "12dbddcd79044bf593b2a9c9afe733262f1668f5fa10968d9f4852cd8a487408"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230201000348.json",
+      "bytes": 6366,
+      "sha256": "6cbafde8c14783e9fa532c6b048d11a9b79918e9a979a92b4c0be4c7a2950f5b"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230215001493.html",
+      "bytes": 22416,
+      "sha256": "c7d28b37a99f67fdab72dbdbb96f09799f21bce0613fd2fdac9195a58ebb2018"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230215001493.json",
+      "bytes": 7411,
+      "sha256": "70f2dc33535f0bd684163fec6d46cbb06581058211b120e661f67e2bc8b94d93"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230216800001.html",
+      "bytes": 9439,
+      "sha256": "84caf1bfe025de3b96477d3d4d994376f998bf7175e6aa51b38cee3da4b49309"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230216800001.json",
+      "bytes": 2247,
+      "sha256": "cdcc3b574cbcae3dae5ec29d695209102e780924b503cb4724a2ef7eef225767"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230328000300.html",
+      "bytes": 13006,
+      "sha256": "ced073c6f707e3b1524043a90153049ab9537531ce6bd0586383f88b8863f7f4"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230328000300.json",
+      "bytes": 4384,
+      "sha256": "a948e0d57aa032549020c7fbb5bedf8115bd47204fcd89647e408da22f97b32e"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230331000473.html",
+      "bytes": 32241,
+      "sha256": "e0f58d7647585074864d571d8339894a3d0fe99335b3a704d678d92688e85504"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20230331000473.json",
+      "bytes": 7804,
+      "sha256": "9c0b7568e83c0906ff074a77eab6715837d517186e02ca28dc7c75a0bb6163e2"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131000424.html",
+      "bytes": 17847,
+      "sha256": "6f922f8c313e72af1e155c1892b0e8157fd202a55733bd14059b7fbaae3402c6"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131000424.json",
+      "bytes": 6324,
+      "sha256": "c6a37e9f7d3a51813f0b1fa4797de1e0d72eb83371e2595b3235db2cc1389d1e"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131800769.html",
+      "bytes": 9032,
+      "sha256": "010b84e3afe84aefdfd47109247cc93773a1aecb20cc38e26c4e5aa38e1dc3c8"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240131800769.json",
+      "bytes": 2348,
+      "sha256": "a454e0c91e769629475ca42d6650a88216c00d4b6ce946bafd07a626974eaf17"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214002792.html",
+      "bytes": 22399,
+      "sha256": "7d434ebf3b574a19c5e5a959200247102b52c085473b8abc8af47e6451fa74e0"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214002792.json",
+      "bytes": 7384,
+      "sha256": "0c75e425433dda9d8266cb1e3735c5c2dbebdb490c3445b7a46088f009033c14"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214801780.html",
+      "bytes": 12380,
+      "sha256": "9d8b144afb617b31962f4294b6c32714a0e59576db239fca29d5dc7220914930"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20240214801780.json",
+      "bytes": 2670,
+      "sha256": "0fb6ae313fbbbc5d345ab62cfe853f77035351edd02704fa7b948f9ef2b26cc6"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250122800355.html",
+      "bytes": 8728,
+      "sha256": "f83c06aa40aecb874d3b2cbeacc4e1c7071ab6dabb249351007c8364a081c8fb"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250122800355.json",
+      "bytes": 2067,
+      "sha256": "8797276170bab5eaaf446e6fdc9a8632ad5383d198047577eec47dfc775bd87f"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_main.html",
+      "bytes": 108238,
+      "sha256": "661ee80a0501691d850a90c8541fdb1cc800129e57d7007e4edb89d0f9620c5a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section6.html",
+      "bytes": 6339,
+      "sha256": "fef18f3894dfdca0d11da5576d9c7798b7390665aa9bed18b2b84042b0332f62"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section6.json",
+      "bytes": 1847,
+      "sha256": "fea37c26b0109c52e819208388cb1011fc0be12bc0289349eb614213aa79c36f"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section7.html",
+      "bytes": 30935,
+      "sha256": "cd4b787f4b7397406654b796a5353993d8227355a73a538f284178c75b455ce6"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_section7.json",
+      "bytes": 7405,
+      "sha256": "76423173163fd62b768c1171999324114cb82995b2b54f6bb38dcbd2d85a540a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250306000575_tree.json",
+      "bytes": 22192,
+      "sha256": "7b6161fb8c66e1fc968e962f55f2022d2fead1e7f888c32535e03d9d16b1190a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_main.html",
+      "bytes": 104666,
+      "sha256": "2fd60589f9f1848edc9801b28c883c3a2f8b4e1de8b47261f05822e0d11b4cb0"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section6.html",
+      "bytes": 775,
+      "sha256": "434e81fd2996540f81529826fd4946baa27db39f176e49f559be5429ff64d476"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section6.json",
+      "bytes": 753,
+      "sha256": "44dabe97f7d91c59ee8fdc9001508a73ad380a60d24bd4c214d8c54509c651f1"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section7.html",
+      "bytes": 869,
+      "sha256": "d35c31b06d2a9f54a3fbee641809ce7f75b2f0150abc78d407afb449efc744a1"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_section7.json",
+      "bytes": 748,
+      "sha256": "c785053a345c618eb8592a9a3ff8912cc66909dcaf4b9686973756cdb5ca242a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250515001541_tree.json",
+      "bytes": 22300,
+      "sha256": "61761289aec6bda0645227b97f778792f9fd3c71f4c87b974b0986a0a16b4dc1"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_main.html",
+      "bytes": 106104,
+      "sha256": "c3911c2717c2a56da605df4b4f5e502bf33646bf1be13f6c2b5e2c4368532934"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section6.html",
+      "bytes": 6736,
+      "sha256": "0e89d0e8fb1939693e135f01c8d9ee023f86f3dfc8cac221ec16db5ffbf53eea"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section6.json",
+      "bytes": 1995,
+      "sha256": "6b3cc7907aece431234ece3e998c570449134f46199e5b04be2c042839a97223"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section7.html",
+      "bytes": 32097,
+      "sha256": "5f226e3c22e846d1c0c7091febf9f2ba1374d16b4198f581b6fcaeffc7e7c5ee"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_section7.json",
+      "bytes": 7137,
+      "sha256": "81833770f0e0e23b06fede9dfd2cafd9808f924632e0bae375ba4b15feaa569a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20250814003110_tree.json",
+      "bytes": 22682,
+      "sha256": "ecb3386b0af7dfa0ec92644e3c1bb716366bc46d4c957cfe9dec8128872d6b9c"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128000368.html",
+      "bytes": 18631,
+      "sha256": "48cb277be6d070e803eb274465245abb4023cd6e1b06eef8803f110b9b6b9d2a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128000368.json",
+      "bytes": 6264,
+      "sha256": "a7d0eb2abecf2423058fb34d933747ead03dc72b57ccf5fa5cdd5a93cebe189a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128800545.html",
+      "bytes": 8730,
+      "sha256": "e43567bd19dafbfce18de1ba4a1e5ce4a089cd7eb9b7484ba422efc2fbf25208"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260128800545.json",
+      "bytes": 2069,
+      "sha256": "285598ea49ddedf26c069443daf5516aa2bfd29f527f598c2f62c37614d05d71"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_main.html",
+      "bytes": 116411,
+      "sha256": "1d31f91edd3a05e0dcd309220160cb11d535cdb82e8545580263eb3bcbafb361"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section6.html",
+      "bytes": 6417,
+      "sha256": "4fa90095badc9c608977d8019be500fadc802b6bbe1d0a0b1defa4d0b750ca51"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section6.json",
+      "bytes": 1950,
+      "sha256": "96a48e91268fcefa2a201285a54ff8ac1e0c320b27b6168c14465f537b936873"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section7.html",
+      "bytes": 42917,
+      "sha256": "6c1f0ecb8dedd88d7f632d335fcae0aa24cfcdae563dfe2e92871b66febcca2c"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_section7.json",
+      "bytes": 8015,
+      "sha256": "0851e44b43771fb0e721503f281c7929954325f414a4a1de2744f421a1196afb"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260312000856_tree.json",
+      "bytes": 25583,
+      "sha256": "da8128dbad89b4eed7abbd41a3f77e78fd52e235db1f2ca548ce4ace484c1e15"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260624800682.html",
+      "bytes": 8487,
+      "sha256": "75035042406f17907b0d9224120ce69f83d8d0255a119653fb8681ef2f873385"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260624800682.json",
+      "bytes": 2312,
+      "sha256": "09654f2c9dec15e28ac1aee27efb9e811e9a337cd2ba95972340f9a1e5f87632"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260709800131.html",
+      "bytes": 4577,
+      "sha256": "b227499dbbcae84d10c883462e911c537685ff85ed2366847f95c5fd6181bb1e"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260709800131.json",
+      "bytes": 1573,
+      "sha256": "973895538ad8858e62f08564066754aae3d37e19f78b51fc814cf46ecdc4f2d5"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260807800131.html",
+      "bytes": 4842,
+      "sha256": "7a5aa010745b2abbbaf0d10933d0db288a26463cb7d004144b234cb95ad9b659"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260807800131.json",
+      "bytes": 1645,
+      "sha256": "46f4914b46668bc7fd88e311e2231718b30be9b15fff9c8989c1fffccb5d035c"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260908800128.html",
+      "bytes": 9338,
+      "sha256": "75825b0da8317d69aeaf6423b6bc15d1aa6c5d31a299dc588606507763b1d4ef"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/20260908800128.json",
+      "bytes": 2547,
+      "sha256": "c81424a411889081c2bbd4e54cbbc437b89557b064217e4a085d51dab46e94a7"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/hmm_company_release_distributed.html",
+      "bytes": 95892,
+      "sha256": "26e9081a2364c24208813bd5ae2945c10e9e8ddde8ad54940b1d5520e0a684d3"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/hmm_company_release_distributed.json",
+      "bytes": 8929,
+      "sha256": "91de82510800cc6c4b1caa327f8819834278ab44e6d5a70dc462b1f39383c523"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_initial.html",
+      "bytes": 83672,
+      "sha256": "4ab44480bee8de0f058abd5de0f432e380ca2d7847b2b7615ada00da1a0cb5a3"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_initial.json",
+      "bytes": 6594,
+      "sha256": "cd958b521fa042217eba91b00b4f4ebaf9b36e2fcaaa48c3a12dba4d120eea1a"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_offer.html",
+      "bytes": 750563,
+      "sha256": "5d395f9cd587b34cf8d9dfa565172e7e6c7d9c47c2d2055edb6f1a2fecaaeaa9"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/kakao_offer.json",
+      "bytes": 188453,
+      "sha256": "a6761820db6614168a758d96d39b338d3b5b8e71add795a1d6af2a380740ffa0"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230216_2.json",
+      "bytes": 487,
+      "sha256": "dcb3b3365cff53125f22d713b7d6e91a05d59f2453301c3978c55291fdd821f4"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230328_K_4.json",
+      "bytes": 406,
+      "sha256": "1c7abe57eb6668f44ca9618121a6a09a83f33b50805a2b578c84e75d28964132"
+    },
+    {
+      "path": "research/disclosure_features/event_market_review/closing_20261113_num013_list001_002/sources/search_20230328__11.json",
+      "bytes": 406,
+      "sha256": "51bbdd9c76bef079ae3604860eebbb1be6691dea931b98611ce0b52847f4d427"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/authorized_changes.json",
+      "bytes": 1644,
+      "sha256": "9921174f97256816ab1b649448e18dc1b3c8f659d3195ff8a0f11ef5433712f0"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before_hashes.json",
+      "bytes": 296828,
+      "sha256": "9c97b96705dc81f5e5139f4dea267c98145ac7114ed39cb7d897d13594e2074d"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/candidate_metadata.json",
+      "bytes": 9716,
+      "sha256": "0d31a9f5913334c3bc869a9854044140b61a141bb0440b0a696188e18e3205d6"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/git_diff_before_stat.txt",
+      "bytes": 812,
+      "sha256": "4c0412a2727fbf5c2451504461a2e6bc50a25afd3e57f4baf157ce54d360b18e"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/git_status_before.txt",
+      "bytes": 34216,
+      "sha256": "217ee75d91941c846828bc320e8a6359f33079aac9d38ae616c36256e4cd8f29"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/index_before_sha256.txt",
+      "bytes": 64,
+      "sha256": "9ebbbcd328aba550fb84b34ee96e318ada3e42bc275623fc059f6a27cddf1dfb"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/replacements.json",
+      "bytes": 103698,
+      "sha256": "27be7d503ee41a62d5342d2e47a263dc25fd27f904b227665ac0f7e271fa19c4"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before/eval/golden_set.jsonl",
+      "bytes": 408083,
+      "sha256": "6e6c757d5fe82c4d4d6f6ebe65b83458de508b301879ab673b21be424539bbd2"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before/eval/review_4042_revision.py",
+      "bytes": 830,
+      "sha256": "7ac2afbaa116d03db323b2aa69fe8a6ad40cce0213ac8d7c2ed221cc8069774c"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before/eval/review_revision.py",
+      "bytes": 8602,
+      "sha256": "4c35c7ca748541faa28bb60d0f46f1bb8fc734fec8bccd18724de8b32d396be0"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before/eval/scoring_rules.json",
+      "bytes": 143911,
+      "sha256": "1d8fe01f4b35bb0ac169693b972ac0715f0025cf3ff05d1d705953224332b1cc"
+    },
+    {
+      "path": "eval/revisions/20261113_close_num013_list001_002/before/eval/test_review_4042.py",
+      "bytes": 6425,
+      "sha256": "1c404ed665f179c6517f29e6719ab683d40a256c9aeefbdd0c7c3e4f7a455c14"
+    }
+  ],
+  "manifest_self_excluded": true
+}

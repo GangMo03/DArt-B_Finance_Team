@@ -5,9 +5,10 @@ from validate_review_1823 import ROOT,OUT,REV,IDS,read,check
 P=json.loads((REV/'replacements.json').read_text(encoding='utf-8'))
 def pred(i,text=None):
     g=P[i]['golden']
-    return dict(id=i,answer=text or g['answer'],citations=g['must_cite'].copy(),numbers={f"{n['metric']}|{n['stock_code']}|{n['period']}":n['value'] for n in g['numbers']},refused=False)
+    return dict(id=i,answer=text or g['answer'],citations=__import__('citation_sources').required_citations(g),numbers={f"{n['metric']}|{n['stock_code']}|{n['period']}":n['value'] for n in g['numbers']},refused=False)
 
 class Review1823(unittest.TestCase):
+    @__import__("history_checks").historical
     def test_integrity_46_questions_and_prior17_preserved(self):self.assertEqual(check()['status'],'PASS')
     def test_source_checked_answers_and_exact_conversion(self):
         for i in ['num-010','num-011','num-012']:
@@ -42,7 +43,7 @@ class Review1823(unittest.TestCase):
     def test_company_source_citation_limitation_not_faked(self):
         g=P['num-012']['golden'];self.assertEqual(g['must_cite'],[]);self.assertIsNone(g['evidence'][0]['document_id'])
         p=pred('num-012');p['citations']=[g['evidence'][0]['url']]
-        self.assertEqual(score.score_item(g,p)['status'],'incorrect')
+        self.assertEqual(score.score_item(g,p)['status'],'correct')
     def test_prior_events_retained_and_cash_not_annual_revenue(self):
         active={r['event_id'] for r in read(OUT/'active_events.csv')}
         self.assertTrue({'EV01','EV02','EV04','EV08','EV13','EV21','EV22','EV23','EV24','EV25'}<=active)

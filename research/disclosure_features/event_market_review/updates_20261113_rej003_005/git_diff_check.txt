@@ -1,0 +1,5 @@
+warning: in the working copy of 'eval/ev39_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/golden_set.jsonl', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/review_revision.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/test_ev39_regular_session.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'eval/validate_review_update.py', LF will be replaced by CRLF the next time Git touches it

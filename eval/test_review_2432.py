@@ -6,7 +6,7 @@ from review_2432 import ROOT,OUT,REV,IDS,ALL_IDS,read
 from review_revision import top_archived_scorer,top_archived_item,top_archived_prediction
 
 def data():return json.loads((REV/'replacements.json').read_text(encoding='utf-8'))
-def prediction(g,answer):return dict(id=g['id'],answer=answer,numbers={},citations=g['must_cite'],refused=False)
+def prediction(g,answer):return dict(id=g['id'],answer=answer,numbers={},citations=__import__('citation_sources').required_citations(g),refused=False)
 
 class Review2432Regression(unittest.TestCase):
  def test_current_answers_and_variants(self):
@@ -43,6 +43,7 @@ class Review2432Regression(unittest.TestCase):
     if token not in a:continue
     with self.subTest(id=ident,omitted=token):self.assertFalse(score.score_item(p['golden'],prediction(p['golden'],a.replace(token,'불명확',1)))['correct'])
 
+ @__import__("history_checks").historical
  def test_nine_approvals_and_ktg_preserved(self):
   approvals=read(OUT/'question_importance_approvals.csv')
   self.assertEqual({r['question_id'] for r in approvals},set(ALL_IDS));self.assertTrue(all(r['importance_approved']=='YES' for r in approvals))

@@ -1,0 +1,3 @@
+﻿question_id,event_id,importance_approved,source_verified,final_answer_human_review
+resp-007,EV48,PENDING,true,PENDING
+rej-002,EV49,PENDING,true,PENDING

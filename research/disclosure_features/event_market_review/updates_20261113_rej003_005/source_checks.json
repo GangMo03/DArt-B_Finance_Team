@@ -1,0 +1,377 @@
+{
+  "sources": [
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000098.json",
+      "sha256": "d71a7a8598527dc67807e9376750e870a4de2dbf195a963fef42c7f14e1eed49",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241030000098",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241030000113.json",
+      "sha256": "e0fbddce17b826ca76366ced28e67b1056ef649a2a6bb268f184a044c59d9777",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241030000113",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241108000441.json",
+      "sha256": "13508533b541709a70de750290a8c78f1f3a488d63c51f91b24559233645cd0c",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241108000441",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000148.json",
+      "sha256": "56408f1ee8e13f51d7b502b4a8bbc04395247fa1a7e1a90d8c88ac7bbf5fe8e4",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241113000148",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241113000165.json",
+      "sha256": "ab280434fd7588ccb175c07f05639d9078877c9b975bf2f42f2dc9ae714d0728",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241113000165",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241114000001.json",
+      "sha256": "aa5be44f561a7b04b6327327e689f0ddd2de62c14ce71fc5fcfbab99684a92f0",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114000001",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241122800600.json",
+      "sha256": "148562ae19d1074d37712d0209a8f7c8ce0502e6ea628c1f17e06d491aa6e569",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241122800600",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20241211800806.json",
+      "sha256": "d5d6fcbd0cb2aec056a5897696e2a119908b98456935abbdfb8c91586c6abdbe",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241211800806",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20250925800158.json",
+      "sha256": "4071a32523560cc3bf21c57f4bf0987ccbd23dac840f92dc2eb89cd9dc0be43a",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250925800158",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251024800404.json",
+      "sha256": "e2a0a52a6b61b49ef4698de1fab92e84ee93e8a888d1d3ff5a65a61505fe3e9e",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251024800404",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800400.json",
+      "sha256": "fe46f2290beb3fe5011ea57345c499ec5c8197f7069ef08cd6b88403f98ec54d",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251124800400",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800414.json",
+      "sha256": "95e2fc1c07b298708a82cbc51255cb262d77d313d6b4664eaa35828c3b2c879d",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251124800414",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800431.json",
+      "sha256": "c49ba6647ee4a73112d636e510bbcf67f03933ae6f551e229024f481014ef40e",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251124800431",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251124800444.json",
+      "sha256": "4f1b0a853e53a1143c41c795848b93e18c27e6fa9da431f6e7812d21b0562ae0",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251124800444",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800479.json",
+      "sha256": "72ddbdf5069b3ca910815ba65b77d015fc90813da1b226039683f2b6580d767f",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251126800479",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251126800699.json",
+      "sha256": "a4a20e1fbf60cb70c1af144d8c854f7c9f616605fc9eda834da07923e90805be",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251126800699",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251127800001.json",
+      "sha256": "b3dcd171e65359e60a62398e3aacb8baa0074f8b9434459a3e239aa642c13ce8",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251127800001",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251222800282.json",
+      "sha256": "597630293d48da56f110c28e0d89438e536c70e3f2ca2703acc15b24dfadc03b",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251222800282",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800003.json",
+      "sha256": "6e138ad4c4c308b2b4d9692e200abfc78248c6d6f799f3bac2449a8567b4a786",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251223800003",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20251223800556.json",
+      "sha256": "0de1a3e28ff12faa145b2e875091ff07e57dac83da4b34734d32c8d934e23fed",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20251223800556",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260330801993.json",
+      "sha256": "3d41a6ee7929bf90cc6398018cdf23910167692196bad5b4f7da0018983bf611",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260330801993",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260415800586.json",
+      "sha256": "c3d89c2794a694e41787353dae697879a87e3998891f669f5d82070b9d9be117",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260415800586",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20260706800561.json",
+      "sha256": "7aa6310e6bedc0b7b289cf8e966196477d5d15adef00c8cfc1960644d65bbddf",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260706800561",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/20261007800306.json",
+      "sha256": "15028f3d403b3928fc2ceea908e1d66ae7c135c082db1479f36efa9be2acfe90",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261007800306",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/hanwha_2025_related_parties.json",
+      "sha256": "a19a9fde1328b3c12292e630a88f03030fe272958da88de18ff0620779b9eb13",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260313001225",
+      "status": "FETCHED_OFFICIAL_BODY"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/krx_attempt.json",
+      "sha256": "c4f864ef3bf4196b9af49abce5a836ab6b8c8e888420068cbbf4c44d8f8aec39",
+      "url": "https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd",
+      "status": "NOT_VERIFIED_NO_OFFICIAL_PRICE_ADOPTED"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241029_20241031.json",
+      "sha256": "838ab5ac21e0fc257ca7f05bc1d57e9ea24785dd027c16dd3b1fc3ca7b8eb0b0",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010130&requestType=1&startTime=20241029&endTime=20241031&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241105_20241107.json",
+      "sha256": "5c0d69b5685409d854015cd30c22db7ffe52e5f71a5b2975acc42ab8494f07ef",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010130&requestType=1&startTime=20241105&endTime=20241107&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241112_20241115.json",
+      "sha256": "407cfe97f59245847c114465fd5075425f0cc04a96e6b6e7807c382c8241aaeb",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010130&requestType=1&startTime=20241112&endTime=20241115&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_010130_20241210_20241213.json",
+      "sha256": "550ac4b4cdf19c95c32d33673d7a6f1aa1dbedb9256878dd8fe12e9c3cad0f1e",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=010130&requestType=1&startTime=20241210&endTime=20241213&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20250924_20250926.json",
+      "sha256": "3d3e226806cd32bab861ab7d611ea99875d65e3e41c90c5575be00ce172b24ea",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20250924&endTime=20250926&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20251023_20251027.json",
+      "sha256": "8885c941111205bd2e1018b6ff53d4915248eb7a747535fd2d5ed40d660aae15",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20251023&endTime=20251027&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20251125_20251128.json",
+      "sha256": "edeca042e68060287ef740c29a3ed08a2c90baf3ff1f8e19ab601fab945bcee2",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20251125&endTime=20251128&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260327_20260331.json",
+      "sha256": "b20ba343695032d014945e9a24ababb7b2a7d066825c9388f7a05d83c646d19d",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20260327&endTime=20260331&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260414_20260416.json",
+      "sha256": "d87ab6a1b20767e64297ba17f6777bc1337fcd25820f3aaad847102c512c1bf1",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20260414&endTime=20260416&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20260703_20260707.json",
+      "sha256": "8f3e786e0bf64f8c384ea7ce1ece868b3347a645e43a172db44dbb9602eb1f6f",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20260703&endTime=20260707&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_035420_20261006_20261008.json",
+      "sha256": "6e0af5de38e8864941bbb5f55726e2fe5812620e75aed8ab970ccc0acbfa5002",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=035420&requestType=1&startTime=20261006&endTime=20261008&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_272210_20251121_20251125.json",
+      "sha256": "2953bf2bf27ec77dd37a4c7e7d420be331345c6d9dc295ca286471ed653c11ef",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=272210&requestType=1&startTime=20251121&endTime=20251125&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_272210_20251219_20251224.json",
+      "sha256": "5341b333eebc88d4eb3471258064c3e9481b3cb452a6d6d94c0e408d58d7e2b4",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=272210&requestType=1&startTime=20251219&endTime=20251224&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241029_20241031.json",
+      "sha256": "da9290648a179a415b6fec3363b81c7a94249c8c22eda5c498df56ea34160ae2",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20241029&endTime=20241031&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241105_20241107.json",
+      "sha256": "d2ca3ba80eabd3ebe701d649c83b387a18e9401ca184a701299b82eb6f26ae61",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20241105&endTime=20241107&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241112_20241115.json",
+      "sha256": "8b9b1aa90930ec8c68c94949a3ef23df6860acbcf658c78d8a78cc16e01a966a",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20241112&endTime=20241115&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20241210_20241213.json",
+      "sha256": "f5388790699e6b946274ebb805d82400819eea461fdc35397836a650d4df7e99",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20241210&endTime=20241213&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20250924_20250926.json",
+      "sha256": "6687f6c9c1230dab63ea1e81f7657988b0db88f216ae45740ff83ba3d91c6f60",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20250924&endTime=20250926&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251023_20251027.json",
+      "sha256": "2a78b27d1738cf3b3086abfd9b548758e3ad07e03ac7c5e00227320660329bba",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20251023&endTime=20251027&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251121_20251125.json",
+      "sha256": "1b8d0c0374f0fef824f70ce14131209acd0dc403ab15ddaa3d81fe9d8d17af45",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20251121&endTime=20251125&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251125_20251128.json",
+      "sha256": "574f2f987be6db329376f4d193958c3a1781ceddd75e74e2ce9386ba194d2190",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20251125&endTime=20251128&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20251219_20251224.json",
+      "sha256": "6b9764216d3d3b80fcb0e52e89f689c0cdf23a13c915e178e7d58be11818678b",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20251219&endTime=20251224&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260327_20260331.json",
+      "sha256": "5716b80f718a2a82bd43b9c4c144378a647b23554fca38d1fb24e9bf45f72d7d",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20260327&endTime=20260331&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260414_20260416.json",
+      "sha256": "a298aee94d6cbe8d1d4590fffe64f6d0328de1142526a082f567f29e8d09624f",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20260414&endTime=20260416&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20260703_20260707.json",
+      "sha256": "206b214a8da227f915b4ed97c0c4ae9f00295878e6a1363d5baf22ca3b33d379",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20260703&endTime=20260707&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/price_KOSPI_20261006_20261008.json",
+      "sha256": "307dc36f88fd62b715de77e573bc7f40a02a825275ba7e3062a890ef6976bee4",
+      "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20261006&endTime=20261008&timeframe=day",
+      "status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241030000098.json",
+      "sha256": "160655198e56c721b8d99ba2075f492c4d1335eaefa41aad062fc61eb0fc13fd",
+      "url": "https://www.awakeplus.co.kr/data/view/20241030000098",
+      "status": "SECONDARY_TIMESTAMP_NOT_OFFICIAL_DART_TIME"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20241113000148.json",
+      "sha256": "b700e9305c1fca9158d595150fb234b0bc5356619e2cf984f75204fc88980d40",
+      "url": "https://www.awakeplus.co.kr/data/view/20241113000148",
+      "status": "EMPTY_BODY_NOT_TIMESTAMP_EVIDENCE"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251124800400.json",
+      "sha256": "aa5655eaa53e08d7684010594c4d8b882d1b1279f1dcec640287b9f5e01e825c",
+      "url": "https://www.awakeplus.co.kr/data/view/20251124800400",
+      "status": "SECONDARY_TIMESTAMP_NOT_OFFICIAL_DART_TIME"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/time_20251126800479.json",
+      "sha256": "4db55b2a6c87e8725b4a6f4a637dbab729e40df0368007cb40fab13a30a642ac",
+      "url": "https://www.awakeplus.co.kr/data/view/20251126800479",
+      "status": "EMPTY_BODY_NOT_TIMESTAMP_EVIDENCE"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_request_news.json",
+      "sha256": "b77e16dbdcced02bcc35c14d1a4c2822800456c9338eed33ef677c923f34585c",
+      "url": "https://ir.newspim.com/news/view/20241106000512",
+      "status": "SECONDARY_NEWS_NOT_REGULATOR_ORIGINAL"
+    },
+    {
+      "file": "research/disclosure_features/event_market_review/updates_20261113_rej003_005/sources/zinc_withdrawal_news.json",
+      "sha256": "91a552b8659e74838453de500dc06f9ee2fece195e26ce870ac8671fcfe2d202",
+      "url": "https://www.yna.co.kr/view/AKR20241113087100003",
+      "status": "SECONDARY_NEWS_NOT_REGULATOR_ORIGINAL"
+    }
+  ],
+  "regulator_original": {
+    "status": "UNAVAILABLE",
+    "date_claim": "2024-11-06",
+    "date_source": "sources/zinc_request_news.json (secondary)",
+    "attempts": [
+      "DART original securities registration viewer history",
+      "DART official corporate/day/report-name search: no correction-request result",
+      "FSS/FSC official-domain search: no specific original",
+      "stockinfo7 target link: HTTPS timeout, www certificate error, web403"
+    ],
+    "consequence": "rej-005 verified=false; no fabricated receipt number or detailed regulator reason"
+  },
+  "economic_scope_notes": {
+    "hanwha_same_path_krw": 427910400000,
+    "hanwha_separate_path_krw": 88320000000,
+    "hanwha_two_direct_subscriptions_nominal_sum_krw": 516230400000,
+    "scope": "Two separately disclosed parent subscriptions only, not total group investment; same-path downstream not added again",
+    "hde_control": "37.5% stake does not itself establish consolidated control",
+    "guarantee_source": "20251124800431",
+    "guarantee_usd": 75000000,
+    "guarantee_krw_reference": 110400000000,
+    "guarantee_status": "CONTINGENT_NOT_ALREADY_PAID_INVESTMENT"
+  },
+  "zinc_zero_proceeds_basis": "Withdrawal before planned December subscription/payment, not a raw reported cashflow amount",
+  "naver_share_counts": "34,865,870 total issued Dunamu shares; treasury share cancellation/RSU exclusions mean not all necessarily exchangeable. 87,559,198 NF new shares is initial conditional plan."
+}

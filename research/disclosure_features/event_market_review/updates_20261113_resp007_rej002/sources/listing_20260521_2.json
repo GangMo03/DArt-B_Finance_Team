@@ -1,0 +1,18 @@
+{
+  "url": "https://dart.fss.or.kr/dsac001/search.ax",
+  "request": {
+    "currentPage": 2,
+    "maxResults": 100,
+    "selectDate": "2026.05.21",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": "Y"
+  },
+  "document_id": "20260521800606",
+  "rows": [
+    "16:13 유 현대글로비스 [기재정정] 타법인주식및출자증권취득결정 현대글로비스 2026.05.21 유"
+  ],
+  "precision": "MINUTE"
+}

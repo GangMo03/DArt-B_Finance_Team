@@ -1,0 +1,205 @@
+[
+  {
+    "event_id": "EV48",
+    "date": "20260102",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "01316245",
+        "corp_name": "효성중공업",
+        "stock_code": "298040",
+        "corp_cls": "Y",
+        "report_nm": "단일판매ㆍ공급계약체결              ",
+        "rcept_no": "20260102800499",
+        "flr_nm": "효성중공업",
+        "rcept_dt": "20260102",
+        "rm": "유",
+        "base_name": "단일판매공급계약체결",
+        "tags": "",
+        "is_correction": "False",
+        "group": "수시",
+        "category": "공급계약",
+        "selected": "True",
+        "later_corrected": "False",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV48",
+    "date": "20260105",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "01316245",
+        "corp_name": "효성중공업",
+        "stock_code": "298040",
+        "corp_cls": "Y",
+        "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+        "rcept_no": "20260105000330",
+        "flr_nm": "국민연금공단",
+        "rcept_dt": "20260105",
+        "rm": "",
+        "base_name": "임원주요주주특정증권등소유상황보고서",
+        "tags": "",
+        "is_correction": "False",
+        "group": "제외",
+        "category": "",
+        "selected": "False",
+        "later_corrected": "False",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV48",
+    "date": "20260417",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "01316245",
+        "corp_name": "효성중공업",
+        "stock_code": "298040",
+        "corp_cls": "Y",
+        "report_nm": "단일판매ㆍ공급계약해지              ",
+        "rcept_no": "20260417800636",
+        "flr_nm": "효성중공업",
+        "rcept_dt": "20260417",
+        "rm": "유",
+        "base_name": "단일판매공급계약해지",
+        "tags": "",
+        "is_correction": "False",
+        "group": "수시",
+        "category": "공급계약",
+        "selected": "True",
+        "later_corrected": "False",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV48",
+    "date": "20260420",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260520",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "00360595",
+        "corp_name": "현대글로비스",
+        "stock_code": "086280",
+        "corp_cls": "Y",
+        "report_nm": "타법인주식및출자증권취득결정              ",
+        "rcept_no": "20260520800548",
+        "flr_nm": "현대글로비스",
+        "rcept_dt": "20260520",
+        "rm": "유정",
+        "base_name": "타법인주식및출자증권취득결정",
+        "tags": "",
+        "is_correction": "False",
+        "group": "수시",
+        "category": "타법인주식",
+        "selected": "True",
+        "later_corrected": "True",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260521",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "00360595",
+        "corp_name": "현대글로비스",
+        "stock_code": "086280",
+        "corp_cls": "Y",
+        "report_nm": "[기재정정]타법인주식및출자증권취득결정              ",
+        "rcept_no": "20260521800606",
+        "flr_nm": "현대글로비스",
+        "rcept_dt": "20260521",
+        "rm": "유",
+        "base_name": "타법인주식및출자증권취득결정",
+        "tags": "기재정정",
+        "is_correction": "True",
+        "group": "수시",
+        "category": "타법인주식",
+        "selected": "True",
+        "later_corrected": "False",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260522",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260617",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [
+      {
+        "corp_code": "00360595",
+        "corp_name": "현대글로비스",
+        "stock_code": "086280",
+        "corp_cls": "Y",
+        "report_nm": "특수관계인에대한출자",
+        "rcept_no": "20260617000374",
+        "flr_nm": "현대글로비스",
+        "rcept_dt": "20260617",
+        "rm": "공",
+        "base_name": "특수관계인에대한출자",
+        "tags": "",
+        "is_correction": "False",
+        "group": "기타",
+        "category": "",
+        "selected": "False",
+        "later_corrected": "False",
+        "withdrawn": "False",
+        "consolidated": "False"
+      }
+    ],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260618",
+    "coverage": "EXISTING_EDA_ONLY",
+    "filings": [],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260814",
+    "coverage": "BEYOND_EDA_CUTOFF",
+    "filings": [],
+    "scope": "does not exclude news or market-wide confounding"
+  },
+  {
+    "event_id": "EV49",
+    "date": "20260818",
+    "coverage": "BEYOND_EDA_CUTOFF",
+    "filings": [],
+    "scope": "does not exclude news or market-wide confounding"
+  }
+]

@@ -1,0 +1,4 @@
+﻿event_id,company,active,importance_approved,reason
+EV41,한화시스템,YES,YES,"Explicit user-approved new research event; parent active mappings inherited, never overwritten"
+EV42,NAVER,YES,YES,"Explicit user-approved new research event; parent active mappings inherited, never overwritten"
+EV43,고려아연,YES,YES,"Explicit user-approved new research event; parent active mappings inherited, never overwritten"

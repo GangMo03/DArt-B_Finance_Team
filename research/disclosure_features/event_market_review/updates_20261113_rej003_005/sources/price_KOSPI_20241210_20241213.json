@@ -1,0 +1,54 @@
+{
+  "url": "https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=20241210&endTime=20241213&timeframe=day",
+  "retrieved_date": "2026-11-13",
+  "rows": [
+    [
+      "날짜",
+      "시가",
+      "고가",
+      "저가",
+      "종가",
+      "거래량",
+      "외국인소진율"
+    ],
+    [
+      "20241210",
+      2384.51,
+      2419.06,
+      2384.51,
+      2417.84,
+      598770,
+      0.0
+    ],
+    [
+      "20241211",
+      2412.15,
+      2443.34,
+      2411.38,
+      2442.51,
+      617716,
+      0.0
+    ],
+    [
+      "20241212",
+      2456.63,
+      2487.95,
+      2448.76,
+      2482.12,
+      664187,
+      0.0
+    ],
+    [
+      "20241213",
+      2473.75,
+      2500.32,
+      2470.24,
+      2494.46,
+      577737,
+      0.0
+    ]
+  ],
+  "verification_status": "PORTAL_DAILY_QUOTES_NOT_DIRECT_KRX",
+  "adjustment_basis": "UNCONFIRMED",
+  "sha256_response": "cf8aa5b38fef128ea08e1e737726ade7d75c4dc241d370b409be4bd82c62e2fe"
+}

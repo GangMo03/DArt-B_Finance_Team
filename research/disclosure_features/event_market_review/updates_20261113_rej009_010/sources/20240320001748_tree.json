@@ -1,0 +1,1018 @@
+[
+  {
+    "title": "사 업 보 고 서",
+    "dcmNo": "9742667",
+    "eleId": "1",
+    "offset": "947",
+    "length": "4053",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "【 대표이사 등의 확인 】",
+    "dcmNo": "9742667",
+    "eleId": "2",
+    "offset": "15892",
+    "length": "429",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "I. 회사의 개요",
+    "dcmNo": "9742667",
+    "eleId": "3",
+    "offset": "16325",
+    "length": "105999",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 회사의 개요",
+    "dcmNo": "9742667",
+    "eleId": "4",
+    "offset": "16435",
+    "length": "46691",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 회사의 연혁",
+    "dcmNo": "9742667",
+    "eleId": "5",
+    "offset": "63130",
+    "length": "21296",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 자본금 변동사항",
+    "dcmNo": "9742667",
+    "eleId": "6",
+    "offset": "84430",
+    "length": "4895",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 주식의 총수 등",
+    "dcmNo": "9742667",
+    "eleId": "7",
+    "offset": "89329",
+    "length": "27752",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 정관에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "8",
+    "offset": "117085",
+    "length": "5225",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "II. 사업의 내용",
+    "dcmNo": "9742667",
+    "eleId": "9",
+    "offset": "122328",
+    "length": "191370",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 사업의 개요",
+    "dcmNo": "9742667",
+    "eleId": "10",
+    "offset": "122677",
+    "length": "34565",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 주요 제품 및 서비스",
+    "dcmNo": "9742667",
+    "eleId": "11",
+    "offset": "157246",
+    "length": "9476",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 원재료 및 생산설비",
+    "dcmNo": "9742667",
+    "eleId": "12",
+    "offset": "166726",
+    "length": "29315",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 매출 및 수주상황",
+    "dcmNo": "9742667",
+    "eleId": "13",
+    "offset": "196045",
+    "length": "13868",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 위험관리 및 파생거래",
+    "dcmNo": "9742667",
+    "eleId": "14",
+    "offset": "209917",
+    "length": "72082",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "6. 주요계약 및 연구개발활동",
+    "dcmNo": "9742667",
+    "eleId": "15",
+    "offset": "282003",
+    "length": "16546",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "7. 기타 참고사항",
+    "dcmNo": "9742667",
+    "eleId": "16",
+    "offset": "298553",
+    "length": "15105",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "III. 재무에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "17",
+    "offset": "313702",
+    "length": "2364904",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 요약재무정보",
+    "dcmNo": "9742667",
+    "eleId": "18",
+    "offset": "313841",
+    "length": "25916",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 연결재무제표",
+    "dcmNo": "9742667",
+    "eleId": "19",
+    "offset": "340008",
+    "length": "144306",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2-1. 연결 재무상태표",
+    "dcmNo": "9742667",
+    "eleId": "20",
+    "offset": "340112",
+    "length": "37699",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2-2. 연결 손익계산서",
+    "dcmNo": "9742667",
+    "eleId": "21",
+    "offset": "377811",
+    "length": "17645",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2-3. 연결 포괄손익계산서",
+    "dcmNo": "9742667",
+    "eleId": "22",
+    "offset": "395456",
+    "length": "8393",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2-4. 연결 자본변동표",
+    "dcmNo": "9742667",
+    "eleId": "23",
+    "offset": "403849",
+    "length": "52510",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2-5. 연결 현금흐름표",
+    "dcmNo": "9742667",
+    "eleId": "24",
+    "offset": "456359",
+    "length": "27959",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 연결재무제표 주석",
+    "dcmNo": "9742667",
+    "eleId": "25",
+    "offset": "484318",
+    "length": "1338464",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 회사의 개요 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "26",
+    "offset": "484425",
+    "length": "68867",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 재무제표 작성기준 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "27",
+    "offset": "553292",
+    "length": "3250",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 중요한 회계정책 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "28",
+    "offset": "556542",
+    "length": "24870",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 부문정보 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "29",
+    "offset": "581412",
+    "length": "47709",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 현금및현금성자산 및 사용제한 금융상품 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "30",
+    "offset": "629121",
+    "length": "11318",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "6. 매출채권및기타채권 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "31",
+    "offset": "640439",
+    "length": "33493",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "7. 선급비용 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "32",
+    "offset": "673932",
+    "length": "12738",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "8. 계약자산과 계약부채 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "33",
+    "offset": "686670",
+    "length": "24597",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "9. 재고자산 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "34",
+    "offset": "711267",
+    "length": "16599",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "10. 장ㆍ단기투자자산 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "35",
+    "offset": "727866",
+    "length": "19451",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "11. 사업결합 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "36",
+    "offset": "747317",
+    "length": "21847",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "12. 관계기업 및 공동기업투자 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "37",
+    "offset": "769164",
+    "length": "153951",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "13. 유형자산 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "38",
+    "offset": "923115",
+    "length": "42014",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "14. 리스 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "39",
+    "offset": "965129",
+    "length": "30941",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "15. 영업권 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "40",
+    "offset": "996070",
+    "length": "16497",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "16. 무형자산 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "41",
+    "offset": "1012567",
+    "length": "42056",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "17. 차입금 및 사채 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "42",
+    "offset": "1054623",
+    "length": "40860",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "18. 충당부채 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "43",
+    "offset": "1095483",
+    "length": "12539",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "19. 종업원급여 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "44",
+    "offset": "1108022",
+    "length": "47258",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "20. 파생상품거래 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "45",
+    "offset": "1155280",
+    "length": "11525",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "21. 자본금 및 기타불입자본 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "46",
+    "offset": "1166805",
+    "length": "16671",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "22. 자기주식 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "47",
+    "offset": "1183476",
+    "length": "11213",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "23. 주식기준보상 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "48",
+    "offset": "1194689",
+    "length": "46743",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "24. 이익잉여금 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "49",
+    "offset": "1241432",
+    "length": "3750",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "25. 기타자본구성요소 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "50",
+    "offset": "1245182",
+    "length": "27792",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "26. 전환상환우선주 및 전환우선주 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "51",
+    "offset": "1272974",
+    "length": "10892",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "27. 기타영업비용 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "52",
+    "offset": "1283866",
+    "length": "9392",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "28. 기타영업외수익 및 기타영업외비용 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "53",
+    "offset": "1293258",
+    "length": "10516",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "29. 금융수익 및 금융비용 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "54",
+    "offset": "1303774",
+    "length": "57698",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "30. 법인세비용 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "55",
+    "offset": "1361472",
+    "length": "64454",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "31. 주당손익 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "56",
+    "offset": "1425926",
+    "length": "15848",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "32. 금융상품의 범주별 분류 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "57",
+    "offset": "1441774",
+    "length": "60902",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "33. 금융위험관리 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "58",
+    "offset": "1502676",
+    "length": "129291",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "34. 특수관계자와의 거래 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "59",
+    "offset": "1631967",
+    "length": "74791",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "35. 우발채무 및 약정사항 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "60",
+    "offset": "1706758",
+    "length": "17123",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "36. 현금흐름표 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "61",
+    "offset": "1723881",
+    "length": "61574",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "37. 매각예정비유동자산 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "62",
+    "offset": "1785455",
+    "length": "4761",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "38. 중단영업 (연결)",
+    "dcmNo": "9742667",
+    "eleId": "63",
+    "offset": "1790216",
+    "length": "32570",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 재무제표",
+    "dcmNo": "9742667",
+    "eleId": "64",
+    "offset": "1822786",
+    "length": "114080",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4-1. 재무상태표",
+    "dcmNo": "9742667",
+    "eleId": "65",
+    "offset": "1822888",
+    "length": "22797",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4-2. 손익계산서",
+    "dcmNo": "9742667",
+    "eleId": "66",
+    "offset": "1845685",
+    "length": "12201",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4-3. 포괄손익계산서",
+    "dcmNo": "9742667",
+    "eleId": "67",
+    "offset": "1857886",
+    "length": "4933",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4-4. 자본변동표",
+    "dcmNo": "9742667",
+    "eleId": "68",
+    "offset": "1862819",
+    "length": "57097",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4-5. 현금흐름표",
+    "dcmNo": "9742667",
+    "eleId": "69",
+    "offset": "1919916",
+    "length": "16954",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 재무제표 주석",
+    "dcmNo": "9742667",
+    "eleId": "70",
+    "offset": "1936870",
+    "length": "619690",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 회사의 개요",
+    "dcmNo": "9742667",
+    "eleId": "71",
+    "offset": "1936976",
+    "length": "980",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 재무제표 작성기준",
+    "dcmNo": "9742667",
+    "eleId": "72",
+    "offset": "1937956",
+    "length": "3166",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 중요한 회계정책",
+    "dcmNo": "9742667",
+    "eleId": "73",
+    "offset": "1941122",
+    "length": "16042",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 장ㆍ단기투자자산",
+    "dcmNo": "9742667",
+    "eleId": "74",
+    "offset": "1957164",
+    "length": "18453",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "5. 종속기업, 관계기업 및 공동기업투자",
+    "dcmNo": "9742667",
+    "eleId": "75",
+    "offset": "1975617",
+    "length": "60972",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "6. 유형자산",
+    "dcmNo": "9742667",
+    "eleId": "76",
+    "offset": "2036589",
+    "length": "30196",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "7. 무형자산",
+    "dcmNo": "9742667",
+    "eleId": "77",
+    "offset": "2066785",
+    "length": "18529",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "8. 기타의유동자산",
+    "dcmNo": "9742667",
+    "eleId": "78",
+    "offset": "2085314",
+    "length": "6209",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "9. 종업원급여",
+    "dcmNo": "9742667",
+    "eleId": "79",
+    "offset": "2091523",
+    "length": "45407",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "10. 기타의비유동부채",
+    "dcmNo": "9742667",
+    "eleId": "80",
+    "offset": "2136930",
+    "length": "4667",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "11. 파생상품거래",
+    "dcmNo": "9742667",
+    "eleId": "81",
+    "offset": "2141597",
+    "length": "5365",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "12. 자본금 및 기타불입자본",
+    "dcmNo": "9742667",
+    "eleId": "82",
+    "offset": "2146962",
+    "length": "16642",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "13. 자기주식",
+    "dcmNo": "9742667",
+    "eleId": "83",
+    "offset": "2163604",
+    "length": "11197",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "14. 주식기준보상",
+    "dcmNo": "9742667",
+    "eleId": "84",
+    "offset": "2174801",
+    "length": "43596",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "15. 이익잉여금",
+    "dcmNo": "9742667",
+    "eleId": "85",
+    "offset": "2218397",
+    "length": "10691",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "16. 기타자본구성요소",
+    "dcmNo": "9742667",
+    "eleId": "86",
+    "offset": "2229088",
+    "length": "8583",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "17. 기타영업비용",
+    "dcmNo": "9742667",
+    "eleId": "87",
+    "offset": "2237671",
+    "length": "7810",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "18. 기타영업외수익 및 기타영업외비용",
+    "dcmNo": "9742667",
+    "eleId": "88",
+    "offset": "2245481",
+    "length": "8405",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "19. 금융수익 및 금융비용",
+    "dcmNo": "9742667",
+    "eleId": "89",
+    "offset": "2253886",
+    "length": "39308",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "20. 법인세비용",
+    "dcmNo": "9742667",
+    "eleId": "90",
+    "offset": "2293194",
+    "length": "45308",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "21. 주당손익",
+    "dcmNo": "9742667",
+    "eleId": "91",
+    "offset": "2338502",
+    "length": "13462",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "22. 금융상품의 범주별 분류",
+    "dcmNo": "9742667",
+    "eleId": "92",
+    "offset": "2351964",
+    "length": "31031",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "23. 금융위험관리",
+    "dcmNo": "9742667",
+    "eleId": "93",
+    "offset": "2382995",
+    "length": "52664",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "24. 특수관계자와의 거래",
+    "dcmNo": "9742667",
+    "eleId": "94",
+    "offset": "2435659",
+    "length": "80425",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "25. 우발채무 및 약정사항",
+    "dcmNo": "9742667",
+    "eleId": "95",
+    "offset": "2516084",
+    "length": "7262",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "26. 현금흐름표",
+    "dcmNo": "9742667",
+    "eleId": "96",
+    "offset": "2523346",
+    "length": "28115",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "27. 매각예정비유동자산",
+    "dcmNo": "9742667",
+    "eleId": "97",
+    "offset": "2551461",
+    "length": "5129",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "6. 배당에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "98",
+    "offset": "2556590",
+    "length": "9006",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "7. 증권의 발행을 통한 자금조달에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "99",
+    "offset": "2565600",
+    "length": "74574",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "8. 기타 재무에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "102",
+    "offset": "2640178",
+    "length": "38414",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "IV. 이사의 경영진단 및 분석의견",
+    "dcmNo": "9742667",
+    "eleId": "103",
+    "offset": "2678610",
+    "length": "179246",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "V. 회계감사인의 감사의견 등",
+    "dcmNo": "9742667",
+    "eleId": "104",
+    "offset": "2857860",
+    "length": "22528",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 외부감사에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "105",
+    "offset": "2858001",
+    "length": "20008",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 내부통제에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "106",
+    "offset": "2878013",
+    "length": "2361",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "VI. 이사회 등 회사의 기관에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "107",
+    "offset": "2880392",
+    "length": "231205",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 이사회에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "108",
+    "offset": "2880517",
+    "length": "163871",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 감사제도에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "109",
+    "offset": "3044392",
+    "length": "51967",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 주주총회 등에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "110",
+    "offset": "3096363",
+    "length": "15220",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "VII. 주주에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "111",
+    "offset": "3111601",
+    "length": "83745",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "VIII. 임원 및 직원 등에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "112",
+    "offset": "3195350",
+    "length": "149261",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 임원 및 직원 등의 현황",
+    "dcmNo": "9742667",
+    "eleId": "113",
+    "offset": "3195487",
+    "length": "60188",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 임원의 보수 등",
+    "dcmNo": "9742667",
+    "eleId": "114",
+    "offset": "3255679",
+    "length": "88918",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "IX. 계열회사 등에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "115",
+    "offset": "3344615",
+    "length": "701296",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "X. 대주주 등과의 거래내용",
+    "dcmNo": "9742667",
+    "eleId": "116",
+    "offset": "4045915",
+    "length": "27912",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "XI. 그 밖에 투자자 보호를 위하여 필요한 사항",
+    "dcmNo": "9742667",
+    "eleId": "117",
+    "offset": "4073831",
+    "length": "36010",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 공시내용 진행 및 변경사항",
+    "dcmNo": "9742667",
+    "eleId": "118",
+    "offset": "4073984",
+    "length": "1561",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 우발부채 등에 관한 사항",
+    "dcmNo": "9742667",
+    "eleId": "119",
+    "offset": "4075549",
+    "length": "24594",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 제재 등과 관련된 사항",
+    "dcmNo": "9742667",
+    "eleId": "120",
+    "offset": "4100147",
+    "length": "7444",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 작성기준일 이후 발생한 주요사항 등 기타사항",
+    "dcmNo": "9742667",
+    "eleId": "121",
+    "offset": "4107595",
+    "length": "2232",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "XII. 상세표",
+    "dcmNo": "9742667",
+    "eleId": "122",
+    "offset": "4109845",
+    "length": "314906",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 연결대상 종속회사 현황(상세)",
+    "dcmNo": "9742667",
+    "eleId": "123",
+    "offset": "4109981",
+    "length": "30783",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 계열회사 현황(상세)",
+    "dcmNo": "9742667",
+    "eleId": "124",
+    "offset": "4140768",
+    "length": "200564",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "3. 타법인출자 현황(상세)",
+    "dcmNo": "9742667",
+    "eleId": "125",
+    "offset": "4341336",
+    "length": "45069",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "4. 연구개발 실적(상세)",
+    "dcmNo": "9742667",
+    "eleId": "126",
+    "offset": "4386409",
+    "length": "38328",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "【 전문가의 확인 】",
+    "dcmNo": "9742667",
+    "eleId": "127",
+    "offset": "4424755",
+    "length": "418",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "1. 전문가의 확인",
+    "dcmNo": "9742667",
+    "eleId": "128",
+    "offset": "4424868",
+    "length": "142",
+    "dtd": "dart4.xsd"
+  },
+  {
+    "title": "2. 전문가와의 이해관계",
+    "dcmNo": "9742667",
+    "eleId": "129",
+    "offset": "4425014",
+    "length": "145",
+    "dtd": "dart4.xsd"
+  }
+]

@@ -1,10 +1,11 @@
 {
-  "version": "20261113_resp001_006",
-  "directory": "updates_20261113_resp001_006",
-  "event_count": 38,
-  "approved_materiality_events": 32,
-  "pending_materiality_events": 6,
-  "active_event_count": 38,
-  "previous_version": "updates_20261113_list001_chg004",
-  "human_approval_scope": "SOURCE_CHECKS_SEPARATE_FROM_HUMAN_MATERIALITY"
+  "version": "20261113_resp007_rej002",
+  "directory": "updates_20261113_resp007_rej002",
+  "event_count": 48,
+  "approved_materiality_events": 37,
+  "pending_materiality_events": 11,
+  "active_event_count": 48,
+  "previous_version": "updates_20261113_rej009_010",
+  "human_approval_scope": "SOURCE_CHECKS_SEPARATE_FROM_HUMAN_MATERIALITY",
+  "inherit_parent_tables": true
 }

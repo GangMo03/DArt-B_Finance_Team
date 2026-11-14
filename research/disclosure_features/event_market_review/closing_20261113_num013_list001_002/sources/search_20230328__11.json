@@ -1,0 +1,21 @@
+{
+  "request": {
+    "currentPage": 11,
+    "maxResults": 100,
+    "selectDate": "2023.03.28",
+    "mdayCnt": 0,
+    "textCrpCik": "",
+    "sort": "",
+    "series": "",
+    "pageGrouping": ""
+  },
+  "rows": [
+    {
+      "text": "12:57 코 에스엠 공개매수결과보고서 카카오 2023.03.28",
+      "ids": [
+        "20230328000300",
+        "20230328000300"
+      ]
+    }
+  ]
+}
