@@ -221,8 +221,22 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
 
     # 5) 사실 조회 - 근거 공시를 찾는다 ----------------------------------------
     if index is None:
-        return Answer("확인불가", "검색 색인이 없습니다. parsed/chunks.jsonl을 먼저 준비하세요.",
-                      scope=scope)
+        return Answer("확인불가", "검색 범위를 좁히지 못해 공시에서 확인되지 않습니다.",
+                      scope=scope,
+                      note="기업명(코스피 비금융 50개) 또는 공시 유형을 넣어 다시 "
+                           "물어봐 주세요. 데이터를 아직 준비하지 않은 경우라면 "
+                           "parsed/chunks.jsonl이 필요합니다.")
+    if not index.chunks:
+        # 범위는 좁혔는데 그 안에 본문이 한 조각도 없다. 섹션 필터까지 걸리면 생긴다
+        # (예: `소송` 유형 공시 162건에 `우발부채` 섹션이 없는 경우).
+        # `index.search()`는 빈 색인에 ValueError를 던지므로 여기서 확인불가로 돌린다.
+        # 트레이스백이 뜨면 시연이 끊기고, 사용자는 "없다"와 "고장났다"를 구분 못 한다.
+        items = scope.get("items") or []
+        say = (SAY_UNKNOWN.format(items="·".join(items)) if items
+               else "해당 범위의 공시에서 확인되지 않습니다.")
+        return Answer("확인불가", say, scope=scope, stage="범위내문서없음",
+                      note=f"검색 범위에 해당하는 본문이 없습니다. 범위: {scope_note(scope)}")
+
     hits = index.search(q, k=k * 4)
     kept, verdict = VF.screen(q, hits, corp=scope.get("corp"),
                               scope_note=scope_note(scope))
@@ -294,6 +308,11 @@ def scoped_index(question: str, chunks_path=None, meta=None, *,
     18초가 걸려(토큰화 14초 + BM25 5초) 시연을 할 수 없다. 질문의 항목이 공시 유형을
     알려 주므로(`items.scope_categories`) 보통 수백 청크로 줄어든다. 같은 범위를 두 번
     색인하지 않도록 결과를 `agent_cache/`에 저장한다 (`--build-cache`로 미리 만들 수도 있다).
+
+    **범위를 못 좁히면 `None`을 돌려준다.** 기업명도 없고 공시 유형도 직접 말하지 않은
+    질문(`테슬라 공시 보여줘`, `부채비율 알려줘`)은 전체를 훑어야 하는데 그러면 10분 넘게
+    멈춘다. 그런 질문의 답은 거절·되묻기·확인불가라서 색인이 필요 없다. 받는 쪽은
+    `answer(q, index=None)`로 그대로 넘기면 된다.
     """
     if chunks_path is None:
         from paths import data_file
@@ -306,14 +325,29 @@ def scoped_index(question: str, chunks_path=None, meta=None, *,
     scope = question_scope(question, names)
     corp, cats = scope["corp"], scope["categories"]
 
+    if not corp and not scope["said_categories"]:
+        # 기업명도 없고 공시 유형도 **직접 말하지 않았다** -> 색인을 만들지 않고 None.
+        #
+        # 왜 `cats`가 아니라 `said_categories`로 가르나: `부채비율 알려줘`처럼 항목만
+        # 말하면 `scope_categories`가 정기보고서 3종을 넣어 준다. 기업을 안 좁힌 채
+        # 50개 기업의 정기보고서를 다 토큰화하면 19.5만 청크라 몇 분이 걸린다.
+        # 반면 `공급계약 공시가 나오면...`처럼 유형을 직접 말한 질문은 기업을 안 좁혀도
+        # 범위가 수천 청크로 작고, 애초에 CAR 표(3단계)로 답한다.
+        #
+        # 전체 54.7만 청크를 토큰화하면 10분을 넘겨 시연이 멈춘다. 이 경우 답은
+        # 거절(1단계)·되묻기(4단계)·확인불가(5단계)이고 모두 색인을 쓰지 않는다.
+        if verbose:
+            print("[색인] 건너뜀 - 질문에서 기업명도 공시 유형도 찾지 못했습니다. "
+                  "기업명(코스피 비금융 50개) 또는 공시 유형을 넣어 다시 물어보세요.")
+        return None
+
     want = None
-    if corp or cats:
-        if cats:
-            want = set()
-            for c in cats:
-                want |= docs_for(meta, corp=corp, category=c)
-        else:
-            want = docs_for(meta, corp=corp)
+    if cats:
+        want = set()
+        for c in cats:
+            want |= docs_for(meta, corp=corp, category=c)
+    else:
+        want = docs_for(meta, corp=corp)
     keep = section_keeper(scope["sections"], cats)
 
     key = {"corp": corp, "cats": sorted(cats), "sections": sorted(scope["sections"]),
