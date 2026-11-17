@@ -1,0 +1,9 @@
+# 테스트·CI 전용 의존성. 분석·수집에 필요한 것은 requirements.txt에 있다.
+#   pip install -r requirements.txt -r requirements-dev.txt
+-r requirements.txt
+
+pytest>=8.0
+
+# src/apps 테스트용 — 앱 2개가 streamlit·plotly를 쓴다 (src/apps/*/requirements.txt와 같은 범위)
+streamlit>=1.50,<2
+plotly>=5.24,<7
