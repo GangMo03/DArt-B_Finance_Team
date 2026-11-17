@@ -3,26 +3,30 @@
 
 이 모듈이 답하는 질문
   - "이 유형 공시가 나오면 과거에 주가가 어떻게 움직였나?"에 쓸 숫자는 어디서 오나?
+  - "그 영향이 얼마나 지속됐나?"에 쓸 숫자는 어디서 오나?
 
 설계 원칙 (철칙 2)
   **여기서 계산하지 않는다. 읽기만 한다.** 비정상수익률·CAR·지속기간은 전부
-  `src/analysis/event_study.py`가 계산해 `car_table` CSV로 남긴 값이다. 이 모듈은
-  그 표를 조회할 뿐이고, LLM은 이 함수가 돌려준 숫자를 말로 옮기기만 한다.
-  LLM이 계산하면 틀려도 그럴듯해 보여서 아무도 못 잡는다.
+  `src/analysis/`가 계산해 `car_table.csv`·`duration.json`·`duration_by_category.csv`로
+  남긴 값이다. 이 모듈은 그 표를 조회할 뿐이고, 답변은 이 함수가 돌려준 숫자를
+  말로 옮기기만 한다. LLM이 계산하면 틀려도 그럴듯해 보여서 아무도 못 잡는다.
 
 쓰는 법
-  from tools import event_stats
+  from tools import event_stats, format_stats
   s = event_stats("공급계약")
-  print(s["n"], s["median_car_0_1"], s["p10"], s["p90"])
+  print(format_stats(s))          # 반응 범위 + 지속기간 한 줄
 
 주의
   - 표본이 적으면 `n_small=True`가 붙는다. 답변에서 반드시 경고해야 한다.
     30건 미만의 분포로 "보통 이렇다"고 말하면 안 된다.
   - 장기 창(0,+60)·BHAR은 `obs_max_rel_day >= 60`인 표본만 쓴다. 2026-07 이후 공시는
     사후 60거래일이 없다(CLAUDE.md 분석 기간).
+  - 지속기간 산출물이 아직 없으면 **죽지 않고** `duration=None`으로 둔다. 답변은
+    "지속기간은 확인되지 않음"이라고 말한다(철칙 3).
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -30,16 +34,68 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 
 # 표본이 이보다 적으면 "보통 이렇다"고 말하지 않는다
 MIN_N = 30
-# car_table 결과가 놓이는 기본 위치 (데이터 루트 기준)
-CAR_TABLE = ("analysis", "car_table.csv")
+# car_table 결과가 놓이는 위치 (데이터 루트 기준). **앞에 있는 것을 먼저 쓴다.**
+# `analysis_market_adj`가 주 결과다 — 시장조정모형. `analysis`(시장모형)는 알파가 장세 전환에
+# 오염돼 가짜 사건일 검정에서 편향이 잡혔으므로(ADR-015), 에이전트가 그 숫자를 인용하면
+# 주 결과와 다른 값을 말하게 된다. 주 결과가 없을 때만 시장모형으로 내려간다.
+CAR_TABLE_DIRS = ("analysis_market_adj", "analysis")
+CAR_TABLE_NAME = "car_table.csv"
+CAR_TABLE = (CAR_TABLE_DIRS[0], CAR_TABLE_NAME)   # 하위 호환 (옛 호출부가 참조한다)
+# 지속기간 산출물 (market-event-analyst 계약, 2026-11-13 합의)
+DURATION_DIRS = ("analysis_market_adj", "analysis")
+DURATION_JSON = "duration.json"
+DURATION_BY_CAT = "duration_by_category.csv"
+# 유의성 판정 기준. 분석 쪽과 같은 값을 쓴다
+ALPHA = 0.05
+
+
+def _data_roots() -> list[Path]:
+    """데이터 루트 후보. `paths.data_dir()`이 한 단계 위를 돌려줄 수 있어서 내려가며 찾는다.
+
+    로컬에서는 `data/`가 루트로 잡히지만 실제 파일은 `data/DArtB_공시데이터/`에 있다
+    (클라우드·Colab은 폴더 자체가 루트다). `run_event_study.py`·`check_parse_quality.py`가
+    쓰는 것과 같은 규약이다 — 한 곳만 보면 '파일이 없다'로 조용히 떨어진다."""
+    roots: list[Path] = []
+    try:
+        from paths import data_dir
+        r = data_dir(required=False)
+        if r:
+            roots += [Path(r), Path(r) / "DArtB_공시데이터"]
+    except Exception:
+        pass
+    roots += [Path("data/DArtB_공시데이터"), Path("/opt/dartb/DArtB_공시데이터")]
+    seen, out = set(), []
+    for r in roots:
+        if str(r) not in seen:
+            seen.add(str(r))
+            out.append(r)
+    return out
+
+
+def _find_analysis_file(name: str, dirs=CAR_TABLE_DIRS) -> Path | None:
+    """산출물 파일을 **앞에 적힌 폴더 우선**으로 찾는다 (주 결과 → 강건성)."""
+    for d in dirs:
+        for root in _data_roots():
+            p = root / d / name
+            if p.exists():
+                return p
+    return None
 
 
 def _load_car_table(path=None):
+    """car_table을 읽는다. 경로를 안 주면 **주 결과(시장조정) 폴더를 먼저** 찾는다.
+
+    어느 폴더에서 읽었는지는 반환 테이블의 `attrs["source"]`에 남긴다 — 답변에 쓴 숫자가
+    어느 모형에서 나왔는지 추적할 수 있어야 한다(ADR-015: 인용할 때 폴더를 밝힌다)."""
     import pandas as pd
     if path is None:
-        from paths import data_file
-        path = data_file(*CAR_TABLE)
-    return pd.read_csv(path, dtype={"rcept_no": str, "corp_code": str, "stock_code": str})
+        path = _find_analysis_file(CAR_TABLE_NAME)
+        if path is None:
+            from paths import data_file
+            path = data_file(*CAR_TABLE)      # 없으면 주 결과 경로로 친절한 에러를 내게 둔다
+    df = pd.read_csv(path, dtype={"rcept_no": str, "corp_code": str, "stock_code": str})
+    df.attrs["source"] = str(path)
+    return df
 
 
 def _pick(df, *names):
@@ -52,15 +108,185 @@ def _pick(df, *names):
     return None
 
 
+# ---------------------------------------------------------------------------
+# 지속기간 - "영향이 얼마나 지속됐나" (연구 질문의 절반)
+# ---------------------------------------------------------------------------
+def _duration_paths(path=None):
+    """`duration.json`·`duration_by_category.csv`를 어디서 찾을지.
+
+    1) car_table과 같은 폴더 (같은 실행의 산출물이므로 가장 믿을 만하다)
+    2) 데이터 루트의 `analysis_market_adj/` -> `analysis/`
+    """
+    cands = []
+    if path:
+        cands.append(Path(path).parent)
+    # _data_roots()로 루트 후보를 모두 본다 — data_dir()이 한 단계 위를 줄 수 있다
+    cands += [root / d for d in DURATION_DIRS for root in _data_roots()]
+    seen, out = set(), []
+    for d in cands:
+        if str(d) in seen:
+            continue
+        seen.add(str(d))
+        out.append((d / DURATION_JSON, d / DURATION_BY_CAT))
+    return out
+
+
+def duration_stats(category: str | None = None, *, path=None) -> dict | None:
+    """지속기간 산출물을 **읽어서** 돌려준다. 없으면 None (죽지 않는다).
+
+    돌려주는 키 (전체 표본 또는 category 한 줄)
+      car_2_5 / car_2_20   {"n","mean","t","p"} — +1일 이후 추가 움직임
+      car90_day            최종 CAR의 90%에 도달한 날
+      settle_day           비정상수익률이 유의하지 않게 된 날
+      vr_normal_day        변동성이 평소 수준으로 복귀한 날
+      vr_peak              변동성 최고 배수
+      rule                 복귀 판정 규칙(분석 쪽이 적어 준 문구)
+      source               어느 파일에서 읽었는지 (근거 표기용)
+    """
+    for jpath, cpath in _duration_paths(path):
+        if category and cpath.exists():
+            row = _duration_row(cpath, category)
+            if row is not None:
+                return row
+        if jpath.exists():
+            try:
+                raw = json.loads(jpath.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            out = _from_duration_json(raw)
+            out["source"] = str(jpath)
+            out["scope"] = "전체 표본"
+            return out
+    return None
+
+
+def _from_duration_json(raw: dict) -> dict:
+    """계약 형식과 옛 형식을 모두 받는다.
+
+    계약(2026-11-13): `car_path` / `variance_matched`
+    옛 형식: `settle_day` / `variance_ratio` — 같은 값을 다른 이름으로 담고 있어서
+    버리지 않고 읽는다. 없는 항목은 None으로 두고 답변에서 "확인되지 않음"으로 말한다.
+    """
+    cp = raw.get("car_path") or {}
+    vm = raw.get("variance_matched") or raw.get("variance_ratio") or {}
+    legacy = raw.get("settle_day") or {}
+    if isinstance(legacy, dict):
+        settle, detected = legacy.get("settle_day"), legacy.get("effect_detected")
+        n_total = legacy.get("N")
+    else:                                   # settle_day가 숫자로 들어온 경우
+        settle, detected, n_total = legacy, None, None
+    return {
+        "car_2_5": cp.get("CAR_2_5") or cp.get("car_2_5"),
+        "car_2_20": cp.get("CAR_2_20") or cp.get("car_2_20"),
+        "car90_day": cp.get("car90_day"),
+        "settle_day": cp.get("settle_day", settle),
+        "effect_detected": cp.get("effect_detected", detected),
+        "vr_normal_day": vm.get("normal_day"),
+        "vr_peak": vm.get("peak_ratio"),
+        "rule": vm.get("rule"),
+        "n": n_total,
+    }
+
+
+def _duration_row(csv_path: Path, category: str) -> dict | None:
+    """`duration_by_category.csv`에서 한 유형의 줄. 열 이름은 계약을 따른다."""
+    import csv
+    try:
+        with open(csv_path, encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                if str(row.get("category", "")).strip() != category:
+                    continue
+                num = lambda k: _maybe_float(row.get(k))
+                return {
+                    "car_2_5": {"n": num("n"), "mean": num("car_2_5_mean"),
+                                "t": None, "p": num("p_car_2_5")},
+                    "car_2_20": {"n": num("n"), "mean": num("car_2_20_mean"),
+                                 "t": None, "p": num("p_car_2_20")},
+                    "car_0_1": {"n": num("n"), "mean": num("car_0_1_mean"),
+                                "t": None, "p": num("p_car_0_1")},
+                    "car90_day": num("car90_day"),
+                    "settle_day": num("settle_day"),
+                    "effect_detected": None,
+                    "vr_normal_day": num("vr_normal_day"),
+                    "vr_peak": num("vr_peak"),
+                    "rule": row.get("rule") or None,
+                    "n": num("n"),
+                    "source": str(csv_path),
+                    "scope": f"{category} 유형",
+                }
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def _maybe_float(x):
+    try:
+        v = float(str(x).strip())
+    except (TypeError, ValueError):
+        return None
+    return v
+
+
+def format_duration(d: dict | None, *, car_0_1_mean: float | None = None) -> str:
+    """지속기간을 **과거 분포의 서술**로 옮긴다. 예측이 아니다(철칙 4).
+
+    해석 규칙 (2026-11-13 합의)
+      - CAR(+2,+5)·CAR(+2,+20)이 유의하지 않음 -> "+1일 이후 추가 움직임은 통계적으로
+        확인되지 않았다 = 1~2일 안에 반영이 끝났다"
+      - 유의하고 부호가 CAR(0,+1)과 같음 -> "20거래일까지 추세가 이어졌다(drift)"
+      - 부호가 반대 -> "되돌림(reversal)이 있었다"
+    """
+    if not d:
+        return ("지속기간: 분석 산출물(duration.json)이 아직 없어 공시에서 확인되지 "
+                "않습니다.")
+    def sig(w):
+        p = (w or {}).get("p")
+        return (p is not None) and p < ALPHA
+    s5, s20 = sig(d.get("car_2_5")), sig(d.get("car_2_20"))
+    base = car_0_1_mean
+    if base is None:
+        base = ((d.get("car_0_1") or {}).get("mean"))
+    parts = []
+    if not s5 and not s20:
+        parts.append("+1일 이후 추가 움직임은 통계적으로 확인되지 않았습니다"
+                     "(사건창 1~2일 안에 반영이 끝났다는 뜻)")
+    else:
+        later = d.get("car_2_20") if s20 else d.get("car_2_5")
+        mean = (later or {}).get("mean")
+        same = (base is not None and mean is not None and base * mean > 0)
+        if same:
+            parts.append("20거래일까지 같은 방향의 추세가 이어졌습니다(drift)"
+                         if s20 else "5거래일까지 같은 방향의 추세가 이어졌습니다(drift)")
+        else:
+            parts.append("이후 반대 방향의 되돌림(reversal)이 있었습니다")
+        if mean is not None:
+            win = "+2~+20거래일" if s20 else "+2~+5거래일"
+            parts[-1] += f" — {win} 평균 CAR {mean * 100:+.2f}%"
+    if d.get("car90_day") is not None:
+        parts.append(f"최종 CAR의 90%에 도달한 날은 {float(d['car90_day']):.0f}거래일")
+    if d.get("vr_normal_day") is not None:
+        parts.append(f"변동성이 평소 수준으로 돌아온 날은 {float(d['vr_normal_day']):.0f}거래일"
+                     + (f" (판정 규칙: {d['rule']})" if d.get("rule") else ""))
+    elif d.get("vr_peak") is not None:
+        parts.append(f"변동성은 최고 평소의 {float(d['vr_peak']):.2f}배까지 올랐고 "
+                     f"복귀일은 확인되지 않았습니다")
+    scope = d.get("scope") or "전체 표본"
+    return f"지속기간({scope} 기준): " + ", ".join(parts) + "."
+
+
+# ---------------------------------------------------------------------------
+# 유형별 과거 반응
+# ---------------------------------------------------------------------------
 def event_stats(category: str, *, size_bucket: str | None = None, path=None,
                 window: str = "0_1", min_n: int = MIN_N) -> dict:
-    """유형별 과거 반응 범위. **계산하지 않고 car_table을 읽는다.**
+    """유형별 과거 반응 범위 + 지속기간. **계산하지 않고 산출물을 읽는다.**
 
     반환
       n                표본 수
       median_car       중앙값 (평균보다 이상치에 덜 흔들린다)
       mean_car, p10, p90
       settle_day       비정상수익률이 0으로 돌아온 날 (있으면)
+      duration         지속기간 산출물 한 줄 (없으면 None)
       n_small          표본이 min_n 미만인가 - True면 답변에서 경고한다
       window           어느 사건창인지
     """
@@ -82,6 +308,7 @@ def event_stats(category: str, *, size_bucket: str | None = None, path=None,
     n = int(len(vals))
     out = {"category": category, "size_bucket": size_bucket, "window": window,
            "n": n, "n_small": n < min_n, "min_n": min_n}
+    out["duration"] = duration_stats(category, path=path)
     if n == 0:
         out.update(median_car=None, mean_car=None, p10=None, p90=None, settle_day=None)
         return out
@@ -101,7 +328,11 @@ def available_categories(path=None) -> list[str]:
 
 
 def format_stats(s: dict) -> str:
-    """조회 결과를 사람이 읽는 한 문단으로. **예측이 아니라 과거 분포로 쓴다**(철칙 4)."""
+    """조회 결과를 사람이 읽는 한 문단으로. **예측이 아니라 과거 분포로 쓴다**(철칙 4).
+
+    지속기간 한 줄은 **항상 들어간다** — 산출물이 없으면 "확인되지 않음"으로 적는다.
+    "영향이 얼마나 지속됐는가"가 연구 질문의 절반이기 때문이다.
+    """
     if s["n"] == 0:
         return f"'{s['category']}' 유형은 분석 표본에 없습니다."
     pct = lambda x: f"{x * 100:+.2f}%" if x is not None else "-"
@@ -111,6 +342,7 @@ def format_stats(s: dict) -> str:
             f"10~90분위 범위는 {pct(s['p10'])} ~ {pct(s['p90'])}였습니다.")
     if s.get("settle_day") is not None:
         line += f" 비정상수익률이 0으로 돌아오기까지 중앙 {s['settle_day']:.0f}거래일 걸렸습니다."
+    line += "\n" + format_duration(s.get("duration"), car_0_1_mean=s.get("mean_car"))
     if s["n_small"]:
         line += (f"\n[주의] 표본이 {s['n']}건으로 {s['min_n']}건 미만입니다. "
                  f"분포를 일반화해 읽지 마세요.")

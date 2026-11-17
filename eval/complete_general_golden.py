@@ -235,8 +235,14 @@ def make_patch():
 
 
 def verify_current():
-    before={g['id']:g for g in original()};current={g['id']:g for g in read_rows(HERE/'golden_set.jsonl')}
+    before={g['id']:g for g in original()};live={g['id']:g for g in read_rows(HERE/'golden_set.jsonl')}
     patch=json.loads(PATCH.read_text(encoding='utf-8'))['items']
+    # 2026-11-13부터 골든셋에 **문항을 덧붙인다**(확인불가·거절 10문항, 개선 ①).
+    # 이 함수의 보증 범위는 원래 50문항이다 — 덧붙인 문항은 여기서 건드리지 않고
+    # validate_golden.py와 test_scoring.py의 새 문항 테스트가 본다.
+    # 원래 50문항은 JSON 내용과 원문 행 바이트까지 그대로여야 한다(아래).
+    current={ident:g for ident,g in live.items() if ident in before}
+    added=[ident for ident in live if ident not in before]
     assert len(current)==50 and set(current)==set(before)
     assert Counter(g['type'] for g in current.values())==Counter(g['type'] for g in before.values())
     for ident,g in before.items():
@@ -245,6 +251,7 @@ def verify_current():
     baseline_lines={json.loads(s)['id']:s for s in (REV/'golden_set.jsonl').read_bytes().splitlines() if s.strip()}
     for line in (HERE/'golden_set.jsonl').read_bytes().splitlines():
         ident=json.loads(line)['id']
+        if ident in added: continue          # 덧붙인 문항은 스냅샷에 없다
         if ident not in TARGETS: assert line==baseline_lines[ident],ident
     # 해시 고정은 '바뀌면 안 되는 입력'에만 적용한다. 이 목록은 2026-11-09 스냅샷이라
     # 그 뒤 승인된 수정(20261111 채점 규칙 개정)으로 바뀐 작업 파일까지 묶여 있었다.
@@ -252,9 +259,13 @@ def verify_current():
     # golden_set.jsonl은 바로 위 행 단위 대조(baseline_lines)와 validate_golden.py가 본다.
     # 여기 남는 것은 혁진 님 피처 산출물처럼 한 번 확정되면 변하지 않는 입력뿐이다.
     MUTABLE = {"eval/score.py", "eval/golden_set.jsonl", "eval/scoring_rules.json"}
+    # 해시 대조는 줄바꿈(CRLF/LF)에 둔감하게 한다. 윈도우 체크아웃이 LF를 CRLF로 바꿔 놓아
+    # 내용이 같아도 바이트가 달라지기 때문이다 (eval/README.md 6절, eval/hash_check.py).
+    from hash_check import explain as hash_explain, matches as hash_matches
     for name,sha in json.loads((REV/'protected_sha256.json').read_text(encoding='utf-8')).items():
         if name.replace("\\", "/") in MUTABLE: continue
-        assert hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest()==sha,name
+        path = resolve_recorded_path(HERE.parent, name)
+        assert hash_matches(path, sha), hash_explain(path, sha)
     from score import load_rules,rubric_fingerprint
     old_rules=json.loads((REV/'scoring_rules.json').read_text(encoding='utf-8'))['items']
     load_rules.cache_clear();rules=load_rules()

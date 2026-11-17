@@ -27,8 +27,10 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import pickle
 import re
 import sys
 from collections import Counter
@@ -40,6 +42,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 # 이 점수 미만은 근거로 쓰지 않는다. 골든셋으로 조정한다.
 MIN_SCORE = 1.0
 _TOKEN = re.compile(r"[가-힣]+|[a-zA-Z]+|[0-9][0-9,.]*")
+# chunks.jsonl 한 줄에서 접수번호만 싸게 뽑는다 (전체 json 파싱을 피하려고).
+_RCEPT_IN_LINE = re.compile(r'"rcept_no"\s*:\s*"(\d{14})"')
 
 
 def tokens(s: str) -> list[str]:
@@ -85,6 +89,97 @@ class BM25:
         return sorted(scores.items(), key=lambda x: -x[1])[:k]
 
 
+def build_offsets(chunks_path, out_path=None) -> dict:
+    """`chunks.jsonl`을 한 번 훑어 **접수번호 → 줄 위치** 표를 만든다.
+
+    왜 필요한가: `chunks.jsonl`은 1.27GB·54.7만 줄이다. 질문마다 전체를 훑으면
+    범위를 좁혀도 15초가 걸린다. 줄 위치를 미리 적어 두면 **필요한 줄만 읽어서**
+    1초 안에 끝난다. 시연에서 질문마다 15초를 기다릴 수는 없다.
+
+    한 번만 만들면 되고, 재파싱하면 다시 만들어야 한다(줄 위치가 바뀐다).
+        python src/agent/retrieve.py --build-offsets
+    """
+    chunks_path = Path(chunks_path)
+    out_path = Path(out_path) if out_path else chunks_path.with_suffix(".offsets.json")
+    off: dict[str, list] = {}
+    with open(chunks_path, "rb") as f:
+        pos = 0
+        for raw in f:
+            n = len(raw)
+            m = _RCEPT_IN_LINE.search(raw[:140].decode("utf-8", "ignore"))
+            if m:
+                off.setdefault(m.group(1), []).append([pos, n])
+            pos += n
+    out_path.write_text(json.dumps(off, separators=(",", ":")), encoding="utf-8")
+    total = sum(len(v) for v in off.values())
+    print(f"[retrieve] 오프셋 색인: 공시 {len(off):,}건 · 청크 {total:,}개 → {out_path}")
+    return off
+
+
+def read_docs_index(path) -> dict:
+    """`parsed/docs_index.csv` → `{rcept_no: {회사명·공시명·공시일·유형}}`.
+
+    `rcept_no`는 14자리 문자열이다 — 숫자로 읽으면 앞자리 0이 사라져 조인이 조용히 깨진다.
+    """
+    import csv
+    out = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            rno = str(row.get("rcept_no", "")).strip()
+            if not rno:
+                continue
+            out[rno] = {
+                "corp_code": str(row.get("corp_code", "")).strip(),
+                "corp_name": str(row.get("corp_name", "")).strip(),
+                "report_nm": str(row.get("report_nm", "")).strip(),
+                "rcept_dt": str(row.get("rcept_dt", "")).strip(),
+                "category": str(row.get("category", "")).strip(),
+            }
+    return out
+
+
+def docs_for(meta: dict, *, corp: str | None = None, category: str | None = None,
+             since: str | None = None, until: str | None = None) -> set:
+    """조건에 맞는 공시의 `rcept_no` 집합. 색인 범위를 먼저 좁히는 데 쓴다."""
+    out = set()
+    for rno, m in meta.items():
+        if corp and corp not in m["corp_name"]:
+            continue
+        if category and category != m["category"]:
+            continue
+        if since and m["rcept_dt"] < since:
+            continue
+        if until and m["rcept_dt"] > until:
+            continue
+        out.add(rno)
+    return out
+
+
+def attach_meta(chunks: list[dict], meta) -> list[dict]:
+    """청크에 회사명·공시명·공시일·유형을 붙인다. `section_path`를 `section`으로도 둔다.
+
+    `chunks.jsonl`에는 이 정보가 없다(`chunk_id·rcept_no·kind·section_path·text`뿐).
+    근거 표기(철칙 3)와 `content_matches`의 회사명 제외 처리가 이 필드를 쓴다.
+    `meta`는 `docs_index.csv` 경로이거나 `read_docs_index()` 결과다.
+    붙일 수 없으면 조용히 넘어가지 않고 **몇 건을 못 붙였는지 돌려준다.**
+    """
+    if chunks and isinstance(meta, (str, Path)):
+        meta = read_docs_index(meta) if Path(meta).exists() else {}
+    meta = meta or {}
+    missing = 0
+    for c in chunks:
+        m = meta.get(str(c.get("rcept_no", "")))
+        if m:
+            c.update(m)
+        else:
+            missing += 1
+        c.setdefault("section", c.get("section_path", ""))
+    if missing:
+        print(f"[retrieve] 공시 메타를 못 붙인 청크 {missing:,}건 "
+              f"— docs_index.csv가 chunks.jsonl과 같은 재파싱분인지 확인하세요", file=sys.stderr)
+    return chunks
+
+
 @dataclass
 class Index:
     """공시 청크 검색 색인."""
@@ -102,19 +197,79 @@ class Index:
         return cls(chunks=chunks, bm25=BM25(docs))
 
     @classmethod
-    def load(cls, path=None, limit: int | None = None) -> "Index":
-        """`parsed/chunks.jsonl`에서 읽는다. 경로를 주지 않으면 드라이브에서 찾는다."""
+    def load(cls, path=None, limit: int | None = None, *, meta=None,
+             only_rcept=None, kinds=None, keep=None) -> "Index":
+        """`parsed/chunks.jsonl`에서 읽는다. 경로를 주지 않으면 드라이브에서 찾는다.
+
+        **`chunks.jsonl`에는 회사명·공시명이 없다.** 들어 있는 것은
+        `chunk_id · rcept_no · kind · section_path · text (· table_id)`뿐이다.
+        근거 표기(철칙 3)에 필요한 회사명·공시명·공시일은 `parsed/docs_index.csv`에
+        있으므로 `rcept_no`로 붙인다. `meta`에 그 경로를 주거나, 주지 않으면 같은
+        `parsed/` 폴더에서 찾는다.
+
+        `only_rcept`로 특정 공시만, `kinds`로 `text`/`table`만 골라 색인할 수 있다.
+        전체 54.7만 청크를 매번 색인하면 느리므로, 질문이 특정 기업·유형에 대한
+        것이면 **먼저 공시를 좁힌 뒤 색인**하는 쪽이 빠르다(`docs_for()` 참고).
+
+        `keep(chunk)`를 주면 그 함수가 True를 돌려준 청크만 색인한다. 색인 비용의
+        대부분이 **토큰화**(기업 하나 1.1만 청크 = 14초)라 색인에 넣기 전에 거르는
+        것이 중요하다. 정기보고서에서 "재무에 관한 사항" 섹션만 보는 식으로 쓴다.
+        """
         if path is None:
             from paths import data_file          # 드라이브 경로 해석 (ADR-010)
             path = data_file("parsed", "chunks.jsonl")
+        path = Path(path)
+        want = set(map(str, only_rcept)) if only_rcept is not None else None
+        kinds = set(kinds) if kinds else None
         rows = []
+
+        # 오프셋 색인이 있고 범위를 좁혔으면 **필요한 줄만 읽는다** (전체 훑기 15초 → 1초 미만)
+        offs_path = path.with_suffix(".offsets.json")
+        if want is not None and offs_path.exists():
+            offs = json.loads(offs_path.read_text(encoding="utf-8"))
+            with open(path, "rb") as f:
+                for rno in want:
+                    for pos, n in offs.get(str(rno), []):
+                        if limit and len(rows) >= limit:
+                            break
+                        f.seek(pos)
+                        c = json.loads(f.read(n).decode("utf-8"))
+                        if kinds and c.get("kind") not in kinds:
+                            continue
+                        if keep is not None and not keep(c):
+                            continue
+                        rows.append(c)
+            attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
+            return cls(chunks=[], bm25=None) if not rows else cls.from_chunks(rows)
+
         with open(path, encoding="utf-8") as f:
-            for i, line in enumerate(f):
-                if limit and i >= limit:
+            for line in f:
+                if limit and len(rows) >= limit:
                     break
-                line = line.strip()
-                if line:
-                    rows.append(json.loads(line))
+                if not line.strip():
+                    continue
+                # **파싱 전에 거른다.** chunks.jsonl은 1.27GB·54.7만 줄이라
+                # 줄마다 json.loads를 하면 범위를 좁혀도 27초가 걸린다. 접수번호는
+                # 줄 앞머리에 있으니 정규식으로 먼저 뽑아 보고, 원하는 공시가 아니면
+                # 파싱하지 않는다. (키 순서가 바뀌면 아래 fallback이 받는다.)
+                if want is not None:
+                    m = _RCEPT_IN_LINE.search(line, 0, 140)
+                    if m is not None:
+                        if m.group(1) not in want:
+                            continue
+                    elif str(json.loads(line).get("rcept_no")) not in want:
+                        continue
+                c = json.loads(line)
+                if kinds and c.get("kind") not in kinds:
+                    continue
+                if keep is not None and not keep(c):
+                    continue
+                rows.append(c)
+        attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
+        if not rows:
+            # 조건에 맞는 청크가 없으면 **빈 색인**을 돌려준다. 예외를 던지면
+            # 에이전트가 "공시에서 확인되지 않음"으로 답할 기회를 잃는다(철칙 3).
+            return cls(chunks=[], bm25=None)
         return cls.from_chunks(rows)
 
     # ---- 찾기 ------------------------------------------------------------
@@ -144,17 +299,90 @@ class Index:
                 continue
             if require_content and content_matches(c, query) < require_content:
                 continue
+            # `kind`·`table_id`·`chunk_id`도 함께 돌려준다 — 수치 구조화 출력(values.py)이
+            # "이 숫자는 어느 표에서 왔나"를 적어야 하고, 근거 검증(verify.py)이 표의
+            # 행·열 제목을 보려면 표 청크인지 알아야 한다.
             out.append({"score": round(float(score), 3),
                         "rcept_no": str(c.get("rcept_no", "")),
                         "report_nm": str(c.get("report_nm", "")),
                         "rcept_dt": str(c.get("rcept_dt", "")),
                         "corp_name": str(c.get("corp_name", "")),
+                        "corp_code": str(c.get("corp_code", "")),
+                        "stock_code": str(c.get("stock_code", "")),
                         "category": str(c.get("category", "")),
                         "section": str(c.get("section", "")),
+                        "kind": str(c.get("kind", "")),
+                        "chunk_id": str(c.get("chunk_id", "")),
+                        "table_id": str(c.get("table_id", "")),
                         "text": str(c.get("text", ""))})
             if len(out) >= k:
                 break
         return out
+
+
+# ---------------------------------------------------------------------------
+# 색인 캐시 - 같은 범위를 두 번 색인하지 않는다 (개선 ④)
+# ---------------------------------------------------------------------------
+CACHE_DIR = "agent_cache"
+# 이보다 큰 캐시는 저장하지 않는다. 디스크를 채우는 대신 다시 만든다
+CACHE_MAX_MB = 60
+
+
+def cache_dir(chunks_path) -> Path:
+    """캐시를 둘 곳. 데이터 루트의 `agent_cache/` — 원본(parsed/)은 건드리지 않는다."""
+    p = Path(chunks_path).resolve().parent.parent / CACHE_DIR
+    p.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def cache_key(chunks_path, scope: dict) -> str:
+    """캐시 이름. **chunks.jsonl의 크기·수정시각을 섞는다** — 재파싱하면 캐시가
+    자동으로 무효가 되게 하려는 것이다(옛 색인으로 답하면 근거가 틀어진다)."""
+    st = Path(chunks_path).stat()
+    raw = json.dumps({"scope": scope, "size": st.st_size, "mtime": int(st.st_mtime)},
+                     ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def cached_index(chunks_path, scope: dict, build, *, verbose: bool = False) -> "Index":
+    """캐시에 있으면 읽고, 없으면 `build()`로 만들어 저장한다.
+
+    왜 필요한가: 기업 하나의 청크를 색인하는 데 토큰화 14초 + BM25 5초가 든다.
+    시연에서 질문마다 18초를 기다릴 수 없다. 캐시를 읽으면 1초 미만이다.
+    미리 만들어 두려면 `python src/agent/retrieve.py --build-cache`.
+
+    왜 pickle인가 (보안 메모): BM25의 postings/Counter를 JSON으로 적으면 파일이
+    몇 배 커지고 읽는 데 더 오래 걸린다. 여기서 읽는 pickle은 **이 함수가 직접 만들어
+    데이터 루트의 `agent_cache/`에 넣은 파일뿐**이고, 외부에서 받은 파일을 읽지 않는다.
+    `chunks.jsonl`의 크기·수정시각이 이름에 섞여 있어 재파싱하면 저절로 버려진다.
+    남이 준 캐시 파일을 이 폴더에 넣지 말 것 — pickle은 코드 실행이 가능하다.
+    """
+    d = cache_dir(chunks_path)
+    f = d / f"idx_{cache_key(chunks_path, scope)}.pkl"
+    if f.exists():
+        try:
+            with open(f, "rb") as fh:
+                idx = pickle.load(fh)
+            if isinstance(idx, Index):
+                if verbose:
+                    print(f"[색인] 캐시 사용 {f.name} (청크 {len(idx.chunks):,}개)")
+                return idx
+        except Exception as e:                  # 깨진 캐시는 버리고 다시 만든다
+            print(f"[색인] 캐시를 못 읽어 다시 만듭니다: {e}", file=sys.stderr)
+    idx = build()
+    try:
+        tmp = f.with_suffix(".tmp")
+        with open(tmp, "wb") as fh:
+            pickle.dump(idx, fh, protocol=pickle.HIGHEST_PROTOCOL)
+        if tmp.stat().st_size > CACHE_MAX_MB * 1_000_000:
+            tmp.unlink()
+            if verbose:
+                print(f"[색인] 캐시가 {CACHE_MAX_MB}MB를 넘어 저장하지 않았습니다")
+        else:
+            tmp.replace(f)
+    except Exception as e:
+        print(f"[색인] 캐시 저장 실패(동작에는 영향 없음): {e}", file=sys.stderr)
+    return idx
 
 
 def content_matches(hit: dict, query: str, min_len: int = 2) -> int:
@@ -188,3 +416,29 @@ def cite(hit: dict) -> str:
     corp = hit.get("corp_name")
     head = f"{corp} {nm}" if corp else nm
     return f"{head}({hit.get('rcept_dt', '날짜미상')}, 접수번호 {hit.get('rcept_no', '미상')})"
+
+
+def main(argv=None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description="공시 검색 색인 도구")
+    ap.add_argument("--chunks", help="parsed/chunks.jsonl 경로 (기본: 드라이브)")
+    ap.add_argument("--build-offsets", action="store_true",
+                    help="접수번호 → 줄 위치 표를 만든다. 재파싱하면 다시 만들어야 한다")
+    a = ap.parse_args(argv)
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+    path = a.chunks
+    if path is None:
+        from paths import data_file
+        path = data_file("parsed", "chunks.jsonl")
+    if a.build_offsets:
+        build_offsets(path)
+        return 0
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
