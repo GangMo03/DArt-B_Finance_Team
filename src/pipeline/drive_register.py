@@ -21,7 +21,7 @@
   python src/pipeline/drive_register.py --verify-all      # 등록된 전체 ID·크기 점검
 
 등록 후
-  python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh
+  python src/pipeline/fetch_data.py --setup-script --set full --out src/pipeline/cloud_setup.sh
   (cloud_setup.sh가 drive_files.json을 품고 있어서 같이 갱신해야 한다 — README 6절)
 """
 from __future__ import annotations
@@ -149,7 +149,7 @@ def main(argv=None) -> int:
     save(d)
 
     print("\n다음 할 일")
-    print("  1) python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh")
+    print("  1) python src/pipeline/fetch_data.py --setup-script --set full --out src/pipeline/cloud_setup.sh")
     print("  2) git add src/pipeline/drive_files.json src/pipeline/cloud_setup.sh 후 커밋·PR")
     print("  3) 팀 공지 — python src/pipeline/fetch_data.py --set small (또는 core/full) 다시 실행")
     return 0
