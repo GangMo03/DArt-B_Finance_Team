@@ -1,0 +1,7 @@
+# 셸 훅은 반드시 LF로 체크아웃한다. CRLF가 섞이면 `sh`가 shebang을 못 읽어
+# "bad interpreter"로 죽는다 (윈도우는 core.autocrlf=true가 기본이다).
+#
+# **여기에 전역 규칙(`* text=auto`)을 넣지 않는다.** eval/ 아래에는 바이트 단위로
+# 해시가 고정된 원문 스냅샷이 있어서(eval/README.md 5·6절), 전역 재정규화를 하면
+# eval/test_scoring.py·test_fact_006_010_rules.py가 깨진다.
+.githooks/* text eol=lf

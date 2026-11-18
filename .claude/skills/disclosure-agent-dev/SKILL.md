@@ -86,11 +86,13 @@ python src/agent/test_agent.py
 ## 6. 평가와 짝지어 고친다
 
 ```bash
-python eval/run_agent_predictions.py --restart --out eval/predictions_v2.jsonl
-python eval/score.py --pred eval/predictions_v2.jsonl --scope verified --out eval/results/<날짜>_agent_verified.md
-python eval/score.py --pred eval/predictions_v2.jsonl --scope policy  --out eval/results/<날짜>_agent_policy.md
+python eval/validate_golden.py                      # 채점 전 필수 (스키마·유형 배분·홀드아웃)
+python eval/run_agent_predictions.py --restart --out eval/results/<날짜>/predictions.jsonl
+python eval/score.py --pred eval/results/<날짜>/predictions.jsonl --scope verified --out eval/results/<날짜>_agent_verified.md
+python eval/score.py --pred eval/results/<날짜>/predictions.jsonl --scope policy  --out eval/results/<날짜>_agent_policy.md
 ```
 
+- 과거 실행분과 "어느 숫자를 인용해도 되나"는 [eval/results/README.md](../../../eval/results/README.md)
 - **점수가 아니라 실패 목록이 쓸모다.** 첫 실측(2026-11-16, verified 33문항)에서 오답 21건의 정체는 수치 묶음 미제출 15건 + 근거누락 6건이었다
 - `run_agent_predictions.py`는 `numbers`를 비워 넘긴다 → **항목명 → `metric` 매핑이 붙기 전에는 수치 문항이 전부 오답·수동검토로 간다**(결정 A-3)
 - 라우팅을 고치면 **골든셋 거절 문항으로 회귀를 확인**한다. `test_agent.py`의 철칙 테스트가 1차 방어선이다

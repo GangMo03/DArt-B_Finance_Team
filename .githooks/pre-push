@@ -1,0 +1,51 @@
+#!/bin/sh
+# main 직접 푸시를 막는다.
+#
+# 왜 필요한가: 이 리포는 **비공개 + 무료 플랜**이라 GitHub의 브랜치 보호와 룰셋이
+# 둘 다 유료 기능이다(`403 Upgrade to GitHub Pro`). 서버에서 막을 수 없으므로
+# 각자 컴퓨터에서 막는다. CLAUDE.md의 "main에 직접 푸시하지 않는다"를 손으로
+# 지키는 대신 훅이 지킨다.
+#
+# 켜기 (한 번만, 각자):
+#   git config core.hooksPath .githooks
+#
+# 꼭 필요할 때만 우회:
+#   ALLOW_MAIN_PUSH=1 git push origin main
+#
+# git이 표준입력으로 주는 줄: <로컬ref> <로컬sha> <원격ref> <원격sha>
+PROTECTED="main"
+ZERO="0000000000000000000000000000000000000000"
+
+blocked=""
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+    [ -z "$remote_ref" ] && continue
+    branch=$(printf '%s' "$remote_ref" | sed 's#^refs/heads/##')
+    for p in $PROTECTED; do
+        [ "$branch" = "$p" ] && blocked="${blocked:+$blocked }$branch"
+    done
+done
+
+[ -z "$blocked" ] && exit 0
+
+if [ "$ALLOW_MAIN_PUSH" = "1" ]; then
+    echo "pre-push: ALLOW_MAIN_PUSH=1 — '$blocked' 푸시를 허용합니다. 정말 필요한 경우인지 확인하세요." >&2
+    exit 0
+fi
+
+cat >&2 <<MSG
+
+  ✋ pre-push: '$blocked' 브랜치에 직접 푸시할 수 없습니다.
+
+  이 리포의 규칙은 "개인 브랜치 → PR → 리뷰 후 병합"입니다 (CLAUDE.md 작업 철칙 7).
+  main은 CI(.github/workflows/tests.yml)가 지키는 기준선입니다.
+
+  이렇게 하세요:
+      git switch -c <내-브랜치-이름>
+      git push -u origin <내-브랜치-이름>
+      gh pr create                 # 또는 GitHub에서 PR 생성
+
+  정말 직접 푸시해야 한다면(리포 주인만):
+      ALLOW_MAIN_PUSH=1 git push origin main
+
+MSG
+exit 1
