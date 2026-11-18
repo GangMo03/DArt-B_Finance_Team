@@ -43,6 +43,7 @@ jobs:
                    src/analysis/test_panel.py \
                    src/analysis/test_risk_metrics.py \
                    src/agent/test_agent.py \
+                   src/agent/test_report.py \
                    eval/test_scoring.py \
                    eval/test_fact_rules.py \
                    eval/test_fact_006_010_rules.py; do
