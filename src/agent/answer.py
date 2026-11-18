@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import checklists as CL  # noqa: E402
 import items as IT  # noqa: E402
 import tools as T  # noqa: E402
 import values as V  # noqa: E402
@@ -77,6 +78,8 @@ class Answer:
     scope: dict = field(default_factory=dict)
     stage: str = ""                             # 확인불가일 때 어느 겹에서 막혔는지
     note: str = ""                              # 사용자에게 더 보여 줄 말(이유·범위·과거 분포)
+    stats_block: str = ""                       # [과거 반응 통계] (tools.format_staged)
+    checks_block: str = ""                      # [확인할 점] (checklists.format_checklist)
 
     def citations(self) -> list[str]:
         """근거 접수번호. 14자리만, 중복 없이 (철칙 3)."""
@@ -90,20 +93,38 @@ class Answer:
         사용자에게는 보여 주고 채점에서는 섞이지 않게 한다 — 같은 행동(거절·확인불가)이
         덧붙인 설명 때문에 다른 점수를 받으면 평가가 행동을 못 본다."""
         return {"text": self.text, "values": self.values, "route": self.kind,
+                "stats_block": self.stats_block, "checks_block": self.checks_block,
                 "citations": self.citations(), "refused": self.kind == "거절",
                 "note": self.note}
 
     def __str__(self) -> str:
-        s = self.text
+        """세 블록으로 낸다 — **공시 원문 수치 / 과거 반응 통계 / 확인할 점.**
+
+        왜 나누나: 경쟁 서비스 조사에서 본 약점이 "공시 수치와 과거 통계와 해석이
+        한 덩어리로 섞여 무엇이 사실이고 무엇이 집계인지 모른다"는 것이었다
+        (`research/references/기존서비스-조사-요약.md`). 블록을 나누면 **공시에서
+        읽은 값**과 **과거 사건 집계**와 **사용자가 직접 볼 것**이 구분된다.
+        없는 블록은 빠진다 — 거절·되묻기 답변은 첫 블록만 나온다.
+        """
+        parts = []
+        head = self.text
         if self.note:
-            s += "\n" + self.note
+            head += "\n" + self.note
         if self.values:
-            s += "\n\n수치 (전부 공시 표에서 읽은 값입니다)\n" + V.format_values(self.values)
+            head = ("[공시 원문 수치]\n" + head
+                    + "\n\n수치 (전부 공시 표에서 읽은 값입니다)\n"
+                    + V.format_values(self.values))
+        parts.append(head)
         if self.evidence:
-            s += "\n\n근거"
+            ev = "근거"
             for e in self.evidence:
-                s += f"\n  - {cite(e)}"
-        return s
+                ev += f"\n  - {cite(e)}"
+            parts.append(ev)
+        if self.stats_block:
+            parts.append(self.stats_block)
+        if self.checks_block:
+            parts.append(self.checks_block)
+        return "\n\n".join(parts)
 
 
 # ---------------------------------------------------------------------------
@@ -161,6 +182,27 @@ def scope_note(scope: dict) -> str:
 # ---------------------------------------------------------------------------
 # 답변
 # ---------------------------------------------------------------------------
+def past_reaction(category: str | None, *, subtype: str | None = None,
+                  debt_q: str | None = None, car_path=None) -> dict | None:
+    """과거 반응 통계. **비교 범위를 단계적으로 넓힌다** (tools.staged_stats).
+
+    순서는 하위유형×재무위험 -> 하위유형 -> 사건 가족이고 표본 30건을 처음 넘는
+    단계에서 멈춘다. `event_panel.csv`가 없으면 `car_table`만 보는 옛 경로로
+    내려간다 — 분석 산출물이 아직 없을 때 에이전트가 죽지 않게.
+    """
+    if not category:
+        return None
+    try:
+        return T.staged_stats(category, subtype=subtype, debt_q=debt_q)
+    except FileNotFoundError:
+        try:
+            return T.event_stats(category, path=car_path)
+        except Exception:
+            return None
+    except Exception:
+        return None
+
+
 def answer(question: str, *, index: Index | None = None, car_path=None,
            k: int = 3, scope: dict | None = None) -> Answer:
     """질문 하나에 대한 답. 근거를 못 붙이면 확인 불가로 돌려준다."""
@@ -221,14 +263,11 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     if REACTION.search(q) or HISTORY.search(q):
         cat = _first_category(q, car_path)
         if cat:
-            try:
-                s = T.event_stats(cat, path=car_path)
-                if s["n"] > 0:
-                    return Answer("이벤트반응", T.format_stats(s), stats=s, scope=scope)
-            except FileNotFoundError:
-                pass          # 분석 결과가 아직 없으면 사실 조회로 넘어간다
-            except Exception:
-                pass
+            s = past_reaction(cat, car_path=car_path)
+            if s and s.get("n", 0) > 0:
+                return Answer("이벤트반응", T.format_staged(s) if "level" in s
+                              else T.format_stats(s), stats=s, scope=scope,
+                              checks_block=CL.format_checklist(cat))
 
     # 4) 무엇을 묻는지 모르면 되묻는다 (개선 ④) --------------------------------
     if not scope.get("items") and not scope.get("said_categories"):
@@ -282,7 +321,15 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     if not vals and any(it.kind == "수치" for it in verdict.items):
         body += ("\n\n[주의] 표에서 숫자를 구조화해 뽑지 못했습니다. 위 원문을 직접 "
                  "확인해 주세요 — 지어낸 숫자를 쓰지 않습니다.")
-    return Answer("사실조회", body, evidence=kept, values=vals, scope=scope)
+    # 사실 조회에도 **같은 유형의 과거 반응과 확인할 점을 붙인다.** 공시 수치 하나만
+    # 보여 주면 "이게 큰 건지 작은 건지"를 사용자가 판단할 재료가 없다. 단 블록을
+    # 나눠서 **공시에서 읽은 값과 과거 집계를 섞지 않는다.**
+    cat = str(top.get("category", "")) or None
+    s = past_reaction(cat, car_path=car_path) if cat else None
+    return Answer("사실조회", body, evidence=kept, values=vals, scope=scope,
+                  stats=s,
+                  stats_block=(T.format_staged(s) if s and s.get("n_calc") else ""),
+                  checks_block=CL.format_checklist(cat))
 
 
 def _first_category(q: str, car_path) -> str | None:
