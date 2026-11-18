@@ -384,7 +384,7 @@ cat > "$D/bin/drive_files.json" <<'__DARTB_JSON_EOF__'
     {
       "path": "데이터_수정기록.md",
       "id": "1ToGnZ8P5nOpukOGCIKA9ZvZ2cn2PmiAY",
-      "size": 2246,
+      "size": 3564,
       "set": "small"
     },
     {
