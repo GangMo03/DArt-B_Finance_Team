@@ -100,6 +100,17 @@ def expanding_firm_mean(metrics: pd.DataFrame, col: str) -> pd.DataFrame:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="조건별 분석용 이벤트 패널 만들기")
     ap.add_argument("--data", help="데이터 폴더")
+    ap.add_argument("--available-from", choices=("api", "original"), default="api",
+                    help="재무 지표의 공개일 기준. api(기본)=재무 API가 가리키는 공시일, "
+                         "original=같은 기간 정기보고서의 최초 공시일. "
+                         "original은 결측을 471->288건으로 줄이지만 재작성값을 원공시일에 "
+                         "쓰는 누수 위험이 있다 (_workspace/p5_... 회의자료 1-2절)")
+    ap.add_argument("--restated-values", choices=("api", "original"), default="api",
+                    help="재작성(restated) 보고서의 부채비율을 무엇으로 계산할지. "
+                         "api(기본)=재무 API의 재작성값, original=최초 공시 원문의 "
+                         "부채총계·자본총계 파싱값(parsed/validation.csv 정정비교). "
+                         "--available-from original과 같이 쓰면 날짜와 숫자가 둘 다 "
+                         "그 시점 것이 된다 (_workspace/p5_... 회의자료 1-2절)")
     ap.add_argument("--analysis", default="analysis_market_adj",
                     help="car_table이 있는 폴더 이름 (기본: analysis_market_adj = 주 결과)")
     a = ap.parse_args(argv)
@@ -120,10 +131,61 @@ def main(argv=None) -> int:
     # 2. 재무지표 — 보고서 공시일부터 사용 가능 (철칙 1)
     print("[2/6] 재무지표 (as_of 사건일)")
     fin = keys.read_table(root / "meta" / "financials_api.csv")
+    # 추가 수집분(2022 3분기 등)은 **별도 파일**에 있다. 원본을 덮어쓰지 않으려고
+    # 나눠 뒀으므로(철칙 5) 읽을 때 합친다. 없으면 그냥 넘어간다.
+    extra_p = root / "meta" / "financials_api_extra.csv"
+    if extra_p.exists():
+        extra = keys.read_table(extra_p)
+        # **이미 원본에 있는 (기업·연도·보고서)는 버린다.** 같은 기간이 두 번 들어오면
+        # 차입금처럼 **여러 행을 합산하는 계정이 두 배가 된다**(risk_metrics.borrowings).
+        # extra는 "원본에 없는 기간"을 담는 파일이므로 기간 단위로 거르는 것이 맞다.
+        have = set(zip(fin["corp_code"].astype(str), fin["bsns_year"].astype(str),
+                       fin["reprt_code"].astype(str)))
+        key3 = list(zip(extra["corp_code"].astype(str), extra["bsns_year"].astype(str),
+                        extra["reprt_code"].astype(str)))
+        keep = [k not in have for k in key3]
+        dropped = len(extra) - sum(keep)
+        extra = extra[keep]
+        before = len(fin)
+        fin = pd.concat([fin, extra], ignore_index=True)
+        print(f"  추가 재무 {len(extra):,}행 합침 ({before:,} -> {len(fin):,}) — {extra_p.name}"
+              + (f" · 원본에 이미 있는 기간 {dropped:,}행은 버렸다(이중 합산 방지)" if dropped else ""))
     filings = keys.read_table(root / "meta" / "filings_selected.csv")
-    metrics = rm.build_metrics(fin, filings)
+    # 수집 범위 밖(2022년) 공시 목록 — **공개일 찾기에만** 쓴다.
+    #
+    # 왜 필요한가: 2022 3분기 재무를 추가 수집해도(--fin-extra 2022:11014) 그 보고서의
+    # **공시일을 모르면 쓸 수 없다.** attach_available_from이 공시일을 filings에서 찾는데
+    # 2022-11 공시가 수집 범위(2023-01-01~) 밖이라 available_from이 NaT가 되고,
+    # as_of가 그 행을 버린다(실측 49행 중 48행). 그래서 목록만 따로 받아 붙인다:
+    #   python src/pipeline/dart_collect.py filings --filings-extra 20221001:20221231
+    # **사건 모집단은 늘지 않는다** — car_table(=수집 대상 공시)만이 사건이고,
+    # 이 파일은 날짜 조회용이다 (수집 기간 고정: ADR-003).
+    extra_f = sorted((root / "meta").glob("filings_extra_*.csv"))
+    if extra_f:
+        add = pd.concat([keys.read_table(p) for p in extra_f], ignore_index=True)
+        need = [c for c in ("corp_code", "rcept_no", "rcept_dt", "report_nm") if c in add]
+        before = len(filings)
+        filings = pd.concat([filings, add[need]], ignore_index=True).drop_duplicates("rcept_no")
+        print(f"  수집 범위 밖 공시 목록 {len(add):,}건 합침 ({before:,} -> {len(filings):,}) — "
+              f"{', '.join(p.name for p in extra_f)} (공개일 조회용)")
+    # 재작성 행의 수치를 원문으로 되돌리는 옵션 — 원문 대조값은 parsed/validation.csv에만 있다
+    val = None
+    if a.restated_values == "original":
+        val_p = root / "parsed" / "validation.csv"
+        if not val_p.exists():
+            raise SystemExit(f"{val_p} 가 없습니다 (fetch_data.py --set small). "
+                             "--restated-values original은 이 파일이 있어야 합니다.")
+        val = pd.read_csv(val_p, dtype=str)
+    metrics = rm.build_metrics(fin, filings, prefer_original_date=(a.available_from == "original"),
+                               validation=val)
     print(f"  재무 보고서 {len(metrics):,}행 (기업 {metrics['corp_code'].nunique()}개), "
           f"공개일 확인 {int(metrics['available_from'].notna().sum()):,}행")
+    if "restated" in metrics:
+        n_re = int(metrics["restated"].sum())
+        swapped = int((metrics.get("debt_ratio_source", pd.Series(dtype=str)) == "원공시파싱").sum())
+        print(f"  재작성(restated) 보고서 {n_re:,}행"
+              + (f" · 그중 부채비율을 원문값으로 되돌린 행 {swapped:,}개" if a.restated_values == "original"
+                 else " (수치는 API 재작성값 그대로 — --restated-values original로 바꿀 수 있다)"))
     metrics = expanding_firm_mean(metrics, MAIN_RISK)
     # merge_asof는 조인 키의 dtype이 정확히 같아야 한다. keys.read_table은 pandas StringDtype을
     # 주고 risk_metrics는 object(str)을 주므로, 둘 다 평범한 str로 맞춘다.
@@ -155,6 +217,34 @@ def main(argv=None) -> int:
         print(f"  events_base 조인: {hit:,}건에 subtype (나머지는 하위유형이 없는 유형)")
     else:
         print("  events_base.csv 없음 — subtype 없이 진행")
+
+    # 3-b. 자회사 공시 표시 — **보고서명이 기준이다**
+    #
+    # `유상증자결정(종속회사의주요경영사항)`은 **해외·종속회사의 증자**를 모회사가
+    # 알리는 공시다. 모회사 주주에게는 다른 사건이라 같은 유형으로 묶어 평균을 내면
+    # 안 된다(결정 B-3). 실측: 단독 사건 3,743건 중 320건이고 **자본조달 묶음은
+    # 62%가 자회사 공시**다 — 빼면 그 묶음 CAR(0,+1) 중앙값이 -0.85%에서 +0.23%로
+    # 부호가 바뀐다.
+    #
+    # `events_base.subsidiary_report`만으로는 모자란다. 그 플래그가 True인데 보고서명에
+    # 표기가 없는 경우는 0건이고, 반대로 **보고서명에만 있는 경우가 50건**이다
+    # (`주요사항보고서(유상증자결정)(자회사의 주요경영사항)` 등). 게다가 플래그가 빈
+    # 값인 사건이 793건이다. 그래서 보고서명을 기준으로 삼고 플래그를 합집합으로 더한다.
+    print("[3-b/6] 자회사 공시 표시")
+    nm = panel["report_nm"].astype(str) if "report_nm" in panel else pd.Series("", index=panel.index)
+    if "report_nm" not in panel:
+        docs = root / "parsed" / "docs_index.csv"
+        if docs.exists():
+            di = keys.read_table(docs)[["rcept_no", "report_nm"]].drop_duplicates("rcept_no")
+            panel = panel.merge(di, on="rcept_no", how="left")
+            nm = panel["report_nm"].astype(str)
+    by_name = nm.str.contains("종속회사|자회사", regex=True, na=False)
+    by_flag = (panel["subsidiary_report"].astype(str).str.lower() == "true"
+               if "subsidiary_report" in panel else False)
+    panel["is_subsidiary"] = by_name | by_flag
+    n_sub = int(panel["is_subsidiary"].sum())
+    print(f"  자회사 공시 {n_sub:,}건 (보고서명 {int(by_name.sum()):,} / 플래그 "
+          f"{int(by_flag.sum()) if hasattr(by_flag, 'sum') else 0:,})")
 
     # 4. 유형 묶음과 연도
     print("[4/6] 유형 묶음 · 연도")

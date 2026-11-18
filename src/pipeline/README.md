@@ -126,7 +126,33 @@ python src/pipeline/fetch_data.py --check        # 무엇이 있는지만 보기
 - **Claude Code 클라우드 세션**은 세션 시작 훅이 알아서 받습니다. 환경 설정에서 할 일:
   1. 네트워크 액세스 → **사용자 지정(Custom)** → `drive.usercontent.google.com` 추가, "기본 목록 포함" 체크
   2. (선택, 권장) **설정 스크립트**에 `cloud_setup.sh` 내용을 통째로 붙여 넣기 → 데이터가 환경 캐시에 들어가 다음 세션부터 바로 시작
-  - `cloud_setup.sh`는 `python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh`로 다시 만듭니다. `fetch_data.py`나 `drive_files.json`을 고치면 다시 만들고, 환경 설정에도 다시 붙여 넣으세요.
+  - `cloud_setup.sh`는 `python src/pipeline/fetch_data.py --setup-script --set full --out src/pipeline/cloud_setup.sh`로 다시 만듭니다(`>`는 윈도우에서 UTF-16으로 깨집니다 — 6-1절). `fetch_data.py`나 `drive_files.json`을 고치면 다시 만들고, 환경 설정에도 다시 붙여 넣으세요.
+
+### 6-1. 드라이브에 **새 파일**을 올렸을 때 — 등록 절차
+
+추가 수집분(`meta/financials_api_extra.csv`, `meta/filings_extra_*.csv` 등)은 드라이브에 올리고 **`drive_files.json`에 등록해야** 팀원·클라우드 세션이 받습니다.
+
+1. **드라이브에 올립니다** — `DArtB_공시데이터` 폴더 안, **로컬과 같은 상대 경로**로. 예: `meta/financials_api_extra.csv`는 드라이브의 `DArtB_공시데이터/meta/` 안에
+2. 올린 파일 → **공유 → 링크 복사** (폴더가 "링크가 있는 모든 사용자 — 뷰어"면 파일도 그 설정을 물려받습니다)
+3. **등록** — 링크를 그대로 붙여 넣습니다. 크기는 로컬 파일에서 읽고, 그 ID로 실제 내려오는지까지 확인합니다
+
+   ```bash
+   python src/pipeline/drive_register.py meta/financials_api_extra.csv "<복사한 링크>"
+   python src/pipeline/drive_register.py meta/filings_extra_20221001_20221231.csv "<복사한 링크>"
+   python src/pipeline/drive_register.py --verify-all      # 등록된 전체 ID·크기 점검
+   ```
+
+4. **`cloud_setup.sh`를 다시 만듭니다** (`drive_files.json`을 품고 있습니다). **`>` 대신 `--out`을 쓰세요**
+
+   ```bash
+   python src/pipeline/fetch_data.py --setup-script --set full --out src/pipeline/cloud_setup.sh
+   ```
+
+   > **윈도우에서 `>`로 쓰면 깨집니다.** PowerShell 5.1의 `>`는 **UTF-16(BOM 포함)**으로 쓰고 한글을 `?`로 바꿉니다. 그러면 `#!/bin/bash`를 못 읽어 클라우드 설정이 조용히 실패합니다(2026-11-18에 실제로 겪었습니다 — 21KB 파일이 39KB UTF-16이 됐습니다). `--out`은 UTF-8·LF로 직접 씁니다.
+
+5. `drive_files.json`·`cloud_setup.sh`를 커밋·PR하고, 팀에 **`fetch_data.py --set small` 다시 실행**을 공지합니다
+
+> **`size`를 손으로 적지 마세요.** `fetch_data.py`는 크기로 최신 여부를 판단합니다 — 틀린 크기는 "팀원이 옛 파일을 계속 쓰는" 조용한 사고가 됩니다. 그래서 스크립트가 로컬 파일에서 읽습니다.
 
 ---
 
@@ -195,6 +221,7 @@ python src/pipeline/check_parse_quality.py --data "G:/내 드라이브/DArtB_공
 | `market_convert.py` | 직접 모은 주가 CSV → 표준 분석 입력 형식 (정본, ADR-011) |
 | `fetch_data.py` | 드라이브의 수집·파싱 결과 내려받기 (표준 라이브러리만) |
 | `drive_files.json` | 드라이브 파일 ID 목록 (fetch_data.py가 읽음) |
+| `drive_register.py` | 드라이브에 새로 올린 파일을 `drive_files.json`에 등록·검증 (6-1절) |
 | `cloud_setup.sh` | 클라우드 환경 설정 스크립트 (fetch_data.py로 생성, 붙여 넣기용) |
 | `데이터_설명.md` | 팀원용 데이터 설명서 (결과 폴더에 자동 복사) |
 
