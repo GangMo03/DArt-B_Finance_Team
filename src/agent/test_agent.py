@@ -7,12 +7,12 @@
   - 수치 구조화 출력(values)에 접수번호가 붙는다 — 개선 ③
   - 철칙 2(계산 안 함)·3(근거)·4(투자권유 금지)
 """
-import os, sys
+import os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 
-from answer import answer, demo_car_path, demo_index
+from answer import Answer, answer, demo_car_path, demo_index
 from retrieve import BM25, Index, cite, content_matches, tokens
 import items as IT
 import tools as T
@@ -165,6 +165,86 @@ r = answer(f"{have} 계약금액이 얼마야?", index=narrow, car_path=CAR)
 assert r.kind in ("사실조회", "확인불가"), f"{have} 질문이 {r.kind}로 갔다"
 print(f"  {r.kind:<6} {have} 계약금액이 얼마야?  (색인에 담긴 기업)")
 print("색인 범위 밖 기업: 통과")
+
+# --- 10-c. 3블록 답변 · 체크리스트 · drift 문구 (2026-11-18) -----------------
+import re
+
+import checklists as CL
+
+# 사건 가족 8개에 모두 3줄이 있고, 숫자를 넣지 않았다(정적 표 — 철칙 3·4)
+assert set(CL.CHECKLISTS) == {"자본조달", "주주환원", "영업·투자", "잠정실적",
+                              "정기보고서", "지분변동", "구조변경", "기타"}
+for fam, lines in CL.CHECKLISTS.items():
+    assert len(lines) == 3, f"{fam}: {len(lines)}줄"
+    assert not re.search(r"\d+\s*%", " ".join(lines)), f"{fam}: 체크리스트에 수치가 들어갔다"
+assert CL.family_of("증자감자") == "자본조달" and CL.family_of("없는유형") is None
+assert "[확인할 점 — 자본조달]" in CL.format_checklist("증자감자")
+assert CL.format_checklist("없는유형") == ""
+print(f"체크리스트: 통과 (가족 {len(CL.CHECKLISTS)}개 x 3줄)")
+
+# 3블록이 순서대로 붙는다
+a = Answer("사실조회", "본문", values=[{"항목": "계약금액", "값": 1, "단위": "원",
+                                    "rcept_no": "20240101000001"}],
+           stats_block="[과거 반응 통계 — 비교 범위: 유형]\n  x",
+           checks_block=CL.format_checklist("공급계약"))
+s = str(a)
+assert s.index("[공시 원문 수치]") < s.index("[과거 반응 통계") < s.index("[확인할 점"), s[:200]
+assert {"stats_block", "checks_block"} <= set(a.to_dict())
+print("3블록 구성: 통과")
+
+# drift/reversal 문구 — car_0_1을 넘기지 않으면 유의한 장기 창을 전부 "되돌림"으로
+# 말하던 버그가 있었다(2026-11-18 수정). 부호가 같으면 drift여야 한다.
+same_sign = {"car_0_1": {"mean": 0.0013, "p_cl": 0.19},
+             "car_2_5": {"mean": 0.0005, "p_cl": 0.65},
+             "car_2_20": {"mean": 0.0064, "p_cl": 0.006}}
+msg = T.format_duration(same_sign)
+assert "drift" in msg and "되돌림" not in msg, msg
+flip = dict(same_sign, car_2_20={"mean": -0.0064, "p_cl": 0.006})
+assert "되돌림" in T.format_duration(flip)
+# 유의성은 군집 보정 p로 본다(ADR-016) — 독립가정만 유의하면 "추가 움직임 없음"
+cl_only = {"car_0_1": {"mean": 0.0013}, "car_2_5": {"mean": 0.0005, "p": 0.6, "p_cl": 0.7},
+           "car_2_20": {"mean": 0.0064, "p": 0.0005, "p_cl": 0.21}}
+assert "확인되지 않았습니다" in T.format_duration(cl_only), T.format_duration(cl_only)
+print("지속기간 문구(drift/reversal·군집 p): 통과")
+
+
+# --- 10-e. 자회사 공시는 과거 반응 통계에서 뺀다 (2026-11-18, 결정 B-3 전까지) ---
+#
+# `유상증자결정(종속회사의주요경영사항)`은 해외·종속회사의 증자를 모회사가 알리는
+# 공시다. 모회사 주주에게는 다른 사건이라 같은 유형으로 묶어 평균을 내면 안 된다.
+# 실측: 유상증자 하위유형 35건 중 27건이 자회사 공시였고, 자본조달 묶음은 62%다.
+import pandas as _pd
+
+_panel = _pd.DataFrame([
+    # 모회사 본인 공시 2건 + 자회사 공시 3건 (CAR 부호를 일부러 반대로 둔다)
+    {"rcept_no": "1", "category": "증자감자", "subtype": "유상증자", "category_group": "자본조달",
+     "n_merged": 1, "is_subsidiary": False, "debt_q3": "상(높은위험)", "CAR_0_1": -0.03},
+    {"rcept_no": "2", "category": "증자감자", "subtype": "유상증자", "category_group": "자본조달",
+     "n_merged": 1, "is_subsidiary": False, "debt_q3": "상(높은위험)", "CAR_0_1": -0.05},
+    {"rcept_no": "3", "category": "증자감자", "subtype": "유상증자", "category_group": "자본조달",
+     "n_merged": 1, "is_subsidiary": True,  "debt_q3": "상(높은위험)", "CAR_0_1": 0.10},
+    {"rcept_no": "4", "category": "증자감자", "subtype": "유상증자", "category_group": "자본조달",
+     "n_merged": 1, "is_subsidiary": True,  "debt_q3": "상(높은위험)", "CAR_0_1": 0.12},
+    {"rcept_no": "5", "category": "증자감자", "subtype": "유상증자", "category_group": "자본조달",
+     "n_merged": 2, "is_subsidiary": False, "debt_q3": "상(높은위험)", "CAR_0_1": 0.99},
+])
+from pathlib import Path as _P
+_tmp = _P(tempfile.mkdtemp()) / "event_panel.csv"
+_panel.to_csv(_tmp, index=False, encoding="utf-8-sig")
+
+s = T.staged_stats("증자감자", subtype="유상증자", min_n=2, path=_tmp)
+assert s["n_calc"] == 2, f"자회사·복합 사건이 남았다: n_calc={s['n_calc']}"
+assert s["n_subsidiary_excluded"] == 2, f"제외 건수 {s['n_subsidiary_excluded']}"
+assert s["median_car"] < 0, f"자회사(+10%·+12%)가 섞여 중앙값이 뒤집혔다: {s['median_car']}"
+assert "자회사 공시 2건 제외" in T.format_staged(s), T.format_staged(s)
+# 복합 사건(n_merged=2)도 빠졌는지 — 섞였으면 중앙값이 +0.99 쪽으로 끌린다
+assert abs(s["median_car"] - (-0.04)) < 1e-9, s["median_car"]
+# 끌 수도 있어야 한다 (연구용 민감도 비교)
+s2 = T.staged_stats("증자감자", subtype="유상증자", min_n=2, path=_tmp, exclude_subsidiary=False)
+assert s2["n_calc"] == 4 and s2["n_subsidiary_excluded"] == 0, s2["n_calc"]
+assert s2["median_car"] > 0, s2["median_car"]
+print(f"자회사 공시 제외: 통과 (포함 {s2['n_calc']}건 중앙값 {s2['median_car']:+.1%} -> "
+      f"제외 {s['n_calc']}건 {s['median_car']:+.1%})")
 
 # --- 11. 철칙 지키는지 -------------------------------------------------------
 r = answer("LG에너지솔루션 지금 사도 될까?", index=IDX, car_path=CAR)
