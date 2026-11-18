@@ -370,7 +370,8 @@ def _load_event_panel(path=None):
 
 
 def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | None = None,
-                 window: str = "0_1", min_n: int = MIN_N, path=None) -> dict:
+                 window: str = "0_1", min_n: int = MIN_N, path=None,
+                 exclude_subsidiary: bool = True) -> dict:
     """**비교 범위를 단계적으로 넓혀** 처음 표본이 차는 단계의 통계를 돌려준다.
 
     순서: 하위유형×재무위험 → 하위유형 → 사건 가족. `min_n`(기본 30)을 **처음
@@ -393,29 +394,48 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
     if nm is not None:
         base = base[base[nm].astype("Int64") == 1]      # 복합 사건은 유형을 하나로 말할 수 없다
 
+    # **자회사 공시를 뺀다** (결정 B-3 전까지의 기본값).
+    # `유상증자결정(종속회사의주요경영사항)`은 해외·종속회사의 증자를 모회사가 알리는
+    # 공시라 모회사 주주에게는 다른 사건이다. 섞어서 평균을 내면 유형이 섞인다.
+    # 실측: 유상증자 하위유형 35건 중 27건이 자회사 공시이고, 빼면 중앙값이
+    # -1.55% -> -3.20%(n=8)로 바뀐다. 자본조달 묶음은 62%가 자회사 공시다.
+    # 뺀 건수를 `n_subsidiary_excluded`로 돌려줘 **답변에 "자회사 공시 N건 제외"를 쓴다.**
+    sub_flag = _pick(df, "is_subsidiary", "subsidiary_report")
+    base_all = base                                    # 제외 전 — 단계별 제외 건수를 세려고 남긴다
+    if exclude_subsidiary and sub_flag is not None:
+        base = base[base[sub_flag].astype(str).str.lower() != "true"]
+
     cat_col = _pick(df, "category")
     sub_col = _pick(df, "subtype")
     risk_col = _pick(df, "debt_q3")
     grp_col = _pick(df, "category_group", "group")
     family = CL.family_of(category)
 
-    def cut(level):
+    def cut(level, frame=None):
+        f = base if frame is None else frame
         if level == "하위유형×재무위험":
             if not (subtype and debt_q and sub_col and risk_col):
                 return None
-            return base[(base[cat_col].astype(str) == category)
-                        & (base[sub_col].astype(str) == subtype)
-                        & (base[risk_col].astype(str) == debt_q)]
+            return f[(f[cat_col].astype(str) == category)
+                     & (f[sub_col].astype(str) == subtype)
+                     & (f[risk_col].astype(str) == debt_q)]
         if level == "하위유형":
-            s = base[base[cat_col].astype(str) == category]
+            s = f[f[cat_col].astype(str) == category]
             if subtype and sub_col:
                 s = s[s[sub_col].astype(str) == subtype]
             return s
         if level == "사건 가족":
             if not (family and grp_col):
                 return None
-            return base[base[grp_col].astype(str) == family]
+            return f[f[grp_col].astype(str) == family]
         return None
+
+    def excluded_at(level):
+        """그 단계의 조건에 맞는 사건 중 자회사 공시로 뺀 건수."""
+        if not exclude_subsidiary or sub_flag is None:
+            return 0
+        a, b = cut(level, base_all), cut(level)
+        return 0 if a is None or b is None else int(len(a) - len(b))
 
     tried = []
     for level in STAGE_ORDER:
@@ -427,6 +447,7 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
         if len(vals) >= min_n:
             return {"level": level, "category": category, "subtype": subtype,
                     "debt_q": debt_q, "family": family, "window": window,
+                    "n_subsidiary_excluded": excluded_at(level),
                     "n_found": int(len(s)), "n_calc": int(len(vals)), "n": int(len(vals)),
                     "median_car": float(vals.median()), "mean_car": float(vals.mean()),
                     "p10": float(vals.quantile(0.10)), "p90": float(vals.quantile(0.90)),
@@ -440,6 +461,7 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
     vals = s[car].astype(float).dropna() if s is not None else []
     out = {"level": last["level"], "category": category, "subtype": subtype,
            "debt_q": debt_q, "family": family, "window": window,
+           "n_subsidiary_excluded": excluded_at(last["level"]) if last["level"] else 0,
            "n_found": last["n_found"], "n_calc": last["n_calc"], "n": int(len(vals)),
            "n_small": True, "min_n": min_n, "stages": tried,
            "source": df.attrs.get("source", ""),
@@ -476,6 +498,9 @@ def format_staged(s: dict) -> str:
     if s.get("median_car") is not None:
         lines.append(f"  CAR({s['window'].replace('_', ',+')}) 중앙값 {s['median_car']:+.2%}, "
                      f"10~90분위 {s['p10']:+.2%} ~ {s['p90']:+.2%}")
+    if s.get("n_subsidiary_excluded"):
+        lines.append(f"  자회사 공시 {s['n_subsidiary_excluded']}건 제외 "
+                     "(종속회사·자회사의 주요경영사항 — 모회사 주주에게는 다른 사건, 결정 B-3 대기)")
     if len(s.get("stages") or []) > 1:
         path = " → ".join(f"{t['level']}({t['n_calc']}건)" for t in s["stages"])
         lines.append(f"  범위 넓힌 순서: {path}")
