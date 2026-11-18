@@ -186,11 +186,94 @@ def attach_available_from(w: pd.DataFrame, filings: pd.DataFrame,
     return w
 
 
+ORIGINAL_VALUE_ACCOUNTS = ("부채총계", "자본총계")
+
+
+def original_parsed_values(validation: pd.DataFrame) -> pd.DataFrame:
+    """정정 재작성본 접수번호 → **그 기간 최초 공시 원문**의 부채총계·자본총계.
+
+    `parsed/validation.csv`의 `대조기준 == "정정비교"` 행을 쓴다. 그 행은
+    "원문 표에서 파싱한 값(parsed_value, 공시 당시 숫자)"과 "재무 API 값
+    (api_values, 마지막 정정본의 재작성 숫자)"을 나란히 담고 있어서,
+    **그날 시장이 실제로 본 숫자**를 되살릴 수 있는 유일한 자료다.
+
+    한 정정본이 원공시 + 중간 정정 여러 건과 대조될 수 있다(실측 최대 3건).
+    그중 **접수번호가 가장 이른 것**(= 최초 공시)만 남긴다.
+
+    반환: api_rcept_no · orig_rcept_no · 부채총계 · 자본총계 · 두 계정의 대조 status
+    """
+    v = validation.copy()
+    v.columns = [str(c).lstrip("﻿") for c in v.columns]
+    if "대조기준" not in v.columns:
+        raise ValueError("validation.csv에 '대조기준' 열이 없습니다 — 재파싱본인지 확인하세요")
+    v = v[(v["대조기준"] == "정정비교") & (v["account"].isin(ORIGINAL_VALUE_ACCOUNTS))].copy()
+    if v.empty:
+        return pd.DataFrame(columns=["api_rcept_no", "orig_rcept_no", *ORIGINAL_VALUE_ACCOUNTS])
+    v["parsed_value"] = _num(v["parsed_value"])
+    v["api_rcept_no"] = v["api_rcept_no"].astype(str)
+    v["rcept_no"] = v["rcept_no"].astype(str)
+    first = v.groupby("api_rcept_no")["rcept_no"].min().rename("orig_rcept_no")
+    v = v.merge(first, on="api_rcept_no")
+    v = v[v["rcept_no"] == v["orig_rcept_no"]]
+    val = v.pivot_table(index="api_rcept_no", columns="account", values="parsed_value", aggfunc="first")
+    st = v.pivot_table(index="api_rcept_no", columns="account", values="status", aggfunc="first")
+    st.columns = [f"status_{c}" for c in st.columns]
+    out = val.join(st).join(first).reset_index()
+    for c in ORIGINAL_VALUE_ACCOUNTS:
+        if c not in out.columns:
+            out[c] = np.nan
+    return out.dropna(subset=list(ORIGINAL_VALUE_ACCOUNTS))
+
+
+def apply_original_values(w: pd.DataFrame, validation: pd.DataFrame, *, tol: float = 1e-4) -> pd.DataFrame:
+    """`restated` 행의 **부채비율만** 최초 공시 원문 파싱값으로 다시 계산한다.
+
+    왜: `prefer_original=True`는 공개일만 앞당긴다. 수치는 여전히 API가 준
+    재작성값이라, 원공시일에 그 값을 쓰면 그날 몰랐던 숫자를 쓰는 셈이다
+    (철칙 1). 원문 파싱값으로 바꾸면 날짜와 숫자가 둘 다 그 시점 것이 된다.
+
+    `tol`보다 작은 차이는 **바꾸지 않는다** — 원문 표는 백만원 단위로 반올림돼
+    있어 같은 숫자여도 끝자리가 다르다(실측 64행 중 55행이 0.01%p 미만 차이).
+    단위 반올림 때문에 정밀도를 떨어뜨릴 이유가 없다.
+
+    부채비율만 바꾸는 이유: validation.csv가 대조하는 계정이 여섯 개뿐이고
+    그중 재무상태표 계정이 자산·부채·자본총계다. 이자보상배율·유동비율은
+    원문 대조값이 없어 손대지 않는다 — 섞어 쓰면 어떤 행이 어느 시점 숫자인지
+    말할 수 없게 된다.
+
+    열 추가: `debt_ratio_api`(바꾸기 전 값) · `debt_ratio_source`
+    (`api` / `원공시파싱`) · `orig_rcept_no`
+    """
+    w = w.copy()
+    if "restated" not in w.columns:
+        raise ValueError("restated 열이 없습니다 — attach_available_from을 먼저 돌리세요")
+    w["debt_ratio_api"] = w["debt_ratio"]
+    w["debt_ratio_source"] = "api"
+    w["orig_rcept_no"] = ""
+    src = original_parsed_values(validation)
+    if src.empty:
+        return w
+    key = w["rcept_no"].astype(str)
+    hit = key.map(src.set_index("api_rcept_no")["orig_rcept_no"])
+    liab = key.map(src.set_index("api_rcept_no")["부채총계"])
+    eq = key.map(src.set_index("api_rcept_no")["자본총계"])
+    dr = pd.Series(np.where(eq > 0, _div(liab, eq), np.nan), index=w.index)
+    use = w["restated"] & dr.notna() & w["debt_ratio"].notna() & ((dr - w["debt_ratio"]).abs() > tol)
+    w.loc[use, "debt_ratio"] = dr[use]
+    w.loc[use, "debt_ratio_source"] = "원공시파싱"
+    w.loc[use, "orig_rcept_no"] = hit[use]
+    return w
+
+
 def build_metrics(fin: pd.DataFrame, filings: pd.DataFrame,
-                  *, prefer_original_date: bool = False) -> pd.DataFrame:
+                  *, prefer_original_date: bool = False,
+                  validation: pd.DataFrame | None = None, tol: float = 1e-4) -> pd.DataFrame:
+    """기업 × 보고서 지표. `validation`을 주면 재작성 행의 부채비율을 원문값으로 되돌린다."""
     w = compute_ratios(extract_accounts(fin))
     w = flag_marginal(w)
     w = attach_available_from(w, filings, prefer_original=prefer_original_date)
+    if validation is not None:
+        w = apply_original_values(w, validation, tol=tol)
     w["period_order"] = w["bsns_year"].astype(int) * 10 + w["reprt_code"].map(REPRT_ORDER)
     return w.sort_values(["corp_code", "period_order"]).reset_index(drop=True)
 

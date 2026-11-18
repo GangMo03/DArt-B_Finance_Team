@@ -384,6 +384,43 @@ def stage_filings(client: DartClient, out: Path, a) -> pd.DataFrame:
     uni = load_universe(out, a.limit_corps)
     cache = out / "raw" / "filings"
     cache.mkdir(parents=True, exist_ok=True)
+
+    # --filings-extra 20221201:20221231 — **공시 목록(메타)만** 추가로 받는다.
+    #
+    # 왜 별도 옵션인가: --start/--end를 바꿔 이 단계를 돌리면 filings_all.csv와
+    # filings_selected.csv를 **그 기간 것으로 통째로 덮어쓴다**. 2022-12만 받으려다
+    # 본 수집(2023-01~2026-10)을 날리게 된다. 그래서 원문 ZIP도 받지 않고
+    # meta/filings_extra_<start>_<end>.csv에만 쓰고 끝낸다 (철칙 5).
+    #
+    # 쓰임: 2023년 초 사건의 ±2일 겹침 판정과, 정정공시의 원공시가 2022-12에 있는
+    # 경우의 chain_root 연결. **분석 표본은 늘지 않는다**(수집 기간은 ADR-003 고정).
+    spec = str(getattr(a, "filings_extra", "") or "").strip()
+    if spec:
+        bgn, _, end = spec.partition(":")
+        if not (bgn.isdigit() and end.isdigit() and len(bgn) == 8 and len(end) == 8):
+            raise SystemExit(f"--filings-extra 형식은 YYYYMMDD:YYYYMMDD 입니다 (받은 값: {spec})")
+        rows = []
+        for i, r in enumerate(uni.itertuples(index=False), 1):
+            p = cache / f"{r.corp_code}_{bgn}_{end}.json"
+            if p.exists():
+                items = json.loads(p.read_text(encoding="utf-8"))
+            else:
+                items = fetch_filings(client, r.corp_code, bgn, end)
+                p.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+            print(f"[filings-extra] {i:>2}/{len(uni)} {r.name}: {len(items)}건")
+            rows += items
+        dest = out / "meta" / f"filings_extra_{bgn}_{end}.csv"
+        if rows:
+            df = pd.DataFrame(rows).drop_duplicates("rcept_no")
+            cls = df["report_nm"].apply(classify_filing).apply(pd.Series)
+            df = pd.concat([df, cls], axis=1).sort_values(["corp_code", "rcept_dt", "rcept_no"])
+            df.to_csv(dest, index=False, encoding=CSV_ENC)
+            print(f"[filings-extra] 공시 {len(df):,}건 → meta/{dest.name} "
+                  f"(원문 ZIP 없음 · filings_all.csv·filings_selected.csv는 그대로)")
+        else:
+            print("[filings-extra] 해당 기간 공시가 없습니다")
+        return uni.iloc[0:0]
+
     frames = []
     for i, r in enumerate(uni.itertuples(index=False), 1):
         p = cache / f"{r.corp_code}_{a.start}_{a.end}.json"
@@ -621,6 +658,10 @@ def main(argv=None):
     ap.add_argument("--limit-corps", type=int, help="시험용: 앞에서 N개 기업만")
     ap.add_argument("--fin-extra", help="fin 단계에서 추가로 받을 기간 (예: 2022:11014,2022:11012). "
                                         "meta/financials_api_extra.csv에 따로 쓴다")
+    ap.add_argument("--filings-extra", help="filings 단계에서 공시 목록(메타)만 추가로 받을 기간 "
+                                            "(예: 20221201:20221231). 원문 ZIP은 받지 않고 "
+                                            "meta/filings_extra_<기간>.csv에 따로 쓴다 "
+                                            "— filings_selected.csv를 덮어쓰지 않는다")
     ap.add_argument("--sleep", type=float, default=0.15, help="호출 간 대기(초)")
     a = ap.parse_args(argv)
 
