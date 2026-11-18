@@ -176,6 +176,10 @@ def _from_duration_json(raw: dict) -> dict:
     else:                                   # settle_day가 숫자로 들어온 경우
         settle, detected, n_total = legacy, None, None
     return {
+        # **주 사건창을 반드시 함께 넘긴다.** format_duration이 이 값의 부호와
+        # 비교해 drift / reversal을 가른다. 빠뜨리면 base가 None이 되어 유의한
+        # 장기 창을 전부 "되돌림"으로 말한다 — ADR-017의 판정(drift)과 어긋난다.
+        "car_0_1": cp.get("CAR_0_1") or cp.get("car_0_1"),
         "car_2_5": cp.get("CAR_2_5") or cp.get("car_2_5"),
         "car_2_20": cp.get("CAR_2_20") or cp.get("car_2_20"),
         "car90_day": cp.get("car90_day"),
@@ -240,7 +244,10 @@ def format_duration(d: dict | None, *, car_0_1_mean: float | None = None) -> str
         return ("지속기간: 분석 산출물(duration.json)이 아직 없어 공시에서 확인되지 "
                 "않습니다.")
     def sig(w):
-        p = (w or {}).get("p")
+        # **유의성은 공시일 군집 보정 p로 본다**(ADR-016). 독립가정 p는 같은 날
+        # 몰린 사건의 상관을 무시해 유의성을 부풀린다. 보정값이 없을 때만 내려간다.
+        w = w or {}
+        p = w.get("p_cl", w.get("p"))
         return (p is not None) and p < ALPHA
     s5, s20 = sig(d.get("car_2_5")), sig(d.get("car_2_20"))
     base = car_0_1_mean
@@ -318,6 +325,145 @@ def event_stats(category: str, *, size_bucket: str | None = None, path=None,
     out["settle_day"] = (float(sub[sd].astype(float).dropna().median())
                          if sd is not None and sub[sd].notna().any() else None)
     return out
+
+
+EVENT_PANEL_NAME = "event_panel.csv"
+# 비교 범위를 넓히는 순서. **좁은 것부터 보고 MIN_N을 처음 넘는 단계에서 멈춘다.**
+# 더 넓히면 표본은 커지지만 "비슷한 사건"에서 멀어진다 — 어디서 멈췄는지 답변에 쓴다.
+STAGE_ORDER = ("하위유형×재무위험", "하위유형", "사건 가족")
+
+
+def _load_event_panel(path=None):
+    """`event_panel.csv`를 읽는다. car_table + 하위유형·재무위험 분위·유형 묶음이 붙은 표다.
+
+    없으면 `FileNotFoundError` — 호출부가 car_table만으로 내려가면 된다.
+    """
+    import pandas as pd
+    p = Path(path) if path else _find_analysis_file(EVENT_PANEL_NAME)
+    if p is None or not Path(p).exists():
+        raise FileNotFoundError(
+            f"{EVENT_PANEL_NAME}이 없습니다. python src/analysis/build_event_panel.py 로 만듭니다")
+    df = pd.read_csv(p, dtype={"rcept_no": str, "corp_code": str, "stock_code": str})
+    df.attrs["source"] = str(p)
+    return df
+
+
+def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | None = None,
+                 window: str = "0_1", min_n: int = MIN_N, path=None) -> dict:
+    """**비교 범위를 단계적으로 넓혀** 처음 표본이 차는 단계의 통계를 돌려준다.
+
+    순서: 하위유형×재무위험 → 하위유형 → 사건 가족. `min_n`(기본 30)을 **처음
+    넘는 단계에서 멈춘다.** 왜 단계가 필요한가: `유상증자` 같은 하위유형은
+    단독 사건이 30건이 안 되는 경우가 많다. 그때 "표본 부족"으로 입을 닫는 대신
+    한 단계 넓혀서 답하고 **어느 범위에서 답했는지 밝힌다.**
+
+    반환에 `n_found`(조건에 맞는 사건)와 `n_calc`(그중 CAR을 계산할 수 있는 사건)를
+    따로 담는다. 둘이 다른 이유는 추정 기간 부족·사후 관측 미완료다(ADR-001·003).
+    유형 수준 통계는 **단독 사건(`n_merged==1`)만** 센다(ADR-016).
+    """
+    df = _load_event_panel(path)
+    car = _pick(df, f"car_{window}", f"car({window})", "car")
+    if car is None:
+        raise ValueError(f"event_panel에 CAR 열이 없습니다. 열: {list(df.columns)[:12]}")
+    import checklists as CL
+
+    base = df
+    nm = _pick(df, "n_merged")
+    if nm is not None:
+        base = base[base[nm].astype("Int64") == 1]      # 복합 사건은 유형을 하나로 말할 수 없다
+
+    cat_col = _pick(df, "category")
+    sub_col = _pick(df, "subtype")
+    risk_col = _pick(df, "debt_q3")
+    grp_col = _pick(df, "category_group", "group")
+    family = CL.family_of(category)
+
+    def cut(level):
+        if level == "하위유형×재무위험":
+            if not (subtype and debt_q and sub_col and risk_col):
+                return None
+            return base[(base[cat_col].astype(str) == category)
+                        & (base[sub_col].astype(str) == subtype)
+                        & (base[risk_col].astype(str) == debt_q)]
+        if level == "하위유형":
+            s = base[base[cat_col].astype(str) == category]
+            if subtype and sub_col:
+                s = s[s[sub_col].astype(str) == subtype]
+            return s
+        if level == "사건 가족":
+            if not (family and grp_col):
+                return None
+            return base[base[grp_col].astype(str) == family]
+        return None
+
+    tried = []
+    for level in STAGE_ORDER:
+        s = cut(level)
+        if s is None:
+            continue
+        vals = s[car].astype(float).dropna()
+        tried.append({"level": level, "n_found": int(len(s)), "n_calc": int(len(vals))})
+        if len(vals) >= min_n:
+            return {"level": level, "category": category, "subtype": subtype,
+                    "debt_q": debt_q, "family": family, "window": window,
+                    "n_found": int(len(s)), "n_calc": int(len(vals)), "n": int(len(vals)),
+                    "median_car": float(vals.median()), "mean_car": float(vals.mean()),
+                    "p10": float(vals.quantile(0.10)), "p90": float(vals.quantile(0.90)),
+                    "n_small": False, "min_n": min_n, "stages": tried,
+                    "source": df.attrs.get("source", ""),
+                    "duration": duration_stats(category, path=path)}
+
+    # 어느 단계에서도 못 채웠다 — 가장 넓은 단계의 수치를 **참고용으로** 돌려준다
+    last = tried[-1] if tried else {"level": None, "n_found": 0, "n_calc": 0}
+    s = cut(last["level"]) if last["level"] else None
+    vals = s[car].astype(float).dropna() if s is not None else []
+    out = {"level": last["level"], "category": category, "subtype": subtype,
+           "debt_q": debt_q, "family": family, "window": window,
+           "n_found": last["n_found"], "n_calc": last["n_calc"], "n": int(len(vals)),
+           "n_small": True, "min_n": min_n, "stages": tried,
+           "source": df.attrs.get("source", ""),
+           "duration": duration_stats(category, path=path)}
+    if len(vals):
+        out.update(median_car=float(vals.median()), mean_car=float(vals.mean()),
+                   p10=float(vals.quantile(0.10)), p90=float(vals.quantile(0.90)))
+    else:
+        out.update(median_car=None, mean_car=None, p10=None, p90=None)
+    return out
+
+
+def format_staged(s: dict) -> str:
+    """단계적 통계를 답변 블록으로. **찾은 건수와 계산 가능 건수를 함께 쓴다.**"""
+    if not s or s.get("n_calc", 0) == 0:
+        return "[과거 반응 통계]\n  비교할 과거 사건을 찾지 못했습니다."
+    scope = s["level"] or "유형"
+    if scope == "하위유형" and not s.get("subtype"):
+        scope = "유형"          # 하위유형을 못 잡은 경우 — 실제 비교 범위는 유형 전체다
+    detail = []
+    if s.get("subtype"):
+        detail.append(f"하위유형 {s['subtype']}")
+    if s.get("debt_q") and s["level"] == "하위유형×재무위험":
+        detail.append(f"부채비율 {s['debt_q']}")
+    if s["level"] == "사건 가족" and s.get("family"):
+        detail.append(f"가족 {s['family']}")
+    where = f"{s['category']}" + (f" ({', '.join(detail)})" if detail else "")
+
+    lines = [f"[과거 반응 통계 — 비교 범위: {scope}]",
+             f"  대상: {where}",
+             f"  찾은 사건 {s['n_found']}건 · 계산 가능 {s['n_calc']}건"
+             + ("  ← 표본이 기준(%d건) 미만이라 참고용입니다" % s["min_n"]
+                if s.get("n_small") else "")]
+    if s.get("median_car") is not None:
+        lines.append(f"  CAR({s['window'].replace('_', ',+')}) 중앙값 {s['median_car']:+.2%}, "
+                     f"10~90분위 {s['p10']:+.2%} ~ {s['p90']:+.2%}")
+    if len(s.get("stages") or []) > 1:
+        path = " → ".join(f"{t['level']}({t['n_calc']}건)" for t in s["stages"])
+        lines.append(f"  범위 넓힌 순서: {path}")
+    d = s.get("duration") or {}
+    if d.get("car_path_note"):
+        lines.append(f"  지속기간: {d['car_path_note']}")
+    elif d:
+        lines.append("  지속기간: " + format_duration(d).strip())
+    return "\n".join(lines)
 
 
 def available_categories(path=None) -> list[str]:

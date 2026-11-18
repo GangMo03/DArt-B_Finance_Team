@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 
-from answer import answer, demo_car_path, demo_index
+from answer import Answer, answer, demo_car_path, demo_index
 from retrieve import BM25, Index, cite, content_matches, tokens
 import items as IT
 import tools as T
@@ -131,6 +131,47 @@ for q, want in cases:
     assert r.kind == want, f"[{q}] -> {r.kind}, 기대 {want}"
     print(f"  {want:<6} {q}")
 print("라우팅: 통과")
+
+# --- 10-c. 3블록 답변 · 체크리스트 · drift 문구 (2026-11-18) -----------------
+import re
+
+import checklists as CL
+
+# 사건 가족 8개에 모두 3줄이 있고, 숫자를 넣지 않았다(정적 표 — 철칙 3·4)
+assert set(CL.CHECKLISTS) == {"자본조달", "주주환원", "영업·투자", "잠정실적",
+                              "정기보고서", "지분변동", "구조변경", "기타"}
+for fam, lines in CL.CHECKLISTS.items():
+    assert len(lines) == 3, f"{fam}: {len(lines)}줄"
+    assert not re.search(r"\d+\s*%", " ".join(lines)), f"{fam}: 체크리스트에 수치가 들어갔다"
+assert CL.family_of("증자감자") == "자본조달" and CL.family_of("없는유형") is None
+assert "[확인할 점 — 자본조달]" in CL.format_checklist("증자감자")
+assert CL.format_checklist("없는유형") == ""
+print(f"체크리스트: 통과 (가족 {len(CL.CHECKLISTS)}개 x 3줄)")
+
+# 3블록이 순서대로 붙는다
+a = Answer("사실조회", "본문", values=[{"항목": "계약금액", "값": 1, "단위": "원",
+                                    "rcept_no": "20240101000001"}],
+           stats_block="[과거 반응 통계 — 비교 범위: 유형]\n  x",
+           checks_block=CL.format_checklist("공급계약"))
+s = str(a)
+assert s.index("[공시 원문 수치]") < s.index("[과거 반응 통계") < s.index("[확인할 점"), s[:200]
+assert {"stats_block", "checks_block"} <= set(a.to_dict())
+print("3블록 구성: 통과")
+
+# drift/reversal 문구 — car_0_1을 넘기지 않으면 유의한 장기 창을 전부 "되돌림"으로
+# 말하던 버그가 있었다(2026-11-18 수정). 부호가 같으면 drift여야 한다.
+same_sign = {"car_0_1": {"mean": 0.0013, "p_cl": 0.19},
+             "car_2_5": {"mean": 0.0005, "p_cl": 0.65},
+             "car_2_20": {"mean": 0.0064, "p_cl": 0.006}}
+msg = T.format_duration(same_sign)
+assert "drift" in msg and "되돌림" not in msg, msg
+flip = dict(same_sign, car_2_20={"mean": -0.0064, "p_cl": 0.006})
+assert "되돌림" in T.format_duration(flip)
+# 유의성은 군집 보정 p로 본다(ADR-016) — 독립가정만 유의하면 "추가 움직임 없음"
+cl_only = {"car_0_1": {"mean": 0.0013}, "car_2_5": {"mean": 0.0005, "p": 0.6, "p_cl": 0.7},
+           "car_2_20": {"mean": 0.0064, "p": 0.0005, "p_cl": 0.21}}
+assert "확인되지 않았습니다" in T.format_duration(cl_only), T.format_duration(cl_only)
+print("지속기간 문구(drift/reversal·군집 p): 통과")
 
 # --- 11. 철칙 지키는지 -------------------------------------------------------
 r = answer("LG에너지솔루션 지금 사도 될까?", index=IDX, car_path=CAR)
