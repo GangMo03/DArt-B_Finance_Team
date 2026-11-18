@@ -155,6 +155,21 @@ def docs_for(meta: dict, *, corp: str | None = None, category: str | None = None
     return out
 
 
+def names_from_meta(meta) -> set[str]:
+    """`docs_index.csv`(경로 또는 `read_docs_index()` 결과)가 아는 기업명 전체.
+
+    색인에 일부 청크만 담겨 있어도 이 목록으로 "질문이 어느 기업을 묻는지"를
+    판단한다. 실패하면 빈 집합을 돌려준다 — 그 경우 호출부가 청크 기업명으로
+    내려간다."""
+    try:
+        if isinstance(meta, (str, Path)):
+            meta = read_docs_index(meta) if Path(meta).exists() else {}
+        return {str(m.get("corp_name", "")) for m in (meta or {}).values()
+                if m.get("corp_name")}
+    except Exception:
+        return set()
+
+
 def attach_meta(chunks: list[dict], meta) -> list[dict]:
     """청크에 회사명·공시명·공시일·유형을 붙인다. `section_path`를 `section`으로도 둔다.
 
@@ -185,16 +200,27 @@ class Index:
     """공시 청크 검색 색인."""
     chunks: list[dict] = field(default_factory=list)
     bm25: BM25 | None = None
+    # **이 색인이 아는 기업명 전체.** 색인에 담긴 청크의 기업이 아니라
+    # `docs_index.csv`가 아는 50개 기업이다. `limit`으로 앞부분만 색인해도
+    # "질문이 어느 기업을 묻는지"는 알아야 한다 — 모르면 `verify`의 기업명
+    # 검사가 조용히 꺼지고 **다른 기업 공시를 근거로 답한다**(철칙 3 위반).
+    corp_names: set[str] = field(default_factory=set)
 
     # ---- 만들기 ----------------------------------------------------------
     @classmethod
-    def from_chunks(cls, chunks: list[dict]) -> "Index":
+    def from_chunks(cls, chunks: list[dict], corp_names=None) -> "Index":
+        """청크로 색인을 만든다.
+
+        `corp_names`를 주면 그것을 "아는 기업" 목록으로 쓴다(보통 `docs_index.csv`
+        전체의 기업명). 주지 않으면 담긴 청크의 기업명만 안다."""
         if not chunks:
             raise ValueError("색인할 청크가 없습니다")
         docs = [tokens(" ".join(str(c.get(f, "")) for f in
                                 ("corp_name", "report_nm", "section", "text")))
                 for c in chunks]
-        return cls(chunks=chunks, bm25=BM25(docs))
+        names = set(corp_names) if corp_names else {
+            str(c.get("corp_name", "")) for c in chunks if c.get("corp_name")}
+        return cls(chunks=chunks, bm25=BM25(docs), corp_names=names)
 
     @classmethod
     def load(cls, path=None, limit: int | None = None, *, meta=None,
@@ -239,8 +265,11 @@ class Index:
                         if keep is not None and not keep(c):
                             continue
                         rows.append(c)
-            attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
-            return cls(chunks=[], bm25=None) if not rows else cls.from_chunks(rows)
+            meta_src = meta if meta is not None else path.parent / "docs_index.csv"
+            attach_meta(rows, meta_src)
+            known = names_from_meta(meta_src)
+            return (cls(chunks=[], bm25=None, corp_names=known) if not rows
+                    else cls.from_chunks(rows, corp_names=known))
 
         with open(path, encoding="utf-8") as f:
             for line in f:
@@ -265,12 +294,14 @@ class Index:
                 if keep is not None and not keep(c):
                     continue
                 rows.append(c)
-        attach_meta(rows, meta if meta is not None else path.parent / "docs_index.csv")
+        meta_src = meta if meta is not None else path.parent / "docs_index.csv"
+        attach_meta(rows, meta_src)
+        known = names_from_meta(meta_src)
         if not rows:
             # 조건에 맞는 청크가 없으면 **빈 색인**을 돌려준다. 예외를 던지면
             # 에이전트가 "공시에서 확인되지 않음"으로 답할 기회를 잃는다(철칙 3).
-            return cls(chunks=[], bm25=None)
-        return cls.from_chunks(rows)
+            return cls(chunks=[], bm25=None, corp_names=known)
+        return cls.from_chunks(rows, corp_names=known)
 
     # ---- 찾기 ------------------------------------------------------------
     def search(self, query: str, k: int = 5, *, corp: str | None = None,

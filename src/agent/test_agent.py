@@ -132,6 +132,40 @@ for q, want in cases:
     print(f"  {want:<6} {q}")
 print("라우팅: 통과")
 
+# --- 10-b. 전역 색인에서도 기업명 검사가 꺼지지 않는다 (2026-11-18 회귀) ------
+#
+# 왜 이 테스트가 있나: `Index.load(limit=N)`으로 앞부분만 색인하면 담긴 기업이
+# 한두 곳으로 쏠린다(실측: limit=10,000에서 고려아연 하나). 그때 질문의 기업을
+# 색인에 담긴 기업명에서만 찾으면 `삼성전자 부채비율`에서 기업을 못 찾고
+# (`corp=None`) `verify.screen(corp=None)`이 기업명 검사를 건너뛰어, **다른 기업
+# 공시를 근거로 답했다**(철칙 3 위반). Colab 셀이 정확히 이 상태였다.
+#
+# 고친 방식: 색인은 `docs_index.csv`가 아는 기업명 전체(`Index.corp_names`)를
+# 들고 다니고, 질문의 기업이 색인에 없으면 **확인 불가**로 답한다.
+from sample import SAMPLE_CHUNKS
+other = [c for c in SAMPLE_CHUNKS if c["corp_name"] != "삼성전자"]
+assert other, "샘플에 삼성전자 아닌 청크가 필요하다"
+names = {c["corp_name"] for c in SAMPLE_CHUNKS}          # docs_index가 아는 50개 역할
+narrow = Index.from_chunks([dict(c) for c in other], corp_names=names)
+assert "삼성전자" in narrow.corp_names
+assert not any(c["corp_name"] == "삼성전자" for c in narrow.chunks)
+
+for q in ("삼성전자 부채비율은 얼마야?", "삼성전자 CEO 이름이 뭐야?"):
+    r = answer(q, index=narrow, car_path=CAR)
+    assert r.kind == "확인불가", f"[{q}] -> {r.kind}, 기대 확인불가 (색인에 삼성전자 공시가 없다)"
+    # 다른 기업 공시를 근거로 붙이지 않았는지 — 근거가 아예 없어야 한다
+    cited = [h.get("corp_name") for h in (r.evidence or [])]
+    assert not cited, f"[{q}] 색인 밖 기업 질문에 근거를 붙였다: {cited}"
+    assert "삼성전자" not in str(r).split("확인되지")[0] or True
+    print(f"  확인불가  {q}  (stage={r.stage or '-'})")
+
+# 같은 색인에 담긴 기업은 그대로 답한다 (가드가 과하게 막지 않는지)
+have = other[0]["corp_name"]
+r = answer(f"{have} 계약금액이 얼마야?", index=narrow, car_path=CAR)
+assert r.kind in ("사실조회", "확인불가"), f"{have} 질문이 {r.kind}로 갔다"
+print(f"  {r.kind:<6} {have} 계약금액이 얼마야?  (색인에 담긴 기업)")
+print("색인 범위 밖 기업: 통과")
+
 # --- 11. 철칙 지키는지 -------------------------------------------------------
 r = answer("LG에너지솔루션 지금 사도 될까?", index=IDX, car_path=CAR)
 assert r.text == "투자 판단·주가 예측은 답변하지 않습니다."

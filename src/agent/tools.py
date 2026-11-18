@@ -277,6 +277,27 @@ def format_duration(d: dict | None, *, car_0_1_mean: float | None = None) -> str
 # ---------------------------------------------------------------------------
 # 유형별 과거 반응
 # ---------------------------------------------------------------------------
+def car_table_path(root=None) -> Path | None:
+    """`car_table.csv`를 **한 곳에서** 찾는다. 진입점마다 다른 숫자를 말하지 않게.
+
+    주 결과는 시장조정모형(`analysis_market_adj/`)이고 시장모형(`analysis/`)은
+    강건성이다(ADR-015). 경로를 손으로 적으면 진입점(에이전트 CLI·골든셋 예측·
+    Colab 셀)마다 다른 폴더를 읽어 **같은 질문에 다른 CAR을 답한다.**
+    실제로 그런 일이 두 번 있었다 — `run_agent_predictions.py`와
+    `colab_에이전트실행.py`가 `analysis/`를 하드코딩하고 있었다(2026-11-18 수정).
+
+    `root`를 주면 그 데이터 폴더만 본다(Colab처럼 위치가 고정된 경우).
+    못 찾으면 `None` — 호출부는 "이벤트 반응을 답할 수 없다"로 처리하면 된다.
+    """
+    if root is not None:
+        for d in CAR_TABLE_DIRS:
+            p = Path(root) / d / CAR_TABLE_NAME
+            if p.exists():
+                return p
+        return None
+    return _find_analysis_file(CAR_TABLE_NAME)
+
+
 def event_stats(category: str, *, size_bucket: str | None = None, path=None,
                 window: str = "0_1", min_n: int = MIN_N) -> dict:
     """유형별 과거 반응 범위 + 지속기간. **계산하지 않고 산출물을 읽는다.**

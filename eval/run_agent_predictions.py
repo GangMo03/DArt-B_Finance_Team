@@ -65,10 +65,10 @@ def main(argv=None) -> int:
     root = Path(a.data) if a.data else find_data()
     chunks = root / "parsed" / "chunks.jsonl"
     # 주 결과는 시장조정모형이다 — `analysis_market_adj/`를 먼저 쓴다(ADR-015 결정 4).
-    # `analysis/`(시장모형)를 읽으면 에이전트가 주 결과와 다른 CAR을 인용한다.
-    car = next((root / d / "car_table.csv" for d in ("analysis_market_adj", "analysis")
-                if (root / d / "car_table.csv").exists()),
-               root / "analysis_market_adj" / "car_table.csv")
+    # 경로 해석은 `tools.car_table_path()` 한 곳에서 한다. 진입점마다 따로 적으면
+    # 같은 질문에 다른 CAR을 답한다.
+    import tools as T
+    car = T.car_table_path(root) or (root / "analysis_market_adj" / "car_table.csv")
     if not car.exists():
         print(f"경고: {car} 가 없습니다 — 이벤트반응 문항은 답하지 못합니다.\n"
               "  python src/analysis/run_event_study.py 를 먼저 돌리세요.", file=sys.stderr)
