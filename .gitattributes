@@ -5,3 +5,9 @@
 # 해시가 고정된 원문 스냅샷이 있어서(eval/README.md 5·6절), 전역 재정규화를 하면
 # eval/test_scoring.py·test_fact_006_010_rules.py가 깨진다.
 .githooks/* text eol=lf
+
+# 클라우드 환경 설정에 **붙여 넣는 셸 스크립트**도 LF로 둔다. CRLF가 섞이면
+# 붙여 넣은 쪽에서 `$'\r': command not found`로 조용히 실패한다.
+# 만드는 쪽도 인코딩을 고정한다 — `fetch_data.py --setup-script --out <경로>`
+# (윈도우 PowerShell의 `>`는 UTF-16으로 쓰고 한글을 '?'로 깨뜨린다).
+src/pipeline/cloud_setup.sh text eol=lf

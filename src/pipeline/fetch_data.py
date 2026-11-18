@@ -279,6 +279,9 @@ def main(argv=None) -> int:
     ap.add_argument("--setup-script", action="store_true",
                     help="클라우드 환경 설정에 붙여 넣을 스크립트를 출력 (데이터는 받지 않음)")
     ap.add_argument("--budget", type=int, default=240, help="--setup-script의 다운로드 시간 상한(초)")
+    ap.add_argument("--out", "-o", help="--setup-script 결과를 이 파일로 쓴다 (UTF-8·LF 고정). "
+                                       "**윈도우에서는 이 옵션을 쓰세요** — PowerShell의 `>`는 "
+                                       "UTF-16으로 쓰고 한글을 '?'로 깨뜨려서 셸 스크립트가 못 돈다")
     ap.add_argument("--only", nargs="+", help="특정 파일만 (drive_files.json의 path)")
     ap.add_argument("--dest", default=os.environ.get("DARTB_DATA") or os.environ.get("DARTB_DATA_DIR") or str(DEFAULT_DEST))
     ap.add_argument("--workers", type=int, default=4)
@@ -287,7 +290,15 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     if a.setup_script:
-        sys.stdout.write(setup_script(a.set, a.budget))
+        text = setup_script(a.set, a.budget)
+        if a.out:
+            # 셸 스크립트라서 인코딩·줄끝을 직접 고정한다. BOM이나 CRLF가 섞이면
+            # `#!/bin/bash`를 못 읽어 클라우드 설정이 조용히 실패한다.
+            with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            print(f"[setup] {a.out} ({len(text.encode('utf-8')):,} 바이트, UTF-8·LF)")
+        else:
+            sys.stdout.write(text)
         return 0
     man = json.loads(MANIFEST.read_text(encoding="utf-8"))
     dest = Path(a.dest).expanduser()
