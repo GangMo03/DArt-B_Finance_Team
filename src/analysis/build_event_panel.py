@@ -100,6 +100,11 @@ def expanding_firm_mean(metrics: pd.DataFrame, col: str) -> pd.DataFrame:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="조건별 분석용 이벤트 패널 만들기")
     ap.add_argument("--data", help="데이터 폴더")
+    ap.add_argument("--available-from", choices=("api", "original"), default="api",
+                    help="재무 지표의 공개일 기준. api(기본)=재무 API가 가리키는 공시일, "
+                         "original=같은 기간 정기보고서의 최초 공시일. "
+                         "original은 결측을 471->288건으로 줄이지만 재작성값을 원공시일에 "
+                         "쓰는 누수 위험이 있다 (_workspace/p5_... 회의자료 1-2절)")
     ap.add_argument("--analysis", default="analysis_market_adj",
                     help="car_table이 있는 폴더 이름 (기본: analysis_market_adj = 주 결과)")
     a = ap.parse_args(argv)
@@ -120,8 +125,17 @@ def main(argv=None) -> int:
     # 2. 재무지표 — 보고서 공시일부터 사용 가능 (철칙 1)
     print("[2/6] 재무지표 (as_of 사건일)")
     fin = keys.read_table(root / "meta" / "financials_api.csv")
+    # 추가 수집분(2022 3분기 등)은 **별도 파일**에 있다. 원본을 덮어쓰지 않으려고
+    # 나눠 뒀으므로(철칙 5) 읽을 때 합친다. 없으면 그냥 넘어간다.
+    extra_p = root / "meta" / "financials_api_extra.csv"
+    if extra_p.exists():
+        import pandas as _pd
+        extra = keys.read_table(extra_p)
+        before = len(fin)
+        fin = _pd.concat([fin, extra], ignore_index=True)
+        print(f"  추가 재무 {len(extra):,}행 합침 ({before:,} -> {len(fin):,}) — {extra_p.name}")
     filings = keys.read_table(root / "meta" / "filings_selected.csv")
-    metrics = rm.build_metrics(fin, filings)
+    metrics = rm.build_metrics(fin, filings, prefer_original_date=(a.available_from == "original"))
     print(f"  재무 보고서 {len(metrics):,}행 (기업 {metrics['corp_code'].nunique()}개), "
           f"공개일 확인 {int(metrics['available_from'].notna().sum()):,}행")
     metrics = expanding_firm_mean(metrics, MAIN_RISK)

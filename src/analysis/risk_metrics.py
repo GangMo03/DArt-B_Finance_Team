@@ -142,8 +142,22 @@ def flag_marginal(w: pd.DataFrame, years: int = 3) -> pd.DataFrame:
     return w
 
 
-def attach_available_from(w: pd.DataFrame, filings: pd.DataFrame) -> pd.DataFrame:
-    """각 보고서 지표가 공개된 날짜. API의 rcept_no로 찾고, 없으면(정정 등) 같은 기간 정기보고서 중 가장 이른 공시일."""
+def attach_available_from(w: pd.DataFrame, filings: pd.DataFrame,
+                          *, prefer_original: bool = False) -> pd.DataFrame:
+    """각 보고서 지표가 공개된 날짜. API의 rcept_no로 찾고, 없으면(정정 등) 같은 기간 정기보고서 중 가장 이른 공시일.
+
+    **`prefer_original=True`면 같은 기간 정기보고서의 최초 공시일을 먼저 쓴다.**
+
+    왜 옵션인가: 재무 API는 그 기간의 **마지막 정정본 접수번호**를 준다. 정정이
+    늦게 난 보고서는 공개일이 미래로 밀려(실측 760행 중 94행, 지연 중앙값 27일·
+    최대 1,253일) 그 사이 사건의 재무가 전부 결측이 된다. 고려아연은 사건 166건 중
+    5건에만 부채비율이 붙었다. 최초 공시일로 바꾸면 결측이 471 → 288건으로 준다.
+
+    **그런데 공짜가 아니다.** API 수치는 정정 후 재작성값이라, 원공시일에 그 값을
+    쓰면 그날 시장이 몰랐던 숫자를 쓰는 셈이다(철칙 1). 그래서 기본값은 기존
+    동작(False)이고, 켜면 `restated` 열로 **어느 행이 재작성본인지 표시**해
+    민감도로 분리할 수 있게 한다. 결정은 `_workspace/p5_경모_재무결측과-사건정의_회의자료.md`.
+    """
     f = filings.copy()
     f["rcept_dt"] = pd.to_datetime(f["rcept_dt"].astype(str))
     by_no = dict(zip(f["rcept_no"].astype(str), f["rcept_dt"]))
@@ -151,23 +165,32 @@ def attach_available_from(w: pd.DataFrame, filings: pd.DataFrame) -> pd.DataFram
     f["p_year"], f["p_month"] = per[0], pd.to_numeric(per[1], errors="coerce")
     f["kind"] = f["report_nm"].astype(str).str.replace(r"^(\[[^\]]+\]\s*)+", "", regex=True).str.extract(r"^(사업보고서|반기보고서|분기보고서)")[0]
     w = w.copy()
-    av = []
+    av, restated = [], []
     for r in w.itertuples(index=False):
-        d = by_no.get(str(r.rcept_no))
-        if d is None or pd.isna(d):
-            m = REPRT_MONTH[str(r.reprt_code)]
-            kind = {"11011": "사업보고서", "11012": "반기보고서"}.get(str(r.reprt_code), "분기보고서")
-            hit = f[(f["corp_code"] == r.corp_code) & (f["p_year"] == str(r.bsns_year)) & (f["p_month"] == m) & (f["kind"] == kind)]
-            d = hit["rcept_dt"].min() if len(hit) else pd.NaT
+        api_d = by_no.get(str(r.rcept_no))
+        m = REPRT_MONTH[str(r.reprt_code)]
+        kind = {"11011": "사업보고서", "11012": "반기보고서"}.get(str(r.reprt_code), "분기보고서")
+        hit = f[(f["corp_code"] == r.corp_code) & (f["p_year"] == str(r.bsns_year))
+                & (f["p_month"] == m) & (f["kind"] == kind)]
+        first_d = hit["rcept_dt"].min() if len(hit) else pd.NaT
+        if prefer_original and not pd.isna(first_d):
+            d = first_d
+        else:
+            d = api_d if (api_d is not None and not pd.isna(api_d)) else first_d
+        # 재작성본인가 — API가 가리키는 공시가 그 기간의 최초 공시보다 늦다
+        restated.append(bool(api_d is not None and not pd.isna(api_d)
+                             and not pd.isna(first_d) and api_d > first_d))
         av.append(d)
     w["available_from"] = pd.to_datetime(av)
+    w["restated"] = restated
     return w
 
 
-def build_metrics(fin: pd.DataFrame, filings: pd.DataFrame) -> pd.DataFrame:
+def build_metrics(fin: pd.DataFrame, filings: pd.DataFrame,
+                  *, prefer_original_date: bool = False) -> pd.DataFrame:
     w = compute_ratios(extract_accounts(fin))
     w = flag_marginal(w)
-    w = attach_available_from(w, filings)
+    w = attach_available_from(w, filings, prefer_original=prefer_original_date)
     w["period_order"] = w["bsns_year"].astype(int) * 10 + w["reprt_code"].map(REPRT_ORDER)
     return w.sort_values(["corp_code", "period_order"]).reset_index(drop=True)
 
