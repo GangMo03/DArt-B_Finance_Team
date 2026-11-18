@@ -263,7 +263,7 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     if REACTION.search(q) or HISTORY.search(q):
         cat = _first_category(q, car_path)
         if cat:
-            s = past_reaction(cat)
+            s = past_reaction(cat, car_path=car_path)
             if s and s.get("n", 0) > 0:
                 return Answer("이벤트반응", T.format_staged(s) if "level" in s
                               else T.format_stats(s), stats=s, scope=scope,
@@ -325,7 +325,7 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     # 보여 주면 "이게 큰 건지 작은 건지"를 사용자가 판단할 재료가 없다. 단 블록을
     # 나눠서 **공시에서 읽은 값과 과거 집계를 섞지 않는다.**
     cat = str(top.get("category", "")) or None
-    s = past_reaction(cat) if cat else None
+    s = past_reaction(cat, car_path=car_path) if cat else None
     return Answer("사실조회", body, evidence=kept, values=vals, scope=scope,
                   stats=s,
                   stats_block=(T.format_staged(s) if s and s.get("n_calc") else ""),
