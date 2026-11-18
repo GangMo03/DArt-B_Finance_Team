@@ -135,11 +135,21 @@ def main(argv=None) -> int:
     # 나눠 뒀으므로(철칙 5) 읽을 때 합친다. 없으면 그냥 넘어간다.
     extra_p = root / "meta" / "financials_api_extra.csv"
     if extra_p.exists():
-        import pandas as _pd
         extra = keys.read_table(extra_p)
+        # **이미 원본에 있는 (기업·연도·보고서)는 버린다.** 같은 기간이 두 번 들어오면
+        # 차입금처럼 **여러 행을 합산하는 계정이 두 배가 된다**(risk_metrics.borrowings).
+        # extra는 "원본에 없는 기간"을 담는 파일이므로 기간 단위로 거르는 것이 맞다.
+        have = set(zip(fin["corp_code"].astype(str), fin["bsns_year"].astype(str),
+                       fin["reprt_code"].astype(str)))
+        key3 = list(zip(extra["corp_code"].astype(str), extra["bsns_year"].astype(str),
+                        extra["reprt_code"].astype(str)))
+        keep = [k not in have for k in key3]
+        dropped = len(extra) - sum(keep)
+        extra = extra[keep]
         before = len(fin)
-        fin = _pd.concat([fin, extra], ignore_index=True)
-        print(f"  추가 재무 {len(extra):,}행 합침 ({before:,} -> {len(fin):,}) — {extra_p.name}")
+        fin = pd.concat([fin, extra], ignore_index=True)
+        print(f"  추가 재무 {len(extra):,}행 합침 ({before:,} -> {len(fin):,}) — {extra_p.name}"
+              + (f" · 원본에 이미 있는 기간 {dropped:,}행은 버렸다(이중 합산 방지)" if dropped else ""))
     filings = keys.read_table(root / "meta" / "filings_selected.csv")
     # 수집 범위 밖(2022년) 공시 목록 — **공개일 찾기에만** 쓴다.
     #
