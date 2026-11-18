@@ -156,6 +156,34 @@ def main(argv=None) -> int:
     else:
         print("  events_base.csv 없음 — subtype 없이 진행")
 
+    # 3-b. 자회사 공시 표시 — **보고서명이 기준이다**
+    #
+    # `유상증자결정(종속회사의주요경영사항)`은 **해외·종속회사의 증자**를 모회사가
+    # 알리는 공시다. 모회사 주주에게는 다른 사건이라 같은 유형으로 묶어 평균을 내면
+    # 안 된다(결정 B-3). 실측: 단독 사건 3,743건 중 320건이고 **자본조달 묶음은
+    # 62%가 자회사 공시**다 — 빼면 그 묶음 CAR(0,+1) 중앙값이 -0.85%에서 +0.23%로
+    # 부호가 바뀐다.
+    #
+    # `events_base.subsidiary_report`만으로는 모자란다. 그 플래그가 True인데 보고서명에
+    # 표기가 없는 경우는 0건이고, 반대로 **보고서명에만 있는 경우가 50건**이다
+    # (`주요사항보고서(유상증자결정)(자회사의 주요경영사항)` 등). 게다가 플래그가 빈
+    # 값인 사건이 793건이다. 그래서 보고서명을 기준으로 삼고 플래그를 합집합으로 더한다.
+    print("[3-b/6] 자회사 공시 표시")
+    nm = panel["report_nm"].astype(str) if "report_nm" in panel else pd.Series("", index=panel.index)
+    if "report_nm" not in panel:
+        docs = root / "parsed" / "docs_index.csv"
+        if docs.exists():
+            di = keys.read_table(docs)[["rcept_no", "report_nm"]].drop_duplicates("rcept_no")
+            panel = panel.merge(di, on="rcept_no", how="left")
+            nm = panel["report_nm"].astype(str)
+    by_name = nm.str.contains("종속회사|자회사", regex=True, na=False)
+    by_flag = (panel["subsidiary_report"].astype(str).str.lower() == "true"
+               if "subsidiary_report" in panel else False)
+    panel["is_subsidiary"] = by_name | by_flag
+    n_sub = int(panel["is_subsidiary"].sum())
+    print(f"  자회사 공시 {n_sub:,}건 (보고서명 {int(by_name.sum()):,} / 플래그 "
+          f"{int(by_flag.sum()) if hasattr(by_flag, 'sum') else 0:,})")
+
     # 4. 유형 묶음과 연도
     print("[4/6] 유형 묶음 · 연도")
     panel["category_group"] = panel["category"].map(CATEGORY_GROUP).fillna("기타")

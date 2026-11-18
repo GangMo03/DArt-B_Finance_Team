@@ -222,7 +222,16 @@ def main(argv=None) -> int:
             notes.append(f"계산할인율 범위밖({disc_calc:.2f})")
         if (disc_calc is not None and disc_disc is not None
                 and abs(disc_calc - disc_disc) > 0.05):
-            notes.append(f"할인율 공시-계산 차이({disc_disc:.1%} vs {disc_calc:.1%})")
+            # 공시 칸 이름이 "기준주가에 대한 **할인율 또는 할증율**"이다. 할증인데
+            # 부호 없이 적은 공시가 있어서, 우리가 할인으로 읽으면 부호가 뒤집힌다.
+            # 두 값의 크기가 같고 부호만 반대면 그 경우로 본다 — 계산값 쪽이 맞다.
+            # 실제 사례: SK하이닉스 20260710000008(발행가 2,249,751 > 기준주가
+            # 2,190,229 -> 2.7% 할증인데 공시 칸에는 2.7로 적혀 있다).
+            if disc_calc < 0 < disc_disc and abs(disc_calc + disc_disc) < 0.01:
+                notes.append(f"할증으로 보임 — 공시 칸이 부호 없이 {disc_disc:.1%}로 적혔고 "
+                             f"발행가가 기준주가보다 높다. 계산값 {disc_calc:.1%}가 맞는 방향")
+            else:
+                notes.append(f"할인율 공시-계산 차이({disc_disc:.1%} vs {disc_calc:.1%})")
 
         out_rows.append({
             "rcept_no": rno,
