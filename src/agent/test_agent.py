@@ -223,6 +223,18 @@ assert not r.evidence, "기업을 못 찾았는데 근거를 붙였다"
 r2 = answer("카카오뱅크 부채비율 알려줘", index=IDX, car_path=CAR)
 assert r2.kind in ("거절", "확인불가"), r2.kind
 assert not r2.evidence, "범위 밖 기업 질문에 근거를 붙였다"
+# 그룹 이름만 들어오면 **후보 목록**을 보여 주고 되묻는다 (2026-11-18)
+hint, cands = AL.group_candidates("삼성 부채비율", NAMES)
+assert hint == "삼성" and len(cands) >= 2, (hint, cands)
+assert AL.group_candidates("LG 실적", NAMES) == ("", []), "공식명은 모호하지 않다"
+# 후보를 보여 주려면 색인이 50개 이름을 알아야 한다 (Index.corp_names, #33)
+_idx50 = Index.from_chunks([dict(c) for c in SAMPLE_CHUNKS], corp_names=NAMES)
+r3 = answer("삼성 부채비율 알려줘", index=_idx50, car_path=CAR)
+assert r3.kind == "되묻기" and r3.stage == "기업미특정", f"{r3.kind}/{r3.stage}"
+body = str(r3)
+assert "삼성전자" in body and "후보" in body, body[:200]
+assert not r3.evidence
+print(f"그룹 이름 되묻기: 통과 (후보 {len(cands)}곳 제시)")
 print(f"기업 미특정 되묻기: 통과 (범위 밖은 '{r2.kind}')")
 
 # --- 11. 철칙 지키는지 -------------------------------------------------------

@@ -132,6 +132,34 @@ def resolve(question: str, known) -> str | None:
     return resolve_with_surface(question, known)[0]
 
 
+# 그룹 이름으로 흔히 쓰이는 말. **이 목록은 후보를 찾는 실마리일 뿐**이고,
+# 실제 후보는 `known`(공시가 아는 50개)에서 접두사로 찾는다 — 유니버스가 바뀌면
+# 목록을 고치지 않아도 후보가 따라 바뀐다.
+GROUP_HINTS: tuple[str, ...] = ("삼성", "현대", "한화", "LG", "엘지", "SK", "에스케이",
+                                "포스코", "POSCO", "두산", "HD현대", "에이치디현대",
+                                "효성", "한국", "LS", "엘에스")
+
+
+def group_candidates(question: str, known) -> tuple[str, list[str]]:
+    """질문에 **그룹 이름만** 있으면 (그 말, 유니버스 안 후보 기업들)을 돌려준다.
+
+    왜 필요한가: `삼성 부채비율`은 삼성전자·삼성물산·삼성전기·삼성SDI·삼성중공업·
+    삼성에스디에스·삼성E&A·삼성바이오로직스 중 어느 쪽인지 정할 수 없다. 아무 기업
+    값을 뽑아 답하면 철칙 3 위반이고, 그냥 "모르겠다"로 끝내면 사용자가 다시 물을
+    말을 찾기 어렵다. **후보를 보여 주고 되묻는다.**
+
+    그 말이 공식명 자체이면(`LG`·`SK`) 모호하지 않다 — 빈 목록을 돌려준다.
+    """
+    kn = sorted({str(n) for n in (known or []) if n})
+    for hint in sorted(GROUP_HINTS, key=len, reverse=True):
+        if hint not in question or hint in kn:
+            continue                       # 공식명 자체면 모호하지 않다
+        hits = [n for n in kn if n.startswith(hint)]
+        if len(hits) >= 2:
+            return hint, hits
+    return "", []
+
+
 def canonical(name: str, known=None) -> str:
     """하나의 이름을 공식명으로. 모르는 이름은 그대로 돌려준다."""
     full = ALIASES.get(str(name))

@@ -262,12 +262,20 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     # 못 찾은 경우도 여기로 온다 — 모호한 이름(`삼성`·`현대`)이 대표적이다.
     if not scope.get("corp") and scope.get("items"):
         items = "·".join(scope["items"])
-        return Answer("되묻기",
-                      f"어느 기업의 '{items}'인지 확인되지 않습니다. 기업명을 알려 주세요.",
-                      scope=scope, stage="기업미특정",
-                      note="이 에이전트는 코스피 시가총액 상위 50개 비금융 기업의 공시만 "
-                           "다룹니다. '삼성'·'현대'처럼 여러 기업에 걸리는 이름은 "
-                           "어느 기업인지 정할 수 없어 되묻습니다.")
+        known = (getattr(index, "corp_names", None) or
+                 {str(c.get("corp_name", "")) for c in (index.chunks if index else [])})
+        hint, cands = AL.group_candidates(q, known)
+        note = ("이 에이전트는 코스피 시가총액 상위 50개 비금융 기업의 공시만 다룹니다.")
+        if cands:
+            # 그룹 이름만 들어온 경우 — **후보를 보여 주고 되묻는다.** 아무 기업을
+            # 골라 답하면 철칙 3 위반이고, 후보가 없으면 사용자가 다시 물을 말을 못 찾는다.
+            shown = "·".join(cands[:8]) + (" 등" if len(cands) > 8 else "")
+            head = (f"'{hint}'만으로는 어느 기업인지 정할 수 없습니다. "
+                    f"'{items}'을(를) 어느 기업으로 찾을까요?")
+            note = f"후보({len(cands)}곳): {shown}\n" + note
+        else:
+            head = f"어느 기업의 '{items}'인지 확인되지 않습니다. 기업명을 알려 주세요."
+        return Answer("되묻기", head, scope=scope, stage="기업미특정", note=note)
 
     # 5) 사실 조회 - 근거 공시를 찾는다 ----------------------------------------
     if index is None:
