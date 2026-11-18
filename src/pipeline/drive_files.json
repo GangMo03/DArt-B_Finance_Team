@@ -14,19 +14,19 @@
     {
       "path": "manifest.json",
       "id": "1_lEkgwTQBYELv-nd9SqnAiXfzuL7KCq3",
-      "size": 3184,
+      "size": 3266,
       "set": "small"
     },
     {
       "path": "데이터_설명.md",
       "id": "1G4l47JwHtmCraxKsYmMhLTqtA0g80smX",
-      "size": 10227,
+      "size": 10140,
       "set": "small"
     },
     {
       "path": "데이터_수정기록.md",
       "id": "1ToGnZ8P5nOpukOGCIKA9ZvZ2cn2PmiAY",
-      "size": 2246,
+      "size": 3564,
       "set": "small"
     },
     {
@@ -162,6 +162,18 @@
       "id": "1gq-FEskaLIooE3mhHh04OUlloNjrK-rG",
       "size": 2129425349,
       "set": "full"
+    },
+    {
+      "path": "meta/financials_api_extra.csv",
+      "id": "1Duy85O4vTVbsaIVdcwNjLXYMHyKR10SR",
+      "size": 3506811,
+      "set": "small"
+    },
+    {
+      "path": "meta/filings_extra_20221001_20221231.csv",
+      "id": "1C3txgw2lKIT3eb0t7WgbuTj7B7D7iICL",
+      "size": 233110,
+      "set": "small"
     }
   ]
 }

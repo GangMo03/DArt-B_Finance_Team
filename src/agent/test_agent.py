@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 try: sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 except Exception: pass
 
-from answer import Answer, answer, demo_car_path, demo_index
+from answer import Answer, answer, demo_car_path, demo_index, find_corp
 from retrieve import BM25, Index, cite, content_matches, tokens
 import items as IT
 import tools as T
@@ -207,6 +207,77 @@ cl_only = {"car_0_1": {"mean": 0.0013}, "car_2_5": {"mean": 0.0005, "p": 0.6, "p
 assert "확인되지 않았습니다" in T.format_duration(cl_only), T.format_duration(cl_only)
 print("지속기간 문구(drift/reversal·군집 p): 통과")
 
+
+# --- 10-d. 기업 별칭 (2026-11-18) -------------------------------------------
+import aliases as AL
+
+NAMES = {"삼성전자", "SK하이닉스", "LG", "LG에너지솔루션", "POSCO홀딩스", "포스코퓨처엠",
+         "현대자동차", "케이티", "케이티앤지", "엘에스일렉트릭", "한국전력공사",
+         "삼성바이오로직스", "NAVER", "S-Oil", "삼성에스디에스", "카카오", "HD현대",
+         "HD현대중공업"}
+alias_cases = [
+    ("현대차 공급계약 금액이 얼마야?", "현대자동차"),      # 데이터 표기 차이
+    ("LG엔솔 부채비율은?", "LG에너지솔루션"),              # 공식명 LG에 잘리지 않아야 한다
+    ("엘지에너지솔루션 실적", "LG에너지솔루션"),
+    ("LG 실적 알려줘", "LG"),                            # 공식명 자체
+    ("하이닉스 시설투자", "SK하이닉스"),
+    ("삼바 실적", "삼성바이오로직스"),
+    ("KT&G 배당", "케이티앤지"),
+    ("한국전력 부채비율", "한국전력공사"),
+    ("포스코 주가", "POSCO홀딩스"),
+    ("포스코퓨처엠 공급계약", "포스코퓨처엠"),              # 공식명이 별칭보다 길다
+    ("LS일렉트릭 공급계약", "엘에스일렉트릭"),
+    ("에쓰오일 배당", "S-Oil"),
+    ("네이버 실적", "NAVER"),
+    ("HD현대중공업 수주", "HD현대중공업"),
+    ("삼성 부채비율", None),                              # 모호 — 정하지 않는다
+    ("부채비율 알려줘", None),
+]
+for q, want in alias_cases:
+    got = find_corp(q, NAMES)
+    assert got == want, f"[{q}] -> {got}, 기대 {want}"
+# 별칭 표의 모든 값이 공식명 목록 안에 있는지 (지어낸 기업으로 가지 않게)
+import csv as _csv
+import os.path as _op
+from pathlib import Path as _Path
+try:
+    from paths import data_dir as _dd
+    _p = _Path(str(_dd(required=False) or "")) / "parsed" / "docs_index.csv"
+    if not _p.exists():
+        _p = _Path("data/DArtB_공시데이터/parsed/docs_index.csv")
+    if _p.exists():
+        official = {r["corp_name"] for r in _csv.DictReader(open(_p, encoding="utf-8-sig"))}
+        bad = {a: f for a, f in AL.ALIASES.items() if f not in official and a not in official}
+        assert not bad, f"공식명에 없는 별칭 대상: {bad}"
+        print(f"  별칭 {len(AL.ALIASES)}개 전부 공식명 {len(official)}개 안으로 연결됨")
+except Exception as _e:                      # 데이터가 없는 환경(CI)에서는 건너뛴다
+    print(f"  (공식명 대조는 데이터가 없어 건너뜀: {type(_e).__name__})")
+# 근거 없는 별칭을 넣지 않았는지 — 모든 별칭에 근거가 적혀 있어야 한다
+missing = [a for a in AL.ALIASES if a not in AL.BASIS]
+assert not missing, f"근거(BASIS)가 없는 별칭: {missing}"
+print(f"별칭: 통과 ({len(alias_cases)}경우, 근거 표 {len(AL.BASIS)}개)")
+
+# 기업을 못 찾은 **기업 사실 질문**은 되묻는다 (검사를 끄지 않는다)
+r = answer("부채비율 알려줘", index=IDX, car_path=CAR)
+assert r.kind == "되묻기" and r.stage == "기업미특정", f"{r.kind}/{r.stage}"
+assert not r.evidence, "기업을 못 찾았는데 근거를 붙였다"
+# 유니버스 밖 기업은 답하지 않는다 (지금 구현은 범위를 알려 주는 '거절')
+r2 = answer("카카오뱅크 부채비율 알려줘", index=IDX, car_path=CAR)
+assert r2.kind in ("거절", "확인불가"), r2.kind
+assert not r2.evidence, "범위 밖 기업 질문에 근거를 붙였다"
+# 그룹 이름만 들어오면 **후보 목록**을 보여 주고 되묻는다 (2026-11-18)
+hint, cands = AL.group_candidates("삼성 부채비율", NAMES)
+assert hint == "삼성" and len(cands) >= 2, (hint, cands)
+assert AL.group_candidates("LG 실적", NAMES) == ("", []), "공식명은 모호하지 않다"
+# 후보를 보여 주려면 색인이 50개 이름을 알아야 한다 (Index.corp_names, #33)
+_idx50 = Index.from_chunks([dict(c) for c in SAMPLE_CHUNKS], corp_names=NAMES)
+r3 = answer("삼성 부채비율 알려줘", index=_idx50, car_path=CAR)
+assert r3.kind == "되묻기" and r3.stage == "기업미특정", f"{r3.kind}/{r3.stage}"
+body = str(r3)
+assert "삼성전자" in body and "후보" in body, body[:200]
+assert not r3.evidence
+print(f"그룹 이름 되묻기: 통과 (후보 {len(cands)}곳 제시)")
+print(f"기업 미특정 되묻기: 통과 (범위 밖은 '{r2.kind}')")
 
 # --- 10-e. 자회사 공시는 과거 반응 통계에서 뺀다 (2026-11-18, 결정 B-3 전까지) ---
 #

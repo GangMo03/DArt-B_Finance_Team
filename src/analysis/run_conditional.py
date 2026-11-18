@@ -99,6 +99,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="조건별 회귀 + 커버리지 검증")
     ap.add_argument("--data")
     ap.add_argument("--analysis", default="analysis_market_adj")
+    ap.add_argument("--subsidiary", choices=("include", "exclude", "separate"),
+                    default="include",
+                    help="자회사·종속회사 주요경영사항 공시 처리 (결정 B-3 대기). "
+                         "include(기본, 지금까지의 결과) / exclude(빼고 본다) / "
+                         "separate(유형 묶음을 '자회사-' 접두사로 분리). "
+                         "비교표는 _workspace/p5_경모_재무결측과-사건정의_회의자료.md 2절")
     a = ap.parse_args(argv)
 
     root = find_root(a.data)
@@ -115,9 +121,25 @@ def main(argv=None) -> int:
         if c in d:
             d[c] = pd.to_numeric(d[c], errors="coerce")
     d["corp_code"] = d["corp_code"].astype("object").astype(str)
+    # 자회사 공시 처리 — **기본값은 지금까지의 결과(include)다.** 결정 전까지
+    # 숫자가 조용히 바뀌지 않게 하고, 회의에서 3안을 비교할 때만 켠다.
+    if "is_subsidiary" in d:
+        sub = d["is_subsidiary"].astype(str).str.lower() == "true"
+        if a.subsidiary == "exclude":
+            print(f"  자회사 공시 {int(sub.sum()):,}행 제외 (--subsidiary exclude)")
+            d = d[~sub]
+        elif a.subsidiary == "separate":
+            n = int(sub.sum())
+            d.loc[sub, "category_group"] = "자회사-" + d.loc[sub, "category_group"].astype(str)
+            print(f"  자회사 공시 {n:,}행을 별도 유형 묶음으로 분리 (--subsidiary separate)")
+    elif a.subsidiary != "include":
+        raise SystemExit("event_panel에 is_subsidiary 열이 없습니다 — build_event_panel.py를 다시 돌리세요")
+    out_json_sub = a.subsidiary
+
     print(f"이벤트 패널 {len(d):,}행 / {RISK} 있는 행 {int(d[RISK].notna().sum()):,}")
 
     out_json: dict = {"설정": {"y": MAIN_Y, "risk": RISK, "train_end": TRAIN_END,
+                              "subsidiary": out_json_sub,
                               "nominal_coverage": Q[1] - Q[0], "min_cell": MIN_CELL}}
 
     # ------------------------------------------------------------------
