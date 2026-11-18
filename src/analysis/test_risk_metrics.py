@@ -73,3 +73,59 @@ print(r[["fin_year","fin_reprt","icr","marginal"]])
 assert r.loc["e1","fin_year"] == "2024" and r.loc["e2","fin_year"] == "2025" and r.loc["e3","fin_reprt"] == "11012"
 assert pd.isna(r.loc["e4","fin_year"])
 print("ALL RISK METRIC TESTS PASSED")
+
+# --- 재작성(restated) 행의 부채비율을 원문 파싱값으로 되돌리기 ---------------
+# C사: 2024 사업보고서를 2026-04에 정정했고, 재무 API는 **정정본 접수번호**를 준다.
+#   원공시(2025-03-17) 원문: 부채 1,200 / 자본 600  -> 부채비율 2.0
+#   정정 재작성값(API)     : 부채 1,200 / 자본 500  -> 부채비율 2.4
+# 원공시일에 2.4를 쓰면 그날 시장이 몰랐던 숫자다(철칙 1).
+from risk_metrics import apply_original_values, original_parsed_values   # noqa: E402
+
+FC = rows("C", 2024, "11011", "C2024FIX", revenue=1000, op_income=100, net_income=50,
+          total_assets=1700, total_liabilities=1200, total_equity=500,
+          current_assets=400, current_liabilities=300, ocf=90, interest_paid=-50)
+fin_c = pd.DataFrame(FC)
+filings_c = pd.DataFrame([
+    dict(corp_code="C", rcept_no="C2024", rcept_dt="20250317", report_nm="사업보고서 (2024.12)"),
+    dict(corp_code="C", rcept_no="C2024FIX", rcept_dt="20260410", report_nm="[기재정정]사업보고서 (2024.12)"),
+])
+validation = pd.DataFrame([
+    # 최초 공시 원문 — 자본총계가 API와 다르다(재작성)
+    dict(rcept_no="C2024", account="부채총계", parsed_value="1200", api_values="1200",
+         status="일치", 대조기준="정정비교", api_rcept_no="C2024FIX"),
+    dict(rcept_no="C2024", account="자본총계", parsed_value="600", api_values="500",
+         status="불일치", 대조기준="정정비교", api_rcept_no="C2024FIX"),
+    # 중간 정정본도 같은 API 행과 대조된다 — **더 이른 접수번호(C2024)만** 써야 한다
+    dict(rcept_no="C2024B", account="부채총계", parsed_value="9999", api_values="1200",
+         status="불일치", 대조기준="정정비교", api_rcept_no="C2024FIX"),
+    dict(rcept_no="C2024B", account="자본총계", parsed_value="1", api_values="500",
+         status="불일치", 대조기준="정정비교", api_rcept_no="C2024FIX"),
+    # 같은공시 대조는 쓰지 않는다
+    dict(rcept_no="C2024", account="부채총계", parsed_value="7777", api_values="7777",
+         status="일치", 대조기준="같은공시", api_rcept_no="C2024"),
+])
+src = original_parsed_values(validation)
+assert len(src) == 1 and src.iloc[0]["orig_rcept_no"] == "C2024", src.to_string()
+assert src.iloc[0]["부채총계"] == 1200 and src.iloc[0]["자본총계"] == 600      # 중간 정정본 값이 아니다
+
+m_api = build_metrics(fin_c, filings_c, prefer_original_date=True)
+assert abs(m_api.iloc[0].debt_ratio - 2.4) < 1e-9                              # 기본은 API 재작성값
+assert m_api.iloc[0].restated and m_api.iloc[0].available_from == pd.Timestamp("2025-03-17")
+
+m_org = build_metrics(fin_c, filings_c, prefer_original_date=True, validation=validation)
+r = m_org.iloc[0]
+assert abs(r.debt_ratio - 2.0) < 1e-9, r.debt_ratio                            # 원문값으로 되돌림
+assert abs(r.debt_ratio_api - 2.4) < 1e-9 and r.debt_ratio_source == "원공시파싱"
+assert r.orig_rcept_no == "C2024"
+
+# restated가 아닌 행은 건드리지 않는다 — A·B사는 정정 대조가 없으므로 전부 api 그대로
+m_mix = build_metrics(fin, filings, validation=validation)
+assert (m_mix["debt_ratio_source"] == "api").all()
+assert m_mix["debt_ratio"].equals(m["debt_ratio"]), "validation을 줘도 비재작성 행의 값이 바뀌면 안 된다"
+
+# tol보다 작은 차이는 단위 반올림으로 보고 바꾸지 않는다 (원문 표는 백만원 단위 반올림)
+near = validation.copy()
+near.loc[near["account"] == "자본총계", "parsed_value"] = "500.00001"
+m_near = build_metrics(fin_c, filings_c, prefer_original_date=True, validation=near)
+assert m_near.iloc[0].debt_ratio_source == "api", m_near.iloc[0].debt_ratio_source
+print("RESTATED VALUE TESTS PASSED")
