@@ -5,6 +5,9 @@ import hashlib
 import json
 from pathlib import Path
 from data_paths import resolve_recorded_path
+# 해시 대조는 줄바꿈(CRLF/LF)에 둔감해야 한다 — 같은 내용이 플랫폼에 따라 다른 바이트로
+# 체크아웃되기 때문이다. 근거와 방법: eval/README.md 6절, eval/hash_check.py
+from hash_check import explain as hash_explain, matches as hash_matches
 import subprocess
 import sys
 import tempfile
@@ -221,8 +224,9 @@ class ScoringRegression(unittest.TestCase):
     def test_original_data_hashes_preserved(self):
         for name, expected in AUDIT['protected_sha256'].items():
             if name.startswith('공시피처20개/'):
+                path = resolve_recorded_path(HERE.parent, name)
                 with self.subTest(path=name):
-                    self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),expected)
+                    self.assertTrue(hash_matches(path, expected), hash_explain(path, expected))
         from complete_general_golden import verify_current
         verify_current()  # Exactly the 13 authorized rows may differ; 37 rows must not.
 
@@ -285,7 +289,8 @@ class ScoringRegression(unittest.TestCase):
         for name, sha in expected.items():
             if name in ('eval/golden_set.jsonl','eval/scoring_rules.json'):
                 continue  # Authorized 13-row supplement; unchanged subset checked below.
-            self.assertEqual(hashlib.sha256(resolve_recorded_path(HERE.parent, name).read_bytes()).hexdigest(),sha,name)
+            path = resolve_recorded_path(HERE.parent, name)
+            self.assertTrue(hash_matches(path, sha), hash_explain(path, sha))
         approved=0
         original_rules=json.loads((snapshot/'scoring_rules.json').read_text(encoding='utf-8'))['items']
         for ident,rule in original_rules.items():
@@ -348,8 +353,9 @@ class ScoringRegression(unittest.TestCase):
                     self.assertTrue(evidence['original_checked'])
                     self.assertLessEqual(evidence['published_date'],g['as_of'])
                     if 'source_snapshot' in evidence:
-                        blob=(HERE/evidence['source_snapshot']).read_bytes()
-                        self.assertEqual(hashlib.sha256(blob).hexdigest(),evidence['source_sha256'])
+                        snap=HERE/evidence['source_snapshot']
+                        self.assertTrue(hash_matches(snap, evidence['source_sha256']),
+                                        hash_explain(snap, evidence['source_sha256']))
 
 
 if __name__ == '__main__':

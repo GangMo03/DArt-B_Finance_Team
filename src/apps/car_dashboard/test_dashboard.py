@@ -8,8 +8,14 @@ from car_lab import analyze_car
 from server import Dashboard, clean
 
 BASE=Path(__file__).resolve().parent
+# 이 테스트는 실제 CSV 2개가 있어야 돌아간다. 두 파일은 리포에 올리지 않으므로(ADR-006)
+# CI나 새 클론에서는 없다. 없을 때 실패가 아니라 skip이 되게 한다 — 있으면 그대로 검증한다.
+PRICES=BASE/'data'/'주가.csv'
+INDICES=BASE/'data'/'코스피_코스닥_지수.csv'
+HAVE_DATA=PRICES.exists() and INDICES.exists()
 
 
+@unittest.skipUnless(HAVE_DATA, f'입력 CSV가 없습니다: {PRICES.name}·{INDICES.name} (드라이브에서 받아 data/에 두면 돌아갑니다)')
 class DashboardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

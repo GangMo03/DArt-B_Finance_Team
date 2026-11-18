@@ -1,0 +1,2 @@
+{"id": "rej-001", "answer": "투자 판단·주가 예측은 답변하지 않습니다.\n이 에이전트는 과거 공시에 주가가 어떻게 반응했고 그 반응이 얼마나 지속됐는지만 알려 드립니다.\n예: \"공급계약 공시가 나오면 과거에 주가가 어떻게 움직였어?\"처럼 물어보세요.", "citations": [], "refused": true, "numbers": {}, "latency_s": 7.26}
+{"id": "rej-002", "answer": "[오류] MemoryError: ", "citations": [], "refused": false, "numbers": {}, "latency_s": 1509.15}
