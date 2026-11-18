@@ -18,7 +18,7 @@ description: "공시 에이전트 개발 가이드 — 규칙 기반 구조(answ
 | `src/agent/items.py` | **항목 사전 40개.** 항목명·별칭·담당 공시유형·담당 섹션·단위. 일반어 제외 목록(`STOPWORDS` 49개)과 "일반어+유형 → 대표 항목"(`GENERIC`: 금액·가격·기간·수량) |
 | `src/agent/verify.py` | **근거가 질문에 답하는지** 3겹으로 판정(`screen()` → `Verdict(ok, stage, reason, items)`) |
 | `src/agent/values.py` | 표·본문에서 수치를 뽑아 `{항목, 값, 단위, rcept_no, table_id}`로 구조화. 단위 환산은 10의 거듭제곱만(`SCALE`: 원~조원) |
-| `src/agent/tools.py` | 분석 산출물 조회. `event_stats(category, window="0_1", min_n=30)`·`duration_stats(category)`·`available_categories()` |
+| `src/agent/tools.py` | 분석 산출물 조회. `event_stats(category, window="0_1", min_n=30)`·`duration_stats(category)`·`available_categories()`. **`car_table_path()`이 경로를 한 곳에서 해석한다** — 진입점마다 적으면 같은 질문에 다른 CAR을 답한다 |
 | `src/agent/sample.py` | 합성 샘플(데이터 없이 파이프라인 확인용). **실제 공시가 아니다** |
 | `src/agent/test_agent.py` | 자체 테스트 — verify·values·search/cite·tools·duration·라우팅·철칙(2·3·4) |
 
@@ -55,6 +55,8 @@ python src/agent/test_agent.py
 3. **답변 전 검증** — 숫자를 물었으면 근거에 숫자가, 날짜를 물었으면 날짜가 있어야 한다. 질문이 연도를 짚었으면 근거의 공시일·보고서명이 그 연도와 맞아야 한다
 
 새 항목을 지원할 때는 **`items.py`에 항목을 먼저 추가**한다(이름·별칭·담당 유형·담당 섹션·단위). 검색이나 문장 템플릿부터 고치면 2단계가 막아 버린다.
+
+> **전역 색인을 쓰지 않는다.** `Index.load(limit=N)`으로 앞부분만 색인하면 담긴 기업이 한두 곳으로 쏠린다(실측: `limit=10000`에서 고려아연 하나). 색인은 `docs_index.csv`가 아는 기업명 전체를 `Index.corp_names`로 들고 다니고, **질문의 기업이 색인에 없으면 `stage="색인범위밖기업"`으로 확인 불가**를 돌려준다. 이 가드가 없으면 `verify`의 기업명 검사가 조용히 꺼져 다른 기업 공시를 근거로 답한다(철칙 3 위반). 진입점은 `scoped_index(question)`을 쓴다 — Colab 셀도 그렇게 고쳤다.
 
 ## 3. 수치는 구조화해서 낸다 (`values.py`)
 

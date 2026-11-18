@@ -210,7 +210,13 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
     if scope is None:
         scope = getattr(index, "scope", None) or {}
         if not scope:
-            names = {str(c.get("corp_name", "")) for c in (index.chunks if index else [])}
+            # **기업명은 색인에 담긴 청크가 아니라 `docs_index.csv`가 아는 50개에서 찾는다.**
+            # 전역 색인(`Index.load(limit=...)`)은 앞부분 청크만 담아서, 담긴 기업이
+            # 한두 곳뿐일 수 있다. 그 목록으로 찾으면 `삼성전자 부채비율`에서 기업을
+            # 못 찾고(`corp=None`), `verify.screen(corp=None)`이 기업명 검사를 건너뛰어
+            # **다른 기업 공시를 근거로 답한다**(철칙 3 위반). 2026-11-18 수정.
+            names = (getattr(index, "corp_names", None) or
+                     {str(c.get("corp_name", "")) for c in (index.chunks if index else [])})
             scope = question_scope(q, names)
 
     # 1) 범위 밖 기업 ---------------------------------------------------------
@@ -219,6 +225,21 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
                       note="이 에이전트는 2026-10-30 종가 기준 코스피 시가총액 상위 50개 "
                            "비금융 기업(금융·보험업 KSIC 64~66 제외, 코스닥 제외)의 공시만 "
                            "다룹니다. 범위 안 기업으로 다시 물어봐 주세요.")
+
+    # 1-b) 유니버스 안이지만 **이 색인이 그 기업 공시를 담고 있지 않다** ---------
+    #
+    # 검사를 끄고 다른 기업 공시로 답하는 일을 막는다. 범위를 좁혀 다시 물으면
+    # (`scoped_index(question)`) 같은 질문에 제대로 답한다.
+    if index is not None and scope.get("corp"):
+        corp = scope["corp"]
+        if index.chunks and not any(str(c.get("corp_name", "")) == corp
+                                    for c in index.chunks):
+            return Answer("확인불가",
+                          f"{corp}의 공시가 지금 검색 범위에 없습니다. 공시에서 확인되지 않습니다.",
+                          scope=scope, stage="색인범위밖기업",
+                          note=f"색인에 담긴 기업: "
+                               f"{'·'.join(sorted({str(c.get('corp_name','')) for c in index.chunks if c.get('corp_name')})[:5])} 등. "
+                               f"질문 범위로 색인을 다시 만들면(scoped_index) 답할 수 있습니다.")
 
     # 2) 투자 판단은 답하지 않는다 --------------------------------------------
     if ADVICE.search(q):
