@@ -33,6 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import aliases as AL  # noqa: E402
 import items as IT  # noqa: E402
 import tools as T  # noqa: E402
 import values as V  # noqa: E402
@@ -110,12 +111,14 @@ class Answer:
 # 질문에서 범위 알아내기
 # ---------------------------------------------------------------------------
 # 짧게 부르는 이름 -> 공시에 쓰이는 정식 이름. 늘려도 된다.
-CORP_ALIAS = {"현대차": "현대자동차", "기아차": "기아", "엘지": "LG", "에스케이": "SK",
-              "포스코": "POSCO홀딩스", "한국전력공사": "한국전력"}
+# 별칭 표는 `aliases.py`로 옮겼다 — 50개를 전부 검토하고 **근거(데이터/표기/줄임말)를
+# 함께 적어 두는 쪽**이 유지보수가 된다. 여기서는 그 표를 쓴다.
+CORP_ALIAS = AL.ALIASES
 
 
-def find_corp(question: str, names) -> str | None:
-    """질문 속 기업명. 긴 이름부터 맞추고, **더 긴 다른 회사 이름의 앞부분**이면 뺀다.
+def _official_match(question: str, names) -> str | None:
+    """질문에 그대로 들어 있는 공식명. 긴 이름부터 보고, **더 긴 다른 회사 이름의
+    앞부분**이면 뺀다.
 
     왜: 유니버스에 '카카오'가 있어서 "카카오뱅크 대출 잔액"이 카카오 질문으로 바뀐다.
     카카오뱅크는 금융업이라 분석 범위 밖이고(CLAUDE.md), 범위 밖은 거절해야 한다."""
@@ -126,10 +129,22 @@ def find_corp(question: str, names) -> str | None:
             if not tail.startswith(SAME_PREFIX_OTHERS):
                 return n
             i = question.find(n, i + 1)
-    for short, full in CORP_ALIAS.items():
-        if short in question and full in names:
-            return full
     return None
+
+
+def find_corp(question: str, names) -> str | None:
+    """질문 속 기업명 -> 공시 공식명. 공식명과 별칭 중 **질문에서 더 길게 맞은 쪽**을 쓴다.
+
+    길이로 가르는 이유: 공식명 `LG`는 "LG엔솔 부채비율"의 앞부분에도 들어 있다.
+    공식명을 먼저 보면 `LG`(2자)로 끊겨 **LG에너지솔루션 질문이 LG 질문이 된다.**
+    별칭 `LG엔솔`(5자)이 더 길게 맞았으므로 그쪽이 맞다. 반대로 `포스코퓨처엠`은
+    공식명(6자)이 별칭 `포스코`(3자)보다 길어 공식명이 이긴다.
+    """
+    official = _official_match(question, names)
+    alias, surface = AL.resolve_with_surface(question, names)
+    if alias and (official is None or len(surface) > len(official)):
+        return alias
+    return official
 
 
 def out_of_scope(question: str, corp: str | None) -> bool:
@@ -239,6 +254,20 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
                       head + " (예: 공급계약, 유상증자, 자기주식, 실적, 배당, 시설투자)\n"
                       "공시 유형을 알려 주시면 그 범위만 찾아 바로 답해 드립니다.",
                       scope=scope)
+
+    # 4-b) 특정 기업의 사실을 묻는데 **어느 기업인지 모른다** -> 되묻는다 -------
+    #
+    # 검사를 끄고 아무 기업 공시로 답하지 않는다(철칙 3). `부채비율`처럼 항목만 있고
+    # 기업이 없으면 어떤 기업의 값을 뽑아도 질문의 답이 아니다. 별칭 표(aliases.py)로
+    # 못 찾은 경우도 여기로 온다 — 모호한 이름(`삼성`·`현대`)이 대표적이다.
+    if not scope.get("corp") and scope.get("items"):
+        items = "·".join(scope["items"])
+        return Answer("되묻기",
+                      f"어느 기업의 '{items}'인지 확인되지 않습니다. 기업명을 알려 주세요.",
+                      scope=scope, stage="기업미특정",
+                      note="이 에이전트는 코스피 시가총액 상위 50개 비금융 기업의 공시만 "
+                           "다룹니다. '삼성'·'현대'처럼 여러 기업에 걸리는 이름은 "
+                           "어느 기업인지 정할 수 없어 되묻습니다.")
 
     # 5) 사실 조회 - 근거 공시를 찾는다 ----------------------------------------
     if index is None:
