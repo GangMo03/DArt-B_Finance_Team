@@ -406,4 +406,25 @@ assert nocl["se_cl"].isna().all() and nocl.attrs["cluster"] is None
 print(f"CAAR BAND TEST PASSED (0~5일 {len(band)}점, 군집 {int(band.G.iloc[0])}개, "
       f"5일 CAAR {band.CAAR.iloc[-1]:+.4f} 구간 [{band.lo_cl.iloc[-1]:+.4f}, {band.hi_cl.iloc[-1]:+.4f}])")
 
+# --- 기준일 옮기기와 분위수 띠 (2026-11-19) ----------------------------------
+# 화면이 "공시 전날을 0으로" 보여 주려고 쓴다. **추정이 아니라 표시 기준 이동**이라
+# 두 날의 차이는 그대로여야 한다. 분위수 띠는 평균의 신뢰구간과 다른 것을 말한다.
+b0 = caar_band(ar, start=-5, end=5)
+b1 = caar_band(ar, start=-5, end=5, rebase_at=-1)
+g0 = b0.set_index("rel_day")["CAAR"]
+g1 = b1.set_index("rel_day")["CAAR"]
+assert abs(g1[-1]) < 1e-12, g1[-1]                      # 기준일은 정확히 0
+for d in (0, 1, 5):                                     # 구간 차이는 보존된다
+    assert abs((g1[d] - g1[0]) - (g0[d] - g0[0])) < 1e-12, d
+q = caar_quantile_band(ar, start=-5, end=5, rebase_at=-1)
+assert list(q.columns) == ["rel_day", "N", "q10", "q50", "q90"], list(q.columns)
+assert abs(float(q.loc[q.rel_day == -1, "q50"].iloc[0])) < 1e-12
+for _, r in q.iterrows():
+    assert r.q10 <= r.q50 <= r.q90, (r.rel_day, r.q10, r.q50, r.q90)
+# 개별 사건의 흩어짐(분위수)이 평균의 신뢰구간보다 **넓다** — 둘은 다른 것이다
+w_q = float(q.loc[q.rel_day == 5, "q90"].iloc[0] - q.loc[q.rel_day == 5, "q10"].iloc[0])
+w_ci = float(b1.loc[b1.rel_day == 5, "hi_cl"].iloc[0] - b1.loc[b1.rel_day == 5, "lo_cl"].iloc[0])
+assert w_q > w_ci, (w_q, w_ci)
+print(f"REBASE·QUANTILE BAND TEST PASSED (5일 10~90% 폭 {w_q:.4f} > 95% 구간 폭 {w_ci:.4f})")
+
 print("\n결정 1~3 구현 테스트 전부 통과")

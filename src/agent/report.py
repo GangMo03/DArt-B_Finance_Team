@@ -27,7 +27,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import checklists as CL  # noqa: E402
+import items as IT  # noqa: E402
 import tools as T  # noqa: E402
+import values as V  # noqa: E402
 
 SCHEMA_VERSION = "1.0"
 
@@ -98,11 +100,98 @@ def _identity(row: dict) -> dict:
     }
 
 
-def _facts(rcept_no: str, root=None) -> dict:
-    """② 공시 원문 수치. P0에서는 **유상증자 발행조건만** 붙인다.
+def _chunks_for(rcept_no: str, root=None) -> list[dict]:
+    """그 공시의 청크만 읽는다. `chunks.offsets.json`이 있으면 **필요한 줄만** 읽는다.
 
-    다른 유형의 조건 피처는 아직 없다(설계 3절). 없으면 빈 목록을 돌려주고
-    리포트는 그 블록을 **"집계 없음"으로 비워 둔다** — 다른 값을 끌어오지 않는다.
+    전체 1.27GB를 훑으면 화면이 멈춘다 — 오프셋 색인을 쓰는 `retrieve.Index.load`에
+    맡긴다(같은 규약을 두 번 구현하지 않는다).
+    """
+    roots = [Path(root)] if root is not None else list(T._data_roots())
+    for cand in roots:
+        p = Path(cand) / "parsed" / "chunks.jsonl"
+        if not p.exists():
+            p = Path(cand) / "chunks.jsonl"
+        if not p.exists():
+            continue
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from retrieve import Index                           # noqa: PLC0415
+        try:
+            idx = Index.load(path=p, only_rcept=[str(rcept_no)])
+        except (OSError, ValueError) as e:                   # 읽기 실패는 빈칸으로
+            print(f"[report] 청크를 읽지 못했습니다 ({type(e).__name__}: {e}) — ②를 비웁니다")
+            return []
+        return list(idx.chunks)
+    return []
+
+
+# 표에서 뽑힌 **후보 중 쓸 수 없는 것**을 거른다. 추출기를 고치는 게 아니라
+# (values.py는 에이전트와 공유한다) 화면에 올릴 값을 고르는 규칙이다.
+#   ① 연도: "2023년 3월 28일 ..." 주석 행의 첫 숫자가 2023으로 잡힌다.
+#      금액 항목에 2,023원은 값이 아니다.
+#   ② 한도·직전·소계 행: 이 공시의 값이 아니라 계산 근거다.
+#      셀트리온 자기주식(20230622000117)에서 실제로 셋 다 나왔고,
+#      거르면 "2. 취득예정금액(원) 50,000,094,000"이 남는다.
+_NOT_A_VALUE_LABEL = ("한도", "직전", "소계", "누계", "산출근거")
+
+
+def _usable_value(g: dict) -> bool:
+    label = str(g.get("행제목", ""))
+    if any(k in label for k in _NOT_A_VALUE_LABEL):
+        return False
+    v, unit = g.get("값"), str(g.get("단위", ""))
+    if unit == "원" and isinstance(v, (int, float)) and float(v).is_integer() and 1900 <= v <= 2100:
+        return False                       # 연도로 보인다
+    return True
+
+
+def _dict_facts(rcept_no: str, category: str | None, root=None) -> dict:
+    """② **항목 사전(items.py) 범위 안의 수치**를 공시 원문에서 뽑는다 (설계 P1).
+
+    사전 밖 항목은 뽑지 않는다 — 빈칸은 빈칸으로 둔다. 이름·날짜 항목(계약상대방·
+    계약기간 등)은 수치 추출기(values.py)의 대상이 아니라 `missing`에 사유와 함께
+    적는다. **여기서 새 파서를 만들지 않는다.** 에이전트가 쓰는 추출기를 그대로 쓴다.
+    """
+    out = {"items": [], "derived": [], "missing": [], "source": None}
+    if not category:
+        return out
+    # CATEGORY_ALIAS의 값은 **튜플**이다 ('공급계약' -> ('공급계약',)). 그대로 쓰면
+    # 어느 항목과도 안 맞아 ②가 통째로 빈다 — 실제로 그랬다.
+    cats = {str(category)}
+    alias = IT.CATEGORY_ALIAS.get(str(category))
+    if alias:
+        cats |= set(alias if isinstance(alias, (list, tuple, set)) else [alias])
+    want = [it for it in IT.ITEMS if cats & set(it.categories or ())]
+    if not want:
+        return out
+    hits = _chunks_for(rcept_no, root)
+    if not hits:
+        return out
+    got = [g for g in V.extract(hits, want) if _usable_value(g)]
+    seen = set()
+    for g in got:
+        if g["항목"] in seen:
+            continue
+        seen.add(g["항목"])
+        out["items"].append({"항목": g["항목"], "값": g["값"], "단위": g.get("단위", ""),
+                             "원문표기": g.get("원문표기", ""), "행제목": g.get("행제목", ""),
+                             "rcept_no": str(rcept_no)})
+    for it in want:
+        if it.name in seen:
+            continue
+        reason = "NOT_FOUND" if it.kind == "수치" else f"수치 추출 범위 밖({it.kind} 항목)"
+        out["missing"].append({"항목": it.name, "상태": reason})
+    if out["items"]:
+        out["source"] = "parsed/chunks.jsonl (항목 사전 + values.py)"
+    return out
+
+
+def _facts(rcept_no: str, root=None, category: str | None = None) -> dict:
+    """② 공시 원문 수치.
+
+    유상증자는 `meta/rights_offer_terms.csv`(전용 추출기)를 먼저 보고,
+    없으면 **항목 사전(items.py) 범위 안의 수치**를 원문에서 뽑는다(설계 P1).
+    둘 다 없으면 빈 목록 — 리포트는 그 블록을 **"집계 없음"으로 비워 둔다.**
+    다른 값을 끌어오지 않는다.
     """
     import csv
     out = {"items": [], "derived": [], "missing": [], "source": None}
@@ -119,11 +208,11 @@ def _facts(rcept_no: str, root=None) -> dict:
         if p:
             break
     if p is None:
-        return out
+        return _dict_facts(rcept_no, category, root)
     with open(p, encoding="utf-8-sig") as f:
         row = next((r for r in csv.DictReader(f) if r["rcept_no"] == str(rcept_no)), None)
     if row is None:
-        return out
+        return _dict_facts(rcept_no, category, root)
     out["source"] = str(p)
     pairs = (("신주수", "new_shares", "주"), ("증자전 발행주식총수", "shares_before", "주"),
              ("신주 발행가액", "offer_price", "원"), ("기준주가", "base_price", "원"))
@@ -268,7 +357,8 @@ def report_json(rcept_no: str, *, path=None, ar_path=None, facts_root=None,
         "model": "market_adj",
         "source_dir": Path(df.attrs.get("source", "")).parent.name,
         "1_identity": _identity(row),
-        "2_facts": _facts(str(rcept_no), root=facts_root),
+        "2_facts": _facts(str(rcept_no), root=facts_root,
+                          category=row.get("category")),
         "3_market_reaction": market,
         "5_condition": _condition(row),
         "8_limits": _limits(row, market, peers),
