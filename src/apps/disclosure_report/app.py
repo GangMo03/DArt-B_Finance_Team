@@ -26,7 +26,8 @@ import streamlit as st
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-for d in (HERE, REPO / "src" / "agent", REPO / "src" / "analysis"):
+for d in (HERE, REPO / "src" / "agent", REPO / "src" / "analysis",
+          REPO / "src" / "analysis" / "advanced"):
     if str(d) not in sys.path:
         sys.path.insert(0, str(d))
 
@@ -434,6 +435,26 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
     st.caption(f"사건 직전 σ(sigma_pre) {mkt.get('sigma_pre'):.4f} · "
                f"관측 지평 {mkt.get('obs_max_rel_day')}거래일 · 모형 {rep.get('model')} "
                f"({rep.get('source_dir')})" if mkt.get("sigma_pre") else "")
+    # 조건부 반응 한 줄 (E8 / ADR-020 9절). 조회표가 없으면 조용히 건너뛴다 —
+    # 이 화면은 e8_agent_line.py를 돌리지 않은 환경에서도 떠야 한다.
+    try:
+        import e8_agent_line as E8
+        _tbl = E8.load_table()
+        _fam = ident.get("category_group") or peers.get("category")
+        _line = E8.conditional_line(_tbl, _fam, cond.get("debt_ratio"))
+        st.markdown("**이 기업의 재무위험 수준에서의 조건부 반응**")
+        st.markdown(f"- {_line['문장']}")
+        st.caption(f"창 {_tbl['창']} · {_tbl['구간']} · 표본 {_tbl['표본']} · "
+                   f"판정 보류 기준 {_tbl['판정보류_조건']['최소_표본']}건·"
+                   f"{_tbl['판정보류_조건']['최소_기업수']}기업·BH q="
+                   f"{_tbl['판정보류_조건']['BH_q']} (ADR-020). "
+                   "과거 분포를 말할 뿐 **앞으로를 예측하지 않습니다**.")
+    except FileNotFoundError:
+        st.caption("조건부 반응 조회표가 없습니다 — "
+                   "`python src/analysis/advanced/e8_agent_line.py`로 만듭니다.")
+    except Exception as _ex:                       # 조회 실패가 화면 전체를 죽이지 않게
+        st.caption(f"조건부 반응을 불러오지 못했습니다: {type(_ex).__name__}")
+
     st.markdown("**비교 범위를 넓힌 순서**")
     if peers.get("stages"):
         st.dataframe(pd.DataFrame(peers["stages"]).rename(
