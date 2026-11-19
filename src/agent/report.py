@@ -88,8 +88,9 @@ def _identity(row: dict) -> dict:
         "rcept_dt": str(row.get("rcept_dt", "")),
         "event_date": str(row.get("event_date", ""))[:10],
         "category": row.get("category", ""),
-        "subtype": row.get("subtype") or None,
-        "category_group": row.get("category_group") or CL.family_of(row.get("category")),
+        "subtype": T._blank_to_none(row.get("subtype")),
+        "category_group": (T._blank_to_none(row.get("category_group"))
+                           or CL.family_of(row.get("category"))),
         "n_merged": int(_f(row.get("n_merged")) or 1),
         "merged_categories": [c for c in str(row.get("categories", "")).split("|") if c],
         "later_corrected": str(row.get("later_corrected", "")).lower() == "true",
@@ -277,7 +278,23 @@ def report_json(rcept_no: str, *, path=None, ar_path=None, facts_root=None,
     fam = CL.family_of(row.get("category"))
     if fam:
         out["7_checklist"] = {"family": fam, "lines": list(CL.checklist(family=fam))}
-    return out
+    return _no_nan(out)
+
+
+def _no_nan(obj):
+    """NaN을 None으로 바꾼다 — **NaN이 섞이면 JSON이 아니다.**
+
+    `json.dumps`는 NaN을 그대로 쓰지만 표준 JSON이 아니라서 브라우저·다른 언어의
+    파서가 거부한다. 패널에서 온 빈칸은 float('nan')으로 들어오므로 마지막에 한 번
+    씻는다. 화면·API로 내보내는 쪽에서 매번 신경 쓰지 않게 여기서 막는다."""
+    import math
+    if isinstance(obj, dict):
+        return {k: _no_nan(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_no_nan(v) for v in obj]
+    if isinstance(obj, float) and math.isnan(obj):
+        return None
+    return obj
 
 
 # ---------------------------------------------------------------------------

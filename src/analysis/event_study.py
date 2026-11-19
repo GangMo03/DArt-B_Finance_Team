@@ -332,6 +332,76 @@ def aar_caar(ar: pd.DataFrame, start: int = 0, end: int = 60,
     return res
 
 
+def _t_crit(conf: float, df: int) -> float:
+    """양측 신뢰구간의 t 임계값. scipy가 없으면 정규근사(1.96)로 떨어진다."""
+    if df <= 0:
+        return float("nan")
+    try:
+        return float(_st.t.ppf(0.5 + conf / 2, df))
+    except Exception:                                  # scipy 없음
+        return 1.959963984540054 if abs(conf - 0.95) < 1e-9 else float("nan")
+
+
+def caar_band(ar: pd.DataFrame, start: int = -5, end: int = 20,
+              cluster: str | None = "event_date", conf: float = 0.95) -> pd.DataFrame:
+    """비교 집단의 **평균 누적 비정상수익률 경로와 신뢰구간**.
+
+    `aar_caar`가 t·p를 주는 것과 달리, 이 함수는 **그림에 그릴 띠**를 준다.
+    경로 그림에서 "이 공시가 평균과 얼마나 다른가"를 보이려면 평균선만으로는
+    부족하고 **그 평균이 어디까지 흔들릴 수 있는지**를 같이 보여야 한다.
+
+    구간을 두 가지로 돌려준다.
+      lo / hi          독립 가정 횡단면 SE (자유도 n−1) — 비교용
+      lo_cl / hi_cl    **공시일 군집 보정 SE** (자유도 G−1) — **주 결과**(ADR-016)
+    우리 표본은 같은 날 공시가 몰려 독립 가정이 깨지므로 그림에도 `_cl` 쪽을 쓴다.
+    군집 보정 띠가 더 넓은 것이 정상이다.
+
+    `start`가 음수면 **사건 전부터 누적을 시작한다** — 사전 구간을 그림에 같이
+    보이려는 것이고, 그 경우 0일의 누적값에는 사전 구간이 포함된다. 사건창 CAR과
+    맞추려면 `start=0`으로 부른다.
+
+    반환: rel_day · N · CAAR · se · lo · hi · se_cl · lo_cl · hi_cl · G
+    """
+    wide = ar.pivot_table(index="rcept_no", columns="rel_day", values="ar")
+    key = None
+    if cluster and cluster in ar.columns:
+        key = ar.groupby("rcept_no")[cluster].first().reindex(wide.index).astype(str).to_numpy()
+    rows = []
+    for d in range(start, end + 1):
+        if d not in wide.columns:
+            continue
+        cols = [c for c in wide.columns if start <= c <= d]
+        x = wide[cols].sum(axis=1, min_count=1).to_numpy()
+        m = ~np.isnan(x)
+        xv = x[m]
+        n = len(xv)
+        if n < 2:
+            continue
+        mean = float(xv.mean())
+        se = float(xv.std(ddof=1) / math.sqrt(n))
+        tc = _t_crit(conf, n - 1)
+        row = {"rel_day": d, "N": n, "CAAR": mean, "se": se,
+               "lo": mean - tc * se, "hi": mean + tc * se,
+               "se_cl": float("nan"), "lo_cl": float("nan"), "hi_cl": float("nan"), "G": 0}
+        if key is not None:
+            g = np.asarray(key)[m]
+            dev = xv - mean
+            _, inv = np.unique(g, return_inverse=True)
+            G = int(inv.max()) + 1
+            if G >= 2:
+                gsum = np.bincount(inv, weights=dev, minlength=G)
+                var = (G / (G - 1)) * float((gsum ** 2).sum()) / (n ** 2)
+                se_cl = math.sqrt(var) if var > 0 else float("nan")
+                tcl = _t_crit(conf, G - 1)
+                row.update(se_cl=se_cl, lo_cl=mean - tcl * se_cl, hi_cl=mean + tcl * se_cl, G=G)
+        rows.append(row)
+    res = pd.DataFrame(rows)
+    res.attrs["conf"] = conf
+    res.attrs["cluster"] = cluster if key is not None else None
+    res.attrs["start"] = start
+    return res
+
+
 def settle_day(ar: pd.DataFrame, end: int = 60, alpha: float = 0.05, start: int = 0,
                horizons: tuple[int, ...] = (1, 5)) -> dict:
     """영향 지속기간 추정.

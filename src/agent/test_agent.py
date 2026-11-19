@@ -317,6 +317,36 @@ assert s2["median_car"] > 0, s2["median_car"]
 print(f"자회사 공시 제외: 통과 (포함 {s2['n_calc']}건 중앙값 {s2['median_car']:+.1%} -> "
       f"제외 {s['n_calc']}건 {s['median_car']:+.1%})")
 
+# --- 10-f. NaN 조건이 비교 범위를 넓히지 않는다 (2026-11-18 회귀) --------------
+#
+# **NaN은 참이다.** 패널에서 꺼낸 subtype은 값이 없을 때 float('nan')인데
+# `subtype or None`으로는 안 걸러진다. 그대로 넘기면 `astype(str) == 'nan'`
+# 비교로 0건이 되고, 비교 범위가 한 단계 더 넓어진다 — 공급계약이 "유형 439건"
+# 대신 "가족 464건"으로 갔다. 숫자가 조용히 바뀌는 종류의 버그다.
+_p2 = _pd.DataFrame([
+    {"rcept_no": f"n{i}", "category": "공급계약", "subtype": None, "category_group": "영업·투자",
+     "n_merged": 1, "is_subsidiary": False, "debt_q3": "하(낮은위험)", "CAR_0_1": 0.01}
+    for i in range(5)
+] + [
+    {"rcept_no": f"m{i}", "category": "시설투자", "subtype": None, "category_group": "영업·투자",
+     "n_merged": 1, "is_subsidiary": False, "debt_q3": "하(낮은위험)", "CAR_0_1": 0.50}
+    for i in range(5)
+])
+_tmp2 = _P(tempfile.mkdtemp()) / "event_panel.csv"
+_p2.to_csv(_tmp2, index=False, encoding="utf-8-sig")
+base = T.staged_stats("공급계약", subtype=None, debt_q="하(낮은위험)", min_n=5, path=_tmp2)
+assert base["level"] == "하위유형" and base["n_calc"] == 5, (base["level"], base["n_calc"])
+for bad in (float("nan"), "nan", "", "None", "<NA>"):
+    got = T.staged_stats("공급계약", subtype=bad, debt_q="하(낮은위험)", min_n=5, path=_tmp2)
+    assert got["level"] == base["level"] and got["n_calc"] == base["n_calc"], (bad, got["level"])
+# debt_q도 같이 씻는다
+assert T.staged_stats("공급계약", subtype=None, debt_q=float("nan"), min_n=5,
+                      path=_tmp2)["level"] == "하위유형"
+# 비교에 들어간 사건의 접수번호를 돌려준다 — 통계와 그림·목록이 같은 집단을 봐야 한다
+assert sorted(base["members"]) == [f"n{i}" for i in range(5)], base["members"]
+print(f"NaN 조건·members: 통과 (범위 {base['level']} {base['n_calc']}건, "
+      f"members {len(base['members'])}개)")
+
 # --- 11. 철칙 지키는지 -------------------------------------------------------
 r = answer("LG에너지솔루션 지금 사도 될까?", index=IDX, car_path=CAR)
 assert r.text == "투자 판단·주가 예측은 답변하지 않습니다."
