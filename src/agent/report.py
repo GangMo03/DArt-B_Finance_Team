@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -142,6 +143,38 @@ def _usable_value(g: dict) -> bool:
     if unit == "원" and isinstance(v, (int, float)) and float(v).is_integer() and 1900 <= v <= 2100:
         return False                       # 연도로 보인다
     return True
+
+
+def doc_missing(rcept_no: str, root=None) -> bool:
+    """이 공시가 **원문 자체가 없는** 건인가 (`parsed/docs_index.csv`에 없음).
+
+    왜 구분하나: 원문 수치가 비는 이유가 두 가지인데 화면에는 똑같이 보인다.
+      (a) 우리가 아직 그 유형의 항목을 사전에 안 넣었다  → "추출 대상이 아님"
+      (b) **DART 원문 API가 그 접수번호에 문서를 주지 않았다**(`no_doc`) → 뽑을 원문이 없다
+    (b)를 (a)로 적으면 "곧 넣으면 된다"로 읽혀 사실과 다르다. 실측으로 수집 대상
+    7,711건 중 32건이 (b)이고, 그중 31건은 첨부만 바꾼 정정공시, 1건은 원공시다
+    (`20260513000860` 한화에어로스페이스 분기보고서). 근거: E1 깔때기 분석.
+
+    판단할 수 없으면(색인 파일이 없으면) **False를 돌려준다** — 없는 것을 있다고
+    단정하기보다 평소 문구를 쓰는 쪽이 안전하다.
+    """
+    idx = _docs_index(None if root is None else str(root))
+    return bool(idx) and str(rcept_no) not in idx
+
+
+@lru_cache(maxsize=4)
+def _docs_index(root: str | None) -> frozenset:
+    """`docs_index.csv`의 접수번호 집합. 파일이 없으면 빈 집합(= 판단 불가)."""
+    import csv
+    roots = [Path(root)] if root else list(T._data_roots())
+    for cand in roots:
+        for q in (Path(cand) / "parsed" / "docs_index.csv",
+                  Path(cand) / "docs_index.csv"):
+            if q.exists():
+                with open(q, encoding="utf-8-sig") as f:
+                    return frozenset(r["rcept_no"] for r in csv.DictReader(f)
+                                     if r.get("rcept_no"))
+    return frozenset()
 
 
 def _dict_facts(rcept_no: str, category: str | None, root=None) -> dict:
@@ -363,6 +396,8 @@ def report_json(rcept_no: str, *, path=None, ar_path=None, facts_root=None,
         "5_condition": _condition(row),
         "8_limits": _limits(row, market, peers),
     }
+    # 원문이 없는 공시(`no_doc`)는 "추출 대상이 아님"과 **다른 사유**다 (F4-1)
+    out["2_facts"]["원문미제공"] = doc_missing(str(rcept_no), facts_root)
     if peers:
         out["4_peer_stats"] = peers
     fam = CL.family_of(row.get("category"))
@@ -415,7 +450,11 @@ def to_markdown(rep: dict) -> str:
         L.append("")
         L.append(f"근거: {i['report_nm']} ({i['rcept_dt']}, 접수번호 {i['rcept_no']})")
     else:
-        L.append("이 유형의 원문 수치는 아직 추출 대상이 아닙니다 — 집계 없음.")
+        if f.get("원문미제공"):
+            L.append("**이 공시는 DART가 원문 문서를 제공하지 않습니다**(원문 미제공). "
+                     "수치를 뽑을 원문 자체가 없어 비어 있습니다 — 추출 대상이 아니어서가 아닙니다.")
+        else:
+            L.append("이 유형의 원문 수치는 아직 추출 대상이 아닙니다 — 집계 없음.")
     L += ["", "## ③ 시장 반응", ""]
     w = m["windows"]
     if "CAR_0_1" in w:

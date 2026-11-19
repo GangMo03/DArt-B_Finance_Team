@@ -98,6 +98,27 @@ def one_path(rcept_no: str) -> pd.DataFrame | None:
 
 
 @st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False)
+def _filing_terms(rcept_no: str) -> dict | None:
+    """`meta/filing_terms.csv`에서 이 공시의 세부 조건 행 하나. 없으면 None (F4-2)."""
+    import csv
+    for root in T._data_roots():
+        q = Path(root) / "meta" / "filing_terms.csv"
+        if q.exists():
+            with open(q, encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    if r.get("rcept_no") == str(rcept_no):
+                        out = dict(r)
+                        for k in ("할인율",):
+                            try:
+                                out[k] = float(out[k]) if out.get(k) else None
+                            except ValueError:
+                                out[k] = None
+                        return out
+            return None
+    return None
+
+
 def build_report(rcept_no: str, min_n: int, exclude_sub: bool) -> dict:
     rep = RP.report_json(rcept_no)
     df = load_panel()
@@ -259,6 +280,12 @@ if facts.get("items"):
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if facts.get("derived"):
         st.dataframe(pd.DataFrame(facts["derived"]).astype(str), hide_index=True, width="stretch")
+elif facts.get("원문미제공"):
+    # DART가 원문 문서를 주지 않은 공시(no_doc). "아직 추출 대상이 아님"과 사유가 다르다 —
+    # 섞어 쓰면 "곧 넣으면 된다"로 읽혀 사실과 어긋난다 (E1 깔때기 분석, 수집분 32건).
+    st.warning("**이 공시는 DART가 원문 문서를 제공하지 않습니다**(원문 미제공). "
+               "뽑을 원문 자체가 없어 비어 있습니다 — 항목 사전 문제가 아닙니다. "
+               "주가 반응(③)은 원문 없이도 계산되므로 아래 내용은 그대로 유효합니다.")
 else:
     st.info("이 공시에서 뽑아 둔 수치가 없습니다 — **집계 없음**. "
             "항목 사전에 없는 항목이거나 표에서 찾지 못했습니다.")
@@ -438,6 +465,8 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
     # 조건부 반응 한 줄 (E8 / ADR-020 9절). 조회표가 없으면 조용히 건너뛴다 —
     # 이 화면은 e8_agent_line.py를 돌리지 않은 환경에서도 떠야 한다.
     try:
+        import json as _json0
+
         import e8_agent_line as E8
         _tbl = E8.load_table()
         _fam = ident.get("category_group") or peers.get("category")
@@ -449,7 +478,26 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
                    f"{_tbl['판정보류_조건']['최소_기업수']}기업·BH q="
                    f"{_tbl['판정보류_조건']['BH_q']} (ADR-020). "
                    "과거 분포를 말할 뿐 **앞으로를 예측하지 않습니다**.")
-    except FileNotFoundError:
+        # F4-2: 이 공시의 세부 조건 + 같은 조건 과거 사례의 25~75% 사분위 범위.
+        # 평균이 아니라 사분위를 쓰는 이유는 E3에서 어떤 칸도 평균이 0과 구분되지
+        # 않았기 때문이다 — 사분위 범위는 비유의해도 참인 기술 통계다.
+        try:
+            _det = _json0.loads((Path(_tbl_dir := E8.C.advanced_dir(E8.C.find_root()))
+                                 / E8.DETAIL_NAME).read_text(encoding="utf-8"))
+            _terms = _filing_terms(str(rcept_no))
+            _dl = E8.detail_line(_det, _terms, _fam, cond.get("debt_ratio"))
+            if _dl.get("조건요약"):
+                st.markdown(f"- 이 공시의 조건: **{_dl['조건요약']}**")
+            if _dl.get("범위문장"):
+                st.markdown(f"- {_dl['범위문장']}")
+        except (FileNotFoundError, SystemExit):
+            pass
+        except Exception as _ex2:
+            st.caption(f"세부 조건 비교를 불러오지 못했습니다: {type(_ex2).__name__}")
+    except (FileNotFoundError, SystemExit):
+        # SystemExit: 데이터 폴더를 못 찾았을 때 find_root()가 던진다. BaseException이라
+        # `except Exception`으로는 안 잡히고 화면 전체가 죽는다 — 합성 데이터로 도는
+        # 테스트 환경이 정확히 이 경우다.
         st.caption("조건부 반응 조회표가 없습니다 — "
                    "`python src/analysis/advanced/e8_agent_line.py`로 만듭니다.")
     except Exception as _ex:                       # 조회 실패가 화면 전체를 죽이지 않게

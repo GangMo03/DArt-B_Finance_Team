@@ -47,6 +47,7 @@ import common as C  # noqa: E402
 from event_study import _cluster_test  # noqa: E402
 
 TABLE_NAME = "e8_conditional.json"
+DETAIL_NAME = "e8_detail.json"   # F4-2: 세부 조건별 과거 분포
 # ADR-018의 학습기간 3분위 기준선. 조회할 때 이 값으로 기업을 분위에 넣는다.
 TERTILE_CUTS = (0.798, 1.663)
 TERTILE_LABELS = ("하(낮은위험)", "중", "상(높은위험)")
@@ -107,6 +108,120 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
             "근거": "ADR-020 9절 · ADR-016 · ADR-018 · 작업 철칙 4(점 예측 금지)"}
 
 
+# 세부 조건별 과거 분포 — 어떤 조건을 "같은 조건"으로 볼 것인가 (F4-2)
+#   자본조달 : 자금조달 목적 (채무상환/운영/시설/타법인) — DP 지수의 가장 큰 구성 요소
+#   주주환원 : 소각 포함 여부 — H2'의 분기 기준
+# 조건을 더 잘게 쪼개면 칸이 비어 범위를 못 준다. **2개만** 쓴다.
+DETAIL_KEY = {"자본조달": "자금조달목적_최대", "주주환원": "소각포함"}
+DETAIL_LABEL = {"채무상환": "채무상환 목적", "운영": "운영자금 목적",
+                "시설": "시설투자 목적", "타법인": "타법인 취득 목적",
+                "영업양수": "영업양수 목적", "기타": "기타 목적",
+                "1.0": "자기주식 소각 포함", "0.0": "소각 없음(취득·처분·배당)",
+                "1": "자기주식 소각 포함", "0": "소각 없음(취득·처분·배당)"}
+MIN_DETAIL_N = 10          # 이보다 적으면 사분위 범위를 주지 않는다
+
+
+def build_detail(root: Path, analysis: str) -> dict:
+    """가족 x 세부조건 x 재무위험 분위별 **과거 CAR 사분위 범위**.
+
+    평균이 아니라 **25~75% 사분위**를 주는 이유: E3에서 어떤 칸도 평균이 0과
+    구분되지 않았다. 평균을 말하면 없는 신호를 말하는 것이 되고, 사분위 범위는
+    "과거에 실제로 이 범위에 있었다"는 **기술적 사실**이라 비유의해도 참이다.
+    """
+    import f3_retest as F3
+    d = C.load_panel(root, analysis, verbose=False)
+    d = F3.attach_terms(d, root, how="mean")
+    cells = {}
+    for fam, key in DETAIL_KEY.items():
+        sub = d[(d["category_group"] == fam) & d[key].notna()].copy()
+        if key == "소각포함":
+            sub[key] = sub[key].astype(float).astype(str)
+        sub = sub[sub[key].astype(str) != ""]
+        for (val, q), g in sub.groupby([key, "debt_q3"], observed=True):
+            gg = g.dropna(subset=[C.MAIN_Y])
+            if not len(gg):
+                continue
+            cells[f"{fam}|{val}|{q}"] = {
+                "가족": fam, "조건": str(val), "분위": str(q),
+                "n": len(gg), "기업수": int(gg["corp_code"].nunique()),
+                "p25": float(gg[C.MAIN_Y].quantile(0.25)),
+                "p50": float(gg[C.MAIN_Y].median()),
+                "p75": float(gg[C.MAIN_Y].quantile(0.75))}
+        # 분위를 묶은(조건만 맞춘) 칸도 둔다 — 분위까지 맞추면 표본이 금방 마른다
+        for val, g in sub.groupby(key, observed=True):
+            gg = g.dropna(subset=[C.MAIN_Y])
+            if not len(gg):
+                continue
+            cells[f"{fam}|{val}|전체"] = {
+                "가족": fam, "조건": str(val), "분위": "전체",
+                "n": len(gg), "기업수": int(gg["corp_code"].nunique()),
+                "p25": float(gg[C.MAIN_Y].quantile(0.25)),
+                "p50": float(gg[C.MAIN_Y].median()),
+                "p75": float(gg[C.MAIN_Y].quantile(0.75))}
+    return {"생성일": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+            "창": C.MAIN_Y, "조건키": DETAIL_KEY, "최소표본": MIN_DETAIL_N,
+            "지표": "25/50/75 분위 (평균이 아니다 — 비유의해도 참인 기술 통계)",
+            "칸": cells,
+            "근거": "ADR-021 F4-2 · E3(평균은 0과 구분되지 않음) · 철칙 4"}
+
+
+def detail_line(detail: dict, terms: dict | None, family: str,
+                debt_ratio: float | None) -> dict:
+    """이 공시의 **세부 조건 요약 1~2줄** + 같은 조건 과거 사례의 25~75% 범위.
+
+    `terms`는 `meta/filing_terms.csv`의 그 공시 행(dict). 없으면 조건 요약을 비운다.
+    **점 예측을 하지 않는다**(철칙 4) — 과거 분포만 말한다.
+    """
+    key = DETAIL_KEY.get(family)
+    if key is None:
+        return {"조건요약": "", "범위문장": "", "근거": {}}
+    bits, val = [], None
+    if terms:
+        if family == "자본조달":
+            val = (terms.get("자금조달목적_최대") or "") or None
+            if val:
+                bits.append(DETAIL_LABEL.get(val, val))
+            if terms.get("증자방식"):
+                bits.append(str(terms["증자방식"]))
+            dr = terms.get("할인율")
+            if dr is not None and dr == dr and dr > 0:
+                bits.append(f"할인율 {dr:g}%")
+            if str(terms.get("리픽싱", "")).lower() in ("true", "1", "1.0"):
+                bits.append("전환가액 조정(리픽싱) 조항")
+        else:
+            burn = str(terms.get("소각포함", "")).lower() in ("true", "1", "1.0")
+            val = "1.0" if burn else "0.0"
+            bits.append(DETAIL_LABEL[val])
+            if terms.get("취득처분구분"):
+                bits.append(str(terms["취득처분구분"]))
+    summary = " · ".join(bits)
+    if val is None:
+        return {"조건요약": summary, "범위문장":
+                "이 공시에서는 세부 조건을 추출하지 못해 조건별 비교를 하지 않습니다.",
+                "근거": {}}
+    q = tertile(debt_ratio)
+    cell = detail["칸"].get(f"{family}|{val}|{q}") if q else None
+    scope = f"재무위험 {q}"
+    if cell is None or cell["n"] < MIN_DETAIL_N:
+        cell = detail["칸"].get(f"{family}|{val}|전체")
+        scope = "재무위험 구분 없이"
+    if cell is None or cell["n"] < MIN_DETAIL_N:
+        return {"조건요약": summary, "범위문장":
+                f"같은 조건({DETAIL_LABEL.get(val, val)})의 과거 사례가 "
+                f"{(cell or {}).get('n', 0)}건뿐이라 범위를 제시하지 않습니다 "
+                f"(기준 {MIN_DETAIL_N}건).", "근거": cell or {}}
+    s = (f"같은 조건({DETAIL_LABEL.get(val, val)})의 과거 공시 {cell['n']}건"
+         f"(기업 {cell['기업수']}곳, {scope})에서 CAR(0,+1)은 "
+         f"**{cell['p25'] * 100:+.2f}% ~ {cell['p75'] * 100:+.2f}%** 사이였습니다"
+         f" (중앙값 {cell['p50'] * 100:+.2f}%).")
+    # 팀 규약의 해석 가능 최소 표본은 30건이다(ADR-018). 그보다 적으면 범위를 주되
+    # **참고용임을 문장 안에 박아 둔다** — 캡션에만 적으면 복사해 갈 때 떨어져 나간다.
+    if cell["n"] < C.MIN_CELL:
+        s += (f" 다만 표본이 {C.MIN_CELL}건 미만이라 **참고용**입니다 "
+              "(비슷한 사례가 과거에 어디쯤 있었는지만 보여 줍니다).")
+    return {"조건요약": summary, "범위문장": s, "근거": cell}
+
+
 def load_table(root: Path | None = None, analysis: str = "analysis_market_adj") -> dict:
     root = root or C.find_root()
     p = C.advanced_dir(root, analysis) / TABLE_NAME
@@ -158,6 +273,16 @@ def main(argv=None) -> int:
     tbl = build(root, a.analysis, a.b)
     (out / TABLE_NAME).write_text(json.dumps(tbl, ensure_ascii=False, indent=2),
                                   encoding="utf-8")
+    try:
+        det = build_detail(root, a.analysis)
+        (out / DETAIL_NAME).write_text(json.dumps(det, ensure_ascii=False, indent=2),
+                                       encoding="utf-8")
+        usable = sum(1 for v in det["칸"].values() if v["n"] >= MIN_DETAIL_N)
+        print(f"  세부조건 칸 {len(det['칸'])}개 (표본 {MIN_DETAIL_N}건 이상 {usable}개)"
+              f" -> {DETAIL_NAME}")
+    except Exception as ex:
+        det = None
+        print(f"  ⚠ 세부조건 표 생성 실패: {type(ex).__name__}: {ex}")
 
     print(f"\n  칸 {len(tbl['칸'])}개 · 족 {tbl['족크기']}개 · "
           f"**BH 보정 후 유의한 칸 {tbl['BH_유의_칸수']}개**")

@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""고도화 분석(E·F)의 단위 테스트. **드라이브 데이터 없이** 돈다.
+
+이 테스트가 지키는 것
+  1. 상투 문구(boilerplate)를 신호로 세지 않는다 — `소각` 판정
+  2. 머리글 + 다음 행 꼴의 타겟 문단을 놓치지 않는다 (배당 352건이 여기 걸렸었다)
+  3. DP 가점표가 ADR-021 그대로이고 [-1,+1]로 잘린다
+  4. BH FDR이 알려진 값과 맞는다
+  5. 에이전트가 **표본이 모자라면 판정하지 않는다**
+  6. 원문 미제공(`no_doc`)과 "추출 대상 아님"을 구분한다
+
+쓰는 법
+    python src/analysis/advanced/test_advanced.py
+"""
+from __future__ import annotations
+
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent.parent / "agent"))
+
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+import common as C  # noqa: E402
+import e8_agent_line as E8  # noqa: E402
+import f2_extract as F2  # noqa: E402
+
+
+class 표파싱(unittest.TestCase):
+    def test_머리글_다음행이_본문인_표를_읽는다(self):
+        """DART 양식은 `11. 기타 투자판단...`이 머리글이고 본문은 **다음 행**이다.
+        마지막 칸만 보면 라벨이 그대로 나와 본문을 놓친다 — 배당 352건 전부가 이 꼴이었다."""
+        md = ("| 11. 기타 투자판단과 관련한 중요사항 | 11. 기타 투자판단과 관련한 중요사항 |\n"
+              "| - 상기 내용은 주주총회 승인과정에서 변경될 수 있습니다. 배당성향은 60%입니다. |\n"
+              "| ※ 관련공시 | 2023-02-02 수시공시 |")
+        got = F2.extract_paragraphs(md)
+        self.assertTrue(any("주주총회 승인과정" in g for g in got), got)
+        self.assertFalse(any("관련공시" in g for g in got), "※ 행에서 멈춰야 한다")
+
+    def test_한_행에_라벨과_본문이_같이_있는_꼴도_읽는다(self):
+        md = ("| 11. 기타 투자판단과 관련한 중요사항 | 11. 기타 투자판단과 관련한 중요사항 "
+              "| 1) 상기 주식소각은 상법 제343조에 따른 소각입니다. 발행주식총수가 줄어듭니다. |")
+        got = F2.extract_paragraphs(md)
+        self.assertTrue(any("상법 제343조" in g for g in got), got)
+
+    def test_구분선과_열머리글은_행으로_세지_않는다(self):
+        md = "| 열1 | 열2 |\n|---|---|\n| 1. 신주의 종류와 수 | 1,045,430 |"
+        rows = F2.cells_of(md)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][0], "1. 신주의 종류와 수")
+
+
+class 소각판정(unittest.TestCase):
+    """키워드 한 개로 세면 553건 중 398건(72%)이 양성이 된다. 그중 295건이 표 머리글이다."""
+
+    def _run(self, md: str, report_nm: str = "주요사항보고서(자기주식취득결정)"):
+        out = F2.parse_tables({"R": [md]}, {"R": "자기주식"}, {"R": report_nm})
+        return out["R"]
+
+    def test_보유현황_표의_머리글은_소각이_아니다(self):
+        md = ("| 취득방법 | 취득방법 | 주식의 종류 | 기초수량 | 변동 수량 / 취득(+) "
+              "| 변동 수량 / 소각(-) | 기말수량 |")
+        self.assertFalse(self._run(md)["소각포함"])
+
+    def test_취득목적에_소각이_있으면_양성(self):
+        md = "| 5. 취득목적 | 5. 취득목적 | 주주가치 제고 및 주식소각 |"
+        self.assertTrue(self._run(md)["소각포함"])
+
+    def test_보고서명이_주식소각결정이면_양성(self):
+        self.assertTrue(self._run("| 1. 소각할 주식의 종류 | 보통주 |",
+                                  report_nm="주식소각결정")["소각포함"])
+
+
+class DP지수(unittest.TestCase):
+    """가점표는 ADR-021 2-3에 고정돼 있다. 숫자를 바꾸면 이 테스트가 깨져야 한다."""
+
+    def test_채무상환_주주배정_할인발행은_양수로_쌓인다(self):
+        dp, miss = F2.dp_index({"자금조달목적_최대": "채무상환", "증자방식": "주주배정",
+                                "할인율": 10.0, "리픽싱": False})
+        self.assertAlmostEqual(dp, 0.4 + 0.3 + 0.2, places=6)
+        self.assertEqual(miss, 0)
+
+    def test_시설투자_제3자배정은_음수쪽(self):
+        dp, _ = F2.dp_index({"자금조달목적_최대": "시설", "증자방식": "제3자배정",
+                             "할인율": np.nan, "리픽싱": False})
+        self.assertAlmostEqual(dp, -0.2 + -0.2, places=6)
+
+    def test_범위를_벗어나면_잘린다(self):
+        dp, _ = F2.dp_index({"자금조달목적_최대": "채무상환", "증자방식": "주주배정",
+                             "할인율": 10.0, "리픽싱": True})
+        self.assertEqual(dp, 1.0)          # 0.4+0.3+0.2+0.3 = 1.2 -> 1.0
+
+    def test_못_뽑은_항은_0점이고_결측으로_센다(self):
+        dp, miss = F2.dp_index({"자금조달목적_최대": "", "증자방식": "", "할인율": np.nan,
+                                "리픽싱": False})
+        self.assertEqual((dp, miss), (0.0, 3))
+
+
+class 어조점수(unittest.TestCase):
+    def test_짧은_문단은_점수를_주지_않는다(self):
+        self.assertTrue(np.isnan(F2.tone_score("변동 가능성 있음")["TONE"]))
+
+    def test_불확실_부정_어휘를_센다(self):
+        text = ("변동 가능성이 있으며 전망은 불확실합니다 손실 소송 " + "기타 " * 30)
+        got = F2.tone_score(text)
+        self.assertGreater(got["TONE_불확실"], 0)
+        self.assertGreater(got["TONE_부정"], 0)
+
+
+class 다중검정(unittest.TestCase):
+    def test_BH가_알려진_값과_맞는다(self):
+        rej, adj = C.bh_fdr(np.array([0.001, 0.02, 0.04, 0.3, 0.6]), q=0.05)
+        self.assertTrue(rej[0] and rej[1])
+        self.assertAlmostEqual(adj[0], 0.005, places=6)
+        self.assertAlmostEqual(adj[1], 0.05, places=6)
+
+    def test_결측은_족에서_빠진다(self):
+        rej, adj = C.bh_fdr(np.array([0.01, np.nan]), q=0.05)
+        self.assertTrue(rej[0])
+        self.assertFalse(rej[1])
+        self.assertTrue(np.isnan(adj[1]))
+
+
+class 에이전트문장(unittest.TestCase):
+    """ADR-020 9절·ADR-021 F4-2 — **표본이 모자라면 판정하지 않는다**."""
+
+    TBL = {"창": "CAR_0_1", "구간": "기업 군집 부트스트랩 95%", "표본": "단독 사건",
+           "판정보류_조건": {"최소_표본": 30, "최소_기업수": 10, "BH_q": 0.05},
+           "칸": {
+               "주주환원|하(낮은위험)": {"가족": "주주환원", "분위": "하(낮은위험)", "n": 221,
+                                 "기업수": 17, "평균": 0.002, "중앙값": 0.001,
+                                 "ci_lo": -0.0026, "ci_hi": 0.006, "p_군집": 0.4,
+                                 "표본충분": True, "p_BH": 0.8, "BH_유의": False},
+               "자본조달|상(높은위험)": {"가족": "자본조달", "분위": "상(높은위험)", "n": 24,
+                                 "기업수": 6, "평균": -0.02, "중앙값": -0.01,
+                                 "ci_lo": -0.04, "ci_hi": 0.002, "p_군집": 0.1,
+                                 "표본충분": False, "p_BH": None, "BH_유의": False}}}
+
+    def test_표본이_모자라면_범위를_주지_않는다(self):
+        r = E8.conditional_line(self.TBL, "자본조달", 1.9)
+        self.assertFalse(r["판정가능"])
+        self.assertIn("조건부 비교를 하지 않습니다", r["문장"])
+
+    def test_비유의면_범위는_주되_구분되지_않음을_붙인다(self):
+        r = E8.conditional_line(self.TBL, "주주환원", 0.5)
+        self.assertFalse(r["판정가능"])
+        self.assertIn(E8.NO_JUDGE, r["문장"])
+        self.assertIn("95% 구간", r["문장"])
+
+    def test_재무수치가_없으면_비교하지_않는다(self):
+        r = E8.conditional_line(self.TBL, "주주환원", None)
+        self.assertFalse(r["판정가능"])
+        self.assertIn("재무 수치가 없어", r["문장"])
+
+    def test_어떤_경우에도_점_예측_문구가_없다(self):
+        금지 = ("예상됩니다", "전망입니다", "오를", "내릴", "매수", "매도", "목표가")
+        for fam, dr in (("주주환원", 0.5), ("자본조달", 1.9), ("주주환원", None)):
+            s = E8.conditional_line(self.TBL, fam, dr)["문장"]
+            for w in 금지:
+                self.assertNotIn(w, s)
+
+    def test_분위_경계는_ADR018_기준선을_쓴다(self):
+        self.assertEqual(E8.tertile(0.79), "하(낮은위험)")
+        self.assertEqual(E8.tertile(1.0), "중")
+        self.assertEqual(E8.tertile(2.0), "상(높은위험)")
+        self.assertIsNone(E8.tertile(None))
+
+
+class 세부조건문장(unittest.TestCase):
+    DET = {"창": "CAR_0_1", "조건키": E8.DETAIL_KEY, "최소표본": E8.MIN_DETAIL_N,
+           "칸": {"주주환원|1.0|전체": {"가족": "주주환원", "조건": "1.0", "분위": "전체",
+                                "n": 75, "기업수": 23, "p25": -0.0127, "p50": 0.0028,
+                                "p75": 0.0343},
+                 "자본조달|시설|전체": {"가족": "자본조달", "조건": "시설", "분위": "전체",
+                                 "n": 20, "기업수": 11, "p25": -0.0284, "p50": -0.0119,
+                                 "p75": 0.0025}}}
+
+    def test_소각포함이면_같은_조건_범위를_준다(self):
+        r = E8.detail_line(self.DET, {"소각포함": "True", "취득처분구분": "소각"},
+                           "주주환원", 0.5)
+        self.assertIn("자기주식 소각 포함", r["조건요약"])
+        self.assertIn("~", r["범위문장"])
+
+    def test_표본_30건_미만이면_참고용이라고_문장_안에_적는다(self):
+        r = E8.detail_line(self.DET, {"자금조달목적_최대": "시설"}, "자본조달", 1.0)
+        self.assertIn("참고용", r["범위문장"])
+
+    def test_조건을_못_뽑으면_비교하지_않는다(self):
+        r = E8.detail_line(self.DET, {"자금조달목적_최대": ""}, "자본조달", 1.0)
+        self.assertIn("추출하지 못해", r["범위문장"])
+
+
+class 원문미제공(unittest.TestCase):
+    """`no_doc`(DART가 원문을 안 줌)과 "추출 대상 아님"을 섞어 쓰지 않는다."""
+
+    def test_docs_index에_없으면_원문미제공이다(self):
+        import report as RP
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "parsed").mkdir()
+            pd.DataFrame({"rcept_no": ["111", "222"]}).to_csv(
+                root / "parsed" / "docs_index.csv", index=False, encoding="utf-8-sig")
+            RP._docs_index.cache_clear()
+            self.assertFalse(RP.doc_missing("111", root))
+            self.assertTrue(RP.doc_missing("999", root))
+            RP._docs_index.cache_clear()
+
+    def test_색인이_없으면_단정하지_않는다(self):
+        import report as RP
+        with tempfile.TemporaryDirectory() as td:
+            RP._docs_index.cache_clear()
+            self.assertFalse(RP.doc_missing("999", Path(td)))
+            RP._docs_index.cache_clear()
+
+
+if __name__ == "__main__":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+    unittest.main(verbosity=2)
