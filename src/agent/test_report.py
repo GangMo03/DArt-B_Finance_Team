@@ -124,5 +124,25 @@ def main() -> int:
     return 0
 
 
+# --- NaN이 섞이면 JSON이 아니다 (2026-11-18 회귀) ----------------------------
+# 패널의 빈칸은 float('nan')으로 들어온다. json.dumps는 NaN을 그대로 쓰지만
+# 표준 JSON이 아니라서 브라우저·다른 언어 파서가 거부한다. 화면(P1)이 JSON을
+# 내려받기로 주므로 여기서 막는다.
+import json as _json
+
+with tempfile.TemporaryDirectory() as td:
+    tmp = Path(td)
+    p_panel, p_ar = make_data(tmp)
+    df = pd.read_csv(p_panel)
+    df["subtype"] = float("nan")              # 하위유형 없는 공시 (공급계약·정기보고서 등)
+    df.to_csv(p_panel, index=False, encoding="utf-8-sig")
+    rep = R.report_json(RNO, path=p_panel, ar_path=p_ar, facts_root=tmp, with_peers=False)
+    assert rep["1_identity"]["subtype"] is None, rep["1_identity"]["subtype"]
+    _json.dumps(rep, ensure_ascii=False, allow_nan=False)   # NaN이 남으면 여기서 터진다
+    md = R.to_markdown(rep)
+    assert "nan" not in md.lower(), [l for l in md.splitlines() if "nan" in l.lower()][:3]
+print("NaN 제거·표준 JSON: 통과")
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -369,6 +369,20 @@ def _load_event_panel(path=None):
     return df
 
 
+def _blank_to_none(v):
+    """NaN·빈칸·문자열 'nan'을 None으로. 패널에서 꺼낸 값을 조건으로 쓸 때 쓴다."""
+    if v is None:
+        return None
+    try:
+        import math
+        if isinstance(v, float) and math.isnan(v):
+            return None
+    except Exception:                                   # noqa: BLE001
+        pass
+    t = str(v).strip()
+    return None if t in ("", "nan", "NaN", "None", "<NA>") else t
+
+
 def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | None = None,
                  window: str = "0_1", min_n: int = MIN_N, path=None,
                  exclude_subsidiary: bool = True) -> dict:
@@ -384,6 +398,11 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
     유형 수준 통계는 **단독 사건(`n_merged==1`)만** 센다(ADR-016).
     """
     df = _load_event_panel(path)
+    # **NaN은 참이다.** 패널에서 바로 꺼낸 subtype·debt_q3은 값이 없을 때 float('nan')인데,
+    # `subtype or None`으로는 걸러지지 않아 `astype(str) == 'nan'` 비교로 0건이 되고
+    # 비교 범위가 한 단계 더 넓어진다(공급계약이 유형 439건 대신 가족 464건으로 갔다).
+    # 호출부마다 막지 말고 여기서 한 번 씻는다.
+    subtype, debt_q = _blank_to_none(subtype), _blank_to_none(debt_q)
     car = _pick(df, f"car_{window}", f"car({window})", "car")
     if car is None:
         raise ValueError(f"event_panel에 CAR 열이 없습니다. 열: {list(df.columns)[:12]}")
@@ -446,6 +465,10 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
         tried.append({"level": level, "n_found": int(len(s)), "n_calc": int(len(vals))})
         if len(vals) >= min_n:
             return {"level": level, "category": category, "subtype": subtype,
+                    # **비교에 실제로 들어간 사건의 접수번호.** 근거를 추적할 수 있어야
+                    # 한다(철칙 3) — 리포트의 "유사 사례 목록"과 평균 경로 그림이
+                    # 이 목록을 그대로 쓴다. 통계와 그림이 다른 집단을 보면 안 된다.
+                    "members": [str(x) for x in s.loc[vals.index, "rcept_no"]],
                     "debt_q": debt_q, "family": family, "window": window,
                     "n_subsidiary_excluded": excluded_at(level),
                     "n_found": int(len(s)), "n_calc": int(len(vals)), "n": int(len(vals)),
@@ -464,6 +487,8 @@ def staged_stats(category: str, *, subtype: str | None = None, debt_q: str | Non
            "n_subsidiary_excluded": excluded_at(last["level"]) if last["level"] else 0,
            "n_found": last["n_found"], "n_calc": last["n_calc"], "n": int(len(vals)),
            "n_small": True, "min_n": min_n, "stages": tried,
+           "members": ([str(x) for x in s.loc[vals.index, "rcept_no"]]
+                       if s is not None and len(vals) else []),
            "source": df.attrs.get("source", ""),
            "duration": duration_stats(category, path=path)}
     if len(vals):

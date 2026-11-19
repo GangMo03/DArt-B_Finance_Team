@@ -378,4 +378,32 @@ assert set(pl["model"]) == {"market_adj", "market", "market_beta"}
 assert abs(float(pl.loc[pl.model == "market_adj", "mean"].iloc[0])) < 0.01
 print("PLACEBO TEST PASSED")
 
+# --- 비교 집단 평균 경로와 신뢰구간 (caar_band) ------------------------------
+# 그림에 그릴 띠다. 두 가지를 확인한다.
+#   ① 평균선이 aar_caar의 CAAR과 **같은 값**이어야 한다 (같은 평균을 두 번 계산하지 않게)
+#   ② 군집 보정 띠도 평균을 감싸야 한다. **여기서 "군집 띠가 더 넓다"를 단정하지 않는다** —
+#      이 합성자료는 같은 날 공시의 상관을 일부러 넣지 않았으므로 두 띠가 비슷하게 나온다.
+#      실자료(같은 날 공시가 몰린 4,643건)에서는 군집 띠가 넓어지는 것이 맞다(ADR-016).
+band = caar_band(ar, start=0, end=5)
+ref = aar_caar(ar, 0, 5)
+for d in band["rel_day"]:
+    b = band.loc[band.rel_day == d].iloc[0]
+    r = ref.loc[ref.rel_day == d].iloc[0]
+    assert abs(b.CAAR - r.CAAR) < 1e-12, (d, b.CAAR, r.CAAR)
+    assert b.lo < b.CAAR < b.hi, (d, b.lo, b.hi)
+    assert b.G >= 2 and b.se_cl > 0
+    assert b.lo_cl < b.CAAR < b.hi_cl, (d, b.lo_cl, b.hi_cl)
+    w, wcl = b.hi - b.lo, b.hi_cl - b.lo_cl       # 자릿수가 다르면 계산이 어긋난 것이다
+    assert 0.3 < wcl / w < 5, (d, w, wcl)
+# 사전 구간부터 누적하면 0일 값에 사전 구간이 포함된다 (사건창 CAR과 다른 값이다)
+pre = caar_band(ar, start=-5, end=1)
+assert abs(pre.loc[pre.rel_day == 0, "CAAR"].iloc[0]
+           - band.loc[band.rel_day == 0, "CAAR"].iloc[0]) > 1e-12
+assert pre.attrs["start"] == -5 and pre.attrs["cluster"] == "event_date"
+# 군집 열이 없으면 _cl은 비운다 (조용히 독립 가정으로 바꿔치지 않는다)
+nocl = caar_band(ar.drop(columns=["event_date"]), start=0, end=2)
+assert nocl["se_cl"].isna().all() and nocl.attrs["cluster"] is None
+print(f"CAAR BAND TEST PASSED (0~5일 {len(band)}점, 군집 {int(band.G.iloc[0])}개, "
+      f"5일 CAAR {band.CAAR.iloc[-1]:+.4f} 구간 [{band.lo_cl.iloc[-1]:+.4f}, {band.hi_cl.iloc[-1]:+.4f}])")
+
 print("\n결정 1~3 구현 테스트 전부 통과")
