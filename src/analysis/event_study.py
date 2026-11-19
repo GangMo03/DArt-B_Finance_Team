@@ -342,8 +342,51 @@ def _t_crit(conf: float, df: int) -> float:
         return 1.959963984540054 if abs(conf - 0.95) < 1e-9 else float("nan")
 
 
+def _cum_wide(ar: pd.DataFrame, start: int, end: int, rebase_at: int | None = None):
+    """사건 x 상대일 누적 비정상수익률 표. `rebase_at`을 주면 **그 날을 0으로 맞춘다**.
+
+    왜 기준일을 옮기나: 그림에서 "공시 전날을 0으로 두고 그 뒤 얼마나 움직였나"를
+    보여 주려면 각 사건의 경로에서 그날 값을 뺀다. 빼는 것은 **표시 기준을 옮기는
+    것이지 추정이 아니다** — 두 날의 차이(예: 0일과 20일)는 그대로다.
+    """
+    wide = ar.pivot_table(index="rcept_no", columns="rel_day", values="ar")
+    cols = sorted(c for c in wide.columns if start <= c <= end)
+    cum = wide[cols].cumsum(axis=1)
+    if rebase_at is not None and rebase_at in cum.columns:
+        cum = cum.sub(cum[rebase_at], axis=0)
+    return wide, cum
+
+
+def caar_quantile_band(ar: pd.DataFrame, start: int = -5, end: int = 20,
+                       qs: tuple[float, ...] = (0.1, 0.5, 0.9),
+                       rebase_at: int | None = None) -> pd.DataFrame:
+    """비교 집단 **개별 사건 경로의 분위수** 띠. 평균의 신뢰구간과 다르다.
+
+    `caar_band`의 띠는 "평균이 어디까지 흔들리는가"이고, 이 띠는 "개별 사건이
+    어디까지 흩어지는가"다. 발표에서 "비슷한 공시 10건 중 8건이 이 범위"라고
+    말하려면 이쪽이 맞다. **새 추정이 아니라 이미 있는 경로의 분위수**다.
+
+    반환: rel_day · N · q10 · q50 · q90 (qs에 준 분위수 이름으로)
+    """
+    _, cum = _cum_wide(ar, start, end, rebase_at)
+    rows = []
+    for d in cum.columns:
+        x = cum[d].dropna()
+        if len(x) < 2:
+            continue
+        row = {"rel_day": int(d), "N": int(len(x))}
+        for q in qs:
+            row[f"q{int(round(q * 100))}"] = float(x.quantile(q))
+        rows.append(row)
+    res = pd.DataFrame(rows)
+    res.attrs["qs"] = qs
+    res.attrs["rebase_at"] = rebase_at
+    return res
+
+
 def caar_band(ar: pd.DataFrame, start: int = -5, end: int = 20,
-              cluster: str | None = "event_date", conf: float = 0.95) -> pd.DataFrame:
+              cluster: str | None = "event_date", conf: float = 0.95,
+              rebase_at: int | None = None) -> pd.DataFrame:
     """비교 집단의 **평균 누적 비정상수익률 경로와 신뢰구간**.
 
     `aar_caar`가 t·p를 주는 것과 달리, 이 함수는 **그림에 그릴 띠**를 준다.
@@ -362,16 +405,15 @@ def caar_band(ar: pd.DataFrame, start: int = -5, end: int = 20,
 
     반환: rel_day · N · CAAR · se · lo · hi · se_cl · lo_cl · hi_cl · G
     """
-    wide = ar.pivot_table(index="rcept_no", columns="rel_day", values="ar")
+    wide, cum = _cum_wide(ar, start, end, rebase_at)
     key = None
     if cluster and cluster in ar.columns:
         key = ar.groupby("rcept_no")[cluster].first().reindex(wide.index).astype(str).to_numpy()
     rows = []
     for d in range(start, end + 1):
-        if d not in wide.columns:
+        if d not in cum.columns:
             continue
-        cols = [c for c in wide.columns if start <= c <= d]
-        x = wide[cols].sum(axis=1, min_count=1).to_numpy()
+        x = cum[d].to_numpy()
         m = ~np.isnan(x)
         xv = x[m]
         n = len(xv)
@@ -399,6 +441,7 @@ def caar_band(ar: pd.DataFrame, start: int = -5, end: int = 20,
     res.attrs["conf"] = conf
     res.attrs["cluster"] = cluster if key is not None else None
     res.attrs["start"] = start
+    res.attrs["rebase_at"] = rebase_at
     return res
 
 

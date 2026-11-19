@@ -253,23 +253,40 @@ class Index:
         offs_path = path.with_suffix(".offsets.json")
         if want is not None and offs_path.exists():
             offs = json.loads(offs_path.read_text(encoding="utf-8"))
+            stale = False
             with open(path, "rb") as f:
                 for rno in want:
                     for pos, n in offs.get(str(rno), []):
                         if limit and len(rows) >= limit:
                             break
                         f.seek(pos)
-                        c = json.loads(f.read(n).decode("utf-8"))
+                        try:
+                            c = json.loads(f.read(n).decode("utf-8"))
+                        except (UnicodeDecodeError, ValueError):
+                            # **낡은 오프셋 색인이다.** chunks.jsonl을 다시 받거나
+                            # 재파싱하면 줄 위치가 바뀌는데 색인은 그대로 남는다.
+                            # 여기서 죽으면 호출부가 "청크 0개"로 조용히 떨어지므로
+                            # (실제로 리포트 ② 블록이 빈칸이 됐다) 전체 훑기로 되돌린다.
+                            stale = True
+                            break
                         if kinds and c.get("kind") not in kinds:
                             continue
                         if keep is not None and not keep(c):
                             continue
                         rows.append(c)
-            meta_src = meta if meta is not None else path.parent / "docs_index.csv"
-            attach_meta(rows, meta_src)
-            known = names_from_meta(meta_src)
-            return (cls(chunks=[], bm25=None, corp_names=known) if not rows
-                    else cls.from_chunks(rows, corp_names=known))
+                    if stale:
+                        break
+            if stale:
+                print(f"[retrieve] ⚠ 오프셋 색인이 낡았습니다 ({offs_path.name}) — "
+                      "전체 훑기로 돌립니다. 다시 만들려면: "
+                      "python src/agent/retrieve.py --build-offsets")
+                rows = []
+            else:
+                meta_src = meta if meta is not None else path.parent / "docs_index.csv"
+                attach_meta(rows, meta_src)
+                known = names_from_meta(meta_src)
+                return (cls(chunks=[], bm25=None, corp_names=known) if not rows
+                        else cls.from_chunks(rows, corp_names=known))
 
         with open(path, encoding="utf-8") as f:
             for line in f:
