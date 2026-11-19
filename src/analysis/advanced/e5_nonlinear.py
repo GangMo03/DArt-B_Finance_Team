@@ -207,6 +207,16 @@ def make_figure(curve: pd.DataFrame, d: pd.DataFrame, verdict: dict) -> None:
     ax.axvline(C.DEBT_Q3, color=S.MID, lw=0.8, alpha=0.5)
     ax.text(C.DEBT_Q1, ax.get_ylim()[1] * 0.92, " Q1", fontsize=8, color=S.MID)
     ax.text(C.DEBT_Q3, ax.get_ylim()[1] * 0.92, " Q3", fontsize=8, color=S.MID)
+    # **축 범위 경고**: 곡선의 전 구간 변화폭이 0.4%p 안쪽인데 축을 거기에 맞추면
+    # 잡음이 강한 U자처럼 보인다. 개별 사건 CAR의 표준편차를 같이 적어 축척을 밝힌다.
+    sd = float(d[C.MAIN_Y].std()) * 100
+    span = float((curve["RCS_상대CAR"].max() - curve["RCS_상대CAR"].min()) * 100)
+    ax.text(0.985, 0.04,
+            f"곡선의 전 구간 변화폭 {span:.2f}%p\n"
+            f"개별 사건 CAR(0,+1) 표준편차 {sd:.2f}%p\n"
+            f"→ 세로축이 실제 변동의 {span / sd:.0%} 범위만 보여 준다",
+            transform=ax.transAxes, fontsize=8, color=S.MID, ha="right", va="bottom",
+            bbox=dict(boxstyle="round,pad=0.4", fc="white", ec=S.FAINT, lw=0.7))
     p = verdict.get(C.MAIN_Y, {}).get("RCS_비선형_p")
     ax.set_ylabel("Q1 대비 상대 CAR(0,+1) (%p)")
     ax.set_title("재무위험과 공시 반응 — 직선으로 충분한가\n"
@@ -234,8 +244,8 @@ def make_figure(curve: pd.DataFrame, d: pd.DataFrame, verdict: dict) -> None:
               "매듭": len(C.RCS_KNOTS)},
            note="탐색적 — 임계점을 위험 기준으로 쓰지 않는다 (ADR-020 6절)",
            script="e5_nonlinear.py",
-           reading="스플라인이 직선에서 눈에 띄게 벗어나지 않는다 — "
-                   "재무위험과 반응을 직선으로 봐도 된다.")
+           reading="곡선이 휘어 보이지만 전 구간 변화폭이 개별 사건 CAR 표준편차의 "
+                   "10% 미만이고 비선형 항도 비유의하다 — 직선으로 봐도 된다.")
     mp = S.META_DIR / f"{name}.json"
     meta = json.loads(mp.read_text(encoding="utf-8"))
     meta["생성_스크립트"] = "src/analysis/advanced/e5_nonlinear.py"
