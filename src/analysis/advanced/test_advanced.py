@@ -33,6 +33,7 @@ import pandas as pd  # noqa: E402
 import common as C  # noqa: E402
 import e8_agent_line as E8  # noqa: E402
 import f2_extract as F2  # noqa: E402
+import g2_economic as G2  # noqa: E402
 
 
 class 표파싱(unittest.TestCase):
@@ -220,6 +221,75 @@ class 원문미제공(unittest.TestCase):
             RP._docs_index.cache_clear()
             self.assertFalse(RP.doc_missing("999", Path(td)))
             RP._docs_index.cache_clear()
+
+
+class 실적방향(unittest.TestCase):
+    """ADR-024 3-2 — **수준 부호를 먼저** 보고 그다음 크기. 임계 30%는 DART 공시 의무 기준."""
+
+    def test_흑자전환_적자전환은_증감률보다_먼저다(self):
+        self.assertEqual(G2.earnings_direction(100, -50)[0], "흑자전환")
+        self.assertEqual(G2.earnings_direction(-30, 200)[0], "적자전환")
+
+    def test_적자지속은_확대와_축소를_가른다(self):
+        self.assertEqual(G2.earnings_direction(-200, -100)[0], "적자확대")
+        self.assertEqual(G2.earnings_direction(-50, -100)[0], "적자축소")
+
+    def test_30퍼센트_경계(self):
+        self.assertEqual(G2.earnings_direction(130, 100)[0], "대폭증가")
+        self.assertEqual(G2.earnings_direction(129, 100)[0], "소폭증가")
+        self.assertEqual(G2.earnings_direction(70, 100)[0], "대폭감소")
+        self.assertEqual(G2.earnings_direction(71, 100)[0], "소폭감소")
+
+    def test_값이_없으면_판정불가(self):
+        self.assertEqual(G2.earnings_direction(None, 100)[0], "판정불가")
+        self.assertEqual(G2.earnings_direction(100, None)[0], "판정불가")
+
+
+class 소표본보정(unittest.TestCase):
+    def test_귀무가_참이면_기각률이_명목수준_이하다(self):
+        """**한 번 뽑아 p를 보는 것은 검사가 아니다** — 우연히 0.04가 나올 수 있다.
+        의미 있는 성질은 기각률이다: 귀무가 참인 자료를 여러 번 만들어
+        5% 검정의 기각률이 명목 수준을 넘지 않는지 본다. 군집 상관을 일부러 넣는다."""
+        rej = 0
+        N = 40
+        for sd in range(N):
+            rng = np.random.default_rng(1000 + sd)
+            firms = np.repeat(np.arange(25), 12)
+            y = rng.normal(0, 1, 25)[firms] * 0.8 + rng.normal(0, 1, 300)
+            r = G2.wild_cluster_t(y, np.ones((300, 1)), firms, 0, B=199, seed=sd)
+            rej += r["p_wild"] < 0.05
+        self.assertLessEqual(rej / N, 0.15, f"기각률 {rej / N:.0%} — 명목 5%보다 과도")
+
+    def test_군집_수를_올바로_센다(self):
+        firms = np.repeat(np.arange(25), 12)
+        r = G2.wild_cluster_t(np.random.default_rng(0).normal(0, 1, 300),
+                              np.ones((300, 1)), firms, 0, B=99)
+        self.assertEqual(r["G"], 25)
+        self.assertEqual(r["n"], 300)
+
+    def test_효과가_크면_기각한다(self):
+        rng = np.random.default_rng(7)
+        y = rng.normal(2.0, 1, 300)
+        firms = np.repeat(np.arange(25), 12)
+        r = G2.wild_cluster_t(y, np.ones((300, 1)), firms, 0, B=199)
+        self.assertLess(r["p_wild"], 0.05)
+
+    def test_p값은_0이_될_수_없다(self):
+        """(cnt+1)/(B+1) 꼴이라 0이 나오지 않는다 — 0이면 로그·보정에서 터진다."""
+        rng = np.random.default_rng(1)
+        y = rng.normal(50, 0.1, 100)
+        firms = np.repeat(np.arange(20), 5)
+        r = G2.wild_cluster_t(y, np.ones((100, 1)), firms, 0, B=99)
+        self.assertGreater(r["p_wild"], 0.0)
+
+
+class Holm보정(unittest.TestCase):
+    def test_단조이고_개별p보다_작지_않다(self):
+        p = np.array([0.001, 0.02, 0.04, 0.3])
+        adj = G2.holm(p)
+        self.assertTrue(np.all(adj >= p - 1e-12))
+        self.assertAlmostEqual(adj[0], 0.004, places=6)
+        self.assertTrue(np.all(np.diff(adj[np.argsort(p)]) >= -1e-12))
 
 
 if __name__ == "__main__":
