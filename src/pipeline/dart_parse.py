@@ -590,7 +590,17 @@ def stage_parse(data: Path, a):
 # 단계: validate  (표에서 뽑은 재무 수치 vs 재무제표 API)
 # --------------------------------------------------------------------------
 ACCOUNTS = {
-    "자산총계": [r"^(연결)?자산총계$"],
+    # 자산 합계를 '자산총계'라고 쓰지 않고 '부채와자본총계'·'자본과부채총계'로 쓰는
+    # 양식이 있다. 재무상태표 항등식(자산 = 부채 + 자본)상 **같은 값**이라 별칭으로 묶는다.
+    # 기열·혁진 확인(2026-11-19): `_workspace/p2_기열혁진_파싱불일치_회계판단_답변.md`, ADR-019.
+    # **`자산총액`은 기열·혁진 답변에 없던 추가 별칭이다 — 확인 요청 중**(다음 회의 안건).
+    # 실측: 자산총계 `파싱_없음` 203건 중 14건이 케이티앤지 정기보고서 요약연결재무정보이고,
+    # 그 표의 행 이름이 `자산총액`(총계가 아니라 총액)이다. 부채총계·자본총계는 그대로라
+    # 같은 표에서 자산만 빠졌다. 같은 자리의 같은 합계라 별칭으로 넣되, 승인 전까지
+    # 이 주석을 지우지 않는다.
+    "자산총계": [r"^(연결)?자산총계$", r"^(연결)?자산총액$",
+                 r"^(연결)?부채와자본총계$", r"^(연결)?자본과부채총계$",
+                 r"^(연결)?부채및자본총계$", r"^(연결)?자본및부채총계$"],
     "부채총계": [r"^(연결)?부채총계$"],
     "자본총계": [r"^(연결)?자본총계$"],
     "매출액": [r"^(연결)?매출액$", r"^(연결)?수익\(?매출액\)?$", r"^(연결)?영업수익$", r"^(연결)?매출$"],
@@ -619,6 +629,46 @@ NON_FINANCIAL_SECTION = re.compile(
 #   '- 2025년 1월 1일에서 2025년 12월 31일까지 연결포괄손익계산서 조정내역'
 # 에서 2025년 연간 소급적용전 당기순이익 559,068(백만원)을 2026년 1분기 값으로 집었다.
 ADJUSTMENT_TABLE = re.compile(r"조정\s*내역|소급\s*적용|재작성|수정\s*전후")
+
+# [기재정정] 공시의 **"정정 전 | 정정 후" 비교표**. 열이 정정 전·후로 나뉘어 있어
+# 계정명 오른쪽 첫 숫자를 집으면 **정정 전 값**이 들어온다. 비교 기간도 그 보고서의
+# 당기가 아닐 수 있다.
+#   실제 사례: 두산에너빌리티 20240327001230 [기재정정]사업보고서(2018.12)의
+#   당기순이익으로 −109,688,000,000(정정 전 2017년 값)이 들어갔다.
+#   정답은 정정 후 2018년 연결당기순이익 −430,071,231,297이다 (기열·혁진 2026-11-19).
+# **"정정 후" 열을 골라 쓰지 않는다** — 열 머리글 표기와 열 수가 공시마다 달라서
+# 잘못 고르면 조용히 정정 전 값이 들어온다. 본 재무제표가 같은 공시에 있으므로
+# 비교표를 쓸 이유가 없다 (ADR-019).
+#
+# `정정신고`·`정정공시`처럼 **표가 아니라 공시 자체를 가리키는 말은 걸지 않는다** —
+# 걸면 기재정정 공시의 본 재무제표까지 통째로 빠진다. 그래서 '전/후' 짝과
+# '정정사항·정정내용'만 본다.
+CORRECTION_TABLE = re.compile(
+    r"(?:정정|변경|수정)\s*(?:전|후)(?:\s|$|[^\w가-힣]|내용|금액|사항)"
+    r"|정정\s*(?:사항|내용|내역)"
+    r"|이전\s*보고\s*금액|정정\s*금액|오류\s*수정")
+
+
+def is_correction_table(t: dict) -> bool:
+    """[기재정정]·오류수정 비교표인가 — 캡션·섹션 경로·**머리행**을 본다.
+
+    머리행까지 보는 이유: 캡션에 아무 표시가 없고 열 머리글만 비교 열인 표가 있다.
+      실제 사례: 삼성물산 20241220000371_00_t0266. 캡션은
+      `(2) 오류수정의 영향을 받는 재무제표1) 연결재무상태표`이고, 열이
+      `이전 보고금액 | 정정금액 | 재작성 금액`이다. 첫 숫자를 집으면 **정정 전 값**이다.
+      (이 표는 '주석' 섹션이라 지금도 걸러지지만, 캡션·섹션에 기대지 않고 **표 자체로**
+      막아 둔다.)
+
+    `ADJUSTMENT_TABLE`(소급적용·재작성·조정내역)도 머리행에서 같이 본다 — 지금까지는
+    캡션만 봤다.
+    """
+    cells = t.get("cells") or []
+    hdr = int(t.get("header_rows") or 1)
+    head = " ".join(str(c) for row in cells[:max(1, hdr)] for c in (row or []))
+    for text in (t.get("caption") or "", t.get("section_path") or "", head):
+        if CORRECTION_TABLE.search(text):
+            return True
+    return bool(ADJUSTMENT_TABLE.search(head))
 
 # 각주로 시작하는 캡션 — 기준(연결/별도) 판정에 쓰지 않는다.
 # '*', '※' 등으로 시작하거나 '상기'(= 위에 있는 표를 가리키는 말)를 포함하면 각주로 본다.
@@ -774,6 +824,8 @@ def extract_key_figures(tables: list[dict]) -> dict:
             continue
         if ADJUSTMENT_TABLE.search(cap):     # 소급적용 조정내역 표 — 첫 숫자가 재작성 전 값이다
             continue
+        if is_correction_table(t):           # [기재정정] 정정 전/후 비교표 (ADR-019)
+            continue
         # 재무제표 표인지는 섹션 경로로 판단한다. 캡션만 걸릴 때는 섹션이
         # '재무에 관한 사항'일 때만 인정한다 — 주주 섹션의 표가 통과하던 문제를 막는다.
         in_fin_section = "재무에관한사항" in sp.replace(" ", "")
@@ -814,12 +866,20 @@ def extract_key_figures(tables: list[dict]) -> dict:
     return found
 
 
-API_NAMES = {
-    "자산총계": ["자산총계"], "부채총계": ["부채총계"], "자본총계": ["자본총계"],
-    "매출액": ["매출액", "수익(매출액)", "영업수익", "매출"],
-    "영업이익": ["영업이익", "영업이익(손실)", "영업손익"],
-    "당기순이익": ["당기순이익", "당기순이익(손실)", "분기순이익", "반기순이익", "분기순이익(손실)", "반기순이익(손실)"],
-}
+# API 쪽 계정은 **계정명이 아니라 account_id로 고른다** (ADR-019).
+# 계산 모듈(`src/analysis/risk_metrics.py`)이 쓰는 기준을 그대로 가져온다 — 기준이
+# 두 곳에 갈라지면 "검증은 통과했는데 지표는 다른 값"이 된다. 자세한 이유는
+# `risk_metrics.NET_INCOME_IDS` 위의 주석과 ADR-019.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+from risk_metrics import ACCOUNTS as RM_ACCOUNTS         # noqa: E402
+from risk_metrics import pick_account_rows               # noqa: E402
+
+# 검증에서 보는 계정 6개 → risk_metrics의 표준 이름
+API_ACCOUNT_OF = {"자산총계": "total_assets", "부채총계": "total_liabilities",
+                  "자본총계": "total_equity", "매출액": "revenue",
+                  "영업이익": "op_income", "당기순이익": "net_income"}
+API_SPEC = {ko: next((a for a in RM_ACCOUNTS if a[0] == std))
+            for ko, std in API_ACCOUNT_OF.items()}
 
 
 PERIOD = re.compile(r"\((\d{4})\.(\d{2})\)")
@@ -873,12 +933,13 @@ def stage_validate(data: Path, a):
             #     양쪽 모두 자산=부채+자본이 성립했다 — 시점이 다른 두 재무상태표다.
             basis = "정정비교" if not api.empty else "api없음"
             api_rno = "|".join(sorted(api["rcept_no"].unique())) if not api.empty else ""
-        for acc, names in API_NAMES.items():
-            cand = api[api["acc_nm"].isin(names)]
+        for acc, (_, sj, ids, pats) in API_SPEC.items():
+            cand = pick_account_rows(api, sj, ids, pats)
             api_vals = []
             for col in ("thstrm_amount", "thstrm_add_amount"):
                 if col in cand:
                     api_vals += [to_number(v) for v in cand[col] if to_number(v) is not None]
+            api_vals = sorted(set(api_vals), key=api_vals.index)   # 같은 값이 여러 행에 있다
             parsed = figs.get(acc)
             if parsed is None and not api_vals:
                 continue
