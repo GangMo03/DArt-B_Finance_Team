@@ -27,6 +27,7 @@
 """
 from __future__ import annotations
 
+import datetime as _dt
 import hashlib
 import json
 import math
@@ -89,6 +90,51 @@ class BM25:
         return sorted(scores.items(), key=lambda x: -x[1])[:k]
 
 
+OFFSETS_META = "__meta__"     # 접수번호는 14자리 숫자라 이 키와 겹치지 않는다
+_REBUILD_CMD = "python src/agent/retrieve.py --build-offsets"
+
+
+def offsets_status(chunks_path, offs_path=None) -> dict:
+    """오프셋 색인이 `chunks.jsonl`과 **같은 파일에서 만들어진 것인지** 본다.
+
+    왜 필요한가: `chunks.jsonl`을 다시 받거나 재파싱하면 줄 위치가 전부 바뀐다.
+    색인은 그대로 남아 있어서, 엉뚱한 바이트 구간을 읽고 **청크 0개**로 조용히
+    떨어진다(실제로 리포트 ② 블록이 빈칸이 됐다). 읽기 전에 **크기와 수정시각**을
+    비교해 먼저 말해 준다.
+
+    돌려주는 것 — `state`가 판정이다.
+      `ok`        색인이 지금 chunks.jsonl에서 만들어졌다
+      `stale`     크기 또는 수정시각이 다르다 → 다시 만들어야 한다
+      `unknown`   색인에 기록이 없다(옛 형식) → 비교할 수 없다. 읽다가 깨지면 되돌린다
+      `missing`   색인이 없다
+    """
+    chunks_path = Path(chunks_path)
+    offs_path = Path(offs_path) if offs_path else chunks_path.with_suffix(".offsets.json")
+    out = {"offsets_path": offs_path, "chunks_path": chunks_path, "reason": ""}
+    if not offs_path.exists():
+        return {**out, "state": "missing", "reason": "오프셋 색인 파일이 없습니다"}
+    try:
+        st = chunks_path.stat()
+    except OSError as e:
+        return {**out, "state": "unknown", "reason": f"chunks.jsonl을 볼 수 없습니다 ({e})"}
+    try:
+        meta = json.loads(offs_path.read_text(encoding="utf-8")).get(OFFSETS_META) or {}
+    except (OSError, ValueError) as e:
+        return {**out, "state": "stale", "reason": f"색인을 읽을 수 없습니다 ({e})"}
+    if not meta.get("chunks_size"):
+        return {**out, "state": "unknown",
+                "reason": "색인에 원본 기록이 없습니다(2026-11-19 이전 형식)"}
+    out["built"] = meta.get("built")
+    if int(meta["chunks_size"]) != st.st_size:
+        return {**out, "state": "stale",
+                "reason": (f"크기가 다릅니다 — 색인 {int(meta['chunks_size']):,}바이트 / "
+                           f"지금 {st.st_size:,}바이트")}
+    # 수정시각은 다시 받으면 바뀌지만 내용은 같을 수 있다. 크기가 같으면 경고만 한다.
+    if abs(float(meta.get("chunks_mtime", 0)) - st.st_mtime) > 2:
+        return {**out, "state": "ok", "reason": "크기는 같고 수정시각만 다릅니다(다시 받은 파일)"}
+    return {**out, "state": "ok", "reason": "색인이 지금 chunks.jsonl과 맞습니다"}
+
+
 def build_offsets(chunks_path, out_path=None) -> dict:
     """`chunks.jsonl`을 한 번 훑어 **접수번호 → 줄 위치** 표를 만든다.
 
@@ -98,6 +144,9 @@ def build_offsets(chunks_path, out_path=None) -> dict:
 
     한 번만 만들면 되고, 재파싱하면 다시 만들어야 한다(줄 위치가 바뀐다).
         python src/agent/retrieve.py --build-offsets
+
+    만든 원본의 **크기·수정시각을 `__meta__`에 같이 적는다** — 다음에 읽을 때
+    `offsets_status`가 이 기록으로 낡았는지 먼저 판정한다.
     """
     chunks_path = Path(chunks_path)
     out_path = Path(out_path) if out_path else chunks_path.with_suffix(".offsets.json")
@@ -110,7 +159,11 @@ def build_offsets(chunks_path, out_path=None) -> dict:
             if m:
                 off.setdefault(m.group(1), []).append([pos, n])
             pos += n
-    out_path.write_text(json.dumps(off, separators=(",", ":")), encoding="utf-8")
+    st = chunks_path.stat()
+    payload = dict(off)
+    payload[OFFSETS_META] = {"chunks_size": st.st_size, "chunks_mtime": st.st_mtime,
+                             "built": _dt.datetime.now().isoformat(timespec="seconds")}
+    out_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
     total = sum(len(v) for v in off.values())
     print(f"[retrieve] 오프셋 색인: 공시 {len(off):,}건 · 청크 {total:,}개 → {out_path}")
     return off
@@ -252,7 +305,15 @@ class Index:
         # 오프셋 색인이 있고 범위를 좁혔으면 **필요한 줄만 읽는다** (전체 훑기 15초 → 1초 미만)
         offs_path = path.with_suffix(".offsets.json")
         if want is not None and offs_path.exists():
+            # **읽기 전에** 색인이 지금 chunks.jsonl에서 만들어진 것인지 본다(크기·수정시각).
+            st = offsets_status(path, offs_path)
+            if st["state"] == "stale":
+                print(f"[retrieve] ⚠ 오프셋 색인이 낡았습니다 — {st['reason']}. "
+                      f"전체 훑기로 돌립니다(느립니다). 다시 만들려면: {_REBUILD_CMD}")
+                offs_path = None
+        if want is not None and offs_path is not None and offs_path.exists():
             offs = json.loads(offs_path.read_text(encoding="utf-8"))
+            offs.pop(OFFSETS_META, None)
             stale = False
             with open(path, "rb") as f:
                 for rno in want:
@@ -278,8 +339,8 @@ class Index:
                         break
             if stale:
                 print(f"[retrieve] ⚠ 오프셋 색인이 낡았습니다 ({offs_path.name}) — "
-                      "전체 훑기로 돌립니다. 다시 만들려면: "
-                      "python src/agent/retrieve.py --build-offsets")
+                      f"줄 위치가 맞지 않습니다. 전체 훑기로 돌립니다. "
+                      f"다시 만들려면: {_REBUILD_CMD}")
                 rows = []
             else:
                 meta_src = meta if meta is not None else path.parent / "docs_index.csv"
@@ -472,6 +533,8 @@ def main(argv=None) -> int:
     ap.add_argument("--chunks", help="parsed/chunks.jsonl 경로 (기본: 드라이브)")
     ap.add_argument("--build-offsets", action="store_true",
                     help="접수번호 → 줄 위치 표를 만든다. 재파싱하면 다시 만들어야 한다")
+    ap.add_argument("--check-offsets", action="store_true",
+                    help="오프셋 색인이 지금 chunks.jsonl과 맞는지 본다(크기·수정시각)")
     a = ap.parse_args(argv)
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -483,6 +546,16 @@ def main(argv=None) -> int:
         path = data_file("parsed", "chunks.jsonl")
     if a.build_offsets:
         build_offsets(path)
+        return 0
+    if a.check_offsets:
+        st = offsets_status(path)
+        mark = {"ok": "✓", "stale": "✗", "unknown": "?", "missing": "✗"}[st["state"]]
+        print(f"[retrieve] {mark} {st['state']} — {st['reason']}")
+        if st.get("built"):
+            print(f"           색인 만든 때: {st['built']}")
+        if st["state"] in ("stale", "missing"):
+            print(f"           다시 만들기: {_REBUILD_CMD}")
+            return 1
         return 0
     ap.print_help()
     return 0

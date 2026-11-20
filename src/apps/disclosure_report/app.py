@@ -26,7 +26,8 @@ import streamlit as st
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-for d in (HERE, REPO / "src" / "agent", REPO / "src" / "analysis"):
+for d in (HERE, REPO / "src" / "agent", REPO / "src" / "analysis",
+          REPO / "src" / "analysis" / "advanced"):
     if str(d) not in sys.path:
         sys.path.insert(0, str(d))
 
@@ -97,6 +98,27 @@ def one_path(rcept_no: str) -> pd.DataFrame | None:
 
 
 @st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False)
+def _filing_terms(rcept_no: str) -> dict | None:
+    """`meta/filing_terms.csv`에서 이 공시의 세부 조건 행 하나. 없으면 None (F4-2)."""
+    import csv
+    for root in T._data_roots():
+        q = Path(root) / "meta" / "filing_terms.csv"
+        if q.exists():
+            with open(q, encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    if r.get("rcept_no") == str(rcept_no):
+                        out = dict(r)
+                        for k in ("할인율",):
+                            try:
+                                out[k] = float(out[k]) if out.get(k) else None
+                            except ValueError:
+                                out[k] = None
+                        return out
+            return None
+    return None
+
+
 def build_report(rcept_no: str, min_n: int, exclude_sub: bool) -> dict:
     rep = RP.report_json(rcept_no)
     df = load_panel()
@@ -258,6 +280,12 @@ if facts.get("items"):
     st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     if facts.get("derived"):
         st.dataframe(pd.DataFrame(facts["derived"]).astype(str), hide_index=True, width="stretch")
+elif facts.get("원문미제공"):
+    # DART가 원문 문서를 주지 않은 공시(no_doc). "아직 추출 대상이 아님"과 사유가 다르다 —
+    # 섞어 쓰면 "곧 넣으면 된다"로 읽혀 사실과 어긋난다 (E1 깔때기 분석, 수집분 32건).
+    st.warning("**이 공시는 DART가 원문 문서를 제공하지 않습니다**(원문 미제공). "
+               "뽑을 원문 자체가 없어 비어 있습니다 — 항목 사전 문제가 아닙니다. "
+               "주가 반응(③)은 원문 없이도 계산되므로 아래 내용은 그대로 유효합니다.")
 else:
     st.info("이 공시에서 뽑아 둔 수치가 없습니다 — **집계 없음**. "
             "항목 사전에 없는 항목이거나 표에서 찾지 못했습니다.")
@@ -434,6 +462,77 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
     st.caption(f"사건 직전 σ(sigma_pre) {mkt.get('sigma_pre'):.4f} · "
                f"관측 지평 {mkt.get('obs_max_rel_day')}거래일 · 모형 {rep.get('model')} "
                f"({rep.get('source_dir')})" if mkt.get("sigma_pre") else "")
+    # 조건부 반응 한 줄 (E8 / ADR-020 9절). 조회표가 없으면 조용히 건너뛴다 —
+    # 이 화면은 e8_agent_line.py를 돌리지 않은 환경에서도 떠야 한다.
+    try:
+        import json as _json0
+
+        import e8_agent_line as E8
+        _tbl = E8.load_table()
+        _fam = ident.get("category_group") or peers.get("category")
+        _line = E8.conditional_line(_tbl, _fam, cond.get("debt_ratio"))
+        # ADR-026 P3 — **3층 분리 출력**. 사실 / 모형의 말 / 경고를 섞지 않는다.
+        _tl = E8.three_layer(_tbl, _fam, cond.get("debt_ratio"))
+        st.markdown("**① 관찰된 과거 사실**")
+        st.markdown(f"- {_tl['1층']}")
+        if _tl.get("주의수준"):
+            st.caption(f"종합 주의 수준: **{_tl['주의수준']}** "
+                       "(분산도·기업영향력·추정안정성 3축, ADR-026)")
+        if _tl.get("2층"):
+            st.markdown("**② 통계모형 기반 조건부 추정**")
+            st.markdown(f"- {_tl['2층']}")
+        if _tl.get("꼬리경고"):
+            st.markdown("**③ 꼬리위험 경고**")
+            st.error(_tl["꼬리경고"])
+        if _tl.get("3층"):
+            st.markdown("**④ 판단 유보와 근거**")
+            st.warning(f"⚠ {_tl['3층']}")
+            for _r in _tl.get("근거", []):
+                st.markdown(f"  - {_r}")
+        # 재무위험 수준별 비교 (상/중/하 칸을 나란히) — 같은 공시라도 재무 상태에 따라
+        # 과거 분포가 달랐는지 보여 준다. 평균이 아니라 중앙값·사분위다.
+        _rows = []
+        for _q in ("하(낮은위험)", "중", "상(높은위험)"):
+            _c = _tbl["칸"].get(f"{_fam}|{_q}")
+            if _c and _c.get("표본충분"):
+                _rows.append({"재무위험": _q, "n": _c["n"], "기업": _c["기업수"],
+                              "N_eff": round(_c.get("N_eff", float(_c["기업수"])), 1),
+                              "중앙값": P.pct(_c["중앙값"]),
+                              "25~75%": f"{_c['p25'] * 100:+.2f} ~ {_c['p75'] * 100:+.2f}%",
+                              "하위10%": P.pct(_c["p10"])})
+        if len(_rows) > 1:
+            st.caption("재무위험 수준별 과거 반응 (같은 공시 묶음)")
+            st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
+        st.caption(f"창 {_tbl['창']} · {_tbl['구간']} · 표본 {_tbl['표본']} · "
+                   f"판정 보류 기준 {_tbl['판정보류_조건']['최소_표본']}건·"
+                   f"{_tbl['판정보류_조건']['최소_기업수']}기업·BH q="
+                   f"{_tbl['판정보류_조건']['BH_q']} (ADR-020). "
+                   "과거 분포를 말할 뿐 **앞으로를 예측하지 않습니다**.")
+        # F4-2: 이 공시의 세부 조건 + 같은 조건 과거 사례의 25~75% 사분위 범위.
+        # 평균이 아니라 사분위를 쓰는 이유는 E3에서 어떤 칸도 평균이 0과 구분되지
+        # 않았기 때문이다 — 사분위 범위는 비유의해도 참인 기술 통계다.
+        try:
+            _det = _json0.loads((Path(_tbl_dir := E8.C.advanced_dir(E8.C.find_root()))
+                                 / E8.DETAIL_NAME).read_text(encoding="utf-8"))
+            _terms = _filing_terms(str(rcept_no))
+            _dl = E8.detail_line(_det, _terms, _fam, cond.get("debt_ratio"))
+            if _dl.get("조건요약"):
+                st.markdown(f"- 이 공시의 조건: **{_dl['조건요약']}**")
+            if _dl.get("범위문장"):
+                st.markdown(f"- {_dl['범위문장']}")
+        except (FileNotFoundError, SystemExit):
+            pass
+        except Exception as _ex2:
+            st.caption(f"세부 조건 비교를 불러오지 못했습니다: {type(_ex2).__name__}")
+    except (FileNotFoundError, SystemExit):
+        # SystemExit: 데이터 폴더를 못 찾았을 때 find_root()가 던진다. BaseException이라
+        # `except Exception`으로는 안 잡히고 화면 전체가 죽는다 — 합성 데이터로 도는
+        # 테스트 환경이 정확히 이 경우다.
+        st.caption("조건부 반응 조회표가 없습니다 — "
+                   "`python src/analysis/advanced/e8_agent_line.py`로 만듭니다.")
+    except Exception as _ex:                       # 조회 실패가 화면 전체를 죽이지 않게
+        st.caption(f"조건부 반응을 불러오지 못했습니다: {type(_ex).__name__}")
+
     st.markdown("**비교 범위를 넓힌 순서**")
     if peers.get("stages"):
         st.dataframe(pd.DataFrame(peers["stages"]).rename(

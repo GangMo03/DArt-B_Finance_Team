@@ -1,0 +1,25 @@
+{
+  "이름": "01_분석흐름도",
+  "제목": "① 분석 흐름도",
+  "파일": "01_분석흐름도.png",
+  "생성_스크립트": "src/analysis/figures/fig01_flow.py",
+  "입력_파일": [
+    "meta/filings_all.csv",
+    "meta/filings_selected.csv",
+    "parsed/docs_index.csv",
+    "analysis_market_adj/car_table.csv",
+    "analysis_market_adj/event_panel.csv"
+  ],
+  "n": {
+    "공시 수집": 28899,
+    "선별 공시": 7711,
+    "파싱 완료": 7679,
+    "사건": 4643,
+    "주 창 계산": 4643,
+    "장기 창 가능": 4508,
+    "재무 붙은 사건": 4618
+  },
+  "비고": "",
+  "읽는_법": "공시 전수에서 사건·재무까지 단계마다 얼마가 왜 빠졌는지 한 장으로 보인다.",
+  "만든_때": "2026-11-19T15:31:09"
+}
