@@ -10,7 +10,7 @@
 종료 코드 0이면 전부 통과. 실패하면 무엇이 어긋났는지 적고 1을 돌려준다.
 
 쓰는 법
-    python validation/reproducibility/check_pipeline.py
+    python src/pipeline/check_pipeline.py
 """
 from __future__ import annotations
 
