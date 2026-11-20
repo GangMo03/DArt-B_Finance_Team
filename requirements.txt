@@ -6,3 +6,4 @@ urllib3>=1.26
 lxml>=4.9
 finance-datareader>=0.9
 statsmodels>=0.14
+matplotlib>=3.7
