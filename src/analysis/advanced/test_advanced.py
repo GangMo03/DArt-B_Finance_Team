@@ -140,10 +140,14 @@ class 에이전트문장(unittest.TestCase):
                "주주환원|하(낮은위험)": {"가족": "주주환원", "분위": "하(낮은위험)", "n": 221,
                                  "기업수": 17, "평균": 0.002, "중앙값": 0.001,
                                  "ci_lo": -0.0026, "ci_hi": 0.006, "p_군집": 0.4,
+                                 "N_eff": 14.2, "상위3사": 0.31,
+                                 "p10": -0.031, "p25": -0.012, "p75": 0.016,
                                  "표본충분": True, "p_BH": 0.8, "BH_유의": False},
                "자본조달|상(높은위험)": {"가족": "자본조달", "분위": "상(높은위험)", "n": 24,
                                  "기업수": 6, "평균": -0.02, "중앙값": -0.01,
                                  "ci_lo": -0.04, "ci_hi": 0.002, "p_군집": 0.1,
+                                 "N_eff": 4.1, "상위3사": 0.88,
+                                 "p10": -0.06, "p25": -0.03, "p75": 0.01,
                                  "표본충분": False, "p_BH": None, "BH_유의": False}}}
 
     def test_표본이_모자라면_범위를_주지_않는다(self):
@@ -151,19 +155,45 @@ class 에이전트문장(unittest.TestCase):
         self.assertFalse(r["판정가능"])
         self.assertIn("조건부 비교를 하지 않습니다", r["문장"])
 
-    def test_비유의면_범위는_주되_구분되지_않음을_붙인다(self):
+    def test_평균이_아니라_중앙값_사분위_꼬리를_말한다(self):
+        """ADR-025 4절 — 평균은 E3에서 0과 구분되지 않았다. 기술 통계만 말한다."""
         r = E8.conditional_line(self.TBL, "주주환원", 0.5)
+        self.assertIn("중앙값", r["문장"])
+        self.assertIn("25~75%", r["문장"])
+        self.assertIn("하위 10%", r["문장"])
+        self.assertNotIn("평균", r["문장"])
+
+    def test_비유의면_방향_판단을_유보한다(self):
+        r = E8.conditional_line(self.TBL, "주주환원", 0.5)
+        self.assertEqual(r["유보"], E8.HOLD)
         self.assertFalse(r["판정가능"])
-        self.assertIn(E8.NO_JUDGE, r["문장"])
-        self.assertIn("95% 구간", r["문장"])
+
+    def test_N_eff가_작으면_집중_경고와_유보가_나온다(self):
+        """자회사-공급계약처럼 n은 커도 기업 몇 곳의 반복인 유형 (ADR-025 2절)."""
+        tbl = json.loads(json.dumps(self.TBL))
+        c = tbl["칸"]["자본조달|상(높은위험)"]
+        c.update({"n": 117, "기업수": 6, "N_eff": 2.4, "상위3사": 0.94,
+                  "표본충분": True, "BH_유의": True})
+        r = E8.conditional_line(tbl, "자본조달", 1.9)
+        self.assertEqual(r["유보"], E8.HOLD)
+        self.assertFalse(r["판정가능"])
+        self.assertIn("N_eff", r["문장"])
+        self.assertIn("상위 3개사", r["문장"])
+
+    def test_표본신뢰도를_문장_안에_적는다(self):
+        r = E8.conditional_line(self.TBL, "주주환원", 0.5)
+        self.assertIn("N_eff", r["문장"])
+        self.assertIn("상위 3개사", r["문장"])
 
     def test_재무수치가_없으면_비교하지_않는다(self):
         r = E8.conditional_line(self.TBL, "주주환원", None)
         self.assertFalse(r["판정가능"])
         self.assertIn("재무 수치가 없어", r["문장"])
 
-    def test_어떤_경우에도_점_예측_문구가_없다(self):
-        금지 = ("예상됩니다", "전망입니다", "오를", "내릴", "매수", "매도", "목표가")
+    def test_어떤_경우에도_방향_예측_문구가_없다(self):
+        """ADR-025 4절 금지 목록. 2026 검증에서 어떤 모형도 기준선을 못 넘었다."""
+        금지 = ("예상됩니다", "전망입니다", "오를", "내릴", "매수", "매도", "목표가",
+              "상승할", "하락할", "가능성이 높", "것으로 보입니다", "추천")
         for fam, dr in (("주주환원", 0.5), ("자본조달", 1.9), ("주주환원", None)):
             s = E8.conditional_line(self.TBL, fam, dr)["문장"]
             for w in 금지:

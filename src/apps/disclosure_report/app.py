@@ -473,6 +473,23 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
         _line = E8.conditional_line(_tbl, _fam, cond.get("debt_ratio"))
         st.markdown("**이 기업의 재무위험 수준에서의 조건부 반응**")
         st.markdown(f"- {_line['문장']}")
+        # ADR-025 4절 — N_eff < 10 이거나 보정 후 비유의면 **방향 판단을 유보**한다.
+        if _line.get("유보"):
+            st.warning(f"⚠ {_line['유보']}")
+        # 재무위험 수준별 비교 (상/중/하 칸을 나란히) — 같은 공시라도 재무 상태에 따라
+        # 과거 분포가 달랐는지 보여 준다. 평균이 아니라 중앙값·사분위다.
+        _rows = []
+        for _q in ("하(낮은위험)", "중", "상(높은위험)"):
+            _c = _tbl["칸"].get(f"{_fam}|{_q}")
+            if _c and _c.get("표본충분"):
+                _rows.append({"재무위험": _q, "n": _c["n"], "기업": _c["기업수"],
+                              "N_eff": round(_c.get("N_eff", float(_c["기업수"])), 1),
+                              "중앙값": P.pct(_c["중앙값"]),
+                              "25~75%": f"{_c['p25'] * 100:+.2f} ~ {_c['p75'] * 100:+.2f}%",
+                              "하위10%": P.pct(_c["p10"])})
+        if len(_rows) > 1:
+            st.caption("재무위험 수준별 과거 반응 (같은 공시 묶음)")
+            st.dataframe(pd.DataFrame(_rows), hide_index=True, width="stretch")
         st.caption(f"창 {_tbl['창']} · {_tbl['구간']} · 표본 {_tbl['표본']} · "
                    f"판정 보류 기준 {_tbl['판정보류_조건']['최소_표본']}건·"
                    f"{_tbl['판정보류_조건']['최소_기업수']}기업·BH q="

@@ -52,6 +52,9 @@ DETAIL_NAME = "e8_detail.json"   # F4-2: 세부 조건별 과거 분포
 TERTILE_CUTS = (0.798, 1.663)
 TERTILE_LABELS = ("하(낮은위험)", "중", "상(높은위험)")
 NO_JUDGE = "통계적으로 구분되지 않음"
+# ADR-025 4절 — 방향 판단 유보 문구와 기준 (N_eff < 10 또는 Holm p >= 0.05)
+HOLD = "통계적 방향성 미확립 / 소수 기업 집중 유형 — 방향 판단 유보"
+NEFF_MIN, TOP3_MAX = 10.0, 0.50
 
 
 def tertile(debt_ratio: float | None) -> str | None:
@@ -77,11 +80,20 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
             gg[C.MAIN_Y].to_numpy(), gg["event_date"].astype(str).to_numpy())
         ci = C.cluster_bootstrap_ci(gg, C.MAIN_Y, "mean", b=b, seed=C.BOOT_SEED)
         key = f"{fam}|{q}"
+        # ADR-025 2절 — 실질 기업 수. 사건 수가 아니라 **몇 기업의 반복인지**를 본다.
+        share = gg["corp_code"].astype(str).value_counts(normalize=True).to_numpy()
+        n_eff = float(1.0 / np.sum(share ** 2))
+        top3 = float(np.sort(share)[::-1][:3].sum())
+        x = gg[C.MAIN_Y]
         cells[key] = {"가족": fam, "분위": str(q), "n": n, "기업수": n_firm,
+                      "N_eff": n_eff, "상위3사": top3,
                       "공시일수": n_days, "평균": float(mean),
-                      "중앙값": float(gg[C.MAIN_Y].median()),
+                      "중앙값": float(x.median()),
+                      "p10": float(x.quantile(0.10)), "p25": float(x.quantile(0.25)),
+                      "p75": float(x.quantile(0.75)),
                       "ci_lo": ci["lo"], "ci_hi": ci["hi"],
                       "p_군집": float(p_cl) if p_cl == p_cl else None,
+                      "집중": bool(n_eff < NEFF_MIN or top3 >= TOP3_MAX),
                       "표본충분": bool(n >= C.MIN_CELL and n_firm >= C.MIN_FIRMS_CELL)}
         if n >= C.MIN_CELL:
             pvals.append(p_cl)
@@ -231,32 +243,47 @@ def load_table(root: Path | None = None, analysis: str = "analysis_market_adj") 
 
 
 def conditional_line(table: dict, family: str, debt_ratio: float | None) -> dict:
-    """리포트 '자세히 보기'에 넣을 **한 줄**과 그 근거를 돌려준다.
+    """리포트 '자세히 보기'에 넣을 **한 줄**과 그 근거 (ADR-025 4절).
 
-    반환: {"문장": str, "판정가능": bool, "근거": dict}
-    문장은 **점 예측이 아니다** — 과거 유사 공시의 분포를 말할 뿐이다(철칙 4).
+    **평균을 말하지 않는다.** E3에서 어떤 칸도 평균이 0과 구분되지 않았으므로 평균을
+    말하면 없는 신호를 말하는 것이 된다. 중앙값·사분위·하위 10% 꼬리는 비유의해도
+    참인 기술 통계다.
+
+    **방향 예측을 하지 않는다**(ADR-025 1·4절). 2026 검증에서 어떤 모형도 다수부호
+    기준선(61.2%)을 넘지 못했다 — 방향을 팔 근거가 없다.
+
+    반환: {"문장", "유보", "판정가능", "근거"}
     """
     q = tertile(debt_ratio)
     if q is None:
         return {"문장": "이 기업의 사건 시점 재무 수치가 없어 조건부 비교를 하지 않습니다.",
-                "판정가능": False, "근거": {"사유": "재무 결측"}}
+                "유보": HOLD, "판정가능": False, "근거": {"사유": "재무 결측"}}
     cell = table["칸"].get(f"{family}|{q}")
     if cell is None:
         return {"문장": f"'{family}' 공시 중 부채비율이 이 기업 수준({q})인 과거 사례가 "
-                      "표본에 없습니다.", "판정가능": False, "근거": {"사유": "칸 없음", "분위": q}}
+                      "표본에 없습니다.", "유보": HOLD, "판정가능": False,
+                "근거": {"사유": "칸 없음", "분위": q}}
     if not cell["표본충분"]:
         return {"문장": f"부채비율이 이 기업 수준({q})인 '{family}' 공시는 과거 "
                       f"{cell['n']}건·기업 {cell['기업수']}곳뿐이라 조건부 비교를 하지 않습니다 "
                       f"(기준: {table['판정보류_조건']['최소_표본']}건·"
                       f"{table['판정보류_조건']['최소_기업수']}곳).",
-                "판정가능": False, "근거": cell}
-    s = (f"부채비율이 이 기업 수준({q})인 '{family}' 공시는 과거 "
-         f"평균 {cell['평균'] * 100:+.2f}% "
-         f"(95% 구간 {cell['ci_lo'] * 100:+.2f} ~ {cell['ci_hi'] * 100:+.2f}%, "
-         f"기업 {cell['기업수']}곳·{cell['n']}건)")
-    if not cell["BH_유의"]:
-        s += f" — 다만 다중검정 보정 후 **{NO_JUDGE}**입니다."
-    return {"문장": s, "판정가능": bool(cell["BH_유의"]), "근거": cell}
+                "유보": HOLD, "판정가능": False, "근거": cell}
+    neff = cell.get("N_eff", float(cell["기업수"]))
+    top3 = cell.get("상위3사", 0.0)
+    s = (f"부채비율이 이 기업 수준({q})인 '{family}' 공시 {cell['n']}건의 과거 "
+         f"CAR(0,+1)은 **중앙값 {cell['중앙값'] * 100:+.2f}%**, "
+         f"25~75% 구간 {cell['p25'] * 100:+.2f} ~ {cell['p75'] * 100:+.2f}%, "
+         f"하위 10%는 {cell['p10'] * 100:+.2f}%였습니다.")
+    s += (f" (표본 신뢰도: 기업 {cell['기업수']}곳 · 실질 기업 수 N_eff {neff:.1f} · "
+          f"상위 3개사 비중 {top3:.0%})")
+    # ADR-025 4절 — 유보 조건
+    hold = None
+    if neff < NEFF_MIN or top3 >= TOP3_MAX:
+        hold = HOLD
+    elif not cell.get("BH_유의", False):
+        hold = HOLD
+    return {"문장": s, "유보": hold, "판정가능": bool(hold is None), "근거": cell}
 
 
 def main(argv=None) -> int:
