@@ -334,7 +334,8 @@ class 삼층구조(unittest.TestCase):
                             "ci_lo": -0.004, "ci_hi": 0.007, "p_군집": 0.4,
                             "표본충분": True, "BH_유의": False,
                             "LOFO_최대변동": 0.001, "LOFO_부호역전": False,
-                            "LOFO_유의역전": False, "주의수준": "보통"}}}
+                            "LOFO_유의역전": False, "주의수준": "보통",
+                            "P_하락3%": 0.18, "등급": "B. 제한적 판단"}}}
 
     def test_세_층이_분리돼_나온다(self):
         r = E8.three_layer(self.TBL, "주주환원", 1.0)
@@ -401,6 +402,29 @@ class 등가성과진단(unittest.TestCase):
         self.assertEqual(I1.caution(ind, (0.002, 0.02), [1, 1])["주의수준"], "낮음")
         ind2 = dict(ind, N_eff=5.0, 상위3사=0.9, LOFO_부호역전=True)
         self.assertEqual(I1.caution(ind2, (-0.01, 0.02), [1, -1])["주의수준"], "높음")
+
+
+class 등급과꼬리(unittest.TestCase):
+    """ADR-027 P3 — 방향이 아니라 **하방 꼬리 경고**로 쓴다."""
+
+    def test_1층에_하방_꼬리_확률을_적는다(self):
+        r = E8.three_layer(삼층구조.TBL, "주주환원", 1.0)
+        self.assertIn("3% 넘게 빠진", r["1층"])
+
+    def test_등급을_표본신뢰도에_같이_적는다(self):
+        r = E8.three_layer(삼층구조.TBL, "주주환원", 1.0)
+        self.assertIn("등급", r["1층"])
+
+    def test_방향_예측을_하지_않는다는_근거를_항상_넣는다(self):
+        r = E8.three_layer(삼층구조.TBL, "주주환원", 1.0)
+        self.assertTrue(any("방향 예측은 하지 않습니다" in x for x in r["근거"]))
+
+    def test_C등급이면_근거에_명시하고_유보한다(self):
+        tbl = json.loads(json.dumps(삼층구조.TBL))
+        tbl["칸"]["주주환원|중"]["등급"] = "C. 판단 유보"
+        r = E8.three_layer(tbl, "주주환원", 1.0)
+        self.assertTrue(any("등급 C" in x for x in r["근거"]))
+        self.assertEqual(r["3층"], E8.HOLD)
 
 
 if __name__ == "__main__":

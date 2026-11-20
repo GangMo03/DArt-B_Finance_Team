@@ -95,6 +95,7 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
                       "p_군집": float(p_cl) if p_cl == p_cl else None,
                       "집중": bool(n_eff < NEFF_MIN or top3 >= TOP3_MAX),
                       **_lofo_caution(gg, ci),
+                      "P_하락3%": float((gg[C.MAIN_Y] < -0.03).mean()),
                       "표본충분": bool(n >= C.MIN_CELL and n_firm >= C.MIN_FIRMS_CELL)}
         if n >= C.MIN_CELL:
             pvals.append(p_cl)
@@ -109,6 +110,14 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
         v.setdefault("p_BH", None)
         v.setdefault("BH_유의", False)
 
+    # ADR-027 6절 — Selective Prediction 3등급. C는 주의 높음 OR n<30 OR N_eff<10.
+    for v in cells.values():
+        if v["n"] < C.MIN_CELL or v.get("N_eff", 0) < NEFF_MIN or v.get("주의수준") == "높음":
+            v["등급"] = "C. 판단 유보"
+        elif v.get("주의수준") == "낮음":
+            v["등급"] = "A. 판단 가능"
+        else:
+            v["등급"] = "B. 제한적 판단"
     glob = solo[C.MAIN_Y].dropna()
     return {"생성일": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
             "전역_중앙값": float(glob.median()), "전역_n": int(len(glob)),
@@ -311,9 +320,16 @@ def three_layer(table: dict, family: str, debt_ratio: float | None) -> dict:
                   f"— 모형이 칸의 정보를 거의 쓰지 못한다는 뜻입니다.")
         if w < 0.1:
             reasons.append(f"모형 불확실성 — 계층 모형이 이 칸 정보를 {w:.0%}만 반영")
-    hold = HOLD if (lvl == "높음" or reasons) else None
+    grade = cell.get("등급", "C. 판단 유보")
+    if grade.startswith("C"):
+        reasons.append("등급 C — 판단 가능 기준(n≥30·N_eff≥10·주의 낮음) 미달")
+    # ADR-027 P3: 방향이 아니라 **하방 꼬리 경고**에 쓴다. 2026 평가에서 확신도가 높은
+    # 등급이 오히려 적중률이 낮았다(B 33.3% < C 53.0%) — 방향을 팔 근거가 없다.
+    reasons.append("방향 예측은 하지 않습니다 — 2026 평가에서 어느 등급도 "
+                   "다수부호 기준선을 넘지 못했습니다")
+    hold = HOLD if (lvl == "높음" or grade.startswith("C") or reasons) else None
     return {"1층": base["문장"], "2층": layer2, "3층": hold, "근거": reasons,
-            "주의수준": lvl, "판정가능": bool(hold is None)}
+            "주의수준": lvl, "등급": grade, "판정가능": bool(hold is None)}
 
 
 def load_table(root: Path | None = None, analysis: str = "analysis_market_adj") -> dict:
@@ -357,8 +373,11 @@ def conditional_line(table: dict, family: str, debt_ratio: float | None) -> dict
          f"CAR(0,+1)은 **중앙값 {cell['중앙값'] * 100:+.2f}%**, "
          f"25~75% 구간 {cell['p25'] * 100:+.2f} ~ {cell['p75'] * 100:+.2f}%, "
          f"하위 10%는 {cell['p10'] * 100:+.2f}%였습니다.")
+    if cell.get("P_하락3%") is not None:
+        s += (f" 과거 이 칸에서 **3% 넘게 빠진 경우가 {cell['P_하락3%']:.0%}**였습니다.")
     s += (f" (표본 신뢰도: 기업 {cell['기업수']}곳 · 실질 기업 수 N_eff {neff:.1f} · "
-          f"상위 3개사 비중 {top3:.0%})")
+          f"상위 3개사 비중 {top3:.0%}"
+          + (f" · 등급 {cell['등급']}" if cell.get("등급") else "") + ")")
     # ADR-025 4절 — 유보 조건
     hold = None
     if neff < NEFF_MIN or top3 >= TOP3_MAX:
