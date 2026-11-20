@@ -91,7 +91,7 @@ research/           사람이 읽는 산출물 — 색인은 research/README.md
                       literature/ universe/ disclosure_features/
                       financial_risk/ market/ parsing/ references/ eda/
 docs/               현황.md(온보딩) · 팀-역할과-분담.md · 데이터-구조.md · 구조-점검-*.md
-docs/decisions/     의사결정 기록 (ADR-NNN-제목.md) — 현재 14건
+docs/decisions/     의사결정 기록 (ADR-NNN-제목.md) — 번호는 연속 할당, 022는 미사용
 docs/dictionary/    팀 용어 사전 (금융·회계·통계·AI)
 docs/meetings/      회의록 (YYYY-MM-DD.md)
 presentation/       발표 자료, 시연 시나리오
