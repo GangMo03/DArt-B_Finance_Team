@@ -223,7 +223,20 @@ python src/pipeline/check_parse_quality.py --data "G:/내 드라이브/DArtB_공
 | `drive_files.json` | 드라이브 파일 ID 목록 (fetch_data.py가 읽음) |
 | `drive_register.py` | 드라이브에 새로 올린 파일을 `drive_files.json`에 등록·검증 (6-1절) |
 | `cloud_setup.sh` | 클라우드 환경 설정 스크립트 (fetch_data.py로 생성, 붙여 넣기용) |
+| `check_pipeline.py` | **재현성 점검** — 정본 데이터 버전, 파싱 품질이 문서 수치와 맞는지, 2026-07 이후 잠금(`eval/locked_holdout/`)이 지켜지는지 확인 (ADR-027·028) |
 | `데이터_설명.md` | 팀원용 데이터 설명서 (결과 폴더에 자동 복사) |
+
+## 8. 재현성 점검 — 분석 결과를 인용하기 전에
+
+```bash
+python src/pipeline/check_pipeline.py
+```
+
+정본 데이터 버전, 파싱 품질이 문서에 적힌 수치와 맞는지, **2026-07 이후 잠금 홀드아웃이 지켜지는지**를
+한 번에 확인한다(ADR-027 STEP 0·ADR-028). 드라이브 데이터가 없으면 해당 항목을 건너뛴다.
+
+CI에는 넣지 않았다 — 드라이브 데이터가 없는 CI에서는 대부분이 skip이라 신호가 되지 않는다.
+**발표 수치를 동결할 때와 잠금 홀드아웃을 열기 전에 사람이 돌린다.**
 
 ## 파서가 처리하는 것
 
