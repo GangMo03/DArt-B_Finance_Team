@@ -94,6 +94,7 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
                       "ci_lo": ci["lo"], "ci_hi": ci["hi"],
                       "p_군집": float(p_cl) if p_cl == p_cl else None,
                       "집중": bool(n_eff < NEFF_MIN or top3 >= TOP3_MAX),
+                      **_lofo_caution(gg, ci),
                       "표본충분": bool(n >= C.MIN_CELL and n_firm >= C.MIN_FIRMS_CELL)}
         if n >= C.MIN_CELL:
             pvals.append(p_cl)
@@ -108,7 +109,10 @@ def build(root: Path, analysis: str, b: int = C.BOOT_B) -> dict:
         v.setdefault("p_BH", None)
         v.setdefault("BH_유의", False)
 
+    glob = solo[C.MAIN_Y].dropna()
     return {"생성일": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M"),
+            "전역_중앙값": float(glob.median()), "전역_n": int(len(glob)),
+            "ICC": _load_icc(root, analysis),
             "창": C.MAIN_Y, "표본": "단독 사건(n_merged==1)",
             "구간": f"기업 단위 군집 부트스트랩 95% (B={b:,}, seed={C.BOOT_SEED})",
             "분위기준선": list(TERTILE_CUTS),
@@ -232,6 +236,84 @@ def detail_line(detail: dict, terms: dict | None, family: str,
         s += (f" 다만 표본이 {C.MIN_CELL}건 미만이라 **참고용**입니다 "
               "(비슷한 사례가 과거에 어디쯤 있었는지만 보여 줍니다).")
     return {"조건요약": summary, "범위문장": s, "근거": cell}
+
+
+
+# ---------------------------------------------------------------- ADR-026 P3 보조
+def _lofo_caution(gg, ci) -> dict:
+    """LOFO 변동폭과 3축 주의 수준 (ADR-026 1절)을 칸에 붙인다."""
+    import h2_independence as H2
+    import i1_hierarchical as I1
+    ind = H2.independence(gg, C.MAIN_Y)
+    alt = []
+    for w in ("CAR_-1_1", "CAR_2_10"):
+        if w in gg and gg[w].notna().any():
+            sg = np.sign(gg[w].mean())
+            if sg != 0:
+                alt.append(sg)
+    alt = (alt + [np.sign(ind["평균"])]) if alt else None
+    c = I1.caution(ind, (ci["lo"], ci["hi"]), alt)
+    return {"LOFO_최대변동": ind["LOFO_최대변동"],
+            "LOFO_부호역전": ind["LOFO_부호역전"],
+            "LOFO_유의역전": ind["LOFO_유의역전"], **c}
+
+
+def _load_icc(root: Path, analysis: str) -> float:
+    """계층 모형의 ICC. 없으면 NaN — 2층을 그릴 수 없다는 뜻이다."""
+    p = C.advanced_dir(root, analysis) / "i1_hierarchical.json"
+    if p.exists():
+        try:
+            return float(json.loads(p.read_text(encoding="utf-8"))["ICC"])
+        except Exception:
+            pass
+    return float("nan")
+
+
+def three_layer(table: dict, family: str, debt_ratio: float | None) -> dict:
+    """ADR-026 P3 — **3층 분리 출력**.
+
+      1층 관찰된 과거 사실   : 중앙값·사분위·하위10% + 다차원 신뢰성
+      2층 모형 기반 조건부 추정: 계층 모형 수축 추정 + 불확실성 구간
+      3층 판단 유보와 근거    : 유보 문구 + 근거를 **항목별로** 나열
+
+    층을 섞지 않는 것이 핵심이다. 1층은 **사실**, 2층은 **모형의 말**, 3층은 **경고**다.
+    """
+    q = tertile(debt_ratio)
+    cell = table["칸"].get(f"{family}|{q}") if q else None
+    base = conditional_line(table, family, debt_ratio)
+    reasons = []
+    if cell is None or not cell.get("표본충분"):
+        reasons.append("표본 부족 — 조건부 비교 기준(30건·10기업) 미달")
+        return {"1층": base["문장"], "2층": None, "3층": HOLD, "근거": reasons,
+                "주의수준": "높음", "판정가능": False}
+    neff, top3 = cell.get("N_eff", float(cell["기업수"])), cell.get("상위3사", 0.0)
+    lvl = cell.get("주의수준", "보통")
+    if neff < NEFF_MIN:
+        reasons.append(f"표본 집중도 — 실질 기업 수 N_eff {neff:.1f} (<{NEFF_MIN:.0f})")
+    if top3 >= TOP3_MAX:
+        reasons.append(f"표본 집중도 — 상위 3개사가 {top3:.0%}를 차지")
+    if cell.get("LOFO_부호역전") or cell.get("LOFO_유의역전"):
+        reasons.append("기업 영향력 — 기업 한 곳을 빼면 부호 또는 유의성이 뒤집힘")
+    if not cell.get("BH_유의", False):
+        reasons.append("통계적 근거 — 다중검정 보정 후 0과 구분되지 않음")
+
+    # 2층: 계층 모형 수축. w = n / (n + Var(e)/Var(u)) = n / (n + (1-ICC)/ICC)
+    icc = table.get("ICC", float("nan"))
+    layer2 = None
+    if icc == icc and icc > 0:
+        ratio = (1.0 - icc) / icc
+        w = cell["n"] / (cell["n"] + ratio)
+        est = w * cell["중앙값"] + (1 - w) * table["전역_중앙값"]
+        layer2 = (f"계층 모형(기업 랜덤효과) 조건부 추정 **{est * 100:+.2f}%** "
+                  f"(불확실성 구간 {cell['ci_lo'] * 100:+.2f} ~ {cell['ci_hi'] * 100:+.2f}%). "
+                  f"기업 고유 요인이 설명하는 비중(ICC)이 {icc:.1%}에 그쳐 "
+                  f"이 칸의 추정치는 전체 중앙값 쪽으로 **{1 - w:.0%} 끌어당겨졌습니다** "
+                  f"— 모형이 칸의 정보를 거의 쓰지 못한다는 뜻입니다.")
+        if w < 0.1:
+            reasons.append(f"모형 불확실성 — 계층 모형이 이 칸 정보를 {w:.0%}만 반영")
+    hold = HOLD if (lvl == "높음" or reasons) else None
+    return {"1층": base["문장"], "2층": layer2, "3층": hold, "근거": reasons,
+            "주의수준": lvl, "판정가능": bool(hold is None)}
 
 
 def load_table(root: Path | None = None, analysis: str = "analysis_market_adj") -> dict:

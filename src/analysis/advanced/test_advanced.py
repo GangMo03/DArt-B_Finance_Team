@@ -322,6 +322,87 @@ class Holm보정(unittest.TestCase):
         self.assertTrue(np.all(np.diff(adj[np.argsort(p)]) >= -1e-12))
 
 
+class 삼층구조(unittest.TestCase):
+    """ADR-026 P3 — 사실 / 모형의 말 / 경고를 **섞지 않는다**."""
+
+    TBL = {"창": "CAR_0_1", "구간": "기업 군집 부트스트랩 95%", "표본": "단독 사건",
+           "전역_중앙값": -0.001, "전역_n": 3000, "ICC": 0.0036,
+           "판정보류_조건": {"최소_표본": 30, "최소_기업수": 10, "BH_q": 0.05},
+           "칸": {"주주환원|중": {"가족": "주주환원", "분위": "중", "n": 120, "기업수": 18,
+                            "N_eff": 14.0, "상위3사": 0.30, "평균": 0.001,
+                            "중앙값": 0.002, "p10": -0.03, "p25": -0.012, "p75": 0.016,
+                            "ci_lo": -0.004, "ci_hi": 0.007, "p_군집": 0.4,
+                            "표본충분": True, "BH_유의": False,
+                            "LOFO_최대변동": 0.001, "LOFO_부호역전": False,
+                            "LOFO_유의역전": False, "주의수준": "보통"}}}
+
+    def test_세_층이_분리돼_나온다(self):
+        r = E8.three_layer(self.TBL, "주주환원", 1.0)
+        self.assertIn("중앙값", r["1층"])
+        self.assertIsNotNone(r["2층"])
+        self.assertIn("ICC", r["2층"])
+        self.assertEqual(r["3층"], E8.HOLD)
+
+    def test_ICC가_작으면_수축_정도를_숨기지_않고_말한다(self):
+        """ICC 0.36%면 계층 모형이 칸 정보를 거의 못 쓴다 — 몇 % 끌어당겼는지 적는다.
+        n=120·ICC=0.0036이면 가중치 w = 120/(120+276.8) ≈ 30%다."""
+        r = E8.three_layer(self.TBL, "주주환원", 1.0)
+        self.assertIn("끌어당겨졌습니다", r["2층"])
+        self.assertIn("ICC", r["2층"])
+
+    def test_표본이_작으면_모형_불확실성을_근거에_넣는다(self):
+        """w < 10%면 모형이 칸 정보를 거의 안 쓰는 것이라 근거에 명시한다."""
+        tbl = json.loads(json.dumps(self.TBL))
+        tbl["칸"]["주주환원|중"]["n"] = 30          # w = 30/(30+276.8) ≈ 10%
+        tbl["ICC"] = 0.001                          # ratio 999 -> w ≈ 2.9%
+        r = E8.three_layer(tbl, "주주환원", 1.0)
+        self.assertTrue(any("모형 불확실성" in x for x in r["근거"]), r["근거"])
+
+    def test_유보_근거를_항목별로_나열한다(self):
+        r = E8.three_layer(self.TBL, "주주환원", 1.0)
+        self.assertTrue(len(r["근거"]) >= 1)
+        self.assertTrue(any("다중검정 보정" in x for x in r["근거"]))
+
+    def test_표본부족이면_2층을_그리지_않는다(self):
+        tbl = json.loads(json.dumps(self.TBL))
+        tbl["칸"]["주주환원|중"]["표본충분"] = False
+        r = E8.three_layer(tbl, "주주환원", 1.0)
+        self.assertIsNone(r["2층"])
+        self.assertEqual(r["주의수준"], "높음")
+
+    def test_어느_층에도_방향_예측_문구가_없다(self):
+        금지 = ("상승할", "하락할", "가능성이 높", "오를", "내릴", "매수", "매도", "추천")
+        r = E8.three_layer(self.TBL, "주주환원", 1.0)
+        for layer in ("1층", "2층", "3층"):
+            for w in 금지:
+                self.assertNotIn(w, str(r.get(layer) or ""))
+
+
+class 등가성과진단(unittest.TestCase):
+    def test_TOST는_두_단측이_모두_유의해야_등가다(self):
+        import i1_hierarchical as I1
+        rng = np.random.default_rng(3)
+        firms = np.repeat(np.arange(30), 10)
+        tight = rng.normal(0, 0.001, 300)          # 허용범위 안에 꽉 찬 자료
+        wide = rng.normal(0, 0.05, 300)            # 구간이 넓은 자료
+        self.assertTrue(I1.tost(tight, firms, 0.005)["등가"])
+        self.assertFalse(I1.tost(wide, firms, 0.005)["등가"])
+
+    def test_Webb_가중치는_6개_값을_쓴다(self):
+        import i1_hierarchical as I1
+        self.assertEqual(len(I1.WEBB), 6)
+        self.assertAlmostEqual(float(np.mean(I1.WEBB)), 0.0, places=9)
+        self.assertAlmostEqual(float(np.mean(I1.WEBB ** 2)), 1.0, places=9)
+
+    def test_주의수준_채점표가_ADR026과_같다(self):
+        import i1_hierarchical as I1
+        ind = {"N_eff": 25.0, "상위3사": 0.2, "LOFO_최대변동": 0.0001,
+               "LOFO_부호역전": False, "LOFO_유의역전": False, "평균": 0.01}
+        self.assertEqual(I1.caution(ind, (0.002, 0.02), [1, 1])["주의수준"], "낮음")
+        ind2 = dict(ind, N_eff=5.0, 상위3사=0.9, LOFO_부호역전=True)
+        self.assertEqual(I1.caution(ind2, (-0.01, 0.02), [1, -1])["주의수준"], "높음")
+
+
 if __name__ == "__main__":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
     unittest.main(verbosity=2)

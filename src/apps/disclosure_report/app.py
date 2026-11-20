@@ -471,11 +471,21 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
         _tbl = E8.load_table()
         _fam = ident.get("category_group") or peers.get("category")
         _line = E8.conditional_line(_tbl, _fam, cond.get("debt_ratio"))
-        st.markdown("**이 기업의 재무위험 수준에서의 조건부 반응**")
-        st.markdown(f"- {_line['문장']}")
-        # ADR-025 4절 — N_eff < 10 이거나 보정 후 비유의면 **방향 판단을 유보**한다.
-        if _line.get("유보"):
-            st.warning(f"⚠ {_line['유보']}")
+        # ADR-026 P3 — **3층 분리 출력**. 사실 / 모형의 말 / 경고를 섞지 않는다.
+        _tl = E8.three_layer(_tbl, _fam, cond.get("debt_ratio"))
+        st.markdown("**① 관찰된 과거 사실**")
+        st.markdown(f"- {_tl['1층']}")
+        if _tl.get("주의수준"):
+            st.caption(f"종합 주의 수준: **{_tl['주의수준']}** "
+                       "(분산도·기업영향력·추정안정성 3축, ADR-026)")
+        if _tl.get("2층"):
+            st.markdown("**② 통계모형 기반 조건부 추정**")
+            st.markdown(f"- {_tl['2층']}")
+        if _tl.get("3층"):
+            st.markdown("**③ 판단 유보**")
+            st.warning(f"⚠ {_tl['3층']}")
+            for _r in _tl.get("근거", []):
+                st.markdown(f"  - {_r}")
         # 재무위험 수준별 비교 (상/중/하 칸을 나란히) — 같은 공시라도 재무 상태에 따라
         # 과거 분포가 달랐는지 보여 준다. 평균이 아니라 중앙값·사분위다.
         _rows = []
