@@ -23,7 +23,7 @@
 ## 잠금 확인
 
 ```bash
-python validation/reproducibility/check_pipeline.py
+python src/pipeline/check_pipeline.py
 ```
 
 이 스크립트가 **잠금 구간 사건 수를 세고**, 고도화 스크립트들이 그 구간을 참조하지 않는지
