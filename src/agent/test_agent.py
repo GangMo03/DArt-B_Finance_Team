@@ -378,4 +378,54 @@ assert r.kind == "거절" and r.stats is not None and "과거" in r.note
 assert "지속기간" in r.note, "거절할 때 보여 주는 분포에도 지속기간이 들어간다"
 print("철칙(2·3·4): 통과")
 
+# --- 12. 오프셋 색인이 낡은 것을 **읽기 전에** 잡는다 (2026-11-19) ------------
+#
+# 왜: chunks.jsonl을 다시 받으면 줄 위치가 전부 바뀌는데 색인은 남는다. 전에는
+# 엉뚱한 바이트를 읽어 UnicodeDecodeError가 날 때까지 몰랐고, 그 전에 조용히
+# "청크 0개"로 떨어져 리포트 ② 블록이 빈칸이 됐다. 지금은 색인에 적어 둔
+# **원본 크기·수정시각**으로 먼저 판정한다.
+import json as _json2
+from pathlib import Path as _P2
+
+from retrieve import OFFSETS_META, build_offsets, offsets_status
+
+with tempfile.TemporaryDirectory() as _d:
+    _ch = _P2(_d) / "chunks.jsonl"
+    _lines = [{"rcept_no": f"2024061880010{i}", "kind": "본문", "text": f"줄 {i}" * 3}
+              for i in range(5)]
+    _ch.write_text("\n".join(_json2.dumps(x, ensure_ascii=False) for x in _lines) + "\n",
+                   encoding="utf-8")
+    _off = build_offsets(_ch)
+    assert len(_off) == 5, _off.keys()
+    _st = offsets_status(_ch)
+    assert _st["state"] == "ok", _st
+    assert _st.get("built"), "만든 때를 적어 둔다"
+
+    # 색인이 없으면 missing
+    _offs_path = _ch.with_suffix(".offsets.json")
+    _saved = _offs_path.read_text(encoding="utf-8")
+    _offs_path.unlink()
+    assert offsets_status(_ch)["state"] == "missing"
+    _offs_path.write_text(_saved, encoding="utf-8")
+
+    # chunks.jsonl이 바뀌면(= 다시 받거나 재파싱) 크기가 달라져 stale
+    with open(_ch, "a", encoding="utf-8") as _f:
+        _f.write(_json2.dumps({"rcept_no": "20240618800199", "kind": "본문", "text": "새 줄"},
+                              ensure_ascii=False) + "\n")
+    _st = offsets_status(_ch)
+    assert _st["state"] == "stale", _st
+    assert "크기" in _st["reason"], _st
+
+    # 기록이 없는 옛 색인은 unknown — 비교할 수 없다고 말하고 막지는 않는다
+    _old = _json2.loads(_saved)
+    _old.pop(OFFSETS_META)
+    _offs_path.write_text(_json2.dumps(_old), encoding="utf-8")
+    assert offsets_status(_ch)["state"] == "unknown", offsets_status(_ch)
+
+    # 낡은 색인으로 Index.load를 하면 **죽지 않고** 전체 훑기로 되돌린다
+    build_offsets(_ch)                      # 지금 파일로 다시 만든 뒤
+    _idx = Index.load(_ch, only_rcept=["20240618800101"], meta=None)
+    assert len(_idx.chunks) == 1, len(_idx.chunks)
+print("오프셋 색인 낡음 판정(12): 통과")
+
 print("ALL AGENT TESTS PASSED")

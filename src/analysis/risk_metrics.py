@@ -29,13 +29,48 @@ import pandas as pd
 REPRT_ORDER = {"11013": 1, "11012": 2, "11014": 3, "11011": 4}   # 1분기, 반기, 3분기, 사업보고서
 REPRT_MONTH = {"11013": 3, "11012": 6, "11014": 9, "11011": 12}
 
+# **당기순이익은 계정명으로 고르지 않는다 — account_id로 고른다** (ADR-019).
+#
+# 왜: DART API의 `account_nm`은 공시 작성자가 쓴 말이라 믿을 수 없다. SK이노베이션
+# 20250514001177은 **지배기업 소유주 귀속분** 행의 이름이 그냥 `분기순이익`이고
+# (−228,953,594,000), 연결 총액 행의 이름은 `분기연결순이익`이었다(−125,616,620,000).
+# 계정명만 보면 지배주주분을 총액으로 집는다 — 실제로 집었다.
+#
+# 또 하나: 같은 `ifrs-full_ProfitLoss` id가 **자본변동표(SCE)**에도 쓰인다. 거기서는
+# 지배지분·비지배지분·총계가 **각각 한 행**이라 값이 여러 개 나온다. 두산에너빌리티
+# 20240327001230의 +102,068,509,827이 그 비지배지분 행이었다. 그래서 `sj_div`를
+# 손익계산서(IS·CIS)로 묶는 것이 id 못지않게 중요하다.
+#
+# 우리가 쓰는 당기순이익 = **연결 총 당기순이익(지배 + 비지배)**이다. 근거:
+# `_workspace/p2_기열혁진_파싱불일치_회계판단_답변.md` (기열·혁진, 2026-11-19).
+NET_INCOME_IDS = ("ifrs-full_ProfitLoss", "ifrs_ProfitLoss")
+NET_INCOME_EXCLUDE_IDS = (
+    "ifrs-full_ProfitLossAttributableToOwnersOfParent",
+    "ifrs-full_ProfitLossAttributableToNoncontrollingInterests",
+    "ifrs_ProfitLossAttributableToOwnersOfParent",
+    "ifrs_ProfitLossAttributableToNoncontrollingInterests",
+    "ifrs-full_ProfitLossFromContinuingOperationsAttributableToNoncontrollingInterests",
+    "ifrs-full_ProfitLossFromContinuingOperationsAttributableToOrdinaryEquityHoldersOfParentEntity",
+    "ifrs-full_ProfitLossFromDiscontinuedOperationsAttributableToNoncontrollingInterests",
+    "ifrs-full_ProfitLossFromDiscontinuedOperationsAttributableToOrdinaryEquityHoldersOfParentEntity",
+    "ifrs-full_ProfitLossBeforeTax", "ifrs_ProfitLossBeforeTax",
+    "dart_ProfitLossForStatementOfCashFlows",     # 현금흐름표 출발점 — 손익계산서 값이 아니다
+)
+# 계정명으로 되돌아갈 때도 **지배/비지배가 적힌 행은 쓰지 않는다**. `-표준계정코드
+# 미사용-`인 공시(실측 203행)가 있어서 되돌아갈 길은 남겨 둔다.
+NET_INCOME_EXCLUDE_NAME = re.compile(r"지배|비지배|소유주|주당|법인세")
+
 # (표준 이름, 재무제표 구분, account_id 후보, 계정명 정규식 후보)
 ACCOUNTS = [
     ("revenue", ("IS", "CIS"), ["ifrs-full_Revenue"], [r"^매출액$", r"^수익\(매출액\)$", r"^영업수익$", r"^매출$"]),
     ("op_income", ("IS", "CIS"), ["dart_OperatingIncomeLoss"], [r"^영업이익(\(손실\))?$", r"^영업손익$"]),
-    ("net_income", ("IS", "CIS"), ["ifrs-full_ProfitLoss"], [r"^(당기|분기|반기)?순이익(\(손실\))?$", r"^(당기|분기|반기)순손익$"]),
+    ("net_income", ("IS", "CIS"), list(NET_INCOME_IDS),
+     [r"^(연결)?(총)?(당기|분기|반기)?순이익(\(손실\))?$", r"^(연결)?(당기|분기|반기)순손익$"]),
     ("finance_costs", ("IS", "CIS"), ["ifrs-full_FinanceCosts"], [r"^금융(원가|비용)$"]),
-    ("total_assets", ("BS",), ["ifrs-full_Assets"], [r"^자산총계$"]),
+    # 자산 합계를 '부채와자본총계'·'자본과부채총계'로 쓰는 양식이 있다 (별칭 — ADR-019).
+    # 재무상태표 항등식(자산 = 부채 + 자본)상 같은 값이다.
+    ("total_assets", ("BS",), ["ifrs-full_Assets"],
+     [r"^(연결)?자산총계$", r"^부채와자본총계$", r"^자본과부채총계$", r"^부채및자본총계$", r"^자본및부채총계$"]),
     ("total_liabilities", ("BS",), ["ifrs-full_Liabilities"], [r"^부채총계$"]),
     ("total_equity", ("BS",), ["ifrs-full_Equity"], [r"^자본총계$"]),
     ("current_assets", ("BS",), ["ifrs-full_CurrentAssets"], [r"^유동자산$"]),
@@ -63,6 +98,31 @@ def _pick_amount(df: pd.DataFrame, flow: bool) -> pd.Series:
     return cur
 
 
+def pick_account_rows(g: pd.DataFrame, sj: tuple[str, ...], ids: list[str],
+                      pats: list[str], *, name_col: str = "acc_nm") -> pd.DataFrame:
+    """재무 API long 테이블에서 **한 계정의 행만** 고른다 — 검증과 계산이 같은 기준을 쓰게.
+
+    순서
+      1. `sj_div`로 재무제표를 묶는다 (손익계산서 값을 자본변동표에서 집지 않게)
+      2. `account_id`가 맞는 행 (제외 id는 먼저 뺀다)
+      3. id가 하나도 없으면(`-표준계정코드 미사용-`) **계정명**으로 되돌아간다
+
+    `dart_parse.py`의 validate 단계도 이 함수를 쓴다 — 기준이 두 곳에 갈라지면
+    "검증은 통과했는데 지표는 다른 값" 같은 사고가 난다 (ADR-019).
+    """
+    cand = g[g["sj_div"].isin(sj)] if "sj_div" in g else g
+    if "account_id" in cand:
+        cand = cand[~cand["account_id"].isin(NET_INCOME_EXCLUDE_IDS)]
+        hit = cand[cand["account_id"].isin(ids)]
+        if not hit.empty:
+            return hit
+    pat = "|".join(f"(?:{p})" for p in pats)
+    hit = cand[cand[name_col].str.fullmatch(pat, na=False)]
+    if not hit.empty and name_col in hit:
+        hit = hit[~hit[name_col].str.contains(NET_INCOME_EXCLUDE_NAME, na=False)]
+    return hit
+
+
 def extract_accounts(fin: pd.DataFrame, fs_pref: tuple[str, ...] = ("CFS", "OFS")) -> pd.DataFrame:
     """long 형식 재무 API → 기업 × 연도 × 보고서 wide (연결 우선, 없으면 별도)."""
     fin = fin.copy()
@@ -77,11 +137,7 @@ def extract_accounts(fin: pd.DataFrame, fs_pref: tuple[str, ...] = ("CFS", "OFS"
         row = {"corp_code": corp, "bsns_year": str(year), "reprt_code": str(rc), "fs_div": fs,
                "rcept_no": g["rcept_no"].iloc[0] if "rcept_no" in g else ""}
         for name, sj, ids, pats in ACCOUNTS:
-            cand = g[g["sj_div"].isin(sj)] if "sj_div" in g else g
-            hit = cand[cand["account_id"].isin(ids)] if "account_id" in cand else cand.iloc[0:0]
-            if hit.empty:
-                pat = "|".join(f"(?:{p})" for p in pats)
-                hit = cand[cand["acc_nm"].str.fullmatch(pat, na=False)]
+            hit = pick_account_rows(g, sj, ids, pats)
             vals = _pick_amount(hit, name in FLOW_ACCOUNTS).dropna()
             row[name] = float(vals.iloc[0]) if len(vals) else np.nan
             if name == "interest_paid" and len(vals) > 1:    # 영업·재무활동에 나뉘어 있으면 합산

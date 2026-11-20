@@ -150,7 +150,38 @@ python src/pipeline/fetch_data.py --check        # 무엇이 있는지만 보기
 
    > **윈도우에서 `>`로 쓰면 깨집니다.** PowerShell 5.1의 `>`는 **UTF-16(BOM 포함)**으로 쓰고 한글을 `?`로 바꿉니다. 그러면 `#!/bin/bash`를 못 읽어 클라우드 설정이 조용히 실패합니다(2026-11-18에 실제로 겪었습니다 — 21KB 파일이 39KB UTF-16이 됐습니다). `--out`은 UTF-8·LF로 직접 씁니다.
 
-5. `drive_files.json`·`cloud_setup.sh`를 커밋·PR하고, 팀에 **`fetch_data.py --set small` 다시 실행**을 공지합니다
+5. `drive_files.json`·`cloud_setup.sh`를 커밋·PR하고, 팀에 공지합니다. **공지 문안은 아래 6-2를 그대로 쓰세요**
+
+---
+
+## 6-2. 데이터 갱신 공지 문안 (그대로 복사해 쓰는 것)
+
+> 드라이브 데이터를 갱신했습니다. 받으시려면:
+>
+> ```bash
+> git pull                                        # drive_files.json 갱신분
+> python src/pipeline/fetch_data.py --set small    # core/full 쓰시는 분은 그 세트로
+> python src/agent/retrieve.py --check-offsets     # 색인 상태 확인
+> python src/agent/retrieve.py --build-offsets     # ✗ stale 이면 한 번 돌립니다
+> ```
+>
+> **`chunks.jsonl`을 새로 받았으면 오프셋 색인을 다시 만들어야 합니다.** 줄 위치가
+> 바뀌는데 색인은 옛것이 남아 있어서, 그대로 쓰면 검색이 **빈 결과**로 조용히
+> 떨어집니다(2026-11-19에 실제로 리포트 ② 블록이 빈칸이 됐습니다).
+> `--check-offsets`가 `ok`면 다시 만들 필요가 없습니다.
+
+`--check-offsets`는 색인에 적어 둔 **원본 크기·수정시각**을 지금 `chunks.jsonl`과
+비교합니다. 판정은 네 가지입니다.
+
+| 판정 | 뜻 | 할 일 |
+|---|---|---|
+| `ok` | 색인이 지금 파일에서 만들어졌다 | 없음 |
+| `stale` | 크기가 다르다 — 다시 받았거나 재파싱했다 | `--build-offsets` |
+| `unknown` | 색인에 원본 기록이 없다(2026-11-19 이전 형식) | 한 번 `--build-offsets`를 돌려 두면 이후로 판정됩니다 |
+| `missing` | 색인이 없다 | `--build-offsets` (없어도 동작은 하지만 질문마다 15초 걸립니다) |
+
+색인을 따로 확인하지 않아도, `Index.load`가 **읽기 전에 같은 비교를 해서** 낡았으면
+경고를 띄우고 전체 훑기로 되돌립니다. 느려지기만 하고 틀린 답은 나오지 않습니다.
 
 > **`size`를 손으로 적지 마세요.** `fetch_data.py`는 크기로 최신 여부를 판단합니다 — 틀린 크기는 "팀원이 옛 파일을 계속 쓰는" 조용한 사고가 됩니다. 그래서 스크립트가 로컬 파일에서 읽습니다.
 
@@ -201,7 +232,9 @@ python src/pipeline/check_parse_quality.py --data "G:/내 드라이브/DArtB_공
 2. **`drive_files.json`의 `size`를 갱신한다.** 파일을 덮어쓰면 드라이브 ID는 유지되지만 크기가 바뀐다. `fetch_data.py`가 크기로 최신 여부를 판단하므로 갱신하지 않으면 팀원이 옛 파일을 계속 쓴다
 3. `데이터_설명.md`의 일치율 줄과 `manifest.json`을 갱신한다 (드라이브 쪽 파일). 리포 쪽도 같이 본다 — `CLAUDE.md`·`docs/데이터-구조.md`에도 일치율이 적혀 있다
 4. **`cloud_setup.sh`를 다시 만든다** — `drive_files.json`을 그대로 품고 있어서 같이 갱신해야 한다. `python src/pipeline/fetch_data.py --setup-script --set full > src/pipeline/cloud_setup.sh`
-5. 팀에 공지한다 — **팀원은 `python src/pipeline/fetch_data.py --set core`(또는 `full`)를 다시 돌리면 된다**
+5. 팀에 공지한다 — 문안은 **6-2**를 쓴다. `fetch_data.py --set core`(또는 `full`) 재실행과
+   **`retrieve.py --build-offsets` 재생성**이 둘 다 들어가야 한다. 재파싱하면 `chunks.jsonl`의
+   줄 위치가 전부 바뀌어 **옛 오프셋 색인은 쓸 수 없다**
 
 ### 주의 — 함께 확인할 것
 
