@@ -38,6 +38,7 @@ jobs:
         run: |
           set -e
           for t in src/pipeline/test_dart_parse.py \
+                   src/pipeline/test_krx_fix_prices.py \
                    src/analysis/test_event_study.py \
                    src/analysis/test_keys.py \
                    src/analysis/test_panel.py \
