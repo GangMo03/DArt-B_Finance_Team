@@ -481,8 +481,11 @@ with st.expander("자세히 보기 — 원래 용어와 원 수치"):
         if _tl.get("2층"):
             st.markdown("**② 통계모형 기반 조건부 추정**")
             st.markdown(f"- {_tl['2층']}")
+        if _tl.get("꼬리경고"):
+            st.markdown("**③ 꼬리위험 경고**")
+            st.error(_tl["꼬리경고"])
         if _tl.get("3층"):
-            st.markdown("**③ 판단 유보**")
+            st.markdown("**④ 판단 유보와 근거**")
             st.warning(f"⚠ {_tl['3층']}")
             for _r in _tl.get("근거", []):
                 st.markdown(f"  - {_r}")
