@@ -75,8 +75,10 @@
 src/pipeline/       공시 수집·파싱 + 데이터 받기·품질점검
                       dart_collect.py  dart_parse.py  fetch_data.py
                       check_parse_quality.py  inspect_figures.py  cloud_setup.sh
+                      check_pipeline.py — 재현성 점검(데이터 버전·파싱 품질·잠금 준수)
 src/analysis/       결정적 계산 모듈 (+ 테스트 4개)
                       event_study.py  risk_metrics.py  panel.py  keys.py  paths.py
+  advanced/           통계 고도화 21개 모듈 (ADR-020·021·023~028) + test_advanced.py
 src/agent/          공시 에이전트 — retrieve(검색) / tools(도구) / answer(조립) + 테스트
 src/apps/           띄워서 쓰는 앱 (병익) — car_dashboard(CAR 진단·시연) / dart_eda(공시 EDA)
                       계산은 src/analysis/가 정본. 앱은 그 산출물을 읽어 보여 준다. src/apps/README.md
@@ -87,17 +89,21 @@ eval/               평가 — 자세히는 eval/README.md
   revisions/          개정 스냅샷 + 근거 원문. **해시 고정 — 건드리지 않는다**
   classification_review/  공시 유형 분류 검수 100건과 그 근거
   audit/ results/     감사 기록·평가 결과
+  locked_holdout/     2026-07 이후 공시 262건 잠금 — 최종 1회 평가용 (ADR-028)
 research/           사람이 읽는 산출물 — 색인은 research/README.md
                       literature/ universe/ disclosure_features/
                       financial_risk/ market/ parsing/ references/ eda/
 docs/               현황.md(온보딩) · 팀-역할과-분담.md · 데이터-구조.md · 구조-점검-*.md
+docs/analysis/      분석 결과 문서 — adr/ 는 ADR별 분석 지도(코드·산출물 위치만 가리킴)
 docs/decisions/     의사결정 기록 (ADR-NNN-제목.md) — 번호는 연속 할당, 022는 미사용
+  hypotheses/         가설 사전등록부 (ADR별 주가설·변수·판정 + registry.csv)
 docs/dictionary/    팀 용어 사전 (금융·회계·통계·AI)
 docs/meetings/      회의록 (YYYY-MM-DD.md)
 presentation/       발표 자료, 시연 시나리오
 _workspace/         중간 산출물·판단 요청 ({단계}_{담당}_{산출물}.md)
 ```
 
+- **루트에 새 폴더를 만들지 않는다.** 위 목록 안에 넣는다 — 분석 결과 문서는 `docs/analysis/`, 사전등록·판정 기록은 `docs/decisions/`, 평가용 표본은 `eval/`, 실행 스크립트는 `src/`다. 2026-11-20에 루트 `analysis/`·`validation/`이 생겼다가 되돌렸다 — `src/analysis/`(계산 모듈)와 루트 `analysis/`(분석 지도)가 이름 때문에 혼동됐다.
 - **`eval/`과 `research/disclosure_features/`의 일부 파일은 SHA256으로 고정돼 있다.** 옮기거나 고치면 `eval/test_scoring.py`가 깨진다. 옮길 때는 `eval/README.md` 5절을 먼저 읽는다.
 - **PR을 병합하면 `docs/현황.md`를 같이 본다.** 온보딩 문서가 낡으면 새로 합류한 사람이 해결된 문제를 다시 파헤친다.
 - **코드와 문서는 리포에 올린다. 드라이브에는 데이터만 둔다.** 드라이브에서 개발하는 건 괜찮고, 완성되면 PR로 들여온다. 2026-11-13에 드라이브에만 있던 앱 2개를 발견해 옮겼다 — 그때까지 구조 점검이 "커밋 0건"만 보고 틀린 결론을 냈다.
