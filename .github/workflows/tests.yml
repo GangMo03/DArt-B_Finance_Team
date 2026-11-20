@@ -42,6 +42,7 @@ jobs:
                    src/analysis/test_keys.py \
                    src/analysis/test_panel.py \
                    src/analysis/test_risk_metrics.py \
+                   src/analysis/advanced/test_advanced.py \
                    src/agent/test_agent.py \
                    src/agent/test_report.py \
                    eval/test_scoring.py \

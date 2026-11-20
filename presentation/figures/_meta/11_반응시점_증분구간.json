@@ -1,0 +1,20 @@
+{
+  "이름": "11_반응시점_증분구간",
+  "제목": "⑪ 반응 시점 — 증분 구간 CAR",
+  "파일": "11_반응시점_증분구간.png",
+  "생성_스크립트": "src/analysis/advanced/e4_timing.py",
+  "입력_파일": [
+    "analysis_market_adj/event_panel.csv",
+    "analysis_market_adj/ar_panel.csv.gz",
+    "analysis_market_adj/advanced/e4_timing_cells.csv"
+  ],
+  "n": {
+    "단독 사건": 3743,
+    "기업": 50,
+    "가족": 8,
+    "검정 칸": 32
+  },
+  "비고": "BH FDR 보정 후 유의 칸 0개 — 별표는 보정 전 참고용(ᵘ)",
+  "읽는_법": "반응은 (0,+1)에 몰려 있지도, 뒤 구간으로 번지지도 않는다 — 다중검정을 보정하면 어느 구간도 0과 구분되지 않는다.",
+  "만든_때": "2026-11-19T15:06:10"
+}
