@@ -534,7 +534,11 @@ else:
 # 다른 답이 나온다. 키가 없어도 요약 블록이 비어서는 안 된다.
 _txt, _src, _badge = A.make_summary(_s, category="공급계약", firm=_f0, use_llm=False)
 assert _txt and _src == "규칙" and _badge, (_txt, _src, _badge)
-assert "오른다/내린다고 말할 수 없" in _txt or "유의" in _txt, _txt
+# **요약은 언제나 방향 판정을 담는다.** 셋 중 하나다 — 말할 수 없음 / 유의함 /
+# 산출물이 없어 판단 유보. CI에는 드라이브 데이터가 없어 세 번째로 떨어지는데,
+# 그때도 요약에 판정이 들어가야 한다("중앙값 +1.00%"만 남으면 올랐다고 읽힌다).
+assert any(x in _txt for x in ("오른다/내린다고 말할 수 없", "유의",
+                               _D.SAY_RESERVED)), _txt
 # 배지는 **무엇이 검증됐는지** 적는다
 assert "인용" in _badge or "대조" in _badge, _badge
 # 근거 블록에 분석 기간과 접수번호가 들어간다 (철칙 3)
