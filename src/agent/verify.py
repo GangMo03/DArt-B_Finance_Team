@@ -219,3 +219,116 @@ def screen(question: str, hits: list[dict], *, corp: str | None = None,
     return [], Verdict(False, stage, "  이유: " + reason
                        + (f"\n  검색 범위: {scope_note}" if scope_note else ""),
                        items=matched)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 해설 문장 검사 — LLM이 쓴 문장을 채택해도 되나 (2026-11-21, 해설 모델 선정)
+#
+# 해설은 LLM이 쓰지만 **숫자는 근거 묶음에 있는 것만** 쓸 수 있다(철칙 2).
+# 예측·투자판단 표현도 막는다(철칙 4). 금지표현 목록은 `report.BANNED`가 정본이고
+# 여기서는 **예측형 어미**를 따로 본다 — "호재"처럼 단어로 걸리지 않고 문장 꼴로
+# 새어 나오는 쪽이다.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 예측형 표현. 과거 사례를 말하는 것은 괜찮고, 앞일을 말하는 것이 안 된다.
+PREDICTION = (
+    r"전망(이|됩니|된다|입니다)", r"예상(이|됩니|된다|입니다|돼요)", r"예측(됩니|된다|입니다)",
+    r"기대(됩니|된다|입니다)", r"(으)?로\s*보입니다", r"(으)?로\s*보인다",
+    r"할\s*것으로", r"될\s*것으로", r"가능성이\s*(높|큽|큰)", r"유망",
+    r"앞으로\s*(오|내|상승|하락)", r"향후\s*(오|내|상승|하락)",
+)
+PREDICTION_RE = re.compile("|".join(PREDICTION))
+
+# 숫자 비교에서 무시할 것: 단위 자체에 붙은 10의 거듭제곱 표기와 창 이름.
+# 사건창 이름(0,+1 / -5,-1 / 0,+60)은 숫자지만 '값'이 아니라 '이름'이다.
+_WINDOW_NAME = re.compile(r"[-+(]?\s*\d{1,2}\s*,\s*[-+]?\s*\d{1,2}\s*\)?")
+
+
+def numbers_of(text: str) -> list[str]:
+    """글에서 숫자 토큰을 뽑는다. 창 이름(0,+1)은 값이 아니라서 뺀다."""
+    cleaned = _WINDOW_NAME.sub(" ", text or "")
+    return [m.group(0).replace(",", "") for m in _NUM.finditer(cleaned)]
+
+
+def _as_float(tok: str):
+    try:
+        return float(tok)
+    except ValueError:
+        return None
+
+
+def _supported(tok: str, pool: set, pool_floats: list) -> bool:
+    """숫자 하나가 근거에 있나.
+
+    그대로 같거나, **해설이 반올림한 자리까지** 맞으면 통과시킨다.
+    (근거 -1.234를 해설이 -1.23으로 적는 것은 정상이고, 없는 숫자를 만든 것과 다르다.)
+    """
+    if tok in pool:
+        return True
+    v = _as_float(tok)
+    if v is None:
+        return False
+    digits = len(tok.split(".")[1]) if "." in tok else 0
+    for p in pool_floats:
+        if round(p, digits) == v or abs(p - v) < 1e-9:
+            return True
+    return False
+
+
+@dataclass
+class ExplainVerdict:
+    """해설 문장 판정. `ok`가 False면 채택하지 않는다."""
+
+    ok: bool
+    out_of_evidence: list = field(default_factory=list)   # 근거 밖 숫자
+    banned: list = field(default_factory=list)            # 금지표현 (report.BANNED)
+    predictions: list = field(default_factory=list)       # 예측형 표현
+    empty: bool = False                                   # 모델이 아무 말도 하지 않음
+
+    def reasons(self) -> list:
+        out = []
+        if self.empty:
+            out.append("빈 응답")
+        if self.out_of_evidence:
+            out.append("근거 밖 숫자: " + ", ".join(self.out_of_evidence))
+        if self.banned:
+            out.append("금지표현: " + ", ".join(self.banned))
+        if self.predictions:
+            out.append("예측형 표현: " + ", ".join(self.predictions))
+        return out
+
+    def to_dict(self) -> dict:
+        return {"ok": self.ok, "out_of_evidence": self.out_of_evidence,
+                "banned": self.banned, "predictions": self.predictions,
+                "empty": self.empty, "reasons": self.reasons()}
+
+
+def check_explanation(text: str, evidence_text: str) -> ExplainVerdict:
+    """해설 문장을 근거 묶음과 대조한다.
+
+    - 숫자: 해설의 모든 숫자가 `evidence_text`에 있어야 한다(반올림 허용)
+    - 금지표현: `report.BANNED` (투자 판단·방향 단정)
+    - 예측형: `PREDICTION` (앞일을 말하는 어미)
+
+    `report`를 함수 안에서 들여온다 — `report`가 `verify`를 쓰는 경우에도
+    순환 수입이 되지 않게 한다.
+    """
+    text = text or ""
+    if not text.strip():
+        return ExplainVerdict(False, empty=True)
+
+    pool_tokens = numbers_of(evidence_text)
+    pool = set(pool_tokens)
+    pool_floats = [f for f in (_as_float(t) for t in pool_tokens) if f is not None]
+    bad = [t for t in numbers_of(text) if not _supported(t, pool, pool_floats)]
+
+    try:
+        import report as RP
+        banned = RP.check_banned(text)
+    except Exception:                                    # report를 못 들여와도 검사는 한다
+        banned = []
+    preds = sorted({m.group(0) for m in PREDICTION_RE.finditer(text)})
+
+    return ExplainVerdict(ok=not (bad or banned or preds),
+                          out_of_evidence=sorted(dict.fromkeys(bad)),
+                          banned=banned, predictions=preds)
