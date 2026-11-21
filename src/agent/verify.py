@@ -68,6 +68,10 @@ def table_titles(text: str) -> tuple[set[str], set[str]]:
         if not cols:
             cols.update(c for c in cells if c)
         rows.update(c for c in cells[:2] if c)    # 앞 두 칸까지 행 제목으로 본다
+        # 공시 표는 "5. 계약기간 | 종료일 | ..."처럼 행 제목이 두 칸에 나뉜다.
+        # 두 칸을 이은 "계약기간 종료일"도 제목으로 본다 (번호 "5."는 뗀다).
+        if len(cells) >= 3 and cells[0] and cells[1] and cells[0] != cells[1]:
+            rows.add(re.sub(r"^\s*\d+[.)]\s*", "", cells[0]) + " " + cells[1])
         if i > 400:                               # 아주 큰 표에서 멈춘다
             break
     return rows, cols
@@ -133,12 +137,61 @@ def item_in_titles(hit: dict, item) -> bool:
 
 
 def corp_matches(hit: dict, corp: str | None) -> bool:
-    """근거가 질문한 기업의 공시인가. 기업을 못 알아냈으면 이 조건은 건너뛴다."""
+    """근거가 질문한 기업의 공시인가. 기업을 못 알아냈으면 이 조건은 건너뛴다.
+
+    **공시 메타의 기업명이 있으면 그 이름이 같아야 한다.** 예전에는 `corp in corp_name`이라
+    `SK` 질문에 `SK이노베이션`·`SK하이닉스` 공시가, 본문 앞머리에 이름이 한 번 나오면
+    다른 회사 공시가 통과했다. 메타에 기업명이 없는 조각만 본문으로 확인한다."""
     if not corp:
         return True
-    return (corp == str(hit.get("corp_name", ""))
-            or corp in str(hit.get("corp_name", ""))
-            or corp.lower() in str(hit.get("text", ""))[:2000].lower())
+    name = str(hit.get("corp_name", ""))
+    if name:
+        return corp == name
+    return corp.lower() in str(hit.get("text", ""))[:2000].lower()
+
+
+# 종속회사·자회사의 사건을 **모회사가 공시한 것**. 모회사 자신의 결정과 다른 사건이다.
+# (SK이노베이션 2024-07-17: 본 합병 결정 `주요사항보고서(회사합병결정)`과 종속회사 SK온의
+#  합병을 알리는 `회사합병결정(종속회사의주요경영사항)`이 같은 날 같은 회사 이름으로 올라온다.)
+_SUBSIDIARY_REPORT = re.compile(r"(종속회사|자회사)의\s*주요\s*경영\s*사항")
+_ASKS_SUBSIDIARY = re.compile(r"종속|자회사|계열사|손자회사")
+
+
+def is_subsidiary_report(hit: dict) -> bool:
+    return bool(_SUBSIDIARY_REPORT.search(str(hit.get("report_nm", ""))))
+
+
+# 공시 안에서 "사건이 일어난 날"을 적는 행 제목. 접수일과 다를 수 있다.
+_EVENT_DATE_LABEL = re.compile(
+    r"결의일|결정일|계약\s*\(?수주\)?\s*일자|계약일|체결일|정정일자|제출일|공시일|"
+    r"주주총회|납입일|취득\s*예정|처분\s*예정일자")
+_ISO_DATE = re.compile(r"((?:19|20)\d{2})[-./]\s?(\d{1,2})[-./]\s?(\d{1,2})")
+_KOR_DATE = re.compile(r"((?:19|20)\d{2})\s*년\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일")
+
+
+def _ymd(m) -> str:
+    return f"{m.group(1)}{int(m.group(2)):02d}{int(m.group(3)):02d}"
+
+
+def hit_dates(hit: dict) -> set[str]:
+    """이 근거가 **사건일로 삼을 수 있는 날짜들**(YYYYMMDD).
+
+    접수일(`rcept_dt`) + 같은 표에서 `결정일·계약일·정정일자·제출일`처럼 사건 날짜를 적는
+    행의 날짜. 접수일만 보면 사건일과 접수일이 다른 정상적인 질문을 거절하고, 아무 날짜나
+    보면 다른 사건의 후속 공시가 섞인다 — 그래서 **사건 날짜 행**만 본다."""
+    out = {re.sub(r"\D", "", str(hit.get("rcept_dt", "")))}
+    text = str(hit.get("text", ""))
+    for line in text.splitlines():
+        if not line.lstrip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not cells or not _EVENT_DATE_LABEL.search(" ".join(cells[:2])):
+            continue
+        for c in cells[1:]:
+            for m in list(_ISO_DATE.finditer(c)) + list(_KOR_DATE.finditer(c)):
+                out.add(_ymd(m))
+    out.discard("")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -180,6 +233,14 @@ def screen(question: str, hits: list[dict], *, corp: str | None = None,
     if bad is not None:
         return [], bad
 
+    if not _ASKS_SUBSIDIARY.search(question):
+        # 종속회사 공시를 **일괄 제외하지 않는다.** 같은 날 같은 종류의 모회사 본 결정이 있을 때만
+        # 종속회사 공시를 뺀다(둘이 같은 이름으로 올라와 사건이 섞이는 경우). 본 결정이 없으면
+        # 종속회사 공시가 유일한 근거이므로 그대로 둔다.
+        main_keys = {(str(h.get("rcept_dt", "")), str(h.get("category", "")))
+                     for h in hits if not is_subsidiary_report(h)}
+        hits = [h for h in hits if not (is_subsidiary_report(h) and
+                                        (str(h.get("rcept_dt", "")), str(h.get("category", ""))) in main_keys)]
     kept, fails = [], []
     for h in hits:
         owners = [it for it in matched if owns(h, it)]
@@ -199,6 +260,36 @@ def screen(question: str, hits: list[dict], *, corp: str | None = None,
         kept.append(h)
 
     if kept:
+        # 날짜가 명시된 질문에서는 그 날짜의 사건만 쓴다. 사건 날짜는 접수일 또는 공시 안의
+        # 결정일·계약일·정정일자 행이다(`hit_dates`). 다른 날짜의 후속·정정 공시는 섞지 않는다.
+        dates = {"".join(m.groups()) for m in re.finditer(
+            r"(?<!\d)((?:19|20)\d{2})[-./](\d{2})[-./](\d{2})(?!\d)", question)}
+        if dates:
+            import events as EV
+            intent = EV.version_intent(question)
+            by_filing = [h for h in kept
+                         if re.sub(r"\D", "", str(h.get("rcept_dt", ""))) in dates]
+            filed = {re.sub(r"\D", "", str(h.get("rcept_dt", ""))) for h in by_filing}
+            if intent != "corrected" and by_filing and dates.issubset(filed):
+                # 질문이 그 날짜(또는 최초·당시 정보)를 짚었고 접수일이 같은 공시가 모두 있으면 그것만 쓴다.
+                # 정정 공시는 표 안에 원래 결정일을 그대로 적어 두므로, 사건일 행까지 보면 원 공시와
+                # 정정 공시가 섞인다. 접수일이 같은 정정 공시는 그대로 남는다(원공시 우선이 아니다).
+                kept = by_filing
+            else:
+                exact = [h for h in kept if hit_dates(h) & dates]
+                found_dates = set().union(*(hit_dates(h) for h in exact)) if exact else set()
+                if not exact or not dates.issubset(found_dates):
+                    have = sorted({re.sub(r"\D", "", str(h.get("rcept_dt", ""))) for h in kept})
+                    return [], Verdict(False, "기간불일치",
+                                       "  이유: 질문에 명시된 모든 날짜의 공시 근거를 찾지 못했습니다."
+                                       f" (찾은 공시 접수일: {', '.join(have) or '없음'})",
+                                       items=matched)
+                kept = exact
+                if intent == "corrected":
+                    # 정정 이후 확정값을 물었다: 그 사건을 가리키는 **정정 공시**가 있으면 그것을 쓴다.
+                    # 정정 공시가 원 사건을 가리킨다는 근거는 표 안의 결정일·최초제출일 행이다(hit_dates).
+                    fixed = [h for h in kept if EV.is_correction(h.get("report_nm", ""))]
+                    kept = fixed or kept
         return kept, Verdict(True, "통과", items=matched)
 
     # **가장 점수가 높은 후보가 어디서 막혔는지**를 사유로 쓴다. 마지막 후보의 사유를
@@ -219,3 +310,116 @@ def screen(question: str, hits: list[dict], *, corp: str | None = None,
     return [], Verdict(False, stage, "  이유: " + reason
                        + (f"\n  검색 범위: {scope_note}" if scope_note else ""),
                        items=matched)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 해설 문장 검사 — LLM이 쓴 문장을 채택해도 되나 (2026-11-21, 해설 모델 선정)
+#
+# 해설은 LLM이 쓰지만 **숫자는 근거 묶음에 있는 것만** 쓸 수 있다(철칙 2).
+# 예측·투자판단 표현도 막는다(철칙 4). 금지표현 목록은 `report.BANNED`가 정본이고
+# 여기서는 **예측형 어미**를 따로 본다 — "호재"처럼 단어로 걸리지 않고 문장 꼴로
+# 새어 나오는 쪽이다.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# 예측형 표현. 과거 사례를 말하는 것은 괜찮고, 앞일을 말하는 것이 안 된다.
+PREDICTION = (
+    r"전망(이|됩니|된다|입니다)", r"예상(이|됩니|된다|입니다|돼요)", r"예측(됩니|된다|입니다)",
+    r"기대(됩니|된다|입니다)", r"(으)?로\s*보입니다", r"(으)?로\s*보인다",
+    r"할\s*것으로", r"될\s*것으로", r"가능성이\s*(높|큽|큰)", r"유망",
+    r"앞으로\s*(오|내|상승|하락)", r"향후\s*(오|내|상승|하락)",
+)
+PREDICTION_RE = re.compile("|".join(PREDICTION))
+
+# 숫자 비교에서 무시할 것: 단위 자체에 붙은 10의 거듭제곱 표기와 창 이름.
+# 사건창 이름(0,+1 / -5,-1 / 0,+60)은 숫자지만 '값'이 아니라 '이름'이다.
+_WINDOW_NAME = re.compile(r"[-+(]?\s*\d{1,2}\s*,\s*[-+]?\s*\d{1,2}\s*\)?")
+
+
+def numbers_of(text: str) -> list[str]:
+    """글에서 숫자 토큰을 뽑는다. 창 이름(0,+1)은 값이 아니라서 뺀다."""
+    cleaned = _WINDOW_NAME.sub(" ", text or "")
+    return [m.group(0).replace(",", "") for m in _NUM.finditer(cleaned)]
+
+
+def _as_float(tok: str):
+    try:
+        return float(tok)
+    except ValueError:
+        return None
+
+
+def _supported(tok: str, pool: set, pool_floats: list) -> bool:
+    """숫자 하나가 근거에 있나.
+
+    그대로 같거나, **해설이 반올림한 자리까지** 맞으면 통과시킨다.
+    (근거 -1.234를 해설이 -1.23으로 적는 것은 정상이고, 없는 숫자를 만든 것과 다르다.)
+    """
+    if tok in pool:
+        return True
+    v = _as_float(tok)
+    if v is None:
+        return False
+    digits = len(tok.split(".")[1]) if "." in tok else 0
+    for p in pool_floats:
+        if round(p, digits) == v or abs(p - v) < 1e-9:
+            return True
+    return False
+
+
+@dataclass
+class ExplainVerdict:
+    """해설 문장 판정. `ok`가 False면 채택하지 않는다."""
+
+    ok: bool
+    out_of_evidence: list = field(default_factory=list)   # 근거 밖 숫자
+    banned: list = field(default_factory=list)            # 금지표현 (report.BANNED)
+    predictions: list = field(default_factory=list)       # 예측형 표현
+    empty: bool = False                                   # 모델이 아무 말도 하지 않음
+
+    def reasons(self) -> list:
+        out = []
+        if self.empty:
+            out.append("빈 응답")
+        if self.out_of_evidence:
+            out.append("근거 밖 숫자: " + ", ".join(self.out_of_evidence))
+        if self.banned:
+            out.append("금지표현: " + ", ".join(self.banned))
+        if self.predictions:
+            out.append("예측형 표현: " + ", ".join(self.predictions))
+        return out
+
+    def to_dict(self) -> dict:
+        return {"ok": self.ok, "out_of_evidence": self.out_of_evidence,
+                "banned": self.banned, "predictions": self.predictions,
+                "empty": self.empty, "reasons": self.reasons()}
+
+
+def check_explanation(text: str, evidence_text: str) -> ExplainVerdict:
+    """해설 문장을 근거 묶음과 대조한다.
+
+    - 숫자: 해설의 모든 숫자가 `evidence_text`에 있어야 한다(반올림 허용)
+    - 금지표현: `report.BANNED` (투자 판단·방향 단정)
+    - 예측형: `PREDICTION` (앞일을 말하는 어미)
+
+    `report`를 함수 안에서 들여온다 — `report`가 `verify`를 쓰는 경우에도
+    순환 수입이 되지 않게 한다.
+    """
+    text = text or ""
+    if not text.strip():
+        return ExplainVerdict(False, empty=True)
+
+    pool_tokens = numbers_of(evidence_text)
+    pool = set(pool_tokens)
+    pool_floats = [f for f in (_as_float(t) for t in pool_tokens) if f is not None]
+    bad = [t for t in numbers_of(text) if not _supported(t, pool, pool_floats)]
+
+    try:
+        import report as RP
+        banned = RP.check_banned(text)
+    except Exception:                                    # report를 못 들여와도 검사는 한다
+        banned = []
+    preds = sorted({m.group(0) for m in PREDICTION_RE.finditer(text)})
+
+    return ExplainVerdict(ok=not (bad or banned or preds),
+                          out_of_evidence=sorted(dict.fromkeys(bad)),
+                          banned=banned, predictions=preds)
