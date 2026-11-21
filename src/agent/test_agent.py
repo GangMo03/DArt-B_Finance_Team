@@ -307,7 +307,10 @@ s = T.staged_stats("증자감자", subtype="유상증자", min_n=2, path=_tmp)
 assert s["n_calc"] == 2, f"자회사·복합 사건이 남았다: n_calc={s['n_calc']}"
 assert s["n_subsidiary_excluded"] == 2, f"제외 건수 {s['n_subsidiary_excluded']}"
 assert s["median_car"] < 0, f"자회사(+10%·+12%)가 섞여 중앙값이 뒤집혔다: {s['median_car']}"
-assert "자회사 공시 2건 제외" in T.format_staged(s), T.format_staged(s)
+assert "자회사 공시 2건" in T.format_staged(s), T.format_staged(s)
+# 제외 내역을 한 줄로 모아 쓴다 — 내부 용어(결정 번호·ADR)는 사용자 화면에 안 쓴다
+assert "결정 B-3" not in T.format_staged(s), T.format_staged(s)
+assert "ADR" not in T.format_staged(s), T.format_staged(s)
 # 복합 사건(n_merged=2)도 빠졌는지 — 섞였으면 중앙값이 +0.99 쪽으로 끌린다
 assert abs(s["median_car"] - (-0.04)) < 1e-9, s["median_car"]
 # 끌 수도 있어야 한다 (연구용 민감도 비교)
@@ -427,5 +430,117 @@ with tempfile.TemporaryDirectory() as _d:
     _idx = Index.load(_ch, only_rcept=["20240618800101"], meta=None)
     assert len(_idx.chunks) == 1, len(_idx.chunks)
 print("오프셋 색인 낡음 판정(12): 통과")
+
+# --- 13. 표본 정의는 한 곳에서만 (2026-11-21) --------------------------------
+#
+# `staged_stats`와 `explain.peer_cases`가 다른 표본을 쓰고 있었다 — 통계는 자회사
+# 공시를 뺀 426건, 그 아래 "과거 사례"는 뺀 적 없는 588건에서 고른 것이었다. 사례
+# 하나가 통계 모집단에 없는 사건일 수 있다는 뜻이다. 둘이 `tools.event_sample`을
+# 쓰는지 **같은 질문에 같은 건수가 나오는지로** 확인한다.
+_sample_panel = _pd.DataFrame([
+    {"rcept_no": "11", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 1, "is_subsidiary": False,
+     "report_nm": "단일판매ㆍ공급계약체결", "event_date": "2024-01-02", "CAR_0_1": -0.05},
+    {"rcept_no": "12", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 1, "is_subsidiary": False,
+     "report_nm": "단일판매ㆍ공급계약체결", "event_date": "2024-02-02", "CAR_0_1": 0.01},
+    {"rcept_no": "13", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 1, "is_subsidiary": False,
+     "report_nm": "단일판매ㆍ공급계약체결", "event_date": "2024-03-02", "CAR_0_1": 0.06},
+    # 아래 셋은 표본 규칙에 걸려 빠져야 한다 (자회사 / 해지 / 복합)
+    {"rcept_no": "14", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 1, "is_subsidiary": True,
+     "report_nm": "단일판매ㆍ공급계약체결(자회사의 주요경영사항)",
+     "event_date": "2024-04-02", "CAR_0_1": 0.50},
+    {"rcept_no": "15", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 1, "is_subsidiary": False,
+     "report_nm": "단일판매ㆍ공급계약해지", "event_date": "2024-05-02", "CAR_0_1": -0.40},
+    {"rcept_no": "16", "corp_name": "가", "category": "공급계약", "subtype": None,
+     "category_group": "영업·투자", "n_merged": 3, "is_subsidiary": False,
+     "report_nm": "단일판매ㆍ공급계약체결", "event_date": "2024-06-02", "CAR_0_1": 0.90},
+])
+_sp = _P(tempfile.mkdtemp()) / "event_panel.csv"
+_sample_panel.to_csv(_sp, index=False, encoding="utf-8-sig")
+
+import answer as A
+import explain as _EX
+
+_s = T.staged_stats("공급계약", min_n=3, path=_sp)
+_peers = _EX.peer_cases("공급계약", path=_sp)
+assert _s["n_calc"] == 3, f"표본 규칙이 안 걸렸다: {_s['n_calc']}건 / {_s['dropped']}"
+assert set(_s["dropped"]) == {"복합사건", "자회사공시", "해지공시"}, _s["dropped"]
+assert len(_peers) == 3, f"사례 {len(_peers)}건"
+assert {p["rcept_no"] for p in _peers} <= set(_s["members"]), (
+    f"사례가 통계 모집단 밖이다: {[p['rcept_no'] for p in _peers]} vs {_s['members']}")
+assert [r["rcept_no"] for r in _s["representative"]] == [p["rcept_no"] for p in _peers], (
+    "통계의 대표 사례와 해설의 과거 사례가 다르다")
+# 해지는 체결과 반대 사건이라 섞으면 중앙값이 내려간다 — 갈라야 하는 이유
+_mixed = T.staged_stats("공급계약", min_n=3, path=_sp, action=None)
+assert _mixed["n_calc"] == 4 and _mixed["median_car"] < _s["median_car"], _mixed["n_calc"]
+# 공급계약만 가른다 — 자기주식 `신탁계약 체결/해지`를 조용히 떨어뜨리면 안 된다
+assert T.default_action("공급계약") == "체결" and T.default_action("자기주식") is None
+assert T.contract_action("단일판매ㆍ공급계약해지") == "해지"
+assert T.contract_action("분기보고서") is None
+print(f"표본 정의 통일: 통과 (통계 {_s['n_calc']}건 = 사례 모집단, "
+      f"해지 포함 시 {_mixed['n_calc']}건)")
+
+# --- 14. 기업을 지정한 질문은 그 기업 사례를 먼저 센다 (2026-11-21) -----------
+_f0 = T.firm_cases("없는회사", "공급계약", path=_sp)
+assert _f0["n_calc"] == 0 and not _f0["enough"], _f0
+assert "0건" in T.format_firm_cases(_f0) and "유형 전체" in T.format_firm_cases(_f0)
+_f1 = T.firm_cases("가", "공급계약", path=_sp, min_n=3)
+assert _f1["n_calc"] == 3 and _f1["enough"], _f1
+assert _f1["cases"][0]["event_date"] == "2024-03-02", "사례는 최근 순"
+_f2 = T.firm_cases("가", "공급계약", path=_sp, min_n=30)
+assert not _f2["enough"] and "유형 전체" in T.format_firm_cases(_f2)
+# 요약은 "건수가 적어 유형으로 대신한다"를 반드시 말한다
+_sum0 = A.rule_summary(_s, category="공급계약", firm=_f0)
+assert "분석 표본에 없어" in _sum0 and "유형 전체" in _sum0, _sum0
+_sum2 = A.rule_summary(_s, category="공급계약", firm=_f2)
+assert "보다 적어" in _sum2 and "대신" in _sum2, _sum2
+print("기업 사례 우선·표본 부족 고지: 통과")
+
+# --- 15. 방향은 화이트리스트만 (ADR-023·025, 2026-11-21) ---------------------
+#
+# 유형 수준에서 방향을 말하면 안 된다 — 유형 16개를 함께 검정했고 보정 후 유의한
+# 유형이 0개다. 사전 등록 하위유형 2개만 방향을 쓴다.
+import direction as _D
+
+# Holm: (m-순위)*p 를 단조 증가로. 3*0.01=0.03, 2*0.02=0.04, 1*0.03=0.03 -> 앞값 0.04로 올린다
+assert _D.holm([0.01, 0.02, 0.03]) == [0.03, 0.04, 0.04], _D.holm([0.01, 0.02, 0.03])
+assert _D.holm([None, 0.01]) == [None, 0.01], _D.holm([None, 0.01])
+assert _D.holm([0.9, 0.9]) == [1.0, 1.0], _D.holm([0.9, 0.9])      # 1.0을 넘지 않는다
+_wl = _D.whitelist()
+if _wl:                                    # 산출물이 있을 때만 (없으면 건너뛴다)
+    assert all(r["verdict"] == _D.PASS for r in _wl.values()), _wl
+    assert all(r["p_holm"] is not None and r["p_holm"] < _D.ALPHA for r in _wl.values())
+    _lines = _D.lines_for("공급계약", shown_n=426)
+    assert any(_D.NO_DIRECTION_CORE in x for x in _lines), _lines
+    assert any("426건" in x and "588건" in x for x in _lines), "표본 차이를 적는다"
+    assert _D.whitelist_for("공급계약"), "공급계약-규모상이 통과 목록에 있어야 한다"
+    assert not _D.whitelist_for("대량보유"), "대량보유는 방향을 말하지 않는다"
+    for _c in ("증자감자", "타법인주식"):   # 보정 전 p < 0.05지만 보정 후 비유의
+        _lv = _D.category_level(_c)
+        assert _lv and not _lv["significant"], f"{_c}: 보정 후 유의로 잡혔다 {_lv}"
+    _blk = _D.format_direction("공급계약")
+    assert "ADR" not in _blk and "결정 B-" not in _blk, _blk
+    print(f"방향 화이트리스트: 통과 (통과 {len(_wl)}개, 유형 수준 0개)")
+else:
+    print("방향 화이트리스트: 건너뜀 (advanced/g1_confirmatory.csv 없음)")
+
+# --- 16. 한 줄 요약은 모델 없이도 나온다 (2026-11-21) ------------------------
+#
+# `use_llm=False`가 기본이다 — 라우팅·숫자가 모델 호출에 흔들리면 같은 질문에
+# 다른 답이 나온다. 키가 없어도 요약 블록이 비어서는 안 된다.
+_txt, _src, _badge = A.make_summary(_s, category="공급계약", firm=_f0, use_llm=False)
+assert _txt and _src == "규칙" and _badge, (_txt, _src, _badge)
+assert "오른다/내린다고 말할 수 없" in _txt or "유의" in _txt, _txt
+# 배지는 **무엇이 검증됐는지** 적는다
+assert "인용" in _badge or "대조" in _badge, _badge
+# 근거 블록에 분석 기간과 접수번호가 들어간다 (철칙 3)
+_basis = A.format_basis(_s, firm=_f1)
+assert "2026-08-31" in _basis and "접수번호" in _basis, _basis
+assert "표본 규칙" in _basis, _basis
+print("한 줄 요약·근거 블록: 통과")
 
 print("ALL AGENT TESTS PASSED")

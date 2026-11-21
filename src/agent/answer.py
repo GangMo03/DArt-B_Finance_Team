@@ -81,6 +81,12 @@ class Answer:
     note: str = ""                              # 사용자에게 더 보여 줄 말(이유·범위·과거 분포)
     stats_block: str = ""                       # [과거 반응 통계] (tools.format_staged)
     checks_block: str = ""                      # [확인할 점] (checklists.format_checklist)
+    summary: str = ""                           # [한 줄 요약] — 맨 위에 올린다
+    summary_source: str = ""                    # "해설모델" | "규칙"
+    summary_badge: str = ""                     # 검증 배지 (숫자 대조 통과 여부)
+    firm_block: str = ""                        # [<기업>의 <유형> 공시 사례]
+    direction_block: str = ""                   # [보통 오르나 내리나]
+    basis_block: str = ""                       # [근거] 분석 기간 + 대표 사례 접수번호
 
     def citations(self) -> list[str]:
         """근거 접수번호. 14자리만, 중복 없이 (철칙 3)."""
@@ -96,18 +102,33 @@ class Answer:
         return {"text": self.text, "values": self.values, "route": self.kind,
                 "stats_block": self.stats_block, "checks_block": self.checks_block,
                 "citations": self.citations(), "refused": self.kind == "거절",
-                "note": self.note}
+                "note": self.note, "summary": self.summary,
+                "summary_source": self.summary_source,
+                "firm_block": self.firm_block,
+                "direction_block": self.direction_block,
+                "basis_block": self.basis_block}
 
     def __str__(self) -> str:
-        """세 블록으로 낸다 — **공시 원문 수치 / 과거 반응 통계 / 확인할 점.**
+        """블록을 순서대로 낸다. **맨 위는 한 줄 요약, 맨 아래는 근거다.**
 
         왜 나누나: 경쟁 서비스 조사에서 본 약점이 "공시 수치와 과거 통계와 해석이
         한 덩어리로 섞여 무엇이 사실이고 무엇이 집계인지 모른다"는 것이었다
         (`research/references/기존서비스-조사-요약.md`). 블록을 나누면 **공시에서
         읽은 값**과 **과거 사건 집계**와 **사용자가 직접 볼 것**이 구분된다.
-        없는 블록은 빠진다 — 거절·되묻기 답변은 첫 블록만 나온다.
+
+        순서
+          [한 줄 요약]  → 핵심 진술 → [<기업> 사례] → [과거 반응 통계]
+          → [보통 오르나 내리나] → [확인할 점] → [근거]
+
+        왜 요약이 맨 위인가: 통계 블록을 먼저 읽히면 "중앙값 +0.40%"만 보고 올랐다고
+        읽는다. 방향을 말할 수 없다는 결론을 먼저 봐야 한다.
+        왜 근거가 맨 아래인가: 접수번호는 확인할 때 쓰는 것이라 본문을 밀어내면 안 된다.
+        없는 블록은 빠진다 — 거절·되묻기 답변은 핵심 진술만 나온다.
         """
         parts = []
+        if self.summary:
+            badge = f" {self.summary_badge}" if self.summary_badge else ""
+            parts.append(f"[한 줄 요약]{badge}\n  {self.summary}")
         head = self.text
         if self.note:
             head += "\n" + self.note
@@ -115,16 +136,32 @@ class Answer:
             head = ("[공시 원문 수치]\n" + head
                     + "\n\n수치 (전부 공시 표에서 읽은 값입니다)\n"
                     + V.format_values(self.values))
-        parts.append(head)
-        if self.evidence:
+        # 요약과 핵심 진술이 같으면 두 번 쓰지 않는다 — 해설 모델이 요약을 쓴 경우에만
+        # 둘이 달라진다. `text`는 **언제나 규칙으로 만든 결정적인 문장**이라서
+        # 채점(`eval/score.py`)이 모델 응답에 흔들리지 않는다.
+        if head.strip() and head.strip() != (self.summary or "").strip():
+            parts.append(head)
+        # **기업 사례가 통계보다 먼저다.** 유형 전체 통계를 먼저 읽히면 사용자는
+        # 그것을 그 기업의 과거로 읽는다.
+        if self.firm_block:
+            parts.append(self.firm_block)
+        if self.stats_block:
+            parts.append(self.stats_block)
+        if self.direction_block:
+            parts.append(self.direction_block)
+        if self.checks_block:
+            parts.append(self.checks_block)
+        if self.basis_block:
+            parts.append(self.basis_block)
+        elif self.evidence:
+            # **라벨을 "근거"로 둔다(대괄호 없이).** `eval/score.py`가 채점하는 문자열은
+            # `str(r)` 전체이고, 검증된 사실조회 문항의 규칙이 이 출력과 맞춰져 있다.
+            # 라벨 한 글자를 바꾸면 관계없는 문항이 오답으로 바뀐다 — 새 블록
+            # (`basis_block`)만 대괄호를 쓰고 이 경로는 그대로 둔다.
             ev = "근거"
             for e in self.evidence:
                 ev += f"\n  - {cite(e)}"
             parts.append(ev)
-        if self.stats_block:
-            parts.append(self.stats_block)
-        if self.checks_block:
-            parts.append(self.checks_block)
         return "\n\n".join(parts)
 
 
@@ -218,9 +255,149 @@ def past_reaction(category: str | None, *, subtype: str | None = None,
         return None
 
 
+ANALYSIS_PERIOD = ("분석에 쓴 공시: 2023-01-01 ~ 2026-08-31 (수집은 2026-10-31까지, "
+                   "주가는 2026-10까지)")
+
+
+def _direction_block(category: str | None, stats: dict | None) -> str:
+    """[보통 오르나 내리나] 블록. 산출물이 없으면 빈 문자열.
+
+    `shown_n`을 넘겨서 **검정 표본과 답변이 보여 주는 표본의 건수 차이를 적게** 한다
+    (공급계약: 검정 588건 / 답변 426건). 설명 없이 두 숫자가 같이 나오면 둘 중
+    하나가 틀린 것처럼 보인다.
+    """
+    if not category:
+        return ""
+    try:
+        import direction as D
+        return D.format_direction(category, shown_n=(stats or {}).get("n_calc"))
+    except Exception:                                    # noqa: BLE001
+        return ""
+
+
+def rule_summary(stats: dict | None, *, category: str | None = None,
+                 firm: dict | None = None) -> str:
+    """**규칙으로 만든 한 줄 요약.** 모델이 없거나 검사에 탈락하면 이것을 쓴다.
+
+    담는 것은 셋이다. ① 누구 기준인가(기업 사례가 모자라면 그 사실) ② 분포의 가운데와
+    오른 비율 ③ 방향을 말할 수 있나. 셋 중 ③을 빼면 "중앙값 +0.40%"만 남아 올랐다는
+    말로 읽힌다 — 그래서 방향 판정을 요약에 **반드시** 넣는다(철칙 4).
+    """
+    cat = category or (stats or {}).get("category") or "해당 유형"
+    n = (stats or {}).get("n_calc") or 0
+    bits = []
+    if firm is not None:
+        who = firm.get("corp_name") or "이 기업"
+        if firm.get("n_calc", 0) == 0:
+            bits.append(f"{who}의 {cat} 공시는 분석 표본에 없어 {cat} 유형 전체 "
+                        f"{n}건으로 답합니다.")
+        elif not firm.get("enough"):
+            bits.append(f"{who}의 {cat} 사례는 {firm['n_calc']}건으로 기준"
+                        f"({firm['min_n']}건)보다 적어 {cat} 유형 전체 {n}건으로 "
+                        f"대신 답합니다.")
+        else:
+            bits.append(f"{who}의 {cat} 공시 {firm['n_calc']}건 기준입니다.")
+    med, pos = (stats or {}).get("median_car"), (stats or {}).get("pos_ratio")
+    if med is not None:
+        s = f"공시 당일~다음날 누적 반응의 중앙값은 {med:+.2%}"
+        if pos is not None:
+            s += f", 오른 사례는 {pos:.0%}"
+        bits.append(s + "입니다.")
+    if cat:
+        try:
+            import direction as D
+            lv = D.category_level(cat)
+            wl = D.whitelist_for(cat)
+            if lv is not None and not lv["significant"]:
+                s = f"{cat} 전체로 보면 {D.NO_DIRECTION_CORE}"
+                if wl:
+                    s += (f" 다만 {D.cut_text(wl[0]['subtype'])}만 따로 보면 "
+                          f"유의했습니다.")
+                bits.append(s)
+            elif lv is not None and lv["direction"]:
+                bits.append(f"{cat} 전체로는 평균이 0과 구분됐습니다"
+                            f"(보정 p={lv['p_holm']:.3f}).")
+            else:
+                bits.append(D.SAY_RESERVED)
+        except Exception:                                # noqa: BLE001
+            pass
+    return " ".join(bits) or f"{cat}의 과거 반응을 확인하지 못했습니다."
+
+
+def make_summary(stats: dict | None, *, category: str | None = None,
+                 firm: dict | None = None, use_llm: bool = False) -> tuple:
+    """`(요약, 출처, 배지)`. **모델 요약은 검사를 통과한 것만 쓴다.**
+
+    `use_llm=False`(기본)면 네트워크를 타지 않고 규칙 요약을 돌려준다 — 테스트와
+    골든셋 예측이 모델 호출로 느려지거나 키 때문에 깨지지 않게 하려는 기본값이다.
+    `use_llm=True`라도 키가 없으면 조용히 규칙으로 떨어진다.
+
+    배지는 **무엇이 검증됐는지**를 적는다. "숫자 대조 통과"는 요약의 모든 숫자가 근거
+    묶음에 있었다는 뜻이고(`verify.check_explanation`), 규칙 요약은 애초에 숫자를
+    근거에서 그대로 가져오므로 "산출물 직접 인용"이다.
+    """
+    rule = rule_summary(stats, category=category, firm=firm)
+    if not use_llm or not category:
+        return rule, "규칙", "(산출물 직접 인용)"
+    try:
+        import explain as EX
+        import llm as LLM
+        if not LLM.available():
+            return rule, "규칙", "(산출물 직접 인용 — 해설 모델 키가 없습니다)"
+        ev = EX.build_evidence(category=category, stats=stats, firm=firm,
+                               corp_name=(firm or {}).get("corp_name"))
+        r = EX.summarize(ev)
+        if r.accepted and r.text:
+            return r.text, f"해설모델({r.model or r.provider})", "(숫자 대조 통과)"
+        why = "숫자 대조 탈락" if r.verdict else (r.error or "응답 없음")
+        return rule, "규칙", f"(산출물 직접 인용 — 모델 요약 {why})"
+    except Exception as e:                               # noqa: BLE001
+        return rule, "규칙", f"(산출물 직접 인용 — 모델 호출 실패 {type(e).__name__})"
+
+
+def format_basis(stats: dict | None, *, firm: dict | None = None,
+                 evidence: list | None = None, limit: int = 5) -> str:
+    """[근거] 블록 — **분석 기간 + 대표 사례 접수번호.**
+
+    왜 접수번호인가: 접수번호 14자리는 공시 한 건을 가리키는 가장 정확한 이름이라
+    사용자가 DART에서 바로 찾을 수 있다(철칙 3). 대표 사례는 분위로 고른 5건이라
+    "가장 많이 오른 사례만 골랐다"는 반론을 받지 않는다.
+    """
+    lines = ["[근거]", "  " + ANALYSIS_PERIOD]
+    s = stats or {}
+    if s.get("source"):
+        lines.append(f"  숫자 출처: {Path(s['source']).parent.name}/"
+                     f"{Path(s['source']).name} (시장조정모형, 주 결과)")
+    if s.get("sample_rule"):
+        lines.append(f"  표본 규칙: {s['sample_rule']}")
+    cases = (firm or {}).get("cases") if (firm and firm.get("cases")) else None
+    if cases:
+        who = (firm or {}).get("corp_name") or ""
+        lines.append(f"  {who} 사례 {min(len(cases), limit)}건 (최근 순)")
+        for c in cases[:limit]:
+            lines.append(f"    - {c['report_nm']} ({c['event_date']}, "
+                         f"접수번호 {c['rcept_no']})")
+    reps = s.get("representative") or []
+    if reps:
+        lines.append(f"  유형 전체의 대표 사례 {min(len(reps), limit)}건 "
+                     f"(반응이 작은 쪽부터 큰 쪽까지 골랐습니다)")
+        for r in reps[:limit]:
+            lines.append(f"    - {r['corp_name']} {r['report_nm']} "
+                         f"({r['event_date']}, 접수번호 {r['rcept_no']}) "
+                         f"CAR {r['car_pct']:+.2f}%")
+    for e in (evidence or []):
+        lines.append(f"    - {cite(e)}")
+    return "\n".join(lines) if len(lines) > 2 else ""
+
+
 def answer(question: str, *, index: Index | None = None, car_path=None,
-           k: int = 3, scope: dict | None = None) -> Answer:
-    """질문 하나에 대한 답. 근거를 못 붙이면 확인 불가로 돌려준다."""
+           k: int = 3, scope: dict | None = None, use_llm: bool = False,
+           details: bool = False) -> Answer:
+    """질문 하나에 대한 답. 근거를 못 붙이면 확인 불가로 돌려준다.
+
+    `use_llm=True`면 맨 위 [한 줄 요약]을 해설 모델이 쓰고, 검사(`verify`)를 통과한
+    것만 채택한다. 기본값은 False — 숫자와 라우팅은 모델과 무관해야 한다.
+    """
     q = question.strip()
     if scope is None:
         scope = getattr(index, "scope", None) or {}
@@ -275,13 +452,44 @@ def answer(question: str, *, index: Index | None = None, car_path=None,
                                   "어떻게 움직였어?\"처럼 물어보세요.")
 
     # 3) 유형별 과거 반응 + 지속기간 ------------------------------------------
+    #
+    # **기업을 지정한 질문이면 그 기업 사례를 먼저 센다.** 유형 전체 통계만 답하면
+    # 사용자는 그것을 그 기업의 과거라고 읽는다. 실제로 `현대차 공급계약`은 분석
+    # 표본에 0건이고, 그 사실을 말하지 않으면 답변 전체가 오해를 만든다.
     if REACTION.search(q) or HISTORY.search(q):
         cat = _first_category(q, car_path)
         if cat:
             s = past_reaction(cat, car_path=car_path)
             if s and s.get("n", 0) > 0:
-                return Answer("이벤트반응", T.format_staged(s) if "level" in s
-                              else T.format_stats(s), stats=s, scope=scope,
+                corp = scope.get("corp")
+                firm = None
+                if corp:
+                    try:
+                        firm = T.firm_cases(corp, cat)
+                    except Exception:                    # noqa: BLE001
+                        firm = None
+                    # 그 기업 사례가 기준(30건)을 넘으면 **그 기업 기준으로 답한다.**
+                    # 유형으로 넓히는 것은 표본이 모자랄 때의 차선이다. 통계도 기업으로
+                    # 좁혀야 한다 — 요약이 "이 기업 40건 기준"이라고 말하면서 아래
+                    # 분포가 유형 전체 517건이면 요약이 거짓이 된다.
+                    if firm and firm.get("enough"):
+                        try:
+                            s = T.staged_stats(cat, corp_name=corp) or s
+                        except Exception:                # noqa: BLE001
+                            pass
+                stats_block = (T.format_staged(s, show_details=details) if "level" in s
+                               else T.format_stats(s))
+                # `text`(채점 대상)는 **규칙으로 만든 한 문장**이다. 통계 블록 전체를
+                # 넣으면 "핵심 진술"이 없어 같은 행동이 표현 때문에 다른 점수를 받는다.
+                core = rule_summary(s, category=cat, firm=firm)
+                summary, src, badge = make_summary(s, category=cat, firm=firm,
+                                                   use_llm=use_llm)
+                return Answer("이벤트반응", core, stats=s, scope=scope,
+                              summary=summary, summary_source=src, summary_badge=badge,
+                              firm_block=(T.format_firm_cases(firm) if firm else ""),
+                              stats_block=stats_block,
+                              direction_block=_direction_block(cat, s),
+                              basis_block=format_basis(s, firm=firm),
                               checks_block=CL.format_checklist(cat))
 
     # 4) 무엇을 묻는지 모르면 되묻는다 (개선 ④) --------------------------------
@@ -510,6 +718,11 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, help="색인할 청크 수 제한 (시험용)")
     ap.add_argument("--json", action="store_true", help="구조화 출력(text/values/route)")
     ap.add_argument("--no-cache", action="store_true", help="색인 캐시를 쓰지 않는다")
+    ap.add_argument("--details", action="store_true",
+                    help="접어 둔 세부(지속기간·범위 확장 경로)를 펼친다")
+    ap.add_argument("--llm", action="store_true",
+                    help="맨 위 한 줄 요약을 해설 모델(MODEL_EXPLAIN)이 쓴다 "
+                         "— 검사를 통과한 것만 채택하고, 키가 없으면 규칙 요약")
     a = ap.parse_args(argv)
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -549,7 +762,7 @@ def main(argv=None) -> int:
             except FileNotFoundError as e:
                 print(f"{e}\n\n데이터 없이 돌려 보려면:  python src/agent/answer.py --demo")
                 return 1
-        r = answer(q, index=use, car_path=car)
+        r = answer(q, index=use, car_path=car, use_llm=a.llm, details=a.details)
         if a.json:
             print(json.dumps(r.to_dict(), ensure_ascii=False, indent=2))
         else:
