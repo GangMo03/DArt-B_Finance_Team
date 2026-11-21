@@ -19,7 +19,11 @@ description: "공시 에이전트 개발 가이드 — 규칙 기반 구조(answ
 | `src/agent/retrieve.py` | 검색. `chunks.jsonl`(1.27GB·54.7만 줄)에서 범위만 읽어 BM25 색인을 만든다. `build_offsets()`·`cached_index()`·`docs_for()`·`cite()` |
 | `src/agent/items.py` | **항목 사전 40개.** 항목명·별칭·담당 공시유형·담당 섹션·단위. 일반어 제외 목록(`STOPWORDS` 49개)과 "일반어+유형 → 대표 항목"(`GENERIC`: 금액·가격·기간·수량) |
 | `src/agent/verify.py` | **근거가 질문에 답하는지** 3겹으로 판정(`screen()` → `Verdict(ok, stage, reason, items)`) |
-| `src/agent/values.py` | 표·본문에서 수치를 뽑아 `{항목, 값, 단위, rcept_no, table_id}`로 구조화. 단위 환산은 10의 거듭제곱만(`SCALE`: 원~조원) |
+| `src/agent/values.py` | 표·본문에서 수치를 뽑아 `{항목, 값, 단위, rcept_no, table_id}`로 구조화. 단위 환산은 10의 거듭제곱만(`SCALE`: 원~조원). 수가 아닌 값(날짜·이름·미기재)은 `fields`로 따로 낸다 |
+| `src/agent/extractors.py` | **서술·주석에서** 값과 그 역할을 함께 읽는다 — "약 7,000억원은 주주가치 제고 목적으로"처럼 표 한 칸이 아닌 문장 |
+| `src/agent/events.py` | 질문에서 **(기업, 날짜) 사건**을 뽑고 그 사건의 공시를 정한다. 기업·날짜가 여럿인 질문을 가른다 |
+| `src/agent/capital_events.py` | 같은 기업의 **서로 다른 유상증자 사건**을 구분하고 정정 공시를 원 사건에 연결한다 |
+| `src/agent/score_export.py` | `Answer` → 채점기 예측 한 줄. **에이전트가 실제로 읽어 낸 수치만** `numbers`로 넘긴다(골든셋 정답을 읽지 않는다) |
 | `src/agent/tools.py` | 분석 산출물 조회. `event_stats`·`staged_stats`·`duration_stats`·`firm_cases(기업, 유형)`. **`event_sample()`이 표본 정의를 한 곳에서 쥔다**(복합사건·자회사 공시·계약 해지 제외) — 모듈마다 적으면 통계와 사례가 다른 집단이 된다. **`car_table_path()`이 경로를 한 곳에서 해석한다** — 진입점마다 적으면 같은 질문에 다른 CAR을 답한다 |
 | `src/agent/sample.py` | 합성 샘플(데이터 없이 파이프라인 확인용). **실제 공시가 아니다** |
 | `src/agent/llm.py` | 해설용 LLM 공급자 3곳(Anthropic·OpenAI·Google)을 한 함수로. 모델 ID는 공식 문서 확인분으로 고정하고 기본값은 환경변수 `MODEL_EXPLAIN`. 키는 환경변수만. `--probe`로 준비 상태 확인 |
@@ -120,7 +124,9 @@ python eval/score.py --pred eval/results/<날짜>/predictions.jsonl --scope poli
 
 - 과거 실행분과 "어느 숫자를 인용해도 되나"는 [eval/results/README.md](../../../eval/results/README.md)
 - **점수가 아니라 실패 목록이 쓸모다.** 첫 실측(2026-11-16, verified 33문항)에서 오답 21건의 정체는 수치 묶음 미제출 15건 + 근거누락 6건이었다
-- `run_agent_predictions.py`는 `numbers`를 비워 넘긴다 → **항목명 → `metric` 매핑이 붙기 전에는 수치 문항이 전부 오답·수동검토로 간다**(결정 A-3)
+- **채점기에 넘기는 `answer`는 `str(r)`이 아니라 `Answer.text`(핵심 진술)다.** 화면용 전체 답변은 `--detail`로 따로 저장한다 — 예전에는 블록을 다 이어 붙인 화면용 문자열을 넘겨서 채점기의 완전 진술 비교와 형식이 맞지 않았다. 그래서 **블록을 더하거나 라벨을 바꿔도 채점 문자열은 흔들리지 않는다**
+- `numbers`는 `score_export.numbers_for_scoring()`이 채운다 — **에이전트가 공시 표에서 실제로 읽어 낸 값만**, 지표·종목코드·기간이 모두 검증된 것만 넘긴다(골든셋 정답을 읽지 않는다)
+- `citations`는 DART 접수번호 그대로다. 골든셋 `must_cite`는 KIND 문서번호라서 대응이 검증된 기록이 없으면 채점기가 수동 검토로 보낸다 — **번호를 바꿔 끼우지 않는다**
 - 라우팅을 고치면 **골든셋 거절 문항으로 회귀를 확인**한다. `test_agent.py`의 철칙 테스트가 1차 방어선이다
 
 ## 7. 아직 안 만든 것 (설계만 있음)
