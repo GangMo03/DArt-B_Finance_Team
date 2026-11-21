@@ -13,6 +13,13 @@ pip install -r src/apps/disclosure_report/requirements.txt
 streamlit run src/apps/disclosure_report/app.py
 ```
 
+화면이 **두 장**입니다. 왼쪽 메뉴에서 고릅니다.
+
+| 메뉴 | 무엇을 하나 | 파일 |
+|---|---|---|
+| **app**(기본) | 공시 **1건**을 골라 "무슨 일이 있었고 주가가 어떻게 반응했나" | `app.py` |
+| **공시 에이전트** | **말로 물어보기** — 질문 → 과거 유사 공시의 반응 범위 + 근거 | `pages/1_공시_에이전트.py` |
+
 필요한 것 — `fetch_data.py --set small` 다음 `build_event_panel.py`가 만든 산출물입니다.
 
 | 파일 | 쓰임 | 없으면 |
@@ -98,11 +105,50 @@ streamlit run src/apps/disclosure_report/app.py
 | `표본부족_한화에어로_유상증자.png` | 비교 표본이 모자랄 때 **판정하지 않는** 화면 |
 | `질의응답_한미반도체_공급계약.png` | 질의응답용 — 20일 값이 범위를 벗어나 **다른 요인 경고**가 뜨는 화면 |
 
+## 공시 에이전트 화면 (채팅형, 2026-11-21)
+
+`pages/1_공시_에이전트.py` — **말로 물어보는 화면**입니다. `src/agent/answer.py`가 돌려준 것을
+배치만 합니다(철칙 2).
+
+| 영역 | 내용 | 가져오는 곳 |
+|---|---|---|
+| 맨 위 | **한 줄 요약** + 배지(`검증 통과` / `규칙 요약`) | `answer.make_summary` → `explain.summarize` |
+| 큰 숫자 3개 | 비교한 과거 사례 · 가운데 반응(중앙값) · **오른 사례(%)** | `tools.staged_stats` |
+| 이 기업의 사례 | 기업을 말했으면 **먼저** 보여 준다. 30건 미만이면 "유형 전체로 대신한다" | `tools.firm_cases` |
+| 과거 반응 분포 | 히스토그램(plotly) + 중앙값·0% 선, "사례 10건 중 8건이 a~b%" | `event_panel`의 `members` |
+| 보통 오르나 내리나 | 방향 화이트리스트 판정 | `direction.py` |
+| 대표 사례 | 5건 표 — **접수번호가 DART 원문 링크** | `staged_stats.representative` |
+| 접은 칸 | 확인할 점 · 한계 문구 · 근거(분석 기간·표본 규칙) | `checklists` · `answer.format_basis` |
+| 왼쪽 | 예시 질문 5개(골든셋) · 기준 시점 · 해설 모델 토글 · **"예측·투자 권유 안 함"** | — |
+
+- **진행 단계를 보여 줍니다** — `st.status`로 "과거 공시를 찾는 중 → 통계 계산"을 띄웁니다.
+  색인을 만드는 질문은 몇 초 이상 걸리고, 단계를 숨기면 멈춘 줄 압니다
+- **같은 질문은 다시 계산하지 않습니다** — `st.cache_data`(답변, 1시간) ·
+  `st.cache_resource`(공시 메타 `docs_index.csv`). 같은 질문에 다른 숫자가 나오면 안 됩니다
+- **키가 없어도 정상 작동합니다.** 해설 토글은 쓸 수 있는 모델이 있을 때만 뜨고, 없으면
+  규칙 요약으로 답합니다. **키 값은 화면·로그에 쓰지 않습니다** — `llm.probe()`가 설계상
+  bool만 돌려주고, 테스트가 가짜 키를 넣어 화면에 새지 않는지 확인합니다
+- **예측 요구는 거절합니다.** "오를까요?"는 `answer.py`의 거절 경로로 가고, 유형을 알 수 있으면
+  과거 분포를 대신 보여 줍니다(철칙 4)
+
+> **느린 질문이 있습니다.** 정기보고서 본문을 넓게 훑는 질문(예: `한국전력 분기보고서 …`)은
+> 색인에 분 단위가 걸립니다. 시연 질문은 **유형이 좁혀지는 것**으로 고르고 캐시를 미리
+> 만들어 두세요(`python src/agent/answer.py "<질문>"`을 한 번 돌리면 색인 캐시가 생깁니다).
+
+> `pages/`를 쓰는 이유: `app.py`가 `st.navigation`을 쓰지 않는 한 장 앱이라 `pages/` 자동
+> 인식이 그대로 동작하고, 앱 본문을 건드리지 않아도 됩니다. 나중에 `st.navigation`으로
+> 바꾸면 이 폴더도 `app_pages/`로 옮겨야 합니다 — 둘을 같이 쓰면 메뉴가 두 번 생깁니다.
+
 ## 테스트
 
 ```bash
-python src/apps/disclosure_report/tests/test_plain.py   # 판정 기준·문장 틀 11개
-python src/apps/disclosure_report/tests/test_app.py     # 화면 7개
+python src/apps/disclosure_report/tests/test_plain.py       # 판정 기준·문장 틀 11개
+python src/apps/disclosure_report/tests/test_app.py         # 리포트 화면 7개
+python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화면 8개
 ```
 
 합성 산출물을 임시 폴더에 만들고 `DARTB_DATA`로 가리켜 돌립니다 — **드라이브 데이터 없이 CI에서도 같은 결과**가 나와야 합니다. 보는 것: 섹션이 다 뜨는지, 지표가 패널 값 그대로인지, 표본 부족을 경고하는지, 유사 사례 목록이 비교 집단과 같은지, 없는 접수번호에 오류를 보여 주는지.
+
+에이전트 화면 테스트가 보는 것: 숫자가 `answer.py` 값과 **같은지**(화면에서 다시 계산하지 않는지), 예측 요구와 범위 밖 기업을 **거절하는지**, 방향 판정이 화면에 **있는지**, 금지 표현이 없는지(`report.check_banned` — 생성기와 같은 함수), **키 값이 새지 않는지**, 같은 질문에 같은 숫자가 나오는지.
+
+> 이 테스트가 실제 버그를 하나 잡았습니다 — 같은 질문을 두 번 물으면 같은 인자로 만든 그림이 두 개 생겨 Streamlit이 "같은 자동 ID" 오류로 화면을 멈췄습니다. 그림·표에 답변 순서를 `key=`로 넣어 고쳤습니다.
