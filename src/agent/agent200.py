@@ -46,7 +46,7 @@ import aliases as AL  # noqa: E402
 import datasets_200 as D2  # noqa: E402
 import question_intent as QI  # noqa: E402
 import filing_text_200 as FT  # noqa: E402
-from consumer_terms import definitions, examples  # noqa: E402
+from consumer_terms import definitions, examples, term_for  # noqa: E402
 from answer import Answer  # noqa: E402  — 화면·채점이 읽는 모양을 그대로 쓴다
 
 AS_OF = "2026-10-30"
@@ -173,6 +173,10 @@ FIELD_RULES: list[tuple[str, tuple[str, ...], str]] = [
 
 DURATION_Q = re.compile(r"얼마나\s*지속|지속\s*(?:기간|됐|되)|며칠(?:간|이나)?\s*(?:가|갔|이어)|얼마나\s*오래")
 UNKNOWN_DURATION = "지금은 공시 당일과 다음 거래일까지의 주가 반응을 제공해요. 그 뒤 얼마나 이어졌는지는 확인할 수 없어요."
+# 재무 상태로 회사를 묶어 묻는 말 (특정 기업 이름 없이). 재무위험 × 반응 분석이 생기면 여기서 그쪽으로 보낸다.
+FIN_COND = re.compile(r"(?:부채|빚)\s*(?:이|가)?\s*(?:많|큰|높)|재무\s*(?:상태|구조)?\s*(?:가|이)?\s*(?:나쁜|안\s*좋은|좋은|튼튼|약한|부실)"
+                      r"|적자\s*(?:인\s*)?(?:기업|회사)|한계\s*기업|재무\s*위험\s*(?:이|가)?\s*(?:큰|높은|낮은)")
+FIN_COND_NOTE = "재무 상태(빚 부담 등)에 따라 나눠 본 주가 반응은 아직 준비 중이에요."
 SCORE_Q = re.compile(r"위험\s*(?:상대\s*)?(?:점수|순위)")
 RECENT_Q = re.compile(r"최근|최신|공시\s*(?:목록|내역)|어떤\s*공시")
 RATIO_COLS = ("영업이익률", "매출성장률", "부채/총자산", "유동비율", "영업현금흐름/총자산", "현금성자산/총자산")
@@ -386,8 +390,13 @@ def _pp(x) -> str:
 
 
 def _period(p: str) -> str:
-    """'반기·현금흐름만 연환산' → '반기(영업현금흐름만 연환산)'."""
+    """'반기·현금흐름만 연환산' → '반기(영업현금흐름만 연환산)'. 채점·연구용 표기."""
     return "반기(영업현금흐름만 연환산)" if str(p).startswith("반기") else str(p)
+
+
+def _period_plain(p: str) -> str:
+    """화면용: '반기…' → '상반기'. 연환산 설명은 화면 캡션이 맡는다."""
+    return "상반기" if str(p).startswith("반기") else str(p)
 
 
 def _short(desc: str) -> str:
@@ -574,7 +583,7 @@ def _cell_plain(rows: list[dict], ev: pd.DataFrame) -> list[dict]:
         lvl = r.get("level", 0)
         x = ev.loc[ev["cell"] == r["cell"], "깨끗한CAR"].dropna()
         show = len(x) >= 30 and lvl != 3
-        out.append({"desc": _short(r["desc"]) or r["desc"], "n": r.get("n"), "n_cases": int(len(x)),
+        out.append({"desc": _cell_name(r), "n": r.get("n"), "n_cases": int(len(x)),
                     "median": float(x.median()) if show else None,
                     "pos_pct": round(float((x > 0).mean()) * 100) if show else None,
                     "effect": r.get("effect") if lvl in (1, 2) else None,
@@ -621,6 +630,88 @@ def _firm_takeaway(name: str, label: str, fs: dict) -> str:
     if n < 30:
         result += " 사례가 적어 평소 반응을 판단하기 어려워요."
     return result
+
+
+# ── 화면 맨 위 요약 (2026-11-22 소비자 화면 보완) ─────────────────────────────────────────
+# 요약은 **카드·그래프와 같은 숫자(사례 가운데 값·더 오른 비율)만** 쓴다. 평균(승문 ③효과)은 `text`(채점용)와
+# 세부 유형 표에 남긴다 — 한 화면에 평균 -1.69%와 가운데 값 -1.19%가 같이 뜨면 초보자가 멈춘다.
+# 유형 이름은 쉬운 말로 바꾼다. 아래 표에 없으면 첫 유형명에서 괄호를 뗀 말을 쓴다.
+PLAIN_LABEL = {
+    "자기주식 취득(직접) · 자기주식 취득 신탁 체결": "자사주 매입", "자기주식 취득(직접)": "자사주 매입",
+    "자기주식 취득 신탁 체결 · 자기주식 취득 신탁 해지": "자사주 매입 신탁 계약",
+    "자기주식 처분": "자사주 처분", "현금·현물배당": "배당 결정", "잠정실적": "실적 발표",
+    "신규 시설투자": "시설 투자", "타법인주식 취득": "다른 회사 지분 인수", "타법인주식 처분": "다른 회사 지분 매각",
+    "채무보증·담보": "빚 보증·담보 제공", "손익구조 30%(15%) 변동": "매출·손익 큰 폭 변동",
+    "소송 제기 · 소송 판결": "소송", "풍문·보도 해명": "보도 해명", "조회공시 답변": "조회공시 답변",
+}
+
+# 방향 문장 3단 — **사전 고정**(2026-11-22). 결과를 보고 바꾸지 않는다.
+#   사례 30건 미만                         → "말하기 어려워요"
+#   결론 가능(보고 단계 ①) 세부 유형 중 '유의'가 있고 부호가 모두 같음 → "대체로 ~ 쪽이었어요"
+#   그 밖                                  → "오른 때와 내린 때가 섞여 있어요"
+MIN_CASES = 30
+
+# 세부 유형(셀) 이름 — 화면용 쉬운 말. 셀설명 원문(예: '매출액 대비 비율 ≥ 학습기간(2023~2025) 중앙값')은
+# 연구용이라 소비자 화면에서는 이 표로 바꾼다. 없으면 셀설명 앞부분(_short)을 그대로 쓴다.
+CELL_PLAIN = {
+    "CON_L": "큰 계약(매출 대비 비율이 큰 편)", "CON_S": "작은 계약(매출 대비 비율이 작은 편)",
+    "CAPEX": "시설 투자", "BUY": "회사가 직접 매입", "BUY_TRUST": "증권사에 맡겨 매입", "TRUST_END": "매입 신탁 계약 종료",
+    "CANCEL": "주식 소각", "DIV_UP": "배당금 늘림", "DIV_SAME": "배당금 그대로", "DIV_DN": "배당금 줄이거나 중단",
+    "DIV_INIT": "처음 하거나 다시 시작한 배당", "EARN_UP": "영업이익 늘어남", "EARN_DN": "영업이익 줄어듦·적자",
+    "EARN_REPEAT": "같은 분기 두 번째 실적 공시", "EARN_NA": "증감을 읽지 못한 실적 공시",
+    "EARN_MSALES_UP": "월간 판매·수주 늘어남", "PL30_UP": "영업이익 큰 폭 증가", "GUIDE_NEW": "첫 실적 전망",
+    "VALUEUP_FIRST": "첫 기업가치 제고계획", "PLAN": "장래 사업·경영 계획", "SEO_RIGHTS": "주주배정",
+    "SEO_PRIV": "제3자배정", "BORROW": "단기 차입 증가", "STAKE_BUY_INTRA": "계열사 지분 출자",
+    "LOAN_INTRA": "계열사에 돈 빌려줌", "GUAR_INTRA": "계열사 빚 보증", "GUAR_EXT": "외부 회사 빚 보증",
+    "CEO": "대표이사 변경", "LIT_MIXED": "일부 승소 등 판결", "SANCTION": "불성실공시 지정·제재",
+    "RUMOR_PENDING": "보도 해명(미확정)", "STAKE_SELL": "다른 회사 지분 매각",
+    "SELL_COMP": "임직원 보상용 처분", "SELL_STRAT": "제휴·인수합병 대가 처분",
+}
+
+
+def _cell_name(row: dict) -> str:
+    return CELL_PLAIN.get(row.get("cell", ""), "") or _short(row.get("desc", "")) or str(row.get("desc", ""))
+
+
+def plain_label(label: str | None) -> str:
+    if not label:
+        return "공시"
+    return PLAIN_LABEL.get(label) or re.sub(r"\([^)]*\)", "", str(label).split(" · ")[0]).strip()
+
+
+def _tendency(usable: list[dict], n_cases: int) -> str:
+    if n_cases < MIN_CASES:
+        return f"사례가 {MIN_CASES}건보다 적어 '보통 어땠다'고 말하기는 어려워요."
+    sig = [r for r in usable if r.get("sig") == "유의" and r.get("effect") is not None]
+    signs = {r["effect"] > 0 for r in sig}
+    if len(signs) == 1:
+        way = "코스피보다 더 오른" if signs.pop() else "코스피보다 덜 오르거나 더 내린"
+        if len(sig) == len(usable) == 1:
+            return f"과거에는 대체로 {way} 쪽이었어요(우연으로 보기 어려운 차이)."
+        names = "·".join(f"'{_cell_name(r)}'" for r in sig)
+        return f"세부 유형 중 {names}의 경우 과거에 대체로 {way} 쪽이었어요(우연으로 보기 어려운 차이)."
+    return "오른 때와 내린 때가 섞여 있어 한쪽으로 말하기 어려워요."
+
+
+def _overall_takeaway(label: str, dist: dict, usable: list[dict]) -> str:
+    n = dist.get("n_calc") or 0
+    if not n:
+        return f"'{plain_label(label)}' 공시의 과거 사례가 데이터에서 확인되지 않아요."
+    head = (f"200개 기업에서 '{plain_label(label)}' 공시가 나온 뒤 이틀 동안 코스피와 비교하면, "
+            f"사례 {n:,}건 중 {dist['n_up']:,}건({dist['pos_ratio']:.0%})이 더 올랐어요"
+            f"(가운데 값 {_pc(dist['median_car'])}).")
+    return head + " " + _tendency(usable, n)
+
+
+def _firm_takeaway_plain(name: str, label: str, fs: dict, dist: dict) -> str:
+    s = (f"{_josa(name, '이가')} '{plain_label(label)}' 공시를 낸 {fs['n']}번 중 {fs['up']}번은 "
+         f"이틀 동안 코스피보다 더 올랐어요(가운데 값 {_pc(fs['median'])}).")
+    if fs["n"] < MIN_CASES:
+        s += f" 사례가 {MIN_CASES}건보다 적어 이 회사만으로 '보통 어땠다'고 말하기는 어려워요."
+    if (dist.get("n_calc") or 0) >= MIN_CASES:
+        s += (f" 200개 기업 전체 {dist['n_calc']:,}건에서는 {dist['pos_ratio']:.0%}가 더 올랐어요"
+              f"(가운데 값 {_pc(dist['median_car'])}).")
+    return s
 
 
 def _case_dates(events: pd.DataFrame) -> str:
@@ -738,7 +829,15 @@ def _reaction(label: str, cells: list[str], corp: str | None, period: Period | N
         sents.append(f"'{label}' 공시의 과거 사례가 데이터에서 확인되지 않습니다.")
     text = " ".join(sents)
     # 화면 맨 위는 짧은 해석만(기업 질문). 숫자를 다 적은 `text`는 채점·터미널용으로 그대로 둔다
-    summary = _firm_takeaway(corp_name, label, fs) if firm_first else text
+    if period:
+        summary = _firm_takeaway(corp_name, label, fs) if firm_first else text
+    elif firm_first:
+        summary = _firm_takeaway_plain(corp_name, label, fs, dist)
+    elif earnings_review and dist["n_calc"]:
+        summary = _overall_takeaway(label, dist, [])
+    else:
+        summary = (f"{corp_name}의 이 공시 사례는 찾지 못해 200개 기업 전체로 보여 드려요. " if corp else "") \
+            + _overall_takeaway(label, dist, usable)
     if refused:
         text = "투자 판단·주가 예측은 답변하지 않습니다. 대신 과거 사례가 어땠는지 보여 드립니다. " + text
 
@@ -782,12 +881,55 @@ def _reaction(label: str, cells: list[str], corp: str | None, period: Period | N
              "period_label": period.label if period else "",
              "case_dates": _case_dates(ev), "firm_dates": _case_dates(firm_ev),
              "effect_period": "2022년 1월~2026년 8월" if usable else "",
-             "has_significant": any(r["sig"] == "유의" for r in usable), "earnings_review": earnings_review}
+             "has_significant": any(r["sig"] == "유의" for r in usable), "earnings_review": earnings_review,
+             "plain_label": plain_label(label), "term_note": term_for(label)}
     if fs:
         stats["firm_n"] = fs["n"]
     return Answer(kind="거절" if refused else "이벤트반응", text=text, evidence=evid, stats=stats,
                   scope={"corp_code": corp, "cells": cells}, summary=summary, summary_source="규칙",
                   stats_block=stats_block, firm_block=firm_block, direction_block="", basis_block=basis)
+
+
+# 재무비율 "같은 기간 비교 기업 중 위치" (2026-11-22). 값이 클수록 위험 신호인 지표는 부채/총자산뿐이고,
+# 나머지는 작을수록 위험 신호다 — 정본 `_위험백분위` 열과 같은 방향(아시아나 2026 반기로 대조).
+RISK_HIGH = {"부채/총자산"}
+RATIO_PLAIN = {"영업이익률": "본업 이익률", "매출성장률": "매출 성장", "부채/총자산": "빚 부담(부채/총자산)",
+               "유동비율": "단기 지급 여력(유동비율)", "영업현금흐름/총자산": "본업 현금 창출",
+               "현금성자산/총자산": "보유 현금"}
+RISK_TOP = 75.0   # 위험백분위 75 이상 = "위험 신호가 큰 쪽(상위 25%)". 사전 고정 — 표현은 기열·혁진 검토 대상
+
+
+def _risk_pct(source: pd.DataFrame, last: pd.Series, cutoff: str) -> tuple[dict, int]:
+    """같은 연도·기간 보고서가 **cutoff까지 공개된 기업들** 안에서 이 회사의 위험백분위(0~100, 클수록 위험 신호).
+
+    정본 `_위험백분위`는 비교 기업 전체(기준일 뒤 공개분 포함)로 매긴 값이라 2025 연간·2026 반기에는 쓸 수 없다
+    (철칙 1). 그래서 기준일까지 공개된 비교 기업만으로 순위를 다시 센다 — 분위 집계일 뿐 새 지표를 만들지 않는다.
+    비교 기업이 모두 공개된 기간(2023·2024 연간)에는 정본 열과 같은 값이 나와야 한다(test_agent200)."""
+    g = source[source["분석연도"].eq(last["분석연도"]) & source["기간"].eq(last["기간"])
+               & source["available_from"].notna() & source["available_from"].le(cutoff)
+               & source["재무위험상대점수"].notna()]
+    out = {}
+    for c in RATIO_COLS:
+        x, v = pd.to_numeric(g[c], errors="coerce").dropna(), last[c]
+        if pd.isna(v) or len(x) < MIN_CASES:
+            continue
+        risky = (x < v).sum() + 0.5 * (x == v).sum() if c in RISK_HIGH else (x > v).sum() + 0.5 * (x == v).sum()
+        out[c] = round(float(risky / len(x) * 100), 1)
+    return out, int(len(g))
+
+
+def _ratio_takeaway(pct: dict, n: int) -> str:
+    if not pct:
+        return ""
+    top = sorted(((v, k) for k, v in pct.items() if v >= RISK_TOP), reverse=True)[:2]
+    if not top:
+        return f"같은 기간 {n}개 기업과 견주면 6개 지표 모두 위험 신호가 큰 쪽(상위 25%)에 들지 않았어요."
+    names = "·".join(RATIO_PLAIN[k] for _, k in top)
+    k = sum(v >= RISK_TOP for v in pct.values())
+    if k <= 2:
+        return f"같은 기간 {n}개 기업과 견주면 {names}에서 위험 신호가 큰 쪽(상위 25%)이에요."
+    return (f"같은 기간 {n}개 기업과 견주면 {len(pct)}개 지표 중 {k}개가 위험 신호가 큰 쪽(상위 25%)이고, "
+            f"특히 {names}이 두드러져요.")
 
 
 def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
@@ -837,6 +979,9 @@ def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
                       stats={"corp_name": name, "followups": [f"{name} 재무비율 알려줘"]})
     if selected:
         text = f"{name}의 {period_name} {selected}은 {ratio_vals[selected]:,.1f}%예요."
+    pct, pct_n = _risk_pct(source, last, cutoff)
+    plain_name = f"{last['분석연도']}년 {_period_plain(last['기간'])}"
+    summary = (text if selected else (text + " " + _ratio_takeaway(pct, pct_n)).strip()).replace(period_name, plain_name)
     if SCORE_Q.search(q):
         if ranking_ready:
             score = last["재무위험상대점수"]
@@ -858,9 +1003,11 @@ def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
              "  점수는 같은 해 비교 기업 안의 상대 순위를 6개 지표 동일가중 평균한 값입니다 — 산업 차이를 조정하지 않았습니다\n"
              f"  보고서 공시일이 {cutoff}까지인 값만 씁니다")
     return Answer(kind="재무위험", text=text, note=" ".join(notes), evidence=ev, scope={"corp_code": corp},
-                  summary=text, summary_source="규칙",
+                  summary=summary if not SCORE_Q.search(q) else text, summary_source="규칙",
                   stats={"corp_name": name, "ratios": ratio_vals, "ratio_year": str(last["분석연도"]),
-                         "ratio_period": _period(last["기간"]), "ratio_rows": ratio_rows, "selected_ratio": selected},
+                         "ratio_period": _period_plain(last["기간"]),
+                         "ratio_annualized": str(last["기간"]).startswith("반기"), "ratio_rows": ratio_rows, "selected_ratio": selected,
+                         "ratio_pct": pct, "ratio_n": pct_n},
                   firm_block="\n".join(lines), basis_block=basis)
 
 
@@ -1323,6 +1470,16 @@ def _answer_rules(question: str) -> Answer:
     if OUT_OF_SCOPE.search(q) and (corp is None or len(matched) > 1):
         return Answer(kind="거절", text="분석 범위 밖이에요. 코스피 비금융 시총 상위 200개 기업의 공시를 다룹니다.")
     receipts = tuple(dict.fromkeys(FT.RECEIPT.findall(q)))
+    if FIN_COND.search(q) and not (matched or receipts or ADVICE.search(q) or JUDGMENT.search(q)):
+        # "빚 많은 회사가 유상증자하면?" — 재무 상태별 반응은 아직 산출물이 없다(점검 문서 2절).
+        # 예전에는 '부채'를 기업 이름으로 읽어 "기업을 찾지 못했어요"로 되물었다.
+        label, cells = find_cells(q)
+        if cells:
+            a = _reaction(label, cells, None)
+            a.note = FIN_COND_NOTE + " 우선 200개 기업 전체 사례를 보여 드려요."
+            return a
+        return Answer(kind="되묻기", text=FIN_COND_NOTE,
+                      note="회사 한 곳의 재무비율이나, 공시 유형 전체의 과거 반응은 볼 수 있어요.")
     hint = _company_hint(q) if not (matched or receipts) else None
     if hint:
         return Answer(kind="되묻기", text=f"‘{hint}’에 해당하는 기업을 찾지 못했어요.",
