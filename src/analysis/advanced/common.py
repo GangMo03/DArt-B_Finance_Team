@@ -55,7 +55,11 @@ NUMERIC = ["CAR_-5_-1", "CAR_-1_1", "CAR_0_1", "CAR_0_5", "CAR_0_20", "BHAR_0_20
            "sigma", "sigma_pre", "beta", "n_est", "obs_max_rel_day", "n_merged",
            "debt_ratio", "liab_to_assets", "current_ratio", "op_margin", "roa_ytd",
            "ocf_to_assets_ytd", "icr", "log_assets", "debt_ratio_firm_mean",
-           "debt_ratio_demeaned", "year", "overlap_1", "overlap_2", "overlap_20"]
+           "debt_ratio_demeaned", "year"]
+# overlap_*는 "True"/"False" 문자열이다 — NUMERIC에 넣으면 to_numeric이 전부 NaN으로
+# 만들고, 그걸 모르고 `overlap_2 == 0`으로 거르면 표본이 조용히 0건이 된다. 불린으로 읽는다.
+BOOLS = ("is_subsidiary", "later_corrected", "marginal", "capital_impaired",
+         "overlap_1", "overlap_2", "overlap_20")
 
 
 def find_root(arg: str | None = None) -> Path:
@@ -114,7 +118,7 @@ def load_panel(root: Path, analysis: str = "analysis_market_adj",
         if c in d:
             d[c] = pd.to_numeric(d[c], errors="coerce")
     d["corp_code"] = d["corp_code"].astype("object").astype(str)
-    for c in ("is_subsidiary", "later_corrected", "marginal", "capital_impaired"):
+    for c in BOOLS:
         if c in d:
             d[c] = d[c].astype(str).str.lower().isin(["true", "1", "y", "yes"])
     n0 = len(d)
