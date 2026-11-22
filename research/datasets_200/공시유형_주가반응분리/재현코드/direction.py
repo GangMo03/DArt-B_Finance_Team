@@ -288,7 +288,7 @@ def main(lst, cache, out):
     dv = d[m].copy()
     dv["kind"] = dv["근거"].str.split("|").str[0]
     dv["dps"] = pd.to_numeric(dv["근거"].str.split("|").str[1], errors="coerce")
-    dv = dv.sort_values("date")
+    dv = dv.sort_values(["date", "rcept_no"], kind="stable")  # 같은 날 두 건이면 접수 순서로(입력 순서와 무관하게)
     out_c = {}
     for (_, _), g in dv.groupby(["firm", "kind"]):
         prev = None
@@ -307,7 +307,7 @@ def main(lst, cache, out):
     gd = d[m].copy()
     parts = gd["근거"].str.split("|", expand=True).reindex(columns=[0, 1, 2])
     gd["item"], gd["val"], gd["yr"] = parts[0], pd.to_numeric(parts[1], errors="coerce"), parts[2]
-    gd = gd.sort_values("date")
+    gd = gd.sort_values(["date", "rcept_no"], kind="stable")  # 같은 날 두 건이면 접수 순서로(입력 순서와 무관하게)
     for _, g in gd.groupby(["firm", "item", "yr"]):
         prev = None
         for i, x in g.iterrows():

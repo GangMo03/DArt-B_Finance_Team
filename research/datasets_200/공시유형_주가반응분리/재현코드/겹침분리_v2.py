@@ -230,6 +230,8 @@ def classify(f, T, given: dict):
     c = pd.DataFrame({"rcept_no": f["접수번호"].astype(str), "firm": f["기업"].astype(str),
                       "date": pd.to_datetime(f["접수일"]),
                       "form": f["서식"].astype(str).str.replace(r"\s*\(자율공시\)\s*$", "", regex=True).str.strip()})
+    if "corp_code" in f.columns:          # 기업 조인은 corp_code로 한다(ADR-013). 기업명은 표시용
+        c["corp_code"] = f["corp_code"].astype(str).str.zfill(8).values
     title = f["공시 제목"].astype(str)
     rule, sub = f["규칙"].astype(str), f["자회사 공시"].astype(str).eq("True")
     base = c["form"].map(T["f2b"]).where(rule.eq("R9"), rule.map(T["ctl"]))
@@ -262,7 +264,7 @@ def classify(f, T, given: dict):
             c.loc[idx, ["cell", "근거"]] = [r["셀코드"], "순서 규칙"]
     # 같은 분기 두 번째 잠정실적 = 반복 (본문 판정보다 우선)
     m = c["base"].eq("EARN") & ~c["cell"].str.startswith("EARN_MSALES")
-    o = c[m].sort_values("date")
+    o = c[m].sort_values(["date", "rcept_no"], kind="stable")
     q = o["date"].dt.to_period("Q")
     first = o.groupby([o["firm"], q])["date"].transform("min")
     idx = o.index[o["date"].gt(first)]
@@ -284,12 +286,21 @@ def prepare(c, T, px, ix, cal, mo):
     p["ar"] = p["r"] - p["date"].map(k)
     w = p.pivot(index="date", columns="stock_code", values="ar").reindex(pd.DatetimeIndex(days))
     AR, codes = w.to_numpy(), list(w.columns)
-    name2code = dict(zip(mo["name"], mo["stock_code"]))
+    um = c[c["cell"].eq("UNMAPPED")]
+    if len(um):   # 유형표에 없는 서식·규칙 — 분석에서 빠지므로 조용히 넘기지 않고 남긴다
+        log(f"[경고] 유형표에 없는 공시 {len(um):,}건은 분석에서 빠진다: {um['form'].value_counts().head(10).to_dict()}")
     e = c[c["cell"].ne("UNMAPPED")].copy()
-    e["stock_code"] = e["firm"].map(name2code)
+    if "corp_code" in e.columns:
+        e["stock_code"] = e["corp_code"].map(dict(zip(mo["corp_code"], mo["stock_code"])))
+    else:          # 예전 입력(corp_code 열 없음) 호환
+        e["stock_code"] = e["firm"].map(dict(zip(mo["name"], mo["stock_code"])))
+    nomap = e["stock_code"].isna() | ~e["stock_code"].isin(codes)
+    if nomap.any():
+        log(f"[경고] 주가를 붙이지 못한 공시 {int(nomap.sum()):,}건(기업 {e.loc[nomap, 'firm'].nunique()}곳) — 분석에서 빠진다")
     pos = np.searchsorted(days, e["date"].to_numpy())
     e["t"] = np.where(pos < len(days), pos, -1)
     e = e[(e["t"] >= 0) & e["stock_code"].isin(codes)]
+    e = e.sort_values(["date", "rcept_no"], kind="stable")   # 입력 순서와 무관하게 같은 결과(rcept_nos·base)
     ev = (e.groupby(["stock_code", "t", "cell"], as_index=False)
           .agg(base=("base", "first"), rcept_nos=("rcept_no", ";".join), firm=("firm", "first")))
     ev["event_date"] = days[ev["t"]]
