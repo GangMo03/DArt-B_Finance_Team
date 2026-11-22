@@ -244,9 +244,10 @@ def load_earnings_basis() -> pd.DataFrame:
     # 보완: 같은 기업의 1년 전 잠정실적 '당기' 금액 (원 분류가 같은 분기 반복이 아닌 본 공시만)
     main = b[b["cell"].isin(["EARN_UP", "EARN_DN"]) | b["근거"].str.match(_EARN_LOSS)]
     fill = b["prev_source"].isin(["확인 필요", "없음"])
+    b["_lo"] = b["date"] - pd.Timedelta(days=400)
+    b["_hi"] = b["date"] - pd.Timedelta(days=330)
     for i, r in b[fill].iterrows():
-        d0 = pd.Timestamp(r["date"])
-        lo, hi = d0 - pd.Timedelta(days=400), d0 - pd.Timedelta(days=330)
+        lo, hi = r["_lo"], r["_hi"]
         cand = main[(main["firm"] == r["firm"]) & main["date"].between(lo, hi)]
         if cand.empty:
             continue

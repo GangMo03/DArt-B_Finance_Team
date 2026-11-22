@@ -109,11 +109,12 @@ else:
 a = A.answer("현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
 s = a.stats
 fs, cases = s["firm_summary"], s["firm_cases"]
-assert a.summary.startswith("현대차가 잠정실적 공시를 낸"), a.summary
+assert a.summary.startswith("현대차의 잠정실적 공시"), a.summary           # 화면 맨 위: 해석 1~2문장
+assert f"{fs['up']}번({fs['up_pct']}%)" in a.summary and "200개" not in a.summary, a.summary
+assert a.text.index("현대차") < a.text.index("200개 기업 전체"), a.text   # 채점용 핵심 진술은 숫자 전부
 assert fs["n"] == len(cases) == fs["up"] + fs["down"] >= 10, fs
-assert a.summary.index("현대차") < a.summary.index("200개 기업 전체"), a.summary
 for word in ("CAR", "%p", "0과 구분", "표준오차"):
-    assert word not in a.summary, (word, a.summary)
+    assert word not in a.summary and word not in a.text, (word, a.summary)
 assert all(c["earn_label"] for c in cases), [c for c in cases if not c["earn_label"]]
 # 2025-10-30 3분기: 본문 '전년동기' 칸이 증감률로 읽혀 원 분류는 EARN_UP — 1년 전 공시 금액으로 보완하면 감소
 c = next(c for c in cases if c["event_date"] == "2025-10-30")
@@ -126,7 +127,7 @@ print(f"쉬운 말·기업 우선 OK (현대차 {fs['n']}건)")
 import plain_answer as P  # noqa: E402
 pack = P.build_pack(a, "현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
 assert not P.check(f"현대차는 {fs['n']}번 중 {fs['up']}번 시장보다 더 올랐습니다.", pack)
-why = P.check("현대차 CAR은 37%였고 앞으로 오를 것으로 보입니다.", pack)
+why = P.check("현대차 CAR은 73%였고 앞으로 오를 것으로 보입니다.", pack)
 assert any("근거 밖" in w for w in why) and any("연구용" in w for w in why) and any("예측" in w for w in why), why
 assert "매수하세요" in P.system_prompt() and "이렇게 바꿔 쓴다" in P.system_prompt()
 print("해설 모델 검사 OK")

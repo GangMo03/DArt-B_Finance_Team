@@ -334,7 +334,8 @@ def _dist(ev: pd.DataFrame) -> dict:
     x = ev["깨끗한CAR"].dropna()
     if x.empty:
         return {"n_calc": 0}
-    return {"n_calc": int(len(x)), "median_car": float(x.median()), "pos_ratio": float((x > 0).mean()),
+    return {"n_calc": int(len(x)), "n_up": int((x > 0).sum()),
+            "median_car": float(x.median()), "pos_ratio": float((x > 0).mean()),
             "p10": float(x.quantile(0.1)), "p90": float(x.quantile(0.9)), "cars": [float(v) for v in x]}
 
 
@@ -417,6 +418,7 @@ def _firm_summary(cases: list[dict]) -> dict:
     x = pd.Series([c["car"] for c in cases], dtype=float).dropna()
     out = {"n": int(len(x)), "up": int((x > 0).sum()), "down": int((x <= 0).sum()),
            "median": float(x.median()) if len(x) else None}
+    out["up_pct"] = round(out["up"] / out["n"] * 100) if out["n"] else None
     for key, labs in (("earn_up", EARN_UP_LABELS), ("earn_dn", EARN_DN_LABELS)):
         g = pd.Series([c["car"] for c in cases if c["earn_label"] in labs], dtype=float).dropna()
         if len(g):
@@ -466,6 +468,27 @@ def _firm_sentence(name: str, label: str, fs: dict) -> str:
     return s
 
 
+def _firm_takeaway(name: str, label: str, fs: dict) -> str:
+    """화면 맨 위 결론 1~2문장 — **해석만**. 개별 숫자는 바로 아래 카드가 보여 주므로 되풀이하지 않는다.
+
+    방향 말은 사전에 정한 규칙으로만 고른다(가운데 값의 부호 비교). 사례가 30번 미만이면 '우연일 수 있다'를 붙인다."""
+    n, up, down = fs["n"], fs["up"], fs["down"]
+    lean = ("덜 오르거나 내린 경우가 더 많았습니다" if down > up else
+            "더 오른 경우가 더 많았습니다" if up > down else "오른 날과 아닌 날이 반반이었습니다")
+    s1 = f"{name}의 {label} 공시 {n}번 중 코스피보다 더 오른 날은 {up}번({fs['up_pct']}%)으로, {lean}."
+    gu, gd = fs.get("earn_up"), fs.get("earn_dn")
+    if not (gu and gd):
+        return s1
+    small = n < 30
+    if gu["median"] > 0 > gd["median"]:
+        s2 = "영업이익이 늘었을 때는 플러스, 줄었을 때는 마이너스로 반응 방향이 갈렸습니다"
+    elif gu["median"] < 0 < gd["median"]:
+        s2 = "오히려 영업이익이 늘었을 때 마이너스, 줄었을 때 플러스여서 실적 방향과 주가 반응이 엇갈렸습니다"
+    else:
+        s2 = "영업이익이 늘었을 때와 줄었을 때의 반응 방향은 갈리지 않았습니다"
+    return s1 + " " + s2 + (" — 사례가 적어 우연일 수도 있습니다." if small else ".")
+
+
 def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: bool = False) -> Answer:
     ev = events()
     ev = ev[ev["cell"].isin(cells)]
@@ -497,7 +520,8 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
     else:
         sents.append(f"'{label}' 공시의 과거 사례가 데이터에서 확인되지 않습니다.")
     text = " ".join(sents)
-    summary = text
+    # 화면 맨 위는 짧은 해석만(기업 질문). 숫자를 다 적은 `text`는 채점·터미널용으로 그대로 둔다
+    summary = _firm_takeaway(corp_name, label, fs) if firm_first else text
     if refused:
         text = "투자 판단·주가 예측은 답변하지 않습니다. 대신 과거 사례가 어땠는지 보여 드립니다. " + text
 

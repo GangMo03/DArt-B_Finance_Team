@@ -62,32 +62,45 @@ class AgentPage(unittest.TestCase):
     def test_유형_질문에_요약과_숫자가_뜬다(self):
         import agent200 as A                          # noqa: PLC0415
         at = self.ask(Q_TYPE)
-        labels = {m.label for m in at.metric}
-        self.assertTrue({"전체 사례 수", "전체 가운데 값", "시장보다 오른 비율"} <= labels, labels)
         s = A.answer(Q_TYPE).stats
-        n = next(m.value for m in at.metric if m.label == "전체 사례 수")
-        med = next(m.value for m in at.metric if m.label == "전체 가운데 값")
-        self.assertEqual(n, f"{s['n_calc']:,}건")
-        self.assertEqual(med, f"{s['median_car'] * 100:+.2f}%")
+        html = self.html_of(at)
+        for lab in ("전체 사례 수", "전체 가운데 값 (코스피 대비)", "코스피보다 오른 비율"):
+            self.assertIn(lab, html)
+        self.assertIn(f"{s['n_calc']:,}건", html)                 # 화면 숫자 = 에이전트 숫자
+        self.assertIn(f"{s['median_car'] * 100:+.2f}%", html)
         self.assertTrue(at.dataframe, "대표 사례 표가 없다")
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
         self.assertIn("+1.81%", self.text_of(at))
         self.assertIn("읽을 때 주의", self.text_of(at))           # 접힌 빈 섹션처럼 보이지 않게 펼쳐 둔다
+
+    @staticmethod
+    def html_of(at) -> str:
+        return "\n".join(str(m.value) for m in at.markdown)
 
     def test_기업_질문은_기업_사례가_먼저_전부_나온다(self):
         import agent200 as A                          # noqa: PLC0415
         q = "현대차 실적 공시가 나오면 주가가 어떻게 됐어?"
         at = self.ask(q)
         fs = A.answer(q, use_llm=False).stats["firm_summary"]
-        labels = [m.label for m in at.metric]
-        self.assertLess(labels.index("시장보다 더 오른 때"), labels.index("전체 사례 수"))   # 기업이 먼저
-        self.assertEqual(next(m.value for m in at.metric if m.label == "시장보다 더 오른 때"), f"{fs['up']}번")
+        html = self.html_of(at)
+        self.assertLess(html.index("코스피보다 더 오른 날"), html.index("전체 사례 수"))   # 기업이 먼저
+        self.assertIn(f"▲ {fs['up']}번", html)                                       # 오른 날 = 빨강 ▲
+        self.assertIn("#D93025", html)
+        self.assertIn("gs-gauge", html)                                              # 7 대 12 비율 막대
+        self.assertIn("(코스피 대비)", html)                                          # 큰 숫자에 기준을 붙인다
+        summ = next(str(m.value) for m in at.markdown if "gs-summary" in str(m.value))
+        self.assertNotIn(f"{fs['median'] * 100:+.2f}%", summ)                         # 요약은 숫자 나열을 하지 않는다
+        self.assertGreaterEqual(len(at.get("plotly_chart")), 2)                     # 패턴 점 그림이 카드 바로 아래
+        self.assertTrue(at.button, "후속 질문 버튼이 없다")
+        self.assertIn("투자 권유가 아니에요", html)
         firm_tbl = at.dataframe[0].value
+        if hasattr(firm_tbl, "data"):                                               # Styler면 원표
+            firm_tbl = firm_tbl.data
         self.assertEqual(len(firm_tbl), fs["n"])                          # 잘라 내지 않는다
         self.assertIn("그날 발표한 실적", list(firm_tbl.columns))
         text = self.text_of(at)
         self.assertIn("200개 기업 전체", text)
-        self.assertIn(f"{fs['n']}건 전부", text)
+        self.assertIn(f"{fs['n']}건 전부", html)
         self.assertNotIn("0과 구분", "\n".join(str(m.value) for m in at.main.markdown))
 
     def test_금지_표현이_없다(self):
@@ -115,7 +128,7 @@ class AgentPage(unittest.TestCase):
         at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
         side = "\n".join(str(m.value) for m in at.sidebar.markdown)
         self.assertIn("200개", side)
-        self.assertIn("2026-10-30", side)
+        self.assertIn("2026년 10월 30일", side)
         self.assertNotIn("50개", side)
 
     def test_같은_질문을_두_번_물어도_멈추지_않는다(self):
@@ -124,10 +137,11 @@ class AgentPage(unittest.TestCase):
         self.assertFalse(at.exception, at.exception)
         self.assertEqual(len(at.get("plotly_chart")), 2)
 
-    def test_해설_모델은_키가_없으면_끈다(self):
+    def test_사이드바에_개발용_정보가_없다(self):
         at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
-        side = "\n".join(str(c.value) for c in at.sidebar.caption)
-        self.assertIn("AI 해설", side)
+        side = "\n".join(str(m.value) for m in at.sidebar.markdown) + "\n".join(b.label for b in at.sidebar.button)
+        for dev in ("research/", ".csv", "승문", "(거절합니다)", "(유형 전체)", "(기업 사례)"):
+            self.assertNotIn(dev, side)
 
 
 if __name__ == "__main__":

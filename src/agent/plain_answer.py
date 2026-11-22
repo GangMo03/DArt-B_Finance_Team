@@ -131,7 +131,7 @@ def build_pack(a, question: str) -> str:
     fs, cases = s.get("firm_summary") or {}, s.get("firm_cases") or []
     if fs.get("n"):
         name = s.get("corp_name")
-        out.append(f"[{name} 사례 요약 — 이 기업만] {fs['n']}번 중 시장보다 더 오른 때 {fs['up']}번, "
+        out.append(f"[{name} 사례 요약 — 이 기업만] {fs['n']}번 중 시장보다 더 오른 때 {fs['up']}번({fs.get('up_pct')}%), "
                    f"덜 오르거나 내린 때 {fs['down']}번, 가운데 값 {_pc(fs['median'])}")
         for key, word in (("earn_up", "영업이익이 늘었다고 발표한 때"), ("earn_dn", "영업이익이 줄었다고(또는 적자) 발표한 때")):
             g = fs.get(key)
