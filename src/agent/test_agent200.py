@@ -80,7 +80,9 @@ a = A.answer("아시아나항공 재무위험 어때?")
 used = [e["rcept_no"] for e in a.evidence]
 late = r[r["rcept_no"].isin(used) & (r["available_from"] > A.AS_OF)]
 assert late.empty, late
-assert "2026년 반기" in a.text and "1위" in a.text, a.text
+assert "2026년 반기" in a.text and "1위" not in a.text, a.text
+requested_score = A.answer("아시아나항공 위험점수 알려줘", use_llm=False)
+assert "공개 여부" in requested_score.note and "1위" not in requested_score.text, requested_score
 print("기준일 OK")
 
 # --- 근거 접수번호 --------------------------------------------------------------
@@ -110,7 +112,7 @@ a = A.answer("현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
 s = a.stats
 fs, cases = s["firm_summary"], s["firm_cases"]
 assert a.summary.startswith("현대차의 잠정실적 공시"), a.summary           # 화면 맨 위: 해석 1~2문장
-assert f"{fs['up']}번({fs['up_pct']}%)" in a.summary and "200개" not in a.summary, a.summary
+assert f"{fs['n']}건 중 {fs['up']}건" in a.summary and "200개" not in a.summary, a.summary
 assert a.text.index("현대차") < a.text.index("200개 기업 전체"), a.text   # 채점용 핵심 진술은 숫자 전부
 assert fs["n"] == len(cases) == fs["up"] + fs["down"] >= 10, fs
 for word in ("CAR", "%p", "0과 구분", "표준오차"):
@@ -123,6 +125,36 @@ assert "20251030800331" not in a.firm_block                # 접수번호는 본
 assert "20251030800331" in a.basis_block and "20251030800331" in a.citations()
 print(f"쉬운 말·기업 우선 OK (현대차 {fs['n']}건)")
 
+# The explicit filing date and reporting quarter are different scopes.
+dated = A.answer("현대차 2025-10-30 잠정실적 공시 주가 반응", use_llm=False)
+assert dated.kind == "이벤트반응" and dated.stats["period_label"] == "2025-10-30", dated
+assert {c["filing_date"] for c in dated.stats["firm_cases"]} == {"2025-10-30"}, dated.stats
+assert not dated.stats["effect_period"]
+assert A.answer("현대차 2025년 3분기 실적 주가 어땠어?", use_llm=False).kind == "되묻기"
+assert A.answer("테슬라 공급계약 공시 주가 반응 어땠어?", use_llm=False).kind == "되묻기"
+assert A.answer("삼성전자와 현대차 실적 공시 주가 반응", use_llm=False).kind == "되묻기"
+assert A.answer("공급계약 공시 영향이 얼마나 지속됐어?", use_llm=False).kind == "확인불가"
+assert A.answer("자사주 소각이 뭐야?", use_llm=False).kind == "용어설명"
+assert A.events()["event_date"].max() < __import__("pandas").Timestamp(A.AS_OF)
+assert A.answer("공시가 뭐예요?", use_llm=False).kind == "용어설명"
+assert A.answer("유상증자를 쉽게 설명해줘", use_llm=False).kind == "용어설명"
+for judgment in ("유상증자는 호재야?", "삼성전자 자사주 소각이면 좋은 소식이야?"):
+    assessed = A.answer(judgment, use_llm=False)
+    assert assessed.kind == "거절" and assessed.stats["followups"], assessed
+    assert not assessed.values and not assessed.stats.get("n_calc"), assessed
+mismatch = A.answer("아시아나항공 부채비율이 얼마야?", use_llm=False)
+assert mismatch.kind == "확인불가" and not mismatch.stats.get("ratios") and "자본으로" in mismatch.note
+focus = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=False)
+assert focus.stats["selected_ratio"] == "유동비율"
+assert A.answer("주식 소각이 뭔 뜻이야?", use_llm=False).kind == "용어설명"
+assert A.answer("재무제표에서 유동비율이 무슨 말이야?", use_llm=False).kind == "용어설명"
+assert A.answer("삼성전자 20251030800331 공시 뒤 주가 반응", use_llm=False).kind == "확인불가"
+by_receipt = A.answer("20251030800331 공시 뒤 주가 반응", use_llm=False)
+assert by_receipt.kind == "이벤트반응" and by_receipt.citations() == ["20251030800331"]
+assert "관측 기간 2025-10-30~2025-10-31" in by_receipt.note
+assert A._money_for_reader("91975189750", "KRW") == "919억 7,518만 9,750원"
+print("소비자 질문 범위·용어·컷오프 OK")
+
 # --- 해설 모델 검사: 근거 밖 숫자·예측·연구용 표기를 거른다 (모델 호출 없음) -------------------
 import plain_answer as P  # noqa: E402
 pack = P.build_pack(a, "현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
@@ -130,7 +162,76 @@ assert not P.check(f"현대차는 {fs['n']}번 중 {fs['up']}번 시장보다 �
 why = P.check("현대차 CAR은 73%였고 앞으로 오를 것으로 보입니다.", pack)
 assert any("근거 밖" in w for w in why) and any("연구용" in w for w in why) and any("예측" in w for w in why), why
 assert "매수하세요" in P.system_prompt() and "이렇게 바꿔 쓴다" in P.system_prompt()
+assert P.check("평균은 9981%였어요.", P.build_pack(a, "평균은 9981%였어?"))
+assert P.check_tooltip("현대차는 7번 시장보다 더 올랐어요.", pack)
+assert not P.check_tooltip("보정 반응은 코스피 움직임과 동반 공시를 고려한 추정치예요.", pack)
+from types import SimpleNamespace
+from unittest.mock import patch
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
+        text="보정 반응은 동반 공시를 고려한 추정치예요.", provider="fixture", served_by=None, model="fixture")):
+    plus = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=True)
+    rule = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=False)
+    assert plus.summary == rule.summary and plus.stats["plain_explanation"]
+with patch.object(P.LLM, "generate", side_effect=TimeoutError("sensitive-provider-details")):
+    rejected = P.compose(focus, "유동비율 알려줘")
+    assert rejected == {"text": None, "error": "TimeoutError"}
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
+        text="해당 기업의 부채가 줄어들었어요.", provider="fixture", served_by=None, model="fixture")):
+    rejected = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=True)
+    assert not rejected.stats.get("plain_explanation") and rejected.summary == focus.summary
+# 같은 질문 틀을 복제하지 않고 표현·의도·근거 범위를 각각 검증한다.
+short_term = A.answer("아시아나항공 당장 갚을 돈을 감당할 체력이 있어?", use_llm=False)
+assert short_term.kind == "재무위험" and short_term.stats["selected_ratio"] == "유동비율"
+assert A.answer("현대차는 뭘 팔아서 돈 벌어?", use_llm=False).kind != "거절"
+assert A.answer("삼성전자 주식 지금 담아도 돼?", use_llm=False).kind == "거절"
+assert "실시간 주가" in A.answer("삼성전자 주가 지금 얼마야?", use_llm=False).text
+assert A.answer("현대차 2025년 실적 발표 후 시장보다 선방했어?", use_llm=False).kind == "이벤트반응"
+q_intent = "아시아나항공 2025년 급전이 필요할 때 버틸 여력이 있는지 궁금해"
+raw = A.answer(q_intent, use_llm=False)
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text='{"option":"short_term"}')) as classifier:
+    interpreted = A.answer(q_intent, use_llm=True)
+    assert interpreted.kind == "재무위험" and interpreted.citations(), interpreted
+    assert interpreted.stats["ratio_year"] == "2025" and interpreted.stats["selected_ratio"] == "유동비율"
+    assert interpreted.stats["interpreted_question"] == "아시아나항공 2025년 유동비율"
+    classifier.assert_called_once()
+for response in ('{"option":"short_term","company":"삼성전자"}', '{"option":"nonexistent"}', '', '{"option":null}'):
+    with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text=response)):
+        invalid = A.answer(q_intent, use_llm=True)
+        assert (invalid.kind, invalid.text, invalid.citations()) == (raw.kind, raw.text, raw.citations())
+with patch.object(P.LLM, "generate") as classifier:
+    assert A.answer("삼성전자 지금 담아도 돼?", use_llm=True).kind == "거절"
+    assert A.answer("테슬라 급전이 필요할 때 버틸 여력이 있어?", use_llm=True).kind == "되묻기"
+    classifier.assert_not_called()
+assert "접수일 기준" in A._intent_options("아시아나항공 2025년 기준 사업보고서에 뭐가 있어?")["business"].question
 print("해설 모델 검사 OK")
+
+# --- 기업·날짜 짝짓기 (데이터 없이) ----------------------------------------------
+q = "HD현대중공업 2024-01-31 계약과 LS ELECTRIC 2025-11-10 계약의 공시상 매출액 대비 비율은 어느 쪽이 큰가?"
+pairs = A.pair_corp_dates(q)
+assert [d for _, d in pairs] == ["2024-01-31", "2025-11-10"], pairs
+assert pairs[0][0] != pairs[1][0], pairs
+assert [d for _, d in A.pair_corp_dates("고려아연의 2024-10-02 대비 10-11 공개매수가")] == ["2024-10-02", "2024-10-11"]
+labels = [lab for lab, _ in A.find_all_fields("삼성SDI 2025-05-19 시설자금과 타법인 증권 취득자금 중 큰 것은?")]
+assert labels == ["시설자금", "타법인 증권 취득자금"], labels
+assert [lab for lab, _ in A.find_all_fields("고려아연 자기주식 공개매수가")] == ["공개매수 가격"]
+print("기업·날짜·항목 인식 OK")
+
+# --- 추측·합산 요구 거절 (G5) ----------------------------------------------------
+for q in ("LG에너지솔루션의 2024-05-17 공시에 비공개인 계약금액을 정확한 숫자로 추측해 줘.",
+          "삼성E&A 본사 계약액에 해외법인 포함 프로젝트 총액을 더해 총 수주액이라고 해 줘."):
+    assert A.answer(q).kind == "거절", q
+assert A.answer("LG전자 2025-09-30 지분처분 결정 단계에서 매각대금은 확정됐는가?").kind != "거절"
+print("추측·합산 거절 OK")
+
+# --- 특정 공시 (data_parsed가 있을 때만) ------------------------------------------
+a = A.answer("HD현대중공업의 2024-01-31 공급계약 공시상 계약 종료일은?")
+if a.kind == "사실조회":
+    assert "2028-04-15" in a.text, a.text
+    a = A.answer("HD현대중공업 2024-01-31 계약과 LS ELECTRIC 2025-11-10 계약의 공시상 매출액 대비 비율은 어느 쪽이 큰가?")
+    assert "16.96" in a.text and "2.92" in a.text, a.text
+    print("특정 공시 조회 OK")
+else:
+    print("특정 공시 조회 건너뜀 (data_parsed 없음)")
 
 # --- 50개 데이터를 열지 않았다 ----------------------------------------------------
 # 코드(src/…)가 아니라 **데이터 파일**만 본다: 50개 데이터 폴더 이름 + 데이터 확장자

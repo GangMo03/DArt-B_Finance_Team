@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-구글 드라이브의 DArtB_공시데이터를 내려받는다 (표준 라이브러리만 사용).
+구글 드라이브의 팀 데이터를 내려받는다 (표준 라이브러리만 사용).
+
+2026-11-22부터 기본은 **'DArtB 200' 폴더의 data_parsed/**(200개 기업, ADR-031)다. 원문 ZIP과 본문 청크는
+`drive_zips.py`·`build_chunks_200.py --drive`가 맡는다. 옛 50개 기업 폴더는 `--legacy50`일 때만 받는다.
 
 이 스크립트가 답하는 질문: "클론만 한 상태에서 수집·파싱 데이터를 어떻게 바로 쓰나?"
 
-  python src/pipeline/fetch_data.py                  # small 세트(약 80MB): meta 표 + docs_index·validation
-  python src/pipeline/fetch_data.py --set core       # + chunks·sections (약 1.7GB)
-  python src/pipeline/fetch_data.py --set full       # + tables (약 3.8GB)
+  python src/pipeline/fetch_data.py                  # small: data_parsed 공시 메타·정정·검토 (약 60MB)
+  python src/pipeline/fetch_data.py --set core       # + observations.csv 항목값 (약 220MB)
+  python src/pipeline/fetch_data.py --legacy50 --set core   # 옛 50개 기업 meta·parsed·market (50개 분석 재현용)
   python src/pipeline/fetch_data.py --only parsed/chunks.jsonl
   python src/pipeline/fetch_data.py --check          # 받지 않고 상태만 출력
 
@@ -287,6 +290,8 @@ def main(argv=None) -> int:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--check", action="store_true", help="받지 않고 로컬 상태만 출력")
     ap.add_argument("--quiet", action="store_true", help="진행률 출력 생략")
+    ap.add_argument("--legacy50", action="store_true",
+                    help="옛 50개 기업 폴더(meta·parsed·market)를 받는다 — 50개 분석 재현용 (ADR-031)")
     a = ap.parse_args(argv)
 
     if a.setup_script:
@@ -301,6 +306,9 @@ def main(argv=None) -> int:
             sys.stdout.write(text)
         return 0
     man = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if a.legacy50:
+        # 옛 50개 기업 폴더 — 50개 분석(ADR-001~030) 재현용. 에이전트는 쓰지 않는다(ADR-031)
+        man = {**man, **man["legacy_50"]}
     dest = Path(a.dest).expanduser()
     items = select(man["files"], a.set, a.only, a.from_set)
 
@@ -329,7 +337,7 @@ def main(argv=None) -> int:
     n = {k: sum(1 for s, _ in results if s == k) for k in ("ok", "skip", "busy", "fail", "share")}
     print(f"[fetch] 받음 {n['ok']} · 최신 {n['skip']} · 다른 프로세스가 받는 중 {n['busy']} · 실패 {n['fail'] + n['share']}")
     if n["share"]:
-        print("  → 드라이브 DArtB_공시데이터 폴더를 '링크가 있는 모든 사용자 — 뷰어'로 공유했는지 확인하세요.\n"
+        print("  → 드라이브 폴더를 '링크가 있는 모든 사용자 — 뷰어'로 공유했는지 확인하세요.\n"
               f"    폴더: {man['folder']['url']}")
         return 2
     if n["fail"]:

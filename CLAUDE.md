@@ -31,10 +31,12 @@
 
 - **어떤 파일에 무엇이 들었는지는 `docs/데이터-구조.md`를 먼저 본다.** 파일별 열 설명·실제 예시값·조인 방법·자주 하는 실수가 한 곳에 있다.
 
-- 원본은 구글 드라이브 `DArtB_공시데이터` 폴더(ADR-006). 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
+- **원본은 구글 드라이브 'DArtB 200' 폴더다**(2026-11-22 변경, ADR-031): <https://drive.google.com/drive/folders/1uBrhc5wYBAtITdng5s4NdmDFLbwPciOg> — `2022`~`2026/{회사}({corp_code}) - {업종}/MMDD_{공시명} ({rcept_no}).zip`(원문 ZIP 약 1.8만 개) + `data_parsed/`. 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
+  - 받기: `fetch_data.py`(data_parsed) → `drive_zips.py --index`(원문 ZIP 목록) → `build_chunks_200.py --drive`(원문 → 본문 청크 `parsed_200/`)
+  - **옛 50개 기업 폴더(`DArtB_공시데이터`)는 기본에서 뺐다.** 아래 50개 파일 설명은 50개 분석(ADR-001~030)을 재현할 때만 해당하고, 받으려면 `fetch_data.py --legacy50`.
 - **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
-- **로컬**: `python src/pipeline/fetch_data.py --set core` (small 80MB / core 1.7GB / full 3.8GB).
-- 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, **같은 공시 기준 일치율 99.9%**(3,566건 중 3,563) / 전체 99.2%(4,006건 기준)). **parsed/는 2026-11-12 재파싱분**(파서 버그 14종 수정, 수정 전 95.0%)이고 **`validation.csv`만 2026-11-19 재검증분**이다 — 재무 계정 선택 기준이 `account_id`로 바뀌었다(ADR-019). 일치율을 말할 때는 분모와 `대조기준`을 같이 말한다: `docs/데이터-구조.md`.
+- **로컬**: `python src/pipeline/fetch_data.py --set core` (data_parsed small 60MB / core 220MB). 50개 데이터는 `--legacy50 --set core`(1.7GB).
+- (50개 분석용, `--legacy50`) 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, **같은 공시 기준 일치율 99.9%**(3,566건 중 3,563) / 전체 99.2%(4,006건 기준)). **parsed/는 2026-11-12 재파싱분**(파서 버그 14종 수정, 수정 전 95.0%)이고 **`validation.csv`만 2026-11-19 재검증분**이다 — 재무 계정 선택 기준이 `account_id`로 바뀌었다(ADR-019). 일치율을 말할 때는 분모와 `대조기준`을 같이 말한다: `docs/데이터-구조.md`.
 - **주가·지수 패널은 `market/`에 있다** (2026-11-08 승문 추가, ADR-011 표준 형식): `prices.csv`(종가·거래량), `indices.csv`, `market_of.csv`, `calendar.csv` + 품질 점검(`quality_report.md`·`price_issues.csv`·`price_coverage.csv`). `fetch_data.py --set small`에 포함된다. 유니버스 50개가 `universe.csv`와 정확히 일치함을 확인했다(2026-11-10).
 - **`prices.csv`에는 `volume`이 있고, `stock_returns()`가 거래량 0인 날(거래정지)을 결측으로 돌린다**(ADR-012). 종가만 넘기면 정지일이 수익률 0으로 들어가 가짜 비정상수익률이 쌓인다.
 - `meta/events_base.csv`·`event_counts.csv`는 코스피 교체(ADR-008) 전 산출물일 수 있으니 `universe.csv`와 대조 후 쓴다.
@@ -80,6 +82,7 @@ src/pipeline/       공시 수집·파싱 + 데이터 받기·품질점검
                       dart_collect.py  dart_parse.py  fetch_data.py
                       check_parse_quality.py  inspect_figures.py  cloud_setup.sh
                       check_pipeline.py — 재현성 점검(데이터 버전·파싱 품질·잠금 준수)
+                      build_chunks_200.py — 200개 기업 본문 청크(parsed_200/, ADR-031 후속)
 src/analysis/       결정적 계산 모듈 (+ 테스트 4개)
                       event_study.py  risk_metrics.py  panel.py  keys.py  paths.py
   advanced/           통계 고도화 21개 모듈 (ADR-020·021·023~028) + test_advanced.py

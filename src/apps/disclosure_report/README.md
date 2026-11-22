@@ -6,29 +6,52 @@
 - 만든 사람: 경모 (2026-11-19). **앱 영역은 병익 담당**이라 인수인계 전제로 만들었습니다 — 화면 구성·배치는 바꾸셔도 됩니다
 - P0(생성기 `src/agent/report.py`)가 만든 JSON을 **읽어서 보여 주는 것**이 이 앱의 전부입니다
 
-## 띄우기
+## 다른 PC에서 공시 에이전트 열기
 
-```bash
-pip install -r src/apps/disclosure_report/requirements.txt
-streamlit run src/apps/disclosure_report/app.py
+리포지터리 루트에서 Python 3.13으로 실행합니다. PowerShell에서는 다음 명령을 사용합니다.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r src/apps/disclosure_report/requirements.txt
+$env:DARTB_DATA = Join-Path $PWD 'data/DArtB_공시데이터'
+.\.venv\Scripts\python.exe src/pipeline/fetch_data.py --set core
+.\.venv\Scripts\python.exe -m streamlit run src/apps/disclosure_report/app.py
 ```
 
-화면이 **두 장**입니다. 왼쪽 메뉴에서 고릅니다.
+왼쪽 메뉴에서 **공시 에이전트**를 엽니다. 접속 주소는 [http://localhost:8501/공시_에이전트](http://localhost:8501/공시_에이전트)입니다. 팀 드라이브를 이미 동기화했다면 `DARTB_DATA`에 `data_parsed` 폴더를 포함한 **내 PC의 폴더 경로**를 지정하고 다운로드 명령을 생략할 수 있습니다. 팀원이 같은 데이터로 재현하려면 같은 `data_parsed`와 `parsed_200` 스냅샷을 사용합니다. 화면 테마와 공유 분석 자료는 Git으로 받습니다.
 
-| 메뉴 | 무엇을 하나 | 파일 |
-|---|---|---|
-| **app**(기본) | 공시 **1건**을 골라 "무슨 일이 있었고 주가가 어떻게 반응했나" | `app.py` |
-| **공시 에이전트** | **말로 물어보기** — 질문 → 과거 유사 공시의 반응 범위 + 근거 | `pages/1_공시_에이전트.py` |
+| 에이전트 기능 | 필요한 자료 |
+|---|---|
+| 과거 주가 반응, 재무비율, 용어 | 리포지터리에 포함된 200개 기업 자료 및 용어집 |
+| 최근 공시, 공시 표에 적힌 수치 | `data_parsed/filings.csv`, `data_parsed/observations.csv` |
+| 공시 원문에서 기업 정보 찾기 | 정리된 본문 `parsed_200/chunks.jsonl`과 `parsed_200/offsets.json` |
 
-필요한 것 — `fetch_data.py --set small` 다음 `build_event_panel.py`가 만든 산출물입니다.
+팀에 본문 검색 자료가 있으면 두 파일을 함께 복사합니다. 한화시스템 공급계약 예시를 직접 준비할 경우 아래 명령으로 드라이브의 원문을 찾아 본문 검색 자료를 만듭니다. `--index`는 드라이브의 기업 폴더를 훑으므로 최초 실행에 시간이 걸립니다. 같은 원문 ZIP이 이미 있으면 `--index`와 `--get`을 생략하고 마지막 줄에 `--zip-dir '원문 ZIP이 있는 폴더'`를 추가합니다.
 
-| 파일 | 쓰임 | 없으면 |
-|---|---|---|
-| `analysis_market_adj/event_panel.csv` | 사건·CAR·재무·유형 | **못 띄웁니다** (안내 문구를 보여 주고 멈춤) |
-| `analysis_market_adj/ar_panel.csv.gz` | 경로 그래프 | 그래프만 빠지고 나머지는 나옵니다 |
-| `parsed/chunks.jsonl`·`tables.jsonl` | ② 공시 원문 수치 | ②가 "집계 없음"으로 빕니다 |
+```powershell
+.\.venv\Scripts\python.exe src/pipeline/drive_zips.py --index
+.\.venv\Scripts\python.exe src/pipeline/drive_zips.py --get 20260420800684
+.\.venv\Scripts\python.exe src/pipeline/build_chunks_200.py --receipt 20260420800684
+```
 
-데이터 위치는 `DARTB_DATA` 또는 `data/DArtB_공시데이터`에서 찾습니다(`src/analysis/paths.py` 규약).
+본문 검색 자료가 없거나 원문을 확보하지 못한 공시는 조회 범위와 DART 링크를 보여 줍니다. 날짜를 모르는 경우에는 기업 이름과 궁금한 항목을, 날짜를 아는 경우에는 접수일 또는 접수번호를 넣으면 조회 범위를 좁힐 수 있습니다.
+
+### 발급받은 API 키로 쉬운 해설 켜기
+
+리포지터리 루트의 `.env`에 공급자 하나를 설정합니다. 예를 들어 OpenAI 키를 발급받았다면 `MODEL_EXPLAIN=openai`와 `OPENAI_API_KEY=` 뒤에 키를 입력합니다. Anthropic은 `anthropic`과 `ANTHROPIC_API_KEY`, Gemini는 `google`과 `GEMINI_API_KEY`를 사용합니다. 계정에서 모델을 지정해야 하면 `MODEL_EXPLAIN=공급자:모델ID` 형식으로 설정할 수 있습니다. `.env`의 기존 데이터 경로와 다른 설정은 유지하세요.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
+.\.venv\Scripts\python.exe src/agent/llm.py --probe
+.\.venv\Scripts\python.exe src/agent/plain_answer.py "유상증자와 무상증자는 뭐가 달라?"
+```
+
+`--probe`는 키의 존재와 SDK 설치 여부를 확인하고, 마지막 명령은 실제 공급자에 요청 한 건을 보냅니다. 해설이 나오면 Streamlit을 다시 실행합니다. 도구가 고른 사실·수치·DART 링크는 기본 답변에 표시하고, 검증을 통과한 해설은 **쉽게 읽는 법**에 표시합니다. 키가 없거나 해설 요청이 지연되면 기본 답변을 제공합니다. 기본 답변만 쓰려면 `.env`에 `DARTB_NO_LLM=1`을 설정합니다.
+
+### 개별 공시 리포트
+
+기본 메뉴 `app.py`의 리포트는 기존 50개 기업 연구용 화면입니다. `fetch_data.py --legacy50 --set small`과 `build_event_panel.py`로 만든 `analysis_market_adj/event_panel.csv`가 필요합니다. `ar_panel.csv.gz`가 있으면 개별 사건의 주가 경로 그래프도 표시합니다. 200개 기업 에이전트만 실행할 때는 이 자료가 필요하지 않습니다.
 
 ## 두 겹으로 보여 준다 — "쉬운 보기"와 "자세히 보기"
 
@@ -111,49 +134,23 @@ streamlit run src/apps/disclosure_report/app.py
 돌려준 것을 배치만 합니다(철칙 2). **2026-11-22 일반 투자자 피드백으로 순서·말을 바꿨습니다** —
 "결론부터, 물어본 기업부터, 전문 용어 없이".
 
-| 순서 | 내용 | 가져오는 곳 |
-|---|---|---|
-| ① 결론 | 쉬운 말 문단 + 배지(`AI 해설 · 숫자 검증 통과` / `요약`). 기업 이야기 → "참고로 200개 기업 전체" 두 문단 | `agent200` 규칙 문장, 키가 있으면 `plain_answer.compose` |
-| ② 물어본 기업 | 몇 번 중 몇 번 시장보다 올랐나 · 가운데 값 · **영업이익 늘었을 때/줄었을 때** · 날짜별 막대(색 = 실적 방향) · **사례 전부** 표(실적 증감·반응·DART 링크) | `stats.firm_summary`·`firm_cases` |
-| ③ 200개 기업 전체 | "현대차만의 숫자가 아닙니다" 설명 + 세부 공시별 평균 표(믿을 만한가) + 전체 숫자 3개 + 분포 그림(기업 질문이면 접음) | `stats.cell_rows`·`n_calc` … |
-| ④ 읽을 때 주의 | 4줄, **접지 않는다**(접힌 제목만 있으면 빈 섹션처럼 보인다) | 화면 상수 `LIMITS` |
-| ⑤ 연구용 상세 | CAR·%p·표준오차·접수번호 — 접어 둔다 | `stats_block`·`basis_block` |
+| 순서 | 소비자 화면 |
+|---|---|
+| 처음 | 용어, 공시 원문과 금액, 주가 반응, 재무비율 예시 질문 |
+| 답변 | 질문에서 지정한 기업과 기간을 먼저 표시. 기업 사례 숫자·표본 주의·전체 비교를 순서대로 제공 |
+| 근거 | 재무비율이나 공시 항목 답변 바로 아래에 해당 DART 원문 링크 제공. 주가 반응은 사례별 원문 제공 |
+| 시각화 | 기업의 과거 사례는 점 그래프, 유형 전체는 구간별 건수를 막대로 표시 |
+| 자세히 | 사례표·검정 기간·계산 기준을 펼쳐서 확인 |
 
-**디자인**: `docs/design/gongsignal-ui/tokens.css`(민주, PR #63 v3)를 페이지 CSS로 입혔다 — Pretendard, 흰 배경 + 상단 오로라,
-라임은 섹션 라벨·요약 왼쪽 선에만, 13px 카드·칩·하단 고지("과거 반응일 뿐 투자 권유가 아니에요"), "다음으로 살펴볼 시그널" 후속 질문 3개.
-**예외**: 반응 숫자는 상승 빨강·하락 파랑(+▲▼) — 2026-11-22 피드백, 디자인 README에 기록. 설명 수준 칩(쉽게/자세히)은 아직 안 붙였다.
-요약 문단은 해석 1~2문장만 쓰고 숫자는 카드가 맡는다. 첫 화면에 "영업이익 늘었을 때 vs 줄었을 때" 점 그림이 보인다.
-**2차(11-22): 기본으로 펼친 영역을 절반으로** — 기업 사례 표·날짜순 막대는 "과거 사례 N건 상세 표 보기"로 접고,
-기업 질문의 200개 비교는 2행 표만 남겼다(큰 카드·비율 막대·분포 그림은 유형만 물었을 때만). 조건 알약 4개는 한 줄 글자로,
-'읽을 때 주의' 4줄·사이드바 경고는 하단 고지 2줄로 합쳤다. 표의 실적 칸은 "영업이익 -20.8%"처럼 짧게(기준은 열 제목).
-**3차(11-22)**: 비율 막대는 막대 안에 %만(횟수는 카드가 말함), 카드 좌우 모두 "N번 중 X%". 200개 비교 표도 기업 카드와 같은
-**가운데 값 + 코스피보다 오른 비율**로 통일 — 평균(승문 ③효과)과 '우연인가' 판정은 결론 문장·연구용 상세에만. 점 그림 아래에
-가장 튀는 사례 하나를 짚는다(이유는 지어내지 않음). 사이드바·후속 질문 버튼 글자 = 실제 질문 문장. 섹션 라벨은 한국어(SIGNAL 뺌).
-
-화면 말 바꾸기: CAR → "공시 직후 이틀 동안 코스피 대비 움직임", 깨끗한 CAR → "같은 날 다른 공시 영향을 뺀 반응",
-0과 구분됨 → "우연으로 보기 어려운 차이", 중앙값 → "가운데 값". 전체 표는 `src/agent/prompts/쉬운답변_가이드.md`.
-
-**실적 증감**은 `datasets_200.load_earnings_basis()`가 잠정실적 본문의 당기·전년동기 금액으로 붙인다. 2025-10 이후
-일부 공시는 '전년동기' 칸이 증감률로 읽혀 있어 1년 전 공시 금액으로 보완한다 — `_workspace/p6_경모_잠정실적-전년동기-파싱오류_판단요청.md`.
-
-**AI 해설(LLM)**: `MODEL_EXPLAIN`(예: `anthropic`)과 그 공급자 키가 있으면 `src/agent/plain_answer.py`가 결론 문단을 다시 쓴다.
-시스템 프롬프트 = 쉬운답변 가이드 + 용어집(`docs/dictionary/`) + 골든셋 공통 금지 표현. 답의 **모든 숫자를 근거 묶음과 대조**하고,
-예측 표현·연구용 표기(CAR·%p·0과 구분…)가 있으면 1회 다시 쓰게 한 뒤 그래도 걸리면 버리고 규칙 문장을 낸다.
-`DARTB_NO_LLM=1`이면 키가 있어도 부르지 않는다(테스트·리허설).
-
-- **진행 단계를 보여 줍니다** — `st.status`로 "과거 공시를 찾는 중 → 통계 계산"을 띄웁니다.
-  색인을 만드는 질문은 몇 초 이상 걸리고, 단계를 숨기면 멈춘 줄 압니다
-- **같은 질문은 다시 계산하지 않습니다** — `st.cache_data`(답변, 1시간) ·
-  `st.cache_resource`(공시 메타 `docs_index.csv`). 같은 질문에 다른 숫자가 나오면 안 됩니다
-- **키가 없어도 정상 작동합니다.** 왼쪽 칸에 "AI 해설: 켜짐/꺼짐"이 뜨고, 꺼져 있으면
-  규칙 요약으로 답합니다. **키 값은 화면·로그에 쓰지 않습니다** — `llm.probe()`가 설계상
-  bool만 돌려주고, 테스트가 가짜 키를 넣어 화면에 새지 않는지 확인합니다
-- **예측 요구는 거절합니다.** "오를까요?"는 `answer.py`의 거절 경로로 가고, 유형을 알 수 있으면
-  과거 분포를 대신 보여 줍니다(철칙 4)
-
-> **느린 질문이 있습니다.** 정기보고서 본문을 넓게 훑는 질문(예: `한국전력 분기보고서 …`)은
-> 색인에 분 단위가 걸립니다. 시연 질문은 **유형이 좁혀지는 것**으로 고르고 캐시를 미리
-> 만들어 두세요(`python src/agent/answer.py "<질문>"`을 한 번 돌리면 색인 캐시가 생깁니다).
+- 질문창 위의 **간단히 / 자세히**에서 설명 수준을 바꿀 수 있다. ‘그 회사’는 앞 답변에서 다룬 기업, ‘그 공시’는 앞 답변에 근거 공시가 한 건일 때 해당 접수번호를 이어서 사용한다.
+- 기업의 주요 사업·제품·계약 목적 같은 질문은 공시 본문에서 찾는다. 보고서와 연도를 함께 지정하면 보고 대상 연도를, 접수일을 명시하면 공개 시점을 기준으로 찾는다. 뽑은 원문 대목과 출처를 함께 보여 준다.
+- **보정 반응**은 공시 당일과 다음 거래일의 코스피 대비 움직임을 동반 공시 모형으로 조정한 추정치다. 사례표에서 보정 전 코스피 대비 값도 확인할 수 있다. 특정 날짜나 기간으로 물으면 접수일로 사례를 고르고, 전체 기간의 추정 평균은 해당 기간의 답에 인용하지 않는다.
+- **실적 증감**은 `datasets_200.load_earnings_basis()`가 잠정실적 본문의 당기·전년동기 금액으로 붙인다. 분류 대조 중인 일부 공시 때문에 영업이익 증감별 추정 평균을 화면에서 보류한다.
+- 재무비율은 기준일까지 공개된 보고서에서 가져온다. 같은 기간 비교 표본 전체가 기준일까지 공개된 경우만 요청에 따라 상대점수와 순위를 안내한다.
+- 질문이 모호할 때 설정된 해설 API로 조회 유형을 고를 수 있다. 회사명·기간·접수번호는 원래 질문에서 가져오고, 결과가 원문이나 분석 자료로 확인된 경우에만 해석한 질문과 함께 표시한다. 예를 들어 “당장 갚을 돈을 감당할 수 있어?”는 유동비율, “시장보다 선방했어?”는 해당 공시 뒤 과거 주가 반응으로 연결한다.
+- 팀이 확정한 [소비자 용어집](../../../docs/dictionary/공시용어_설명.md)으로 용어 정의와 비교, 예시를 제공한다. 해설 요청에는 관련 용어 정의와 질문 종류만 보내며, 골든셋 정답은 채점에서만 읽는다.
+- 날짜나 접수번호를 넣은 주가 질문은 해당 공시의 이틀간 코스피 대비 움직임과 동반 공시 보정 추정치를 구분해 표시한다. 공시 여러 건이 매칭되면 선택할 수 있게 한다.
+- 공시 항목 조회에는 `data_parsed/filings.csv`와 `data_parsed/observations.csv`가 필요하다. 데이터가 없거나 같은 항목에 후보가 여러 개 나오면 화면에 이유를 알려 준다.
 
 > `pages/`를 쓰는 이유: `app.py`가 `st.navigation`을 쓰지 않는 한 장 앱이라 `pages/` 자동
 > 인식이 그대로 동작하고, 앱 본문을 건드리지 않아도 됩니다. 나중에 `st.navigation`으로
@@ -164,7 +161,7 @@ streamlit run src/apps/disclosure_report/app.py
 ```bash
 python src/apps/disclosure_report/tests/test_plain.py       # 판정 기준·문장 틀 11개
 python src/apps/disclosure_report/tests/test_app.py         # 리포트 화면 7개
-python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화면 8개
+python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화면
 ```
 
 합성 산출물을 임시 폴더에 만들고 `DARTB_DATA`로 가리켜 돌립니다 — **드라이브 데이터 없이 CI에서도 같은 결과**가 나와야 합니다. 보는 것: 섹션이 다 뜨는지, 지표가 패널 값 그대로인지, 표본 부족을 경고하는지, 유사 사례 목록이 비교 집단과 같은지, 없는 접수번호에 오류를 보여 주는지.
@@ -172,3 +169,5 @@ python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화�
 에이전트 화면 테스트가 보는 것: 숫자가 `answer.py` 값과 **같은지**(화면에서 다시 계산하지 않는지), 예측 요구와 범위 밖 기업을 **거절하는지**, 방향 판정이 화면에 **있는지**, 금지 표현이 없는지(`report.check_banned` — 생성기와 같은 함수), **키 값이 새지 않는지**, 같은 질문에 같은 숫자가 나오는지.
 
 > 이 테스트가 실제 버그를 하나 잡았습니다 — 같은 질문을 두 번 물으면 같은 인자로 만든 그림이 두 개 생겨 Streamlit이 "같은 자동 ID" 오류로 화면을 멈췄습니다. 그림·표에 답변 순서를 `key=`로 넣어 고쳤습니다.
+
+200개 에이전트의 골든셋 채점은 `python eval/run_agent200_predictions.py --out data/agent200_predictions.jsonl` 후 `python eval/score.py --pred data/agent200_predictions.jsonl --scope all --include-unverified`로 실행합니다. `data/`는 먼저 만들어 둡니다. 자동 채점을 통과한 답과 표현·근거의 수동 검토가 필요한 답을 구분합니다. `--with-llm --detail data/agent200_detail.jsonl`을 함께 쓰면 해설은 별도로 확인할 수 있습니다.
