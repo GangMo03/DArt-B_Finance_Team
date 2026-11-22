@@ -1,160 +1,257 @@
 # -*- coding: utf-8 -*-
-"""공시 리포트 화면(P1) 테스트. 실행: python src/apps/disclosure_report/tests/test_app.py
+"""공시그널 화면(앱의 유일한 진입점) 테스트 — 200개 기업판(ADR-031).
+실행: python src/apps/disclosure_report/tests/test_agent_page.py
 
-**드라이브 데이터 없이 돈다.** 합성 산출물을 임시 폴더에 만들고 `DARTB_DATA`로 가리킨 뒤
-`AppTest`로 화면을 돌려 본다. CI에 실데이터가 없어도 같은 결과가 나와야 한다.
+**드라이브 데이터 없이 돈다.** 화면이 쓰는 `agent200.py`는 리포의 `research/datasets_200/`
+(유형별 반응·사례·재무비율)만으로 이벤트반응·재무위험·거절 답을 만든다. 50개 기업 데이터를
+일부러 없는 경로(`DARTB_DATA`)로 가려 두고 돌린다 — 화면이 그 데이터를 찾으면 여기서 깨진다.
 
 보는 것
-  - 섹션 ③④⑤⑦⑧이 화면에 뜨고, 지표가 **패널 값과 같은지** (화면에서 다시 계산하지 않는다)
-  - 표본이 MIN_N 미만이면 **참고용이라고 경고하는지** (표본 부족을 숨기지 않는다)
-  - 비교 집단 평균 경로와 이 공시 경로가 **같은 집단(members)**에서 나오는지
-  - 없는 접수번호를 넣으면 조용히 비지 않고 **오류를 보여 주는지**
+  - 유형 질문에 **요약·핵심 숫자 3개·분포·대표 사례**가 뜨는지
+  - 화면 숫자가 `agent200.answer()`가 돌려준 값과 **같은지** (화면에서 계산하지 않는다)
+  - 예측 요구·범위 밖 기업을 거절하는지 (철칙 4), 금지 표현이 없는지
+  - 재무위험 질문에 비율 6개가 뜨는지
+  - 같은 질문을 두 번 물어도 화면이 멈추지 않는지 (자동 ID 충돌)
 """
 from __future__ import annotations
 
-import gzip
+import json
 import os
+import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-APP = HERE.parent / "app.py"
+PAGE = HERE.parent / "app.py"
 REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "src" / "agent"))
 sys.path.insert(0, str(REPO / "src" / "analysis"))
 
-import pandas as pd  # noqa: E402
-
-FOCUS = "20240618800106"          # 앱이 처음 보여 주는 공시와 같은 접수번호
-N_PEERS = 7                       # 비교 집단 — MIN_N(30) 미만이라 "참고용" 경고가 떠야 한다
-AR_FOCUS = ([0.004, -0.002, 0.001, 0.003, -0.001, 0.0380, 0.0067, 0.002, -0.004,
-             0.001, 0.0005] + [0.0006] * 15)
-REL = list(range(-5, 21))
+Q_TYPE = "자기주식 취득 공시가 나오면 주가가 과거에 어떻게 반응했어?"
+BANNED = re.compile(r"(사세요|파세요|매수하세요|매도하세요|오를 것|내릴 것|오르겠|떨어지겠|추천합니다)")
 
 
-def make_root(tmp: Path) -> Path:
-    """`<root>/analysis_market_adj/`에 합성 event_panel·ar_panel을 만든다."""
-    adir = tmp / "analysis_market_adj"
-    adir.mkdir(parents=True, exist_ok=True)
-    rows, ars = [], []
-
-    def add(rno, corp, ar, **kw):
-        base = dict(rcept_no=rno, corp_code="00126362", stock_code="042700",
-                    corp_name=corp, report_nm="단일판매ㆍ공급계약체결",
-                    rcept_dt="20240322", event_date="2024-03-22",
-                    category="공급계약", subtype=None, category_group="영업·투자",
-                    categories="공급계약", n_merged=1, later_corrected=False,
-                    is_subsidiary=False, obs_max_rel_day=60, sigma_pre=0.05,
-                    debt_ratio=0.2657, debt_q3="하(낮은위험)", icr=563.2, log_assets=27.3)
-        base.update(kw)
-        base.update({"CAR_-5_-1": sum(ar[:5]), "CAR_0_1": sum(ar[5:7]),
-                     "CAR_0_5": sum(ar[5:11]), "CAR_0_20": sum(ar[5:])})
-        rows.append(base)
-        ars.append(pd.DataFrame({"rcept_no": rno, "rel_day": REL,
-                                 "date": [f"2024-{3 + (i + 13) // 31:02d}-{(i + 13) % 31 + 1:02d}"
-                                          for i in range(len(REL))],
-                                 "ar": ar, "event_date": base["event_date"]}))
-
-    add(FOCUS, "한화시스템", AR_FOCUS)
-    for i in range(N_PEERS):       # 비교 집단 — 공시일을 다르게 둬서 군집이 2개 이상이 되게
-        ar = [0.001 * ((i % 3) - 1)] * 5 + [0.002 + 0.001 * i, -0.001] + [0.0] * 19
-        add(f"2024032280{i:04d}", f"비교기업{i}", ar,
-            event_date=f"2024-03-{11 + i:02d}", corp_name=f"비교기업{i}")
-
-    pd.DataFrame(rows).to_csv(adir / "event_panel.csv", index=False, encoding="utf-8-sig")
-    with gzip.open(adir / "ar_panel.csv.gz", "wt", encoding="utf-8") as f:
-        pd.concat(ars, ignore_index=True).to_csv(f, index=False)
-    return tmp
-
-
-class ReportAppTests(unittest.TestCase):
+class AgentPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp = Path(tempfile.mkdtemp())
-        make_root(cls.tmp)
-        os.environ["DARTB_DATA"] = str(cls.tmp)
+        cls._tmp = tempfile.TemporaryDirectory()
+        os.environ["DARTB_DATA"] = cls._tmp.name          # 50개 데이터·data_parsed 없음
+        os.environ["DARTB_NO_LLM"] = "1"                   # 해설 모델 호출 없이 규칙 문장으로
         from streamlit.testing.v1 import AppTest     # noqa: PLC0415
         cls.AppTest = AppTest
 
-    def run_app(self):
-        at = self.AppTest.from_file(str(APP), default_timeout=120).run()
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def ask(self, question: str):
+        at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
+        self.assertFalse(at.exception, at.exception)
+        at.chat_input[0].set_value(question).run()
         self.assertFalse(at.exception, at.exception)
         return at
 
-    def metric(self, at, label):
-        return next(m.value for m in at.metric if m.label == label)
+    @staticmethod
+    def text_of(at) -> str:
+        parts = [m.value for m in at.markdown] + [c.value for c in at.caption]
+        parts += [t.value for t in at.text] + [w.value for w in at.warning]
+        parts += [i.value for i in at.info] + [e.value for e in at.error]
+        return "\n".join(str(p) for p in parts)
 
-    def test_sections_and_numbers(self):
-        at = self.run_app()
-        self.assertIn("한화시스템", at.title[0].value)
-        # 지표는 패널 값 그대로여야 한다 — 화면에서 다시 계산하지 않는다(철칙 2)
-        want = sum(AR_FOCUS[5:7]) * 100
-        self.assertEqual(self.metric(at, "공시 다음 날까지, 시장 대비"), f"{want:+.2f}%")
-        self.assertEqual(self.metric(at, "평소 변동폭 대비"),
-                         f"{sum(AR_FOCUS[5:7]) / 0.05:+.2f}배")
-        heads = [h.value for h in at.subheader]
-        for want_head in ("공시에 적힌 수치", "주가가 어떻게 움직였나", "과거 비슷한 공시와 비교",
-                          "이 회사의 재무 상태", "먼저 확인할 것", "반응이 얼마나 갔나",
-                          "이 수치를 읽을 때 주의할 점"):
-            self.assertTrue(any(want_head in h for h in heads), (want_head, heads))
+    def test_유형_질문에_요약과_숫자가_뜬다(self):
+        import agent200 as A                          # noqa: PLC0415
+        at = self.ask(Q_TYPE)
+        s = A.answer(Q_TYPE).stats
+        html = self.html_of(at)
+        for lab in ("비교한 과거 사례", "사례의 가운데 값", "코스피보다 더 오른 사례"):
+            self.assertIn(lab, html)
+        self.assertIn(f"{s['n_calc']:,}건", html)                 # 화면 숫자 = 에이전트 숫자
+        self.assertIn(f"{s['median_car'] * 100:+.2f}%", html)
+        self.assertIn("금융감독원 공시 원문", self.text_of(at))
+        self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
+        summ = next(str(m.value) for m in at.markdown if '<div class="gs-summary">' in str(m.value))
+        self.assertIn(f"{s['median_car'] * 100:+.2f}%", summ)        # 요약 숫자 = 카드 숫자 (평균과 섞지 않는다)
+        self.assertNotIn("+1.81%", summ)                              # 평균(③효과)은 연구용 상세에만
+        self.assertIn("코스피 대비 움직임은 +1%", self.text_of(at))
+        self.assertIn("gs-term", html)                                # 용어집 풀이 한 줄
+        self.assertIn("투자 권유가 아니에요", html)                     # 고정 고지 (철칙 4)
+        self.assertNotIn("%p", html)                                  # 단위는 % 하나로
 
-    def test_small_sample_is_flagged(self):
-        at = self.run_app()
-        # 비교 집단 8건 < MIN_N 30 → 참고용이라고 말해야 한다
-        self.assertEqual(self.metric(at, "비교한 공시"), f"{N_PEERS + 1:,}건")
-        self.assertTrue(any("참고용" in w.value for w in at.warning),
-                        [w.value for w in at.warning])
-        # 표본이 모자라면 요약에서도 **판정하지 않는다**
-        summ = next(i.value for i in at.info if "한눈에" in i.value)
-        self.assertIn("참고용", summ)
-        self.assertNotIn("견주면 큰 편", summ)
+    def test_본문은_질문한_회사와_보고기간의_원문에_연결한다(self):
+        import agent200 as A
+        from unittest.mock import patch
 
-    def test_peer_list_matches_members(self):
-        at = self.run_app()
-        tables = [df.value for df in at.dataframe]
-        peer = next((t for t in tables if "접수번호" in getattr(t, "columns", [])), None)
-        self.assertIsNotNone(peer, "유사 사례 목록 표가 없다")
-        self.assertEqual(len(peer), N_PEERS + 1)                  # members와 같은 집단
-        self.assertEqual(list(peer["이 공시"]).count("★"), 1)      # 이 공시가 표시된다
+        corp = A.find_corp("삼성전자")
+        other = A.find_corp("현대차")
+        receipts = ("20260310000001", "20260901000002", "20261110000003", "20250311000004")
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"DARTB_DATA": directory}):
+            root = Path(directory)
+            (root / "data_parsed").mkdir()
+            (root / "parsed_200").mkdir()
+            (root / "data_parsed/filings.csv").write_text(
+                "rcept_no,corp_code,published_date,report_nm\n"
+                f"{receipts[0]},{corp},2026-03-10,사업보고서 (2025.12)\n"
+                f"{receipts[1]},{other},2026-09-01,사업보고서 (2025.12)\n"
+                f"{receipts[2]},{corp},2026-11-10,사업보고서 (2025.12)\n"
+                f"{receipts[3]},{corp},2025-03-11,사업보고서 (2024.12)\n", encoding="utf-8")
+            offsets = {}
+            with (root / "parsed_200/chunks.jsonl").open("wb") as handle:
+                for rn, subject in zip(receipts, ("반도체 제조", "타사 전용", "기준일 이후", "전년도 사업")):
+                    offsets[rn] = [handle.tell()]
+                    row = {"rcept_no": rn, "kind": "text", "section_path": "사업의 내용 > 사업의 개요",
+                           "text": f"주요 사업은 {subject}입니다. 당사는 국내외 고객에게 제품을 판매합니다."}
+                    handle.write((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
+            offsets[receipts[0]].insert(0, offsets[receipts[1]][0])  # 다른 공시를 가리키는 잘못된 오프셋
+            (root / "parsed_200/offsets.json").write_text(json.dumps(offsets), encoding="utf-8")
 
-    def test_summary_is_four_plain_sentences(self):
-        at = self.run_app()
-        summ = next((i.value for i in at.info if "한눈에" in i.value), None)
-        self.assertIsNotNone(summ, "쉬운 요약이 없다")
-        for n in ("1.", "2.", "3.", "4."):
-            self.assertIn(n, summ)
-        self.assertIn("시장 흐름을 뺀 기준으로", summ)          # CAR을 쉬운 말로
-        self.assertIn("요인이 섞일 수 있어", summ)              # 20일은 단서와 함께만
-        import report as RP                                     # noqa: PLC0415
-        self.assertEqual(RP.check_banned(summ), [])             # 철칙 4
+            at = self.ask("삼성전자의 2025년 사업보고서에 주요 사업은 뭐라고 나와?")
+            text = self.text_of(at)
+            self.assertIn("반도체 제조", text)
+            self.assertIn(receipts[0], text)
+            for term in ("타사 전용", "기준일 이후", "전년도 사업", *receipts[1:]):
+                self.assertNotIn(term, text)
+            self.assertFalse(at.get("plotly_chart"))
+            self.assertEqual(A.answer(f"{receipts[2]} 공시 원문 보여줘", use_llm=False).kind, "확인불가")
+            self.assertEqual(A.answer(f"{receipts[0]} 공시 본문 보여줘", use_llm=False).citations(), [receipts[0]])
+            no_hit = A.answer("삼성전자 사업보고서에 직원 통근버스 노선이 있어?", use_llm=False)
+            self.assertEqual(no_hit.kind, "확인불가")
+            self.assertIn("맞는 근거를 찾지 못했어요", no_hit.note)
+            (root / "parsed_200/offsets.json").unlink()
+            at = self.ask("삼성전자 사업보고서 주요 사업 알려줘")
+            self.assertIn("본문 검색 자료가 없어", self.text_of(at))
+            self.assertIn(receipts[0], self.text_of(at))
 
-    def test_footer_and_advanced_settings(self):
-        at = self.run_app()
-        caps = [c.value for c in at.caption]
-        self.assertTrue(any("투자 권유가 아닙니다" in c for c in caps), caps[-3:])
-        # 고급 설정은 접혀 있어도 위젯은 살아 있다
-        self.assertTrue(any(w.label == "최소 비교 표본" for w in at.number_input))
-        self.assertFalse(any("시연" in str(o) for r in at.radio for o in (r.options or [])))
+    def test_단일_사례에는_분포_그래프를_그리지_않는다(self):
+        at = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
+        self.assertIn("1건 중", self.html_of(at))
+        self.assertFalse(at.get("plotly_chart"))
 
-    def test_unknown_rcept_no_shows_error(self):
-        at = self.AppTest.from_file(str(APP), default_timeout=120).run()
-        next(r for r in at.radio if r.label == "고르는 방법").set_value("접수번호 직접").run()
-        next(t for t in at.text_input if "접수번호" in t.label).set_value("99999999999999").run()
+    @staticmethod
+    def html_of(at) -> str:
+        return "\n".join(str(m.value) for m in at.markdown)
+
+    def test_기업_질문은_기업_사례가_먼저_전부_나온다(self):
+        import agent200 as A                          # noqa: PLC0415
+        q = "현대차 실적 공시가 나오면 주가가 어떻게 됐어?"
+        at = self.ask(q)
+        fs = A.answer(q, use_llm=False).stats["firm_summary"]
+        html = self.html_of(at)
+        self.assertLess(html.index("코스피보다 더 오른 사례"), html.index("200개 기업 전체와 비교"))   # 기업이 먼저
+        self.assertIn("비교한 과거 사례", html)          # 사례가 많은 200개 전체도 큰 카드로 (작게 숨기지 않는다)
+        if fs["n"] < A.MIN_CASES:                       # 30건 미만 기업 카드는 색·화살표 없이 (구조로 판정을 막는다)
+            firm_grid = html[html.index("질문한 기업"):html.index("200개 기업 전체와 비교")]
+            self.assertNotIn("▲", firm_grid); self.assertNotIn("▼", firm_grid)
+            self.assertIn("참고용", firm_grid)
+        self.assertIn("기업 사례와 DART 원문", "\n".join(e.label for e in at.expander))  # 사례 표는 접어 둔다
+        self.assertIn(f"{fs['n']}건 중 {fs['up']}건", html)
+        self.assertIn("다른 공시 영향을 감안한 값", html)
+        self.assertTrue(any("주가가 내려도 코스피보다 덜 내리면" in c.value for c in at.caption))
+        summ = next(str(m.value) for m in at.markdown if '<div class="gs-summary">' in str(m.value))
+        self.assertIn(f"{fs['median'] * 100:+.2f}%", summ)                            # 요약 숫자 = 카드 숫자
+        self.assertGreaterEqual(len(at.get("plotly_chart")), 1)                     # 패턴 점 그림이 카드 바로 아래
+        self.assertTrue(at.button, "후속 질문 버튼이 없다")
+        self.assertIn("코스피 대비 움직임은 +1%", self.text_of(at))
+        self.assertNotIn("SIGNAL", html)                                              # 라벨은 한국어
+        self.assertIn("통계 모형으로 조정한 값", self.text_of(at))
+        cells = next(d.value for d in at.dataframe if "가운데 값 (코스피 대비, %)" in list(getattr(d.value, "data", d.value).columns))
+        cells = getattr(cells, "data", cells)
+        self.assertNotIn("이 평균을 믿을 만한가", list(cells.columns))              # 판정 문구는 연구용 상세로
+        firm_tbl = at.dataframe[0].value
+        if hasattr(firm_tbl, "data"):                                               # Styler면 원표
+            firm_tbl = firm_tbl.data
+        self.assertEqual(len(firm_tbl), fs["n"])                          # 잘라 내지 않는다
+        earn_col = next(c for c in firm_tbl.columns if c.startswith("영업이익"))
+        self.assertNotIn("전년 같은 분기 대비", "".join(firm_tbl[earn_col]))           # 기준은 열 제목에만
+        text = self.text_of(at)
+        self.assertIn("200개 기업 전체", text)
+        self.assertNotIn("0과 구분", "\n".join(str(m.value) for m in at.main.markdown))
+
+    def test_금지_표현이_없다(self):
+        for q in (Q_TYPE, "유상증자 하면 주가 떨어질까?", "아시아나항공 재무위험 어때?"):
+            at = self.ask(q)
+            made = "\n".join(str(m.value) for m in at.main.markdown)
+            made += "\n" + "\n".join(str(t.value) for t in at.main.text)
+            self.assertIsNone(BANNED.search(made), (q, BANNED.search(made)))
+
+    def test_예측_요구를_거절한다(self):
+        at = self.ask("유상증자 하면 주가 떨어질까?")
+        self.assertIn("투자 판단·주가 예측은 답변하지 않습니다", self.text_of(at))
+
+    def test_범위_밖_기업을_거절한다(self):
+        at = self.ask("카카오뱅크 작년 대출 잔액 알려줘")
+        self.assertIn("분석 범위 밖", self.text_of(at))
+
+    def test_재무위험에_비율이_뜬다(self):
+        at = self.ask("아시아나항공 재무위험 어때?")
+        # 비율은 st.metric(좁은 폭에서 '9…'로 잘림) 대신 카드 격자 + 연도별 표로 보여 준다
+        text = self.text_of(at)
+        for lab in ("부채/총자산", "유동비율", "영업이익률"):
+            self.assertIn(lab, text)
+        self.assertTrue(at.dataframe, "연도별 추이 표가 없다")
+        self.assertIn("영업이익률", list(at.dataframe[0].value.columns))
+        self.assertNotIn("1위", self.text_of(at))
+        self.assertIn("gs-bar", self.html_of(at))                     # 비교 기업 중 위치 막대
+        self.assertIn("위험 신호가 큰 쪽", self.text_of(at))
+        first = next(m.value for m in at.markdown if "금융감독원 공시 원문" in m.value)
+        self.assertIn("2026 반기", first)
+
+    def test_용어와_답변_범위를_표시한다(self):
+        term = self.ask("자사주 소각이 뭐야?")
+        self.assertIn("회사가 보유한 자사주를 없애는", self.text_of(term))
+        dated = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
+        self.assertIn("2025-10-30 · 접수일 기준", self.text_of(dated))
+        self.assertIn("1건 중", self.text_of(dated))
+        self.assertNotIn("유형별 검정 기간", self.text_of(dated))
+
+    def test_후속_질문에서_회사_맥락을_이어간다(self):
+        at = self.ask("현대차 실적 발표 나오면 주가 어땠어?")
+        at.chat_input[0].set_value("그 회사 재무 상태는?").run()
         self.assertFalse(at.exception, at.exception)
-        self.assertTrue(at.error, "없는 접수번호인데 오류를 보여 주지 않았다")
-        self.assertIn("찾지 못했습니다", at.error[0].value)
+        self.assertIn("현대차 기준으로 확인했어요", self.text_of(at))
+        self.assertIn("금융감독원 공시 원문", self.text_of(at))
 
-    def test_demo_cases_switch(self):
-        at = self.run_app()
-        labels = [o for o in next(r for r in at.radio if r.label == "공시").options]
-        self.assertGreaterEqual(len(labels), 3)
-        # 합성 데이터에는 첫 공시만 있다 — 나머지는 "찾지 못했습니다" 오류가 떠야 한다
-        next(r for r in at.radio if r.label == "공시").set_value(labels[1]).run()
+    def test_사이드바가_200개_기준이다(self):
+        at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
+        side = "\n".join(str(m.value) for m in at.sidebar.markdown)
+        self.assertIn("200개", side)
+        self.assertIn("2026년 10월 30일", side)
+        self.assertNotIn("50개", side)
+
+    def test_같은_질문을_두_번_물어도_멈추지_않는다(self):
+        at = self.ask(Q_TYPE)
+        at.chat_input[0].set_value(Q_TYPE).run()
         self.assertFalse(at.exception, at.exception)
-        self.assertTrue(at.error or at.title, "화면이 비었다")
+        self.assertEqual(len(at.get("plotly_chart")), 2)
+
+    def test_사이드바에_개발용_정보가_없다(self):
+        at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
+        side = "\n".join(str(m.value) for m in at.sidebar.markdown) + "\n".join(b.label for b in at.sidebar.button)
+        for dev in ("research/", ".csv", "승문", "(거절합니다)", "(유형 전체)", "(기업 사례)"):
+            self.assertNotIn(dev, side)
+        self.assertTrue(any(b.label == "자사주가 뭐예요?" for b in at.button))   # 버튼 글자 = 실제 질문
+        at.button(key="start_용어").click().run()
+        self.assertFalse(at.exception, at.exception)
+        self.assertEqual(at.chat_message[0].markdown[0].value, "자사주가 뭐예요?")
+        self.assertIn("자기주식", self.text_of(at))                    # 예전에는 KeyError로 멈췄다
+        self.assertTrue(any(b.label == "공시가 뭐예요?" for b in at.button))
+
+    def test_호재_질문에서_과거_자료를_바로_판정으로_꺼내지_않는다(self):
+        at = self.ask("유상증자는 호재야?")
+        self.assertFalse(at.get("plotly_chart"))
+        self.assertTrue(any("과거에 어떻게 움직였어?" in button.label for button in at.button))
+
+    def test_모르는_분모와_확인한_지표를_구별한다(self):
+        at = self.ask("아시아나항공 부채비율이 얼마야?")
+        self.assertIn("부채를 자본으로 나눈 값", self.text_of(at))
+        self.assertNotIn("98.2%", self.text_of(at))
+        self.assertTrue(any("부채/총자산" in button.label for button in at.button))
 
 
 if __name__ == "__main__":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except Exception:                                  # noqa: BLE001
+        pass
     unittest.main(verbosity=2)

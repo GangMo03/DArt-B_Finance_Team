@@ -61,7 +61,11 @@ print("라우팅·금지어 OK")
 eff = A.effects().set_index("셀코드")
 a = A.answer("유상증자 공시가 나오면 주가가 어떻게 반응했어?")
 assert "일반공모" not in a.summary, a.summary              # 8건 — 보고 대상 아님
-assert "-1.69%" in a.summary and "주주배정" in a.summary, a.summary
+assert "-1.69%" in a.text and "주주배정" in a.text, a.text      # 채점용 핵심 진술: 평균(③효과)
+# 화면 맨 위 요약: 카드·그래프와 **같은 숫자**(가운데 값·더 오른 비율)만 — 평균과 섞지 않는다 (2026-11-22)
+st_ = a.stats
+assert f"{st_['n_calc']:,}건" in a.summary and f"{st_['median_car'] * 100:+.2f}%" in a.summary, a.summary
+assert "-1.69%" not in a.summary and "'주주배정'" in a.summary and "대체로" in a.summary, a.summary
 assert int(eff.loc["SEO_RIGHTS", "보고단계_번호"]) == 1
 print("결론 ①만 OK")
 
@@ -111,8 +115,10 @@ else:
 a = A.answer("현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
 s = a.stats
 fs, cases = s["firm_summary"], s["firm_cases"]
-assert a.summary.startswith("현대차의 잠정실적 공시"), a.summary           # 화면 맨 위: 해석 1~2문장
-assert f"{fs['n']}건 중 {fs['up']}건" in a.summary and "200개" not in a.summary, a.summary
+assert a.summary.startswith("현대차가 '실적 발표' 공시"), a.summary      # 화면 맨 위: 쉬운 유형 이름
+assert f"{fs['n']}번 중 {fs['up']}번" in a.summary, a.summary
+# 기업 사례가 30건 미만이면 '말하기 어렵다' + 200개 전체를 함께 (사례가 많은 쪽을 빼먹지 않는다)
+assert (fs["n"] >= 30) or ("말하기는 어려워요" in a.summary and "200개 기업 전체" in a.summary), a.summary
 assert a.text.index("현대차") < a.text.index("200개 기업 전체"), a.text   # 채점용 핵심 진술은 숫자 전부
 assert fs["n"] == len(cases) == fs["up"] + fs["down"] >= 10, fs
 for word in ("CAR", "%p", "0과 구분", "표준오차"):
@@ -203,4 +209,35 @@ bad = sorted(p for p in OPENED
              and "/src/" not in p and "research/datasets_200" not in p)
 assert not bad, bad
 print("50개 데이터 미사용 OK")
+
+# --- 2026-11-22 소비자 화면 보완 (docs/에이전트-보완점검-20261122.md) -------------------------
+# T1·T2: 괄호 별칭 용어 — 예전에는 KeyError로 답변이 멈췄다
+for q, want in (("자사주가 뭐예요?", "자기주식"), ("자기주식이 뭐예요?", "자기주식"), ("CB가 뭐야?", "전환사채"),
+                ("전환사채가 뭐야?", "전환사채"), ("BW 뜻", "신주인수권부사채")):
+    t = A.answer(q, use_llm=False)
+    assert t.kind == "용어설명" and t.stats["term"] == want, (q, t.kind, t.stats)
+# T3: 유형 답에 용어집 풀이가 붙는다
+assert A.answer("유상증자 공시가 나오면 주가가 어땠어?", use_llm=False).stats["term_note"][0] == "유상증자"
+# T6: 200개판 유형명에도 '확인할 점'이 나온다
+import checklists as CL  # noqa: E402
+for cat in ("유상증자", "공급계약 체결", "잠정실적", "자기주식 취득(직접) · 자기주식 취득 신탁 체결", "현금·현물배당"):
+    assert len(CL.checklist(cat)) == 3, cat
+# 재무비율 위치: 비교 기업이 모두 공개된 기간에는 정본 `_위험백분위`와 같아야 한다(±1)
+src = A.ratios()
+g = src[src["분석연도"].eq("2024") & src["기간"].eq("연간") & src["재무위험상대점수"].notna()]
+for _, last in g.head(40).iterrows():
+    pct, n = A._risk_pct(src, last, A.AS_OF)
+    assert n == int(last["비교표본수"]), (n, last["비교표본수"])
+    for c, v in pct.items():
+        assert abs(v - float(last[f"{c}_위험백분위"])) <= 1.0, (last["기업명"], c, v)
+# 기준일 뒤 공개된 보고서는 비교 집단에 넣지 않는다(철칙 1)
+fin = A.answer("아시아나항공 재무 상태 어때?", use_llm=False)
+latest = src[src["분석연도"].eq(fin.stats["ratio_year"]) & src["기간"].str.startswith("반기") & src["재무위험상대점수"].notna()]
+assert fin.stats["ratio_n"] == int((latest["available_from"] <= A.AS_OF).sum()) < len(latest), fin.stats["ratio_n"]
+assert "위험 신호가 큰 쪽" in fin.summary and "1위" not in fin.summary, fin.summary
+# 재무 상태로 묶은 질문: '부채'를 기업 이름으로 읽지 않는다
+fc = A.answer("부채 많은 회사가 유상증자하면 주가 어땠어?", use_llm=False)
+assert fc.kind == "이벤트반응" and "준비 중" in fc.note, (fc.kind, fc.text, fc.note)
+assert A.answer("빚이 많은 회사는 주가가 어땠어?", use_llm=False).kind == "되묻기"
+print("소비자 화면 보완 OK")
 print("ALL AGENT200 TESTS PASSED")
