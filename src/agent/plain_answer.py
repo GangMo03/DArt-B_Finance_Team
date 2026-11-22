@@ -61,8 +61,6 @@ def guide_text() -> str:
 def glossary() -> dict:
     """`docs/dictionary/*.md`의 `## 용어` 다음 첫 문단(한 줄 정의). explain.load_glossary와 같은 규칙."""
     out = {}
-    if not DICT_DIR.is_dir():
-        return out
     for p in sorted(DICT_DIR.glob("*.md")):
         term = None
         for line in p.read_text(encoding="utf-8").splitlines():
@@ -74,6 +72,8 @@ def glossary() -> dict:
             if term and s and not s.startswith(("#", "-", ">", "|")):
                 out.setdefault(term, re.sub(r"\*\*|`", "", s))
                 term = None
+    from consumer_terms import load_terms
+    out.update(load_terms())
     return out
 
 
@@ -127,7 +127,7 @@ def build_pack(a, question: str) -> str:
     if cat:
         out.append(f"[공시 유형] {cat}")
         out.append("[반응의 뜻] 공시 당일과 다음 날 이틀 동안 코스피 지수보다 더 오르거나(+) 덜 오른(−) 폭. "
-                   "같은 날 나온 다른 공시 영향은 뺐다.")
+                   "동반 공시 영향을 모형으로 보정한 추정치다.")
     fs, cases = s.get("firm_summary") or {}, s.get("firm_cases") or []
     if fs.get("n"):
         name = s.get("corp_name")
@@ -170,7 +170,9 @@ def build_pack(a, question: str) -> str:
 # ---------------------------------------------------------------------------
 def check(text: str, pack: str) -> list:
     """채택 못 하는 이유 목록. 비어 있으면 채택한다."""
-    v = V.check_explanation(text, pack)
+    # Enforce quantitative claims through the structured rule output. The raw question is never evidence.
+    evidence = re.sub(r"(?m)^\[질문\].*\n?", "", pack)
+    v = V.check_explanation(text, evidence)
     why = v.reasons()
     hit = [w for w in golden_must_not() if w and w in text]
     if hit:
@@ -178,6 +180,13 @@ def check(text: str, pack: str) -> list:
     j = sorted({m.group(0) for m in JARGON.finditer(text)})
     if j:
         why.append("연구용 표기: " + ", ".join(j))
+    return why
+
+
+def check_tooltip(text: str, pack: str) -> list:
+    why = check(text, pack)
+    if re.search(r"[0-9％%]|(?:첫째|둘째|세 배|절반|전부|대부분)", text):
+        why.append("수치·순위·표본 해석은 기본 답변에서만 표시합니다.")
     return why
 
 
@@ -194,7 +203,8 @@ def compose(a, question: str, *, provider: str | None = None, model: str | None 
     """쉬운 답 한 단락. 검사를 통과하면 dict(text, provider, model, tries), 아니면 None(규칙 문장을 쓴다)."""
     pack = build_pack(a, question)
     system = system_prompt()
-    prompt = ("다음 근거 묶음만 보고 질문에 답하라. 답 본문만 출력한다.\n\n" + pack)
+    prompt = ("기본 답변 아래에 붙일 용어 해설 한두 문장만 써라. 해당 질문에 도움이 되는 지표의 뜻이나 읽는 방법을 설명한다. "
+              "수치·날짜·순위·기업 평가·주가 방향 판단을 쓰지 않고, 위의 결론을 반복하지 않는다.\n\n" + pack)
     last_why: list = []
     for tries in (1, 2):
         try:
@@ -203,11 +213,11 @@ def compose(a, question: str, *, provider: str | None = None, model: str | None 
         except Exception as e:                           # noqa: BLE001 — 키·네트워크 문제는 규칙 문장으로
             return {"text": None, "error": f"{type(e).__name__}: {e}".splitlines()[0]}
         text = (r.text or "").strip()
-        last_why = check(text, pack)
+        last_why = check_tooltip(text, pack)
         if not last_why:
             return {"text": text, "provider": r.provider, "model": r.served_by or r.model, "tries": tries}
         prompt = ("앞서 쓴 답이 검사에 걸렸다: " + " / ".join(last_why)
-                  + "\n근거 묶음에 있는 숫자만 쓰고, 금지된 말과 연구용 표기를 빼서 다시 써라. 답 본문만 출력한다.\n\n"
+                  + "\n숫자·순위·방향 판단 없이 용어의 뜻을 짧게 설명하라.\n\n"
                   + pack + "\n\n[앞서 쓴 답]\n" + text)
     return {"text": None, "rejected": last_why}
 

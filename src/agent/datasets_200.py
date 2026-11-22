@@ -314,7 +314,7 @@ def load_observations(fields: list[str] | None = None, rcept_nos: list[str] | No
     `snapshot_role`: current / before / after / delta. `value_status`가 observed가 아니면 값이 확정되지 않았다.
     160MB라 조각으로 읽으며 거른다(CLAUDE.md: 큰 파일은 통째로 읽지 않는다).
     """
-    fs, rs, out = (set(fields) if fields else None), (set(rcept_nos) if rcept_nos else None), []
+    fs, rs, out = (set(fields) if fields is not None else None), (set(rcept_nos) if rcept_nos is not None else None), []
     for ch in pd.read_csv(_parsed_path("observations.csv"), dtype=str, chunksize=200_000):
         if fs is not None:
             ch = ch[ch["field_id"].isin(fs)]

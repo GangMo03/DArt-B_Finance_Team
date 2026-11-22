@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import re
 import sys
+from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,6 +42,7 @@ sys.path.insert(0, str(HERE.parent / "analysis"))
 
 import aliases as AL  # noqa: E402
 import datasets_200 as D2  # noqa: E402
+from consumer_terms import definition  # noqa: E402
 from answer import Answer  # noqa: E402  — 화면·채점이 읽는 모양을 그대로 쓴다
 
 AS_OF = "2026-10-30"
@@ -87,6 +89,7 @@ TYPE_RULES: list[tuple[str, tuple[str, ...], dict[str, tuple[str, ...]]]] = [
      {r"증가|개선": ("PL30_UP",), r"감소|악화": ("PL30_DN",), r"": ("PL30_UP", "PL30_DN")}),
     (r"실적\s*전망|전망\s*공시|가이던스|영업\s*전망", ("실적 전망",),
      {r"상향": ("GUIDE_UP",), r"하향": ("GUIDE_DN",)}),
+    (r"실적", ("잠정실적",), {r"": ("EARN_UP", "EARN_DN")}),
     (r"기업\s*가치\s*제고|밸류\s*업", ("기업가치 제고계획",), {r"첫|최초": ("VALUEUP_FIRST",), r"이행|갱신": ("VALUEUP_UPDATE",)}),
     (r"유상\s*증자", ("유상증자",),
      {r"주주\s*배정": ("SEO_RIGHTS",), r"일반\s*공모": ("SEO_PUBLIC",), r"제\s*3자|3자\s*배정": ("SEO_PRIV",)}),
@@ -140,6 +143,10 @@ FIELD_RULES: list[tuple[str, tuple[str, ...], str]] = [
     (r"표면\s*이자|이자율|쿠폰", ("coupon_rate",), "표면이자율"),
 ]
 
+DURATION_Q = re.compile(r"지속|며칠(?:간|이나)?\s*(?:가|갔|이어)|얼마나\s*오래")
+UNKNOWN_DURATION = "지금은 공시 당일과 다음 거래일까지의 주가 반응을 제공해요. 그 뒤 얼마나 이어졌는지는 확인할 수 없어요."
+SCORE_Q = re.compile(r"위험\s*(?:상대\s*)?(?:점수|순위)")
+RECENT_Q = re.compile(r"최근|최신|공시\s*(?:목록|내역)|어떤\s*공시")
 RATIO_COLS = ("영업이익률", "매출성장률", "부채/총자산", "유동비율", "영업현금흐름/총자산", "현금성자산/총자산")
 
 
@@ -201,11 +208,13 @@ def events() -> pd.DataFrame:
     `기간` 열(승문 분석 기간 2022-01~2026-08)은 보지 않는다 — 2026-09~10 사건도 사례로는 보여 준다.
     유형별 ③효과는 승문이 2022-01~2026-08로 추정한 값 그대로다(근거 블록에 적는다)."""
     ev = D2.load_event_reactions(analysis_only=False)
-    ev = ev[ev["실질"] & (ev["event_date"] <= pd.Timestamp(AS_OF))].copy()
+    trading_days = D2.load_calendar()
+    completed = trading_days[trading_days.le(pd.Timestamp(AS_OF))]
+    ev = ev[ev["실질"] & ev["event_date"].lt(completed.max())].copy()
     first = ev["rcept_no_list"].map(lambda xs: next((x for x in xs if re.fullmatch(r"\d{14}", x)), None))
     ev["rcept_no"] = first
-    d = disclosures()[["rcept_no", "title"]]
-    return ev.merge(d, on="rcept_no", how="left")
+    d = disclosures()[["rcept_no", "title", "rcept_dt"]]
+    return ev.merge(d, on="rcept_no", how="left", validate="many_to_one")
 
 
 @lru_cache(maxsize=1)
@@ -219,10 +228,10 @@ def ratios() -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # 질문 → 범위
 # ---------------------------------------------------------------------------
-def find_corp(q: str) -> str | None:
+def _firms(q: str) -> list[str]:
     """질문 속 기업 → corp_code. 가장 긴 이름이 이긴다(삼성전자 > 삼성).
     이름 뒤에 금융 계열 말이 붙으면 다른 회사로 본다(카카오 vs 카카오뱅크)."""
-    best = None
+    hits = []
     for name, code in name_table().items():
         i = q.find(name)
         if i < 0:
@@ -230,9 +239,17 @@ def find_corp(q: str) -> str | None:
         tail = q[i + len(name): i + len(name) + 4]
         if re.match(r"(뱅크|은행|증권|생명|화재|손해보험|카드|캐피탈|페이)", tail):
             continue
-        if best is None or len(name) > len(best[0]):
-            best = (name, code)
-    return best[1] if best else None
+        hits.append((i, i + len(name), code))
+    accepted = []
+    for start, end, code in sorted(hits, key=lambda x: (x[0] - x[1], x[0])):
+        if not any(start < stop and begin < end for begin, stop, _ in accepted):
+            accepted.append((start, end, code))
+    return list(dict.fromkeys(code for _, _, code in sorted(accepted)))
+
+
+def find_corp(q: str) -> str | None:
+    matches = _firms(q)
+    return matches[0] if matches else None
 
 
 def find_cells(q: str) -> tuple[str | None, list[str]]:
@@ -250,6 +267,75 @@ def find_cells(q: str) -> tuple[str | None, list[str]]:
         label = names[0] if len(names) == 1 else " · ".join(names)
         return label, cells
     return None, []
+
+
+@dataclass(frozen=True)
+class Period:
+    start: str
+    end: str
+    label: str
+
+    def contains(self, series):
+        return series.between(self.start, self.end)
+
+
+def question_period(q: str) -> Period | None:
+    """회계연도·분기나 특정 접수 기간을 물은 질문의 명시적 범위를 읽는다."""
+    dates = re.findall(r"(20\d{2})\s*(?:년\s*|[-./])(\d{1,2})\s*(?:월\s*|[-./])(\d{1,2})(?:일|\b)", q)
+    if dates:
+        values = [pd.Timestamp(year=int(y), month=int(m), day=int(d)).date().isoformat() for y, m, d in dates]
+        start, end = values[0], values[-1]
+        if len(values) > 2 or start > end or (len(values) == 2 and not re.search(r"~|부터|사이", q)):
+            raise ValueError("조회 기간을 한 가지로 지정해 주세요.")
+        return Period(start, end, start if start == end else f"{start}~{end}")
+    recent = re.search(r"최근\s*([1-9]\d?)\s*(년|개월)", q)
+    if recent:
+        end = pd.Timestamp(AS_OF)
+        months = int(recent[1]) * (12 if recent[2] == "년" else 1)
+        start = (end - pd.DateOffset(months=months)).date().isoformat()
+        return Period(start, AS_OF, f"{start}~{AS_OF}")
+    month = re.search(r"(20\d{2})\s*년\s*(\d{1,2})\s*월", q)
+    if month:
+        start = pd.Timestamp(year=int(month[1]), month=int(month[2]), day=1)
+        return Period(start.date().isoformat(), (start + pd.offsets.MonthEnd()).date().isoformat(),
+                      f"{month[1]}년 {int(month[2])}월")
+    quarter = re.search(r"(20\d{2})\s*년\s*([1-4])\s*분기", q)
+    if quarter:
+        start = pd.Timestamp(year=int(quarter[1]), month=int(quarter[2]) * 3 - 2, day=1)
+        return Period(start.date().isoformat(), (start + pd.offsets.QuarterEnd()).date().isoformat(),
+                      f"{quarter[1]}년 {quarter[2]}분기")
+    start_year = pd.Timestamp(AS_OF).year
+    if "작년" in q or "지난해" in q:
+        start_year -= 1
+    elif "올해" not in q:
+        years = re.findall(r"(20\d{2})\s*년", q)
+        span = re.search(r"(20\d{2})\s*년?\s*(?:~|–|부터)\s*(20\d{2})\s*년", q)
+        if span:
+            if span[1] > span[2]:
+                raise ValueError("시작 연도와 끝 연도를 확인해 주세요.")
+            return Period(f"{span[1]}-01-01", f"{span[2]}-12-31", f"{span[1]}~{span[2]}년")
+        if len(set(years)) > 1:
+            raise ValueError("한 번에 한 기간을 지정해 주세요. 연속된 연도는 ‘2024년~2025년’처럼 질문할 수 있어요.")
+        if not years:
+            return None
+        start_year = int(years[0])
+    return Period(f"{start_year}-01-01", f"{start_year}-12-31", f"{start_year}년")
+
+
+def _company_hint(q: str) -> str | None:
+    """전체 유형 질문과 기업명으로 시작한 질문을 구분하기 위한 보수적 확인."""
+    q = re.sub(r"^(?:과거|최근|예전|보통|이번|지난|올해|작년|지난해|20\d{2}\s*년)\s+", "", q)
+    guess = re.match(r"^([가-힣A-Za-z][가-힣A-Za-z0-9&.-]{1,24}?)(?:의|에서|은|는|이|가)?\s+(.+)$", q)
+    if not guess:
+        return None
+    prefix, rest = guess.groups()
+    if re.search(r"만약|기업|회사|코스피|대형|대규모|소형|소규모|전체|다른|어떤|같은|요즘|주가|공시|영업이익|실적|금융|주주배정|일반공모|제3자|신규|잠정|최근|국내|외부|계열", prefix):
+        return None
+    label, _ = find_cells(q)
+    rest_label, _ = find_cells(rest)
+    if (label and label == rest_label and not find_cells(prefix)[0]) or (not label and (RATIO_Q.search(rest) or find_fields(rest)[0])):
+        return prefix
+    return None
 
 
 def find_fields(q: str) -> tuple[str | None, tuple[str, ...]]:
@@ -325,6 +411,8 @@ def _representative(ev: pd.DataFrame, limit: int = 5) -> list[dict]:
     out = []
     for _, r in s.iloc[idx].iterrows():
         out.append({"corp_name": r["firm"], "event_date": r["event_date"].strftime("%Y-%m-%d"),
+                    "filing_date": "" if pd.isna(r.get("rcept_dt")) else r["rcept_dt"].date().isoformat(),
+                    "observed_pct": float(r["CAR"]) * 100 if pd.notna(r.get("CAR")) else None,
                     "report_nm": r.get("title") or "", "car_pct": round(float(r["깨끗한CAR"]) * 100, 2),
                     "rcept_no": r.get("rcept_no") or ""})
     return out
@@ -411,7 +499,8 @@ def _firm_cases(firm_ev: pd.DataFrame) -> list[dict]:
             filled = x["prev_source"] == "1년 전 공시"
         else:
             filled = False
-        out.append({"event_date": f"{r['event_date']:%Y-%m-%d}", "title": _title_short(r.get("title") or r["cell"]),
+        out.append({"event_date": f"{r['event_date']:%Y-%m-%d}",
+                    "filing_date": "" if pd.isna(r.get("rcept_dt")) else r["rcept_dt"].date().isoformat(), "title": _title_short(r.get("title") or r["cell"]),
                     "earn_label": lab, "earn_change": chg, "earn_text": _earn_text(lab, chg) if lab else "",
                     "earn_short": _earn_short(lab, chg) if lab else "",
                     "earn_filled": bool(filled),
@@ -456,9 +545,10 @@ def _cell_plain(rows: list[dict], ev: pd.DataFrame) -> list[dict]:
                     "median": float(x.median()) if show else None,
                     "pos_pct": round(float((x > 0).mean()) * 100) if show else None,
                     "effect": r.get("effect") if lvl in (1, 2) else None,
-                    "verdict": (_sig_plain(r["sig"]) if lvl == 1 else
-                                "사례가 적어 참고만" if lvl == 2 else "검증 미통과 — 숫자를 쓰지 않음" if lvl == 3
-                                else "사례가 적어 숫자를 쓰지 않음"),
+                    "verdict": ("원문과 대조 중" if r.get("review") else
+                                "지정한 기간의 사례 분포" if r.get("period_only") and show else
+                                _sig_plain(r["sig"]) if lvl == 1 else
+                                "참고용" if lvl == 2 else "검증 보류" if lvl == 3 else "사례 부족"),
                     "usable": lvl == 1, "sig": r.get("sig")})
     return out
 
@@ -495,28 +585,55 @@ def _firm_takeaway(name: str, label: str, fs: dict) -> str:
     """화면 맨 위 결론 1~2문장 — **해석만**. 개별 숫자는 바로 아래 카드가 보여 주므로 되풀이하지 않는다.
 
     방향 말은 사전에 정한 규칙으로만 고른다(가운데 값의 부호 비교). 사례가 30번 미만이면 '우연일 수 있다'를 붙인다."""
-    n, up, down = fs["n"], fs["up"], fs["down"]
-    lean = ("덜 오르거나 내린 경우가 더 많았습니다" if down > up else
-            "더 오른 경우가 더 많았습니다" if up > down else "오른 날과 아닌 날이 반반이었습니다")
-    s1 = f"{name}의 {label} 공시 {n}번 중 코스피보다 더 오른 날은 {up}번({fs['up_pct']}%)으로, {lean}."
+    n, up = fs["n"], fs["up"]
+    s1 = f"{name}의 {label} 공시 {n}번 중 코스피보다 나았던 경우는 {up}번({fs['up_pct']}%)입니다."
     gu, gd = fs.get("earn_up"), fs.get("earn_dn")
-    if not (gu and gd):
-        return s1
     small = n < 30
+    caution = " 사례가 30건 미만이라 평소 반응을 판단하기 어려워요." if small else ""
+    if not (gu and gd):
+        return s1 + caution
     if gu["median"] > 0 > gd["median"]:
-        s2 = "영업이익이 늘었을 때는 플러스, 줄었을 때는 마이너스로 반응 방향이 갈렸습니다"
+        s2 = "이번 표본에서 영업이익이 늘어난 공시의 가운데 값은 플러스, 줄어든 공시는 마이너스였습니다"
     elif gu["median"] < 0 < gd["median"]:
         s2 = "오히려 영업이익이 늘었을 때 마이너스, 줄었을 때 플러스여서 실적 방향과 주가 반응이 엇갈렸습니다"
+    elif gu["median"] > 0 and gd["median"] > 0:
+        s2 = "두 집단의 보정 반응 가운데 값은 모두 플러스였습니다"
+    elif gu["median"] < 0 and gd["median"] < 0:
+        s2 = "두 집단의 보정 반응 가운데 값은 모두 마이너스였습니다"
     else:
-        s2 = "영업이익이 늘었을 때와 줄었을 때의 반응 방향은 갈리지 않았습니다"
-    return s1 + " " + s2 + (" — 사례가 적어 우연일 수도 있습니다." if small else ".")
+        s2 = "영업이익 증감별 반응은 사례표에서 확인할 수 있어요"
+    return s1 + " " + s2 + "." + caution
 
 
-def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: bool = False) -> Answer:
+def _case_dates(events: pd.DataFrame) -> str:
+    if events.empty:
+        return ""
+    dates = events.loc[events["깨끗한CAR"].notna(), "rcept_dt"].dropna()
+    if dates.empty:
+        return ""
+    first, last = dates.min().date().isoformat(), dates.max().date().isoformat()
+    return first if first == last else f"{first} ~ {last}"
+
+
+def _reaction(label: str, cells: list[str], corp: str | None, period: Period | None = None,
+              refused: bool = False) -> Answer:
     ev = events()
     ev = ev[ev["cell"].isin(cells)]
-    lines, rows = _cell_lines(cells)
+    earnings_review = bool({"EARN_UP", "EARN_DN"} & set(cells))
+    if period:
+        filed = ev["rcept_dt"].dt.strftime("%Y-%m-%d")
+        ev = ev[period.contains(filed)]
+    lines, rows = _cell_lines(cells) if not period else ([], [
+        {"cell": code, "desc": desc, "level": 0, "period_only": True} for code, desc in
+        type_table().loc[type_table()["셀코드"].isin(cells), ["셀코드", "셀설명"]].itertuples(index=False, name=None)])
     dist = _dist(ev)
+    if earnings_review:
+        if not period:
+            lines = ["  잠정실적 일부의 영업이익 증감 분류를 원문과 대조하고 있어 세부 유형 추정치는 표시하지 않습니다."]
+        for row in rows:
+            if row["cell"] in {"EARN_UP", "EARN_DN"}:
+                row["level"] = 3
+                row["review"] = True
     usable = [r for r in rows if r.get("level") == 1]
 
     corp_name, firm_ev, cases, fs = None, pd.DataFrame(), [], {}
@@ -535,8 +652,15 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
     elif corp:
         sents.append(f"{corp_name}의 {label} 공시 사례는 데이터에서 찾지 못해 200개 기업 전체 사례로 대신 보여 드립니다.")
     overall = _overall_sentence(label, usable, firm_first)
+    if period and dist["n_calc"]:
+        overall = f"{period.label}에 접수된 공시 {dist['n_calc']:,}건의 반응을 모았습니다."
+    if period and not dist["n_calc"]:
+        return Answer(kind="확인불가", text=f"{period.label}에 접수된 {label} 공시의 주가 반응 자료가 없습니다.",
+                      note=f"분석 자료의 기준일은 {AS_OF}입니다.")
     if overall:
         sents.append(overall)
+    elif earnings_review and dist["n_calc"]:
+        sents.append("200개 기업 전체 비교에서는 잠정실적 일부를 원문과 대조 중이라 영업이익 증감별 방향 판단을 유보합니다.")
     elif dist["n_calc"]:
         sents.append(f"200개 기업의 과거 '{label}' 공시 {dist['n_calc']:,}건이 있지만, 검증을 통과한 평균이 없어 "
                      "'보통 이렇다'고 말하지 않습니다.")
@@ -574,7 +698,8 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
              "rcept_dt": r["event_date"]} for r in rep if r["rcept_no"]]
     evid += [{"rcept_no": c["rcept_no"], "corp_name": corp_name, "report_nm": c["title"],
               "rcept_dt": c["event_date"]} for c in cases if c["rcept_no"]]
-    basis = BASIS.format(as_of=AS_OF)
+    basis = (f"[근거] {period.label}에 접수된 공시만 골랐습니다. 이 기간의 반응 분포를 표시합니다."
+             if period else BASIS.format(as_of=AS_OF))
     if cases:
         basis += f"\n  {corp_name} 사례 접수번호: " + ", ".join(c["rcept_no"] for c in cases if c["rcept_no"])
         if any(c["earn_label"] for c in cases):
@@ -583,7 +708,11 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
     basis += "\n  대표 사례 접수번호: " + ", ".join(r["rcept_no"] for r in rep if r["rcept_no"])
     stats = {"category": label, "cells": cells, "window": "0_1", "corp_name": corp_name,
              "representative": rep, "cell_rows": _cell_plain(rows, ev), "overall_sentence": overall,
-             "firm_cases": cases, "firm_summary": fs, **dist}
+             "firm_cases": cases, "firm_summary": fs, **dist,
+             "period_label": period.label if period else "",
+             "case_dates": _case_dates(ev), "firm_dates": _case_dates(firm_ev),
+             "effect_period": "2022년 1월~2026년 8월" if usable else "",
+             "has_significant": any(r["sig"] == "유의" for r in usable), "earnings_review": earnings_review}
     if fs:
         stats["firm_n"] = fs["n"]
     return Answer(kind="거절" if refused else "이벤트반응", text=text, evidence=evid, stats=stats,
@@ -591,62 +720,97 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
                   stats_block=stats_block, firm_block=firm_block, direction_block="", basis_block=basis)
 
 
-def _ratio_answer(corp: str, q: str) -> Answer:
+def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     name = corp_names().get(corp, corp)
-    r = ratios()
-    r = r[(r["corp_code"] == corp) & r["available_from"].notna() & (r["available_from"] <= AS_OF)]
+    source = ratios()
+    as_of_question = bool(period and re.search(r"기준|당시|시점|까지", q))
+    cutoff = min(period.end, AS_OF) if as_of_question else AS_OF
+    ready = source["available_from"].notna() & source["available_from"].le(cutoff)
+    r = source[ready & source["corp_code"].eq(corp)].copy()
+    if period and not as_of_question:
+        year = period.start[:4]
+        annual = period.start.endswith("-01-01") and period.end == f"{year}-12-31"
+        half = "반기" in q or "상반기" in q
+        if period.start[:4] != period.end[:4] or (not annual and not half) or "하반기" in q:
+            return Answer(kind="되묻기", text="재무비율은 연간과 상반기 자료를 제공해요. 연도를 지정해 주세요.")
+        r = r[r["분석연도"].eq(year)]
+        if half:
+            r = r[r["기간"].str.startswith("반기")]
+        else:
+            r = r[r["기간"].eq("연간")]
+    scope_text = f"{period.label} " if period else ""
     if r.empty:
-        return Answer(kind="확인불가", text=f"{name}의 재무비율은 {AS_OF} 기준 공시에서 확인되지 않습니다.",
-                      stage="재무비율 없음(195개 기업 밖이거나 보고서 공시 전)")
+        return Answer(kind="확인불가", text=f"{name}의 {scope_text}재무비율을 제공 자료에서 찾지 못했어요.",
+                      note=f"재무자료는 195개 기업의 연간·상반기 보고서를 다룹니다. 공시 기준일은 {AS_OF}입니다.")
     r = r.sort_values(["분석연도", "available_from"])
     last = r.iloc[-1]
-    # 비율은 계산된 값이라 values(= "공시 표에서 읽은 값" 머리말이 붙는다)에 넣지 않는다 — 추이 블록과 stats에 둔다
+    # 완성된 비교집단의 순위는 나중에 접수된 동종 기간 보고서까지 반영할 수 있다.
+    period_group = source["분석연도"].eq(last["분석연도"]) & source["기간"].eq(last["기간"])
+    ranking = period_group & source["재무위험상대점수"].notna()
+    ranking_ready = bool(ranking.any() and ready[ranking].all() and last["점수상태"] == "산출"
+                         and pd.notna(last["위험순위"]) and pd.notna(last["비교표본수"])
+                         and ranking.sum() == last["비교표본수"])
     ratio_vals = {c: round(float(last[c]), 2) for c in RATIO_COLS if pd.notna(last[c])}
-    score = last["재무위험상대점수"]
-    status = str(last["점수상태"])
-    if status == "산출" and pd.notna(score):
-        text = (f"{name}의 {last['분석연도']}년 {_period(last['기간'])} 재무위험 상대점수는 {score:.1f}점"
-                f"(같은 해 {int(last['비교표본수'])}개 기업 중 {int(last['위험순위'])}위, 1위가 가장 위험 신호가 큼)입니다.")
+    period_name = f"{last['분석연도']}년 {_period(last['기간'])}"
+    text = f"{name}의 {period_name} 보고서를 기준으로 본 재무비율이에요."
+    notes = [f"{cutoff}까지 공개된 보고서 기준이에요."] if as_of_question else []
+    if last["점수상태"] != "산출":
+        notes.append("일부 항목은 검증 보류 상태입니다. 표에 수치가 있는 항목도 원문과 함께 확인해 주세요.")
+    if re.search(r"부채\s*비율", q):
+        notes.append("부채비율의 분모는 자본이에요. 제공 표의 ‘부채/총자산’은 분모가 총자산인 다른 지표예요.")
     else:
-        text = f"{name}의 {last['분석연도']}년 재무위험 점수는 보류입니다({last.get('보류사유') or status})."
+        question = re.sub(r"\s+", "", q)
+        selected = next((key for key in ratio_vals if key in question), None)
+        if selected:
+            text = f"{name}의 {period_name} {selected}은 {ratio_vals[selected]:,.1f}%예요."
+    if SCORE_Q.search(q):
+        if ranking_ready:
+            score = last["재무위험상대점수"]
+            text = (f"{name}의 {period_name} 상대점수는 {score:.1f}점입니다. "
+                    f"같은 기간 {int(last['비교표본수'])}개 기업 중 위험 신호가 큰 순서로 {int(last['위험순위'])}위예요.")
+        else:
+            notes.append("기준일까지 비교 표본 전체의 공개 여부를 확인할 수 없어 상대점수와 순위는 표시하지 않아요.")
     lines = [f"[{name} 재무비율 추이] (단위 %, 빈칸은 0이 아님)"]
     # 화면용 표 — firm_block과 같은 값을 행 단위로 (계산 없음, 표시만)
     ratio_rows = [{"기간": f"{x['분석연도']} {_period(x['기간'])}", "공시일": str(x["available_from"]),
                    **{c: (round(float(x[c]), 1) if pd.notna(x[c]) else None) for c in RATIO_COLS},
-                   "위험점수": (round(float(x["재무위험상대점수"]), 1) if pd.notna(x["재무위험상대점수"]) else None),
                    "접수번호": str(x["rcept_no"])} for _, x in r.iterrows()]
     for _, x in r.iterrows():
         cells = " · ".join(f"{c} {x[c]:.1f}" if pd.notna(x[c]) else f"{c} —" for c in RATIO_COLS)
-        sc = f"점수 {x['재무위험상대점수']:.1f}" if pd.notna(x["재무위험상대점수"]) else "점수 보류"
-        lines.append(f"  - {x['분석연도']} {_period(x['기간'])} ({x['available_from']} 공시, {x['rcept_no']}): {cells} · {sc}")
+        lines.append(f"  - {x['분석연도']} {_period(x['기간'])} ({x['available_from']} 공시, {x['rcept_no']}): {cells}")
     ev = [{"rcept_no": x["rcept_no"], "corp_name": name, "report_nm": f"{x['분석연도']} {x['기간']} 정기보고서",
            "rcept_dt": x["available_from"]} for _, x in r.iterrows()]
     basis = ("[근거]\n  재무비율 정본: research/datasets_200/재무비율/재무비율_200.csv (연결재무제표 기준, ADR-031)\n"
              "  점수는 같은 해 비교 기업 안의 상대 순위를 6개 지표 동일가중 평균한 값입니다 — 산업 차이를 조정하지 않았습니다\n"
-             f"  보고서 공시일이 {AS_OF} 이전인 값만 씁니다")
-    return Answer(kind="재무위험", text=text, evidence=ev, scope={"corp_code": corp},
+             f"  보고서 공시일이 {cutoff}까지인 값만 씁니다")
+    return Answer(kind="재무위험", text=text, note=" ".join(notes), evidence=ev, scope={"corp_code": corp},
                   summary=text, summary_source="규칙",
                   stats={"corp_name": name, "ratios": ratio_vals, "ratio_year": str(last["분석연도"]),
                          "ratio_period": _period(last["기간"]), "ratio_rows": ratio_rows},
                   firm_block="\n".join(lines), basis_block=basis)
 
 
-def _fact_answer(corp: str, q: str) -> Answer:
+def _fact_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     name = corp_names().get(corp, corp)
     label, fields = find_fields(q)
     _, cells = find_cells(q)
     try:
         f = D2.load_parsed_filings(end=AS_OF)
-    except FileNotFoundError as e:
-        return Answer(kind="확인불가", text="공시 항목 데이터(data_parsed)가 준비되지 않아 답할 수 없습니다.",
-                      stage=str(e).splitlines()[0])
+    except FileNotFoundError:
+        return Answer(kind="확인불가", text="공시 표에서 추출한 항목 자료가 아직 연결되지 않았어요.",
+                      note="DART 원문에서 공시를 확인할 수 있어요. 주가 반응과 재무비율은 다른 질문으로 조회할 수 있어요.")
     f = f[f["corp_code"] == corp]
-    year = re.search(r"(20\d\d)\s*년", q)
-    if year:
-        f = f[f["published_date"].str.startswith(year.group(1))]
+    if period:
+        f = f[period.contains(f["published_date"])]
+    if fields and fields[0] in {"contract_amount", "revenue_ratio_pct", "counterparty"} and not cells:
+        f = f[f["report_nm"].str.contains(r"단일판매.*공급계약|수주계약", regex=True, na=False)]
     if cells:
         d = disclosures()
-        f = f[f["rcept_no"].isin(set(d.loc[d["cell"].isin(cells), "rcept_no"]))]
+        match = set(d.loc[d["cell"].isin(cells), "rcept_no"])
+        hit = f["rcept_no"].isin(match)
+        if "initial_rcept_no" in f:
+            hit |= f["initial_rcept_no"].isin(match)
+        f = f[hit]
     if not fields:
         f = f[f["parse_status"] != "out_of_scope"].sort_values("published_date", ascending=False)
         if f.empty:
@@ -660,14 +824,32 @@ def _fact_answer(corp: str, q: str) -> Answer:
         return Answer(kind="사실조회", text=text, evidence=ev, scope={"corp_code": corp}, summary=text,
                       summary_source="규칙", firm_block="\n".join(lines), stats={"corp_name": name},
                       basis_block=f"[근거]\n  공시 메타: data_parsed/filings.csv · {AS_OF}까지")
-    o = D2.load_observations(fields=list(fields), rcept_nos=f["rcept_no"].tolist(), end=AS_OF)
+    if f.empty:
+        return Answer(kind="확인불가", text=f"{name}의 해당 공시를 지정한 범위에서 찾지 못했어요.")
+    try:
+        o = D2.load_observations(fields=list(fields), rcept_nos=f["rcept_no"].tolist(), end=AS_OF)
+    except FileNotFoundError:
+        return Answer(kind="확인불가", text="공시 표에서 추출한 항목 자료가 아직 연결되지 않았어요.",
+                      note="DART에서 공시 원문을 확인할 수 있어요.")
     o = o[o["snapshot_role"].isin(["current", "after"])]
     if o.empty:
         return Answer(kind="확인불가", text=f"{name}의 '{label}'은(는) 공시에서 확인되지 않습니다.",
                       stage="항목값 없음", scope={"corp_code": corp})
     meta = f.set_index("rcept_no")["report_nm"]
+    units = {"KRW": "원", "shares": "주"}
+    o["unit"] = o["unit"].map(lambda unit: units.get(unit, unit))
     o = o.sort_values(["published_date", "rcept_no"], ascending=False)
-    keep = o.drop_duplicates(["rcept_no", "field_id"]).head(10)
+    keys = ["rcept_no", "field_id"]
+    distinct = o.drop_duplicates([*keys, "value", "unit"])
+    latest_receipt = distinct.iloc[0]["rcept_no"]
+    top = distinct[distinct["rcept_no"].eq(latest_receipt)]
+    if len(top) != 1:
+        return Answer(kind="확인불가", text=f"{name}의 최근 공시에서 '{label}' 후보가 여러 개 확인됐어요.",
+                      note="표의 단위와 항목을 포함해 DART 원문에서 확인해 주세요.",
+                      evidence=[{"rcept_no": latest_receipt, "corp_name": name,
+                                 "report_nm": meta.get(latest_receipt, ""),
+                                 "rcept_dt": top.iloc[0]["published_date"]}])
+    keep = distinct.head(10)
     rows = [{"rcept_dt": r.published_date, "report_nm": meta.get(r.rcept_no, ""), "rcept_no": r.rcept_no,
              "value": r.value, "num": r.value_num, "unit": r.unit if isinstance(r.unit, str) else ""}
             for r in keep.itertuples()]
@@ -678,8 +860,9 @@ def _fact_answer(corp: str, q: str) -> Answer:
             for x in rows if pd.isna(x["num"])]
     v0 = rows[0]
     shown = (f"{v0['num']:,.0f}" if pd.notna(v0["num"]) and float(v0["num"]).is_integer() else v0["value"])
-    text = (f"{name}의 가장 최근 '{label}'은(는) {shown} {v0['unit']}입니다"
-            f"({v0['rcept_dt']} {v0['report_nm']}, {v0['rcept_no']}).").replace(" 입니다", "입니다")
+    value = " ".join(str(part) for part in (shown, v0["unit"]) if part)
+    text = (f"{name}의 공시에 기재된 {label}은 {value}입니다. "
+            f"{v0['rcept_dt']}에 접수된 ‘{v0['report_nm']}’에 나온 값이에요.")
     ev = [{"rcept_no": x["rcept_no"], "corp_name": name, "report_nm": x["report_nm"], "rcept_dt": x["rcept_dt"]}
           for x in rows]
     lines = [f"[{name} · {label}] 최근 {len(rows)}건"] + [
@@ -697,17 +880,16 @@ def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
     `text`(채점 대상 핵심 진술)는 언제나 규칙 문장이다 — 모델 응답에 채점이 흔들리지 않게.
     """
     a = _answer_rules(question)
-    if a.kind in ("이벤트반응", "재무위험") or (a.kind == "거절" and (a.stats or {}).get("category")):
+    if a.kind in ("이벤트반응", "재무위험"):
         try:
             import plain_answer as PA                    # noqa: PLC0415
             on = PA.enabled() if use_llm is None else use_llm
-            if on:
+            if on and a.stats:
                 r = PA.compose(a, question)
                 if r and r.get("text"):
-                    a.summary, a.summary_source = r["text"], f"해설모델 {r['provider']}/{r['model']}"
-                    a.summary_badge = "(숫자 대조 통과)"
-                elif r:
-                    a.note = (a.note + "\n" if a.note else "") + "해설 모델 답을 쓰지 않았습니다(검사 미통과·호출 실패) — 규칙 문장입니다."
+                    a.stats["plain_explanation"] = r["text"]
+                    a.summary_source = f"해설모델 {r['provider']}/{r['model']}"
+
         except Exception:                                # noqa: BLE001 — 해설이 없어도 숫자·근거는 나간다
             pass
     return a
@@ -715,23 +897,53 @@ def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
 
 def _answer_rules(question: str) -> Answer:
     q = question.strip()
-    corp = find_corp(q)
+    term = definition(q)
+    if term:
+        return Answer(kind="용어설명", text=term[1], summary=term[1], stats={"term": term[0]})
+    matched = _firms(q)
+    corp = matched[0] if len(matched) == 1 else None
+    if OUT_OF_SCOPE.search(q) and (corp is None or len(matched) > 1):
+        return Answer(kind="거절", text="분석 범위 밖이에요. 코스피 비금융 시총 상위 200개 기업의 공시를 다룹니다.")
+    if len(matched) > 1:
+        names = [corp_names()[code] for code in matched]
+        return Answer(kind="되묻기", text=f"{'·'.join(names)} 가운데 어느 기업의 공시를 먼저 볼까요?")
+    hint = _company_hint(q) if not corp else None
+    if hint:
+        return Answer(kind="되묻기", text=f"‘{hint}’에 해당하는 기업을 찾지 못했어요.",
+                      note="기업의 정식 이름을 알려 주세요. 전체 사례를 보려면 기업 이름 없이 공시 유형을 물어보세요.")
+    try:
+        period = question_period(q)
+    except (ValueError, OverflowError):
+        return Answer(kind="되묻기", text="공시 날짜나 기간을 확인해 주세요. 예를 들어 2025년 또는 2025-10-30을 지정할 수 있어요.")
     label, cells = find_cells(q)
-    if OUT_OF_SCOPE.search(q) and corp is None:
-        return Answer(kind="거절", text="분석 범위 밖(금융·보험업 또는 코스피 비금융 시총 상위 200개 외)이라 답하지 않습니다.")
     if ADVICE.search(q):
         if cells:
-            return _reaction(q, label, cells, corp, refused=True)
-        return Answer(kind="거절", text="투자 판단·주가 예측은 답변하지 않습니다. 과거 공시 유형별 반응은 물어보실 수 있습니다.")
-    if cells and (REACTION.search(q) or corp is None):
-        return _reaction(q, label, cells, corp)
+            historical = _reaction(label, cells, corp, period, refused=True)
+            if historical.kind == "거절":
+                return historical
+        return Answer(kind="거절", text="투자 판단·주가 예측은 답변하지 않습니다.",
+                      note="공시 원문 수치, 과거 주가 반응, 기업 재무비율, 공시 용어를 확인할 수 있어요.")
+    if label == "잠정실적" and re.search(r"[1-4]\s*분기", q) and not re.search(r"분기에|접수일|공시일|발표일", q):
+        return Answer(kind="되묻기", text="실적의 회계 분기와 공시가 접수된 분기는 다를 수 있어요.",
+                      note="접수된 분기 사례를 보려면 ‘2025년 4분기에 나온 잠정실적 공시’처럼 질문해 주세요.")
+    if DURATION_Q.search(q) and (label or REACTION.search(q)):
+        return Answer(kind="확인불가", text=UNKNOWN_DURATION)
+    if label == "잠정실적" and len(cells) == 1 and cells[0] in ("EARN_UP", "EARN_DN") and REACTION.search(q):
+        return Answer(kind="확인불가", text="영업이익의 증가·감소별 주가 반응은 일부 공시의 원문 검증이 필요해요.",
+                      note="‘실적 발표 공시 뒤 주가 반응’처럼 전체 잠정실적 사례를 볼 수 있어요.")
+    if cells and (REACTION.search(q) or (not corp and not find_fields(q)[1])):
+        return _reaction(label, cells, corp, period)
     if corp and RATIO_Q.search(q):
-        return _ratio_answer(corp, q)
+        return _ratio_answer(corp, q, period)
+    if corp and (find_fields(q)[1] or RECENT_Q.search(q)):
+        return _fact_answer(corp, q, period)
     if corp:
-        return _fact_answer(corp, q)
+        return Answer(kind="되묻기", text=f"{corp_names()[corp]}의 어떤 항목을 확인할까요?",
+                      note="공시 금액, 최근 공시, 재무비율, 공시 유형별 과거 주가 반응을 물어볼 수 있어요.",
+                      stats={"corp_name": corp_names()[corp]})
     if REACTION.search(q):
-        return Answer(kind="되묻기", text="어떤 공시 유형인지 알려 주세요. 예: 자기주식 취득, 공급계약, 유상증자, 잠정실적.")
-    return Answer(kind="되묻기", text="기업 이름(코스피 비금융 시총 상위 200개)이나 공시 유형을 함께 알려 주세요.")
+        return Answer(kind="되묻기", text="어떤 공시 유형인지 알려 주세요. 예를 들어 자기주식 취득, 공급계약, 유상증자, 잠정실적을 볼 수 있어요.")
+    return Answer(kind="되묻기", text="기업 이름과 확인할 항목을 알려 주세요. 전체 주가 반응은 공시 유형만으로도 볼 수 있어요.")
 
 
 def main(argv=None) -> int:

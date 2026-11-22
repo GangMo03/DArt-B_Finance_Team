@@ -1,0 +1,30 @@
+"""확정된 소비자용 용어 설명을 읽는다."""
+import re
+from functools import lru_cache
+from pathlib import Path
+
+DICTIONARY = Path(__file__).resolve().parents[2] / "docs" / "dictionary" / "공시용어_설명.md"
+ALIASES = {"자사주": "자기주식", "자사주 취득": "자기주식 취득", "자사주 매입": "자기주식 취득",
+           "자사주 소각": "자기주식 소각", "자사주 처분": "자기주식 처분", "CB": "전환사채"}
+
+
+@lru_cache(maxsize=1)
+def load_terms() -> dict[str, str]:
+    items = re.split(r"(?m)^##\s+([^\n]+)$", DICTIONARY.read_text(encoding="utf-8-sig"))
+    result = {}
+    for term, section in zip(items[1::2], items[2::2]):
+        meta, heading, explanation = section.partition("### 이용자에게 제공할 설명")
+        if heading and re.search(r"(?m)^- 상태: 검토 완료 · 확정\s*$", meta):
+            first = re.split(r"\n\s*\n", explanation.strip(), maxsplit=1)[0]
+            result[term.strip()] = re.sub(r"\*\*|`", "", first)
+    return result
+
+
+def definition(question: str):
+    query = re.sub(r"\s+", "", question.casefold()).rstrip("?？.!。")
+    terms = load_terms()
+    for name, term in {**{t: t for t in terms}, **ALIASES}.items():
+        key = re.escape(re.sub(r"\s+", "", name.casefold()))
+        if re.fullmatch(key + r"(?:이란|란|(?:이|가|은|는)?(?:뜻(?:이뭐야|이뭔가요)?|정의|의미|뭐야|뭔가요|무엇인가요|무슨뜻이야))", query):
+            return term, terms[term]
+    return None

@@ -80,7 +80,9 @@ a = A.answer("아시아나항공 재무위험 어때?")
 used = [e["rcept_no"] for e in a.evidence]
 late = r[r["rcept_no"].isin(used) & (r["available_from"] > A.AS_OF)]
 assert late.empty, late
-assert "2026년 반기" in a.text and "1위" in a.text, a.text
+assert "2026년 반기" in a.text and "1위" not in a.text, a.text
+requested_score = A.answer("아시아나항공 위험점수 알려줘", use_llm=False)
+assert "공개 여부" in requested_score.note and "1위" not in requested_score.text, requested_score
 print("기준일 OK")
 
 # --- 근거 접수번호 --------------------------------------------------------------
@@ -123,6 +125,19 @@ assert "20251030800331" not in a.firm_block                # 접수번호는 본
 assert "20251030800331" in a.basis_block and "20251030800331" in a.citations()
 print(f"쉬운 말·기업 우선 OK (현대차 {fs['n']}건)")
 
+# The explicit filing date and reporting quarter are different scopes.
+dated = A.answer("현대차 2025-10-30 잠정실적 공시 주가 반응", use_llm=False)
+assert dated.kind == "이벤트반응" and dated.stats["period_label"] == "2025-10-30", dated
+assert {c["filing_date"] for c in dated.stats["firm_cases"]} == {"2025-10-30"}, dated.stats
+assert not dated.stats["effect_period"]
+assert A.answer("현대차 2025년 3분기 실적 주가 어땠어?", use_llm=False).kind == "되묻기"
+assert A.answer("테슬라 공급계약 공시 주가 반응 어땠어?", use_llm=False).kind == "되묻기"
+assert A.answer("삼성전자와 현대차 실적 공시 주가 반응", use_llm=False).kind == "되묻기"
+assert A.answer("공급계약 공시 영향이 얼마나 지속됐어?", use_llm=False).kind == "확인불가"
+assert A.answer("자사주 소각이 뭐야?", use_llm=False).kind == "용어설명"
+assert A.events()["event_date"].max() < __import__("pandas").Timestamp(A.AS_OF)
+print("소비자 질문 범위·용어·컷오프 OK")
+
 # --- 해설 모델 검사: 근거 밖 숫자·예측·연구용 표기를 거른다 (모델 호출 없음) -------------------
 import plain_answer as P  # noqa: E402
 pack = P.build_pack(a, "현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
@@ -130,6 +145,16 @@ assert not P.check(f"현대차는 {fs['n']}번 중 {fs['up']}번 시장보다 �
 why = P.check("현대차 CAR은 73%였고 앞으로 오를 것으로 보입니다.", pack)
 assert any("근거 밖" in w for w in why) and any("연구용" in w for w in why) and any("예측" in w for w in why), why
 assert "매수하세요" in P.system_prompt() and "이렇게 바꿔 쓴다" in P.system_prompt()
+assert P.check("평균은 9981%였어요.", P.build_pack(a, "평균은 9981%였어?"))
+assert P.check_tooltip("현대차는 7번 시장보다 더 올랐어요.", pack)
+assert not P.check_tooltip("보정 반응은 코스피 움직임과 동반 공시를 고려한 추정치예요.", pack)
+from types import SimpleNamespace
+from unittest.mock import patch
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
+        text="보정 반응은 동반 공시를 고려한 추정치예요.", provider="fixture", served_by=None, model="fixture")):
+    plus = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=True)
+    rule = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=False)
+    assert plus.summary == rule.summary and plus.stats["plain_explanation"]
 print("해설 모델 검사 OK")
 
 # --- 50개 데이터를 열지 않았다 ----------------------------------------------------
