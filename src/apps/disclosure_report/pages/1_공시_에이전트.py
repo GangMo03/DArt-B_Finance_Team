@@ -30,6 +30,7 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 from html import escape
 
 HERE = Path(__file__).resolve().parent
@@ -176,6 +177,7 @@ def ask(question: str) -> dict:
         "ratios": s.get("ratios") or {}, "ratio_year": s.get("ratio_year"),
         "ratio_period": s.get("ratio_period") or "", "ratio_rows": s.get("ratio_rows") or [],
         "firm_reactions": s.get("firm_reactions") or [],
+        "table": s.get("table") or [], "table_title": s.get("table_title") or "",
         "window": s.get("window", "0_1"), "order": s.get("order"),
         "values": r.values, "citations": r.citations(),
     }
@@ -447,6 +449,9 @@ def render(a: dict, slot: int) -> None:
                                     for c in ("영업이익률", "매출성장률", "부채/총자산", "유동비율",
                                               "영업현금흐름/총자산", "현금성자산/총자산", "위험점수")},
                      alt="재무비율 연도별 추이 표")
+    elif a.get("table"):
+        st.markdown(f"##### {a['table_title']}")
+        st.dataframe(a["table"], hide_index=True, width="stretch", key=f"table_{slot}", alt=a["table_title"])
     elif a["firm_block"] and a["route"] not in ("이벤트반응", "거절") and not a.get("firm_reactions"):
         st.markdown("##### 상세")
         st.text(a["firm_block"])
@@ -484,6 +489,11 @@ def render(a: dict, slot: int) -> None:
 
 # ── 화면 ────────────────────────────────────────────────────────────────────
 st.markdown(CSS, unsafe_allow_html=True)
+# 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
+# (2026-11-22 실사용: "앞일은 말하지 않아요" → "앞일은 보호합니다"). 페이지 html에 lang=ko·translate=no를 단다.
+components.html(
+    "<script>const d=window.parent.document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
+    "d.classList.add('notranslate');</script>", height=0)
 st.title("공시그널", anchor=False)
 st.caption("공시가 나왔을 때 **주가가 과거에 어떻게 움직였는지**를 근거와 함께 보여 드려요. 앞일은 말하지 않아요.")
 

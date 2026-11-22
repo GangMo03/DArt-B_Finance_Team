@@ -116,6 +116,47 @@ class Interpret(unittest.TestCase):
         self.assertEqual(fake.calls, 1)
         self.assertNotIn("firm_reactions", a.stats or {})
 
+    # ── 2026-11-22 실사용에서 어긋난 질문들 (회귀) ─────────────────────────────
+    def test_미래_호재_질문은_모델_전에_거절(self):
+        for q in ("현대차 앞으로 공시중 가장 긍정적인 영향을 미칠 소식이 뭐야?",
+                  "삼성전자 호재가 될 공시 뭐야?"):
+            a, fake = ask(q, '{"intent": "기업공시반응", "company": "현대차", "order": "반응큰순"}')
+            self.assertEqual(fake.calls, 0, q)
+            self.assertEqual(a.kind, "거절", q)
+
+    def test_긍정적이었던_공시는_오른_순(self):
+        a, _ = ask("현대차 최근 1년 공시 중 주가에 가장 좋았던 공시 3개",
+                   '{"intent": "기업공시반응", "company": "현대차", "n": 3, "order": "상승큰순"}')
+        cars = [r["car_shown"] for r in a.stats["firm_reactions"]]
+        self.assertTrue(all(c > 0 for c in cars))
+        self.assertEqual(cars, sorted(cars, reverse=True))
+
+    def test_건수_질문(self):
+        a, _ = ask("200개 기업 분석대상 공시에서는 몇개야? 그리고 자동차와 연결된 공시는 몇개야",
+                   '{"intent": "데이터현황", "sector": "자동차"}')
+        self.assertIn("자동차 업종", a.text)
+        self.assertIn("참고로 200개 기업 전체", a.text)
+        self.assertTrue(a.stats["table"])
+
+    def test_건수_질문_규칙만으로도(self):
+        r = A._answer_rules("분석대상 전체 공시에서는 몇개야?")
+        self.assertEqual(r.kind, "사실조회")
+        self.assertIn("200개 기업 전체", r.text)
+        r = A._answer_rules("삼성전자 공시 몇 건이야?")
+        self.assertIn("삼성전자", r.text)
+        self.assertNotIn("업종", r.text)                     # '전자'를 업종으로 읽지 않는다
+
+    def test_없는_기능은_없다고(self):
+        a, _ = ask("삼성전자 공시 나오면 나한테 자동으로 알림 및 내용요약 줄 수 있어?",
+                   '{"intent": "지원안함", "company": "삼성전자"}')
+        self.assertIn("알림", a.text)
+        self.assertEqual(a.kind, "확인불가")
+
+    def test_해석_문장은_쉬운_말(self):
+        a, _ = ask("현대차 최근 공시 CAR 1개", '{"intent": "기업공시반응", "company": "현대차", "n": 1}')
+        self.assertNotIn("기업공시반응", a.note)
+        self.assertIn("공시별 주가 반응", a.note)
+
     def test_모델이_깨져도_규칙_답(self):
         for reply in ("JSON이 아닙니다", RuntimeError("network")):
             a, _ = ask("아시아나항공 재무 상태 어때?", reply)

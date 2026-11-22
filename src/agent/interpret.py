@@ -30,9 +30,18 @@ INTENTS = {
     "재무위험": "기업의 재무비율·재무위험 점수·재무 상태",
     "항목조회": "공시에 적힌 특정 값(계약금액·배당금·지분율 등)",
     "최근공시": "기업의 최근 공시 목록(반응은 묻지 않음)",
+    "데이터현황": "공시가 몇 건인지(전체·기업·업종·유형·연도별 건수)",
+    "예측요구": "앞으로 나올 공시·주가 영향·호재를 예측해 달라는 질문(미래)",
+    "지원안함": "알림·실시간 요약·뉴스·차트 그리기 등 이 에이전트에 없는 기능 요청",
     "되묻기": "기업도 공시 유형도 알 수 없어 다시 물어야 함",
 }
-ORDERS = ("최근순", "반응큰순")
+ORDERS = ("최근순", "반응큰순", "상승큰순", "하락큰순")
+# 화면에 보여 줄 쉬운 말 (내부 이름을 그대로 노출하지 않는다)
+INTENT_WORDS = {"이벤트반응": "이 공시가 나왔을 때 과거 주가 반응", "기업공시반응": "이 기업의 공시별 주가 반응",
+                "재무위험": "재무 상태", "항목조회": "공시에 적힌 값", "최근공시": "최근 공시 목록",
+                "데이터현황": "공시 건수", "예측요구": "앞으로의 예측(답하지 않음)", "지원안함": "없는 기능",
+                "되묻기": "다시 물어보기"}
+ORDER_WORDS = {"최근순": "최근 순", "반응큰순": "오르내림이 컸던 순", "상승큰순": "많이 오른 순", "하락큰순": "많이 내린 순"}
 EFFORT = "low"
 MAX_TOKENS = 600
 
@@ -45,7 +54,8 @@ def _options():
 
 
 def system_prompt() -> str:
-    _, types, fields = _options()
+    A, types, fields = _options()
+    sectors = list(A.SECTORS)
     intents = "\n".join(f"  - {k}: {v}" for k, v in INTENTS.items())
     return (
         "너는 한국 상장사 공시 질문을 분류하는 파서다. 답을 쓰지 말고 JSON 한 개만 출력한다.\n"
@@ -53,13 +63,21 @@ def system_prompt() -> str:
         "출력 형식:\n"
         '{"intent": 의도, "company": 기업명 또는 null, "type": 공시유형 또는 null, '
         '"detail": 유형 안의 세부(예: 증가, 감소, 주주배정, 대형) 또는 null, "field": 항목 또는 null, '
-        '"year": 연도 숫자 또는 null, "n": 보여 줄 개수(1~20) 또는 null, "order": "최근순" 또는 "반응큰순"}\n\n'
+        '"sector": 업종 또는 null, "year": 연도 숫자 또는 null, "n": 보여 줄 개수(1~20) 또는 null, '
+        '"order": "최근순"|"반응큰순"|"상승큰순"|"하락큰순"}\n\n'
         f"의도(intent)는 다음 중 하나:\n{intents}\n\n"
         "공시유형(type)은 다음 목록의 글자 그대로만 쓴다:\n  " + " / ".join(types) + "\n"
         "  예: '실적 발표'→잠정실적, '수주'→공급계약 체결, '자사주 매입'→자기주식 취득(직접)\n\n"
         "항목(field)은 다음 목록의 글자 그대로만 쓴다:\n  " + " / ".join(fields) + "\n\n"
+        "업종(sector)은 다음 목록의 글자 그대로만 쓴다:\n  " + " / ".join(sectors) + "\n\n"
         "기업(company)은 질문에 나온 기업 이름을 정식 이름으로(예: 삼전→삼성전자, 현차→현대차). 없으면 null.\n"
-        "'주가에 영향이 컸던/중요한 공시'는 기업공시반응 + 반응큰순, '최근 공시의 반응·CAR'은 기업공시반응 + 최근순."
+        "판단 기준:\n"
+        "  - 과거에 '주가에 영향이 컸던/중요한 공시' → 기업공시반응 + 반응큰순. '좋았던/긍정적' → 상승큰순, '나빴던/부정적' → 하락큰순\n"
+        "  - '최근 공시의 반응·CAR' → 기업공시반응 + 최근순\n"
+        "  - '앞으로', '나올', '미칠', '될 소식'처럼 미래를 묻으면 → 예측요구 (과거를 묻는 말로 바꾸지 않는다)\n"
+        "  - '몇 개', '몇 건', '건수' → 데이터현황\n"
+        "  - 알림·자동 요약·실시간·뉴스 → 지원안함\n"
+        "  - 질문에 없는 기업·유형을 채워 넣지 않는다. 앞선 대화는 모른다."
     )
 
 
@@ -96,6 +114,7 @@ def validate(d: dict) -> dict | None:
            "type": d.get("type") if d.get("type") in types else None,
            "detail": str(d.get("detail") or "")[:40],
            "field": d.get("field") if d.get("field") in fields else None,
+           "sector": d.get("sector") if d.get("sector") in A.SECTORS else None,
            "year": None, "n": None, "order": d.get("order") if d.get("order") in ORDERS else "최근순"}
     try:
         y = int(d.get("year")) if d.get("year") is not None else None
@@ -123,18 +142,21 @@ def interpret(question: str, *, provider: str | None = None, model: str | None =
 
 
 def describe(p: dict, corp_name: str | None) -> str:
-    """화면에 '이렇게 이해했어요'로 보여 줄 한 줄."""
-    parts = [p["intent"]]
+    """화면에 '이렇게 이해했어요'로 보여 줄 한 줄 — 내부 이름이 아니라 쉬운 말로."""
+    parts = []
     if corp_name:
         parts.append(corp_name)
+    if p.get("sector"):
+        parts.append(f"{p['sector']} 업종")
     if p.get("type"):
-        parts.append(p["type"] + (f"({p['detail']})" if p.get("detail") else ""))
+        parts.append(p["type"] + (f"({p['detail']})" if p.get("detail") else "") + " 공시")
     if p.get("field"):
         parts.append(p["field"])
     if p.get("year"):
         parts.append(f"{p['year']}년")
+    parts.append(INTENT_WORDS.get(p["intent"], p["intent"]))
     if p["intent"] == "기업공시반응":
-        parts.append(f"{p.get('n') or 5}건 · {p['order']}")
+        parts.append(f"{p.get('n') or 5}건, {ORDER_WORDS.get(p['order'], p['order'])}")
     return " · ".join(parts)
 
 
