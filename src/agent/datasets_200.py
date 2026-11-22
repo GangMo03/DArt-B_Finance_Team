@@ -191,6 +191,79 @@ def type_summary(cell: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 잠정실적 공시의 영업이익 증감 — "그날 실적이 좋았나 나빴나"를 사례 옆에 붙인다
+# ---------------------------------------------------------------------------
+_EARN_PAIR = r"^당기 (-?[\d.]+) vs 전년동기 (-?[\d.]+)$"
+_EARN_LOSS = r"^당기 (-?[\d.]+) \(적자\)$"
+
+
+def _earn_label(cur: float, prev: float | None) -> tuple[str, float | None]:
+    """영업이익 이번 분기(cur)·전년 같은 분기(prev) → (말, 증감률). 증감률은 둘 다 흑자일 때만."""
+    if prev is None or pd.isna(prev):
+        return ("적자" if cur < 0 else "전년 비교 없음"), None
+    if cur > 0 and prev > 0:
+        r = cur / prev - 1
+        return ("증가" if r > 0 else "감소" if r < 0 else "같음"), r
+    if cur > 0 >= prev:
+        return "흑자전환", None
+    if prev > 0 >= cur:
+        return "적자전환", None
+    return "적자지속", None
+
+
+def load_earnings_basis() -> pd.DataFrame:
+    """잠정실적 공시(본문 표) 한 건마다 영업이익이 전년 같은 분기보다 늘었나 줄었나.
+
+    원천: `유형분류/본문_방향판정_200기업.csv`의 `근거`("당기 X vs 전년동기 Y"). 증감률은 여기서
+    나눗셈 한 번으로 만든다(화면·LLM이 계산하지 않게 — 철칙 2).
+
+    **알려진 파싱 문제 보완** (2026-11-22 발견, `_workspace/` 판단 요청 참고):
+    2025-10 이후 공시 약 560건에서 '전년동기' 칸에 금액이 아니라 **증감률(%)** 이 들어갔다
+    (예: 현대차 2025-10-30 "당기 2537266 vs 전년동기 -29.6" — -29.6은 전분기 대비 증감률).
+    이 행들은 원 분류에서 전부 EARN_UP으로 갔다. 여기서는 '전년동기'가 금액으로 보이지 않으면
+    **같은 기업의 약 1년 전(330~400일) 잠정실적 공시의 '당기' 금액**을 전년 값으로 쓴다
+    (둘 다 이 공시 전에 공개된 값이라 누수가 없다). 그것도 없거나 단위가 맞지 않아 보이면
+    '확인 필요'로 둔다 — 지어내지 않는다.
+
+    열: rcept_no, firm, date, cur, prev, prev_source(본문|1년 전 공시|없음), label, change(소수), cell_original
+    """
+    b = _read(SEP / "유형분류" / "본문_방향판정_200기업.csv")
+    b = b[b["base"] == "EARN"].copy()
+    b["date"] = pd.to_datetime(b["date"])
+    pair = b["근거"].str.extract(_EARN_PAIR).astype(float)
+    loss = b["근거"].str.extract(_EARN_LOSS).astype(float)[0]
+    b["cur"] = pair[0].fillna(loss)
+    b["prev"] = pair[1]
+    b = b[b["cur"].notna()].copy()
+    # '전년동기'가 금액이 아니라 증감률로 읽힌 행: 당기는 큰 금액인데 전년동기는 100배 넘게 작은 소수
+    looks_pct = (b["prev"].abs() < 1000) & (b["cur"].abs() >= 1000) & (b["cur"].abs() / b["prev"].abs().clip(lower=1) > 100)
+    b["prev_source"] = "본문"
+    b.loc[b["prev"].isna(), "prev_source"] = "없음"
+    b.loc[looks_pct, ["prev", "prev_source"]] = [float("nan"), "확인 필요"]
+
+    # 보완: 같은 기업의 1년 전 잠정실적 '당기' 금액 (원 분류가 같은 분기 반복이 아닌 본 공시만)
+    main = b[b["cell"].isin(["EARN_UP", "EARN_DN"]) | b["근거"].str.match(_EARN_LOSS)]
+    fill = b["prev_source"].isin(["확인 필요", "없음"])
+    for i, r in b[fill].iterrows():
+        d0 = pd.Timestamp(r["date"])
+        lo, hi = d0 - pd.Timedelta(days=400), d0 - pd.Timedelta(days=330)
+        cand = main[(main["firm"] == r["firm"]) & main["date"].between(lo, hi)]
+        if cand.empty:
+            continue
+        p = float(cand.sort_values("date").iloc[-1]["cur"])
+        ratio = abs(r["cur"]) / max(abs(p), 1e-9)
+        if 0.05 <= ratio <= 20:                       # 단위(백만원·억원)가 바뀐 것 같으면 쓰지 않는다
+            b.at[i, "prev"], b.at[i, "prev_source"] = p, "1년 전 공시"
+    lab = [_earn_label(c, p) for c, p in zip(b["cur"], b["prev"])]
+    b["label"] = [x[0] for x in lab]
+    b["change"] = [x[1] for x in lab]
+    b.loc[(b["prev_source"] == "확인 필요") & (b["cur"] > 0), "label"] = "확인 필요"
+    return b.rename(columns={"cell": "cell_original"})[
+        ["rcept_no", "firm", "date", "cur", "prev", "prev_source", "label", "change", "cell_original"]
+    ].reset_index(drop=True)
+
+
+# ---------------------------------------------------------------------------
 # 구조화 파싱 (드라이브 data_parsed/, 2026-11-22 추가) — 리포가 아니라 데이터 루트에 있다
 #   python src/pipeline/fetch_data.py --set core 로 받는다. 위치: <데이터 루트>/data_parsed/
 # ---------------------------------------------------------------------------
