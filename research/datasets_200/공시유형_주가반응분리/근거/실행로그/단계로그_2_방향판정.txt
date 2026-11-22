@@ -1,0 +1,49 @@
+      base            cell   건수
+    CAPRED                    1
+    CAPRED     CAPRED_LOSS   10
+    CAPRED   CAPRED_RETURN   46
+       CON                   61
+       CON           CON_L  744
+       CON           CON_S  745
+       DIV          DIV_DN   97
+       DIV        DIV_INIT  313
+       DIV          DIV_NA    2
+       DIV        DIV_SAME  227
+       DIV          DIV_UP  289
+      EARN         EARN_DN  956
+      EARN  EARN_MSALES_DN   33
+      EARN  EARN_MSALES_UP   65
+      EARN         EARN_NA  432
+      EARN         EARN_UP 1683
+        EB        EB_OTHER   13
+        EB     EB_TREASURY   14
+      GUAR        GUAR_EXT  235
+      GUAR      GUAR_INTRA  421
+     GUIDE        GUIDE_DN    3
+     GUIDE       GUIDE_NEW  198
+ LIT_FILED         LIT_DEF    7
+ LIT_FILED         LIT_PLT    1
+LIT_RULING        LIT_LOSE    3
+LIT_RULING       LIT_MIXED   57
+LIT_RULING         LIT_WIN   11
+      LOAN        LOAN_EXT   22
+      LOAN      LOAN_INTRA   82
+    MERGER    MERGER_OTHER   50
+    MERGER    MERGER_SMALL   44
+      PL30         PL30_DN  308
+      PL30         PL30_UP  490
+     RUMOR      CTL_FOLLOW  380
+     RUMOR      RUMOR_DENY   18
+     RUMOR   RUMOR_PENDING  264
+      SELL       SELL_COMP  224
+      SELL       SELL_FUND   36
+      SELL      SELL_STRAT   77
+       SEO                    6
+       SEO        SEO_PRIV   86
+       SEO      SEO_PUBLIC    8
+       SEO      SEO_RIGHTS  189
+      SPIN       SPIN_PERS   17
+      SPIN       SPIN_PHYS   15
+ STAKE_BUY   STAKE_BUY_EXT  156
+ STAKE_BUY STAKE_BUY_INTRA  249
+원문 미수집: 0 / 9388
