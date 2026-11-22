@@ -279,4 +279,24 @@ fc = A.answer("부채 많은 회사가 유상증자하면 주가 어땠어?", us
 assert fc.kind == "이벤트반응" and "준비 중" in fc.note, (fc.kind, fc.text, fc.note)
 assert A.answer("빚이 많은 회사는 주가가 어땠어?", use_llm=False).kind == "되묻기"
 print("소비자 화면 보완 OK")
+# --- 실사용 질문 회귀 (2026-11-22 서혁진 세션) ----------------------------------------
+fut = A.answer("현대차 앞으로 공시중 가장 긍정적인 영향을 미칠 소식이 뭐야?", use_llm=False)
+assert fut.kind == "거절" and "예측하지 않아요" in fut.text, (fut.kind, fut.text)   # 용어 '공시' 설명으로 새지 않는다
+up = A.answer("현대차 최근 1년 공시 중 주가가 가장 많이 오른 공시 3개", use_llm=False)
+cars = [c["car_shown"] for c in up.stats["firm_reactions"]]
+assert len(cars) == 3 and all(c > 0 for c in cars) and cars == sorted(cars, reverse=True), cars
+assert all(c["event_date"] > "2025-10-30" for c in up.stats["firm_reactions"])
+assert "원인이라고 단정하지 않아요" in up.text and all(re.fullmatch(r"\d{14}", e["rcept_no"]) for e in up.evidence)
+big = A.answer("현대차 주가에 영향줄만한 최근 중요한 공시 1개 알려줘", use_llm=False)
+assert len(big.stats["firm_reactions"]) == 1 and big.stats["order"] == "반응큰순", big.text
+rec = A.answer("현대차 관련된 공시에서 car을 보여줄수 있는 최근공시 1개 알려주고 car 보여줘", use_llm=False)
+assert rec.stats["order"] == "최근순" and rec.stats["firm_reactions"][0]["event_date"] <= A.AS_OF, rec.text
+cnt = A.answer("200개 기업 분석대상 공시에서는 몇개야? 그리고 자동차와 연결된 공시는 몇개야", use_llm=False)
+assert "자동차 업종" in cnt.text and "참고로 200개 기업 전체" in cnt.text and cnt.stats["table"], cnt.text
+assert cnt.stats["n_target"] >= cnt.stats["n_ev"] or cnt.stats["n_target"] > 0
+own = A.answer("삼성전자 공시 몇 건이야?", use_llm=False)
+assert "삼성전자" in own.text and "업종" not in own.text, own.text                  # '전자'를 업종으로 읽지 않는다
+alert = A.answer("삼성전자 공시 나오면 나한테 자동으로 알림 및 내용요약을 줄 수 있어?", use_llm=False)
+assert alert.kind == "확인불가" and "알림" in alert.text, alert.text
+print("실사용 질문 회귀 OK")
 print("ALL AGENT200 TESTS PASSED")

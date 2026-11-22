@@ -161,6 +161,8 @@ def ask(question: str) -> dict:
         "cell_rows": s.get("cell_rows") or [],
         "plain_explanation": s.get("plain_explanation"),
         "interpreted_question": s.get("interpreted_question"),
+        "firm_reactions": s.get("firm_reactions") or [], "order": s.get("order"),
+        "table": s.get("table") or [], "table_title": s.get("table_title") or "",
         "glossary_examples": s.get("glossary_examples") or [],
         "event_case": s.get("event_case"), "adjusted_pp": s.get("adjusted_pp"),
         "term": s.get("term"), "period_label": s.get("period_label"), "case_dates": s.get("case_dates"),
@@ -325,6 +327,36 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         st.caption(f"같은 시기의 다른 공시를 감안한 추정치는 {a['adjusted_pp']}예요.")
     if a["note"]:
         st.caption(a["note"])
+
+    # 기업의 공시별 주가 반응 (agent200._firm_reactions) — 최근 순 / 많이 오른·내린 순
+    if a.get("firm_reactions"):
+        fr = a["firm_reactions"]
+        order_word = {"최근순": "최근 순", "반응큰순": "크게 움직인 순", "상승큰순": "많이 오른 순",
+                      "하락큰순": "많이 내린 순"}.get(a.get("order"), "")
+        section("공시별 주가 반응", f"{a['corp_name']} 공시 {len(fr)}건",
+                ("공시 당일~다음 날", "코스피 대비", order_word))
+        if len(fr) == 1:
+            c = fr[0]
+            cards(card("공시", c["event_date"], c["title"]),
+                  card("코스피 대비 반응", _pc(c["car_shown"]),
+                       "같은 날 다른 공시 영향 포함" if c["mixed"] else "같은 날 다른 공시 영향 뺌",
+                       tone_of(c["car_shown"])))
+        fdf = pd.DataFrame([{"공시일": c["event_date"], "공시": c["title"],
+                             "주가 반응(%)": None if c["car_shown"] is None else round(c["car_shown"] * 100, 2),
+                             "같은 날 다른 공시": ("있음 · 섞인 값" if c["mixed"] else "있음 · 영향 뺀 값" if c.get("overlap") else ""),
+                             "원문": c["url"]} for c in fr])
+        st.dataframe(color_pct(fdf, ["주가 반응(%)"]), hide_index=True, width="stretch", key=f"firm_react_{slot}",
+                     column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                                    "주가 반응(%)": st.column_config.NumberColumn(
+                                        format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비")},
+                     alt=f"{a['corp_name']} 공시별 주가 반응 표")
+        st.caption("같은 날 공시가 여러 건이면 한 줄씩 따로 보여요. 그날 주가는 하나라서, 공시별 값은 다른 공시 영향을 "
+                   "통계로 뺀 추정치예요. 크게 움직였다고 그 공시가 원인이라는 뜻은 아니에요.")
+
+    # 공시 건수 (agent200._count_answer)
+    if a.get("table"):
+        st.markdown(f"##### {a['table_title']}")
+        st.dataframe(a["table"], hide_index=True, width="stretch", key=f"table_{slot}", alt=a["table_title"])
     if a.get("term_note") and not a["term"]:
         # 용어집(기열 검토 확정) 첫 문단 — 이 공시가 무엇인지 한 줄로 먼저 알려 준다
         word, meaning = a["term_note"]
@@ -492,6 +524,10 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
 
 # ── 화면 ────────────────────────────────────────────────────────────────────
 st.markdown(CSS, unsafe_allow_html=True)
+# 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
+# (2026-11-22 실사용: "앞일은 말하지 않아요" → "앞일은 보호합니다"). 페이지 html에 lang=ko·translate=no를 단다.
+st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
+        "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
 st.title("공시그널", anchor=False)
 st.markdown(TAGLINE)
 st.session_state.setdefault("messages", [])

@@ -1367,6 +1367,154 @@ def _filing_answer(q: str, pairs: list[tuple[str, str]], cells: list[str], *, re
                   basis_block=f"공시 표에서 읽은 값 · 접수일 {AS_OF}까지")
 
 
+# ---------------------------------------------------------------------------
+# 실사용 질문 보완 (2026-11-22, 서혁진 세션) — 미래 질문·없는 기능·건수·기업 공시별 반응 순위
+# ---------------------------------------------------------------------------
+FUTURE_Q = re.compile(r"앞으로|미칠|미치게|(?:될|나올|생길)\s*(?:소식|공시|호재|악재)")
+UNSUPPORTED_Q = re.compile(r"알림|구독|자동으로|푸시|모니터링|실시간\s*요약")
+COUNT_Q = re.compile(r"몇\s*(?:개|건)|건수|개수|얼마나\s*많")
+RANK_Q = re.compile(r"가장|제일|많이\s*(?:오른|올랐|내린|내렸|떨어)|컸던|큰\s*순|순위|중요한|영향\s*(?:줄|준|을\s*준|이\s*컸)")
+RECENT_REACTION_Q = re.compile(r"최근.*(?:car|반응|주가)|(?:car|반응|주가).*최근", re.I)
+UNSUPPORTED = ("그 기능은 아직 없어요. 이 화면은 2026-10-30까지 공개된 공시로 공시 유형별 과거 주가 반응, 기업의 "
+               "공시별 주가 반응, 재무비율, 공시에 적힌 값, 공시 건수를 답해요. 새 공시 알림이나 실시간 요약은 하지 않아요.")
+
+# 업종: 한국표준산업분류(KSIC) 앞 2자리. companies()의 induty_code로 거른다.
+# KSIC 기준이라 자동차 부품사 일부(예: 한온시스템, 29 기계)처럼 일상 말의 업종과 다를 수 있다 — 답에 적는다.
+SECTORS: dict[str, tuple[str, ...]] = {
+    "자동차": ("30",), "반도체·전자": ("26",), "2차전지·전기장비": ("28",), "조선·항공·방산": ("31",),
+    "화학": ("20",), "제약·바이오": ("21",), "철강·금속": ("24",), "정유": ("19",), "기계": ("29",),
+    "타이어": ("22",), "건설": ("41", "42"), "유통": ("47",), "식품·음료": ("10", "11"), "통신": ("61",),
+    "게임·소프트웨어": ("58",), "IT서비스·인터넷": ("62", "63"), "해운": ("50",), "항공": ("51",),
+    "전력·가스": ("35",), "지주회사": ("64",),
+}
+
+
+def find_sector(q: str) -> str | None:
+    """질문 속 업종 말 → SECTORS 키. 기업 이름 속 글자('삼성전자'의 '전자')는 업종으로 읽지 않는다."""
+    for name in sorted(name_table(), key=len, reverse=True):
+        q = q.replace(name, " ")
+    for key in SECTORS:
+        if any(w and w in q for w in key.split("·")):
+            return key
+    return None
+
+
+def _rank_order(q: str) -> str:
+    if re.search(r"(?:많이\s*)?(?:오른|올랐)|좋았|긍정|상승", q):
+        return "상승큰순"
+    if re.search(r"(?:많이\s*)?(?:내린|내렸|떨어)|나빴|부정|하락", q):
+        return "하락큰순"
+    return "반응큰순" if RANK_Q.search(q) else "최근순"
+
+
+def _firm_reactions(corp: str, *, n: int = 5, order: str = "최근순", cells: list[str] | None = None,
+                    label: str | None = None) -> Answer:
+    """기업의 개별 공시 n건과 각각의 주가 반응(이미 계산된 CAR을 고르기만 한다 — 철칙 2).
+
+    순위(반응큰순·상승큰순·하락큰순)는 **기준일 전 1년** 안에서만 고른다. 공시가 '중요한지'는 판단하지 않고,
+    실제로 주가가 크게 움직였던 공시를 보여 준다 — 원인이라고 단정하지 않는다는 문장을 붙인다."""
+    name = corp_names().get(corp, corp)
+    sc = companies().set_index("corp_code").loc[corp, "stock_code"]
+    ev = events()
+    ev = ev[ev["stock_code"] == sc]
+    if cells:
+        ev = ev[ev["cell"].isin(cells)]
+    what = f"{label} " if label else ""
+    none = Answer(kind="확인불가", text=f"{name}의 {what}공시 중 주가 반응이 계산된 사례를 찾지 못했어요.",
+                  stage="반응 계산 사례 없음", scope={"corp_code": corp}, stats={"corp_name": name})
+    if ev.empty:
+        return none
+    ev = ev.assign(_car=ev["깨끗한CAR"].fillna(ev["CAR"]))
+    start = pd.Timestamp(AS_OF) - pd.DateOffset(years=1)
+    if order == "최근순":
+        ev = ev.sort_values("event_date", ascending=False)
+        how = "가장 최근"
+    else:
+        ev = ev[ev["event_date"] > start].dropna(subset=["_car"])
+        if order == "상승큰순":
+            ev, how = ev[ev["_car"] > 0].sort_values("_car", ascending=False), "코스피보다 가장 많이 오른"
+        elif order == "하락큰순":
+            ev, how = ev[ev["_car"] < 0].sort_values("_car"), "코스피보다 가장 많이 내린"
+        else:
+            ev, how = ev.reindex(ev["_car"].abs().sort_values(ascending=False).index), "주가가 가장 크게 움직인"
+        how = f"최근 1년({start:%Y-%m-%d}~{AS_OF}) 중 {how}"
+    if ev.empty:
+        return none
+    cases = _firm_cases(ev.head(n))
+    for c in cases:
+        c["car_shown"] = c["car"] if c["car"] is not None else c["car_obs"]
+        c["mixed"] = c["car"] is None and c["car_obs"] is not None
+    c0 = cases[0]
+    mix = "(같은 날 다른 공시 영향이 섞인 값)" if c0["mixed"] else ""
+    if len(cases) == 1:
+        head = (f"{name}의 {how} {what}공시는 {c0['event_date']} '{c0['title']}'이고, "
+                f"공시 당일~다음 날 코스피 대비 {_pc(c0['car_shown'])}{mix} 움직였어요.")
+    else:
+        head = (f"{name}의 {how} {what}공시 {len(cases)}건이에요. "
+                f"첫 번째는 {c0['event_date']} '{c0['title']}'({_pc(c0['car_shown'])})예요.")
+    if order != "최근순":
+        head += " 크게 움직인 순서일 뿐, 그 공시가 원인이라고 단정하지 않아요."
+    lines = [f"[{name} {what}공시별 주가 반응] {how} {len(cases)}건 (반응 = {REACTION_WORD})"] + [
+        f"  - {c['event_date']} {c['title']} → {_pc(c['car_shown'])}"
+        + (" (같은 날 다른 공시 포함)" if c["mixed"] else "") + f" ({c['rcept_no']})" for c in cases]
+    evid = [{"rcept_no": c["rcept_no"], "corp_name": name, "report_nm": c["title"], "rcept_dt": c["event_date"]}
+            for c in cases if c["rcept_no"]]
+    basis = (BASIS.format(as_of=AS_OF) + "\n  공시별 반응: 깨끗한 CAR(같은 날 다른 공시 영향 뺌), 없으면 관측 CAR\n"
+             "  접수번호: " + ", ".join(c["rcept_no"] for c in cases if c["rcept_no"]))
+    return Answer(kind="사실조회", text=head, evidence=evid, scope={"corp_code": corp}, summary=head,
+                  summary_source="규칙", firm_block="\n".join(lines), basis_block=basis,
+                  stats={"corp_name": name, "firm_reactions": cases, "order": order})
+
+
+def _count_answer(*, corp: str | None = None, label: str | None = None, cells: list[str] | None = None,
+                  sector: str | None = None, year: int | None = None) -> Answer:
+    """공시 건수 — 수집 공시 / 반응 분석 대상 / 반응이 계산된 사건. 세기만 한다(철칙 2)."""
+    d, ev, comp = disclosures(), events(), companies()
+    scope = []
+    if sector:
+        firms = comp[comp["induty_code"].astype(str).str[:2].isin(SECTORS.get(sector, ()))]
+        d = d[d["corp_code"].isin(firms["corp_code"])]
+        ev = ev[ev["stock_code"].isin(firms["stock_code"])]
+        scope.append(f"{sector} 업종 {len(firms)}개 기업({', '.join(firms['name'].head(8))}"
+                     f"{' 등' if len(firms) > 8 else ''})")
+    if corp:
+        d = d[d["corp_code"] == corp]
+        ev = ev[ev["stock_code"] == comp.set_index("corp_code").loc[corp, "stock_code"]]
+        scope.append(corp_names().get(corp, corp))
+    if cells:
+        d, ev = d[d["cell"].isin(cells)], ev[ev["cell"].isin(cells)]
+        scope.append(f"'{label}' 공시")
+    if year:
+        d = d[d["rcept_dt"].astype(str).str.startswith(str(year))]
+        ev = ev[ev["event_date"].dt.year == int(year)]
+        scope.append(f"{year}년")
+    # 분석 대상 = 역할 '분석' 공시 + 반응이 계산된 사건의 공시(방향 미정 '?' 셀은 공시표 역할이 비어 있다).
+    # 이렇게 세야 '분석 대상 < 반응 계산 사건'처럼 앞뒤가 안 맞는 숫자가 나오지 않는다.
+    ev_rcepts = {x for xs in ev["rcept_no_list"] for x in xs if re.fullmatch(r"\d{14}", str(x))}
+    n_all, n_ev = len(d), len(ev)
+    n_target = len(set(d.loc[d["역할"] == "분석", "rcept_no"]) | (ev_rcepts & set(d["rcept_no"])))
+    where = " · ".join(scope) if scope else "200개 기업 전체"
+    period = f"{year}년" if year else f"2022-01~{AS_OF}"
+    text = (f"{where} 기준({period}) 모은 공시는 {n_all:,}건이에요. 그중 주가 반응을 분석하는 종류의 공시는 "
+            f"{n_target:,}건이고, 실제로 반응(코스피 대비)을 계산한 사건은 {n_ev:,}건이에요.")
+    if sector:
+        text += " 업종은 한국표준산업분류(KSIC) 기준이라 일상에서 부르는 업종과 다를 수 있어요."
+    if scope:
+        base = _count_answer()
+        text += (f" 참고로 200개 기업 전체는 {base.stats['n_all']:,}건 · {base.stats['n_target']:,}건 · "
+                 f"{base.stats['n_ev']:,}건이에요.")
+    top = d[d["역할"] == "분석"].groupby("유형명").size().sort_values(ascending=False).head(10)
+    rows = [{"공시 유형": k, "건수": int(v)} for k, v in top.items()]
+    basis = ("[근거]\n  공시 목록·사건별 반응: research/datasets_200/공시유형_주가반응분리 (승문, 200개 기업)\n"
+             "  '모은 공시'는 정기·수시·지분 공시 전체, '분석하는 종류'는 공시유형표 역할=분석 + 반응이 계산된 사건의 공시\n"
+             "  '사건'은 기업×날짜×세부유형 단위 — 같은 날 같은 종류 공시 여러 건은 한 사건")
+    return Answer(kind="사실조회", text=text, summary=text, summary_source="규칙", basis_block=basis,
+                  scope={"corp_code": corp, "cells": cells or []},
+                  stats={"corp_name": corp_names().get(corp) if corp else None, "n_all": n_all,
+                         "n_target": n_target, "n_ev": n_ev, "table": rows,
+                         "table_title": f"{where} — 분석하는 공시 종류별 건수 (많은 순 10개)"})
+
+
 INTENT_BODY = {
     "business": "주요 사업",
     "products": "주요 제품",
@@ -1456,6 +1604,21 @@ def _answer_rules(question: str) -> Answer:
     if PRICE_REACTION.search(q) and re.search(r"실시간|현재 가격|오늘\s*종가|지금\s*(?:얼마|가격)|현재\s*(?:얼마|시세)", q):
         return Answer(kind="확인불가", text="실시간 주가와 오늘 종가는 이 화면에서 조회할 수 없어요.",
                       note="공시 뒤 시장과 비교한 과거 주가 움직임을 확인할 수 있어요.")
+    # 실사용 보완: 용어 사전('공시' 등)이 먼저 잡아채지 않게 미래·없는 기능·건수를 앞에서 가른다
+    if FUTURE_Q.search(q):
+        return Answer(kind="거절", text="앞으로 나올 공시나 주가 영향은 예측하지 않아요.",
+                      note="과거에 어떤 공시 뒤 주가가 많이 올랐는지·내렸는지는 볼 수 있어요. "
+                           "예: ‘현대차 최근 1년 주가가 가장 많이 오른 공시’")
+    if UNSUPPORTED_Q.search(q):
+        return Answer(kind="확인불가", text=UNSUPPORTED, stage="지원하지 않는 기능")
+    if COUNT_Q.search(q) and not PRICE_REACTION.search(q):
+        firms_c = _firms(q)
+        corp_c = firms_c[0] if len(firms_c) == 1 else None
+        label_c, cells_c = find_cells(q)
+        year_m = re.search(r"(20\d\d)\s*년", q)
+        return _count_answer(corp=corp_c, label=label_c, cells=cells_c,
+                             sector=None if corp_c else find_sector(q),
+                             year=int(year_m[1]) if year_m else None)
     lookup = definitions(q)
     if lookup:
         text = "\n".join(meaning for _, meaning in lookup)
@@ -1528,6 +1691,11 @@ def _answer_rules(question: str) -> Answer:
     report = FT.REPORT.search(q)
     topic, _ = FT.topic(q)
     body = FT.BODY.search(q)
+    if (corp and not receipts and not (period and period.start == period.end)
+            and (RANK_Q.search(q) or RECENT_REACTION_Q.search(q)) and (PRICE_REACTION.search(q) or "영향" in q)):
+        count = re.search(r"(\d+)\s*(?:개|건)", q)
+        return _firm_reactions(corp, n=max(1, min(20, int(count[1]))) if count else 5,
+                               order=_rank_order(q), cells=cells or None, label=label)
     if receipts:
         if len(receipts) > 1:
             return Answer(kind="되묻기", text="접수번호를 한 건씩 알려 주세요.")
