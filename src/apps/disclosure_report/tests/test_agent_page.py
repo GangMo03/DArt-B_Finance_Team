@@ -128,8 +128,12 @@ class AgentPage(unittest.TestCase):
 
     def test_재무위험에_비율이_뜬다(self):
         at = self.ask("아시아나항공 재무위험 어때?")
-        labels = {m.label for m in at.metric}
-        self.assertTrue({"부채/총자산", "유동비율", "영업이익률"} <= labels, labels)
+        # 비율은 st.metric(좁은 폭에서 '9…'로 잘림) 대신 카드 격자 + 연도별 표로 보여 준다
+        text = self.text_of(at)
+        for lab in ("부채/총자산", "유동비율", "영업이익률"):
+            self.assertIn(lab, text)
+        self.assertTrue(at.dataframe, "연도별 추이 표가 없다")
+        self.assertIn("영업이익률", list(at.dataframe[0].value.columns))
         self.assertIn("1위", self.text_of(at))
 
     def test_사이드바가_200개_기준이다(self):

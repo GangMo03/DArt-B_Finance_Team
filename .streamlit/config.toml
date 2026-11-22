@@ -1,0 +1,5 @@
+# Streamlit 앱 설정 — 리포 맨 위에서 `streamlit run ...`을 실행하면 읽힌다.
+# 화면(src/apps/disclosure_report)이 흰 배경을 직접 칠하므로 밝은 테마로 고정한다.
+# PC가 다크 모드면 Streamlit 기본 글자색이 흰색이 되어 흰 배경 위에서 안 보였다(2026-11-22).
+[theme]
+base = "light"

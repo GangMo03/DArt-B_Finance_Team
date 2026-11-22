@@ -610,6 +610,11 @@ def _ratio_answer(corp: str, q: str) -> Answer:
     else:
         text = f"{name}의 {last['분석연도']}년 재무위험 점수는 보류입니다({last.get('보류사유') or status})."
     lines = [f"[{name} 재무비율 추이] (단위 %, 빈칸은 0이 아님)"]
+    # 화면용 표 — firm_block과 같은 값을 행 단위로 (계산 없음, 표시만)
+    ratio_rows = [{"기간": f"{x['분석연도']} {_period(x['기간'])}", "공시일": str(x["available_from"]),
+                   **{c: (round(float(x[c]), 1) if pd.notna(x[c]) else None) for c in RATIO_COLS},
+                   "위험점수": (round(float(x["재무위험상대점수"]), 1) if pd.notna(x["재무위험상대점수"]) else None),
+                   "접수번호": str(x["rcept_no"])} for _, x in r.iterrows()]
     for _, x in r.iterrows():
         cells = " · ".join(f"{c} {x[c]:.1f}" if pd.notna(x[c]) else f"{c} —" for c in RATIO_COLS)
         sc = f"점수 {x['재무위험상대점수']:.1f}" if pd.notna(x["재무위험상대점수"]) else "점수 보류"
@@ -621,7 +626,8 @@ def _ratio_answer(corp: str, q: str) -> Answer:
              f"  보고서 공시일이 {AS_OF} 이전인 값만 씁니다")
     return Answer(kind="재무위험", text=text, evidence=ev, scope={"corp_code": corp},
                   summary=text, summary_source="규칙",
-                  stats={"corp_name": name, "ratios": ratio_vals, "ratio_year": str(last["분석연도"])},
+                  stats={"corp_name": name, "ratios": ratio_vals, "ratio_year": str(last["분석연도"]),
+                         "ratio_period": _period(last["기간"]), "ratio_rows": ratio_rows},
                   firm_block="\n".join(lines), basis_block=basis)
 
 

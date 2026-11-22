@@ -174,6 +174,7 @@ def ask(question: str) -> dict:
         "checks": _checks(cat),
         "cars": s.get("cars") or [],
         "ratios": s.get("ratios") or {}, "ratio_year": s.get("ratio_year"),
+        "ratio_period": s.get("ratio_period") or "", "ratio_rows": s.get("ratio_rows") or [],
         "window": s.get("window", "0_1"),
         "values": r.values, "citations": r.citations(),
     }
@@ -406,11 +407,19 @@ def render(a: dict, slot: int) -> None:
                      alt="대표 사례 표 — 기업·공시일·공시명·주가 반응·DART 원문 링크")
 
     if a["ratios"]:
-        section("기업의 재무적 특징", f"재무비율 ({a['ratio_year']}년, %)")
-        cols = st.columns(len(a["ratios"]))
-        for col, (k, v) in zip(cols, a["ratios"].items()):
-            col.metric(k, f"{v:,.1f}")
-    if a["firm_block"] and a["route"] not in ("이벤트반응", "거절"):
+        period = a.get("ratio_period") or ""
+        section("기업의 재무적 특징", f"재무비율 ({a['ratio_year']}년 {period}, %)".replace(" ,", ","))
+        # st.metric 6칸은 채팅 폭에서 '-1…'·'9…'로 잘렸다 — 줄바꿈되는 카드 격자로 (값·이름 전부 보이게)
+        cards(*(card(k, f"{v:,.1f}") for k, v in a["ratios"].items()))
+    if a.get("ratio_rows") and a["route"] not in ("이벤트반응", "거절"):
+        st.markdown("##### 연도별 추이")
+        st.caption("단위 %, 빈칸은 0이 아니라 값이 없다는 뜻 · 위험점수는 같은 해 비교 기업 안 상대 순위(높을수록 위험 신호)")
+        st.dataframe(a["ratio_rows"], hide_index=True, width="stretch", key=f"ratio_rows_{slot}",
+                     column_config={c: st.column_config.NumberColumn(format="%.1f")
+                                    for c in ("영업이익률", "매출성장률", "부채/총자산", "유동비율",
+                                              "영업현금흐름/총자산", "현금성자산/총자산", "위험점수")},
+                     alt="재무비율 연도별 추이 표")
+    elif a["firm_block"] and a["route"] not in ("이벤트반응", "거절"):
         st.markdown("##### 상세")
         st.text(a["firm_block"])
 
