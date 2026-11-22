@@ -130,6 +130,7 @@
 | `datasets_200/README.md` | **어느 파일을 쓰나** — 에이전트 질문별 파일·열, 답변 규칙, 키·조인 |
 | `datasets_200/기업_주가패널/` | `universe_200.csv`(기업 정본) · `prices_krx_200.csv`(주가 정본) · 지수·달력 |
 | `datasets_200/공시유형_주가반응분리/` | `분리된_주가반응_유형별.csv`(주 결과) · `분리된_주가반응_사건별.csv` · `공시별_유형분류_200기업.csv` · 검증 근거 |
+| `datasets_200/가설검정_4가설/` | 찐최종 공시 목록으로 한 4가설 검정(크기·방향·지속·재무) — 에이전트가 보여줄 것의 근거 |
 
 코드로는 `src/agent/datasets_200.py`(`load_type_effects`·`load_disclosures`·`type_summary` 등)로 읽는다. 팀 정본 50개 기업 결과(`analysis_market_adj/`)와 섞어 인용하지 않는다.
 
