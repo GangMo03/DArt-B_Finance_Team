@@ -95,6 +95,12 @@ class AgentPage(unittest.TestCase):
         self.assertGreaterEqual(len(at.get("plotly_chart")), 2)                     # 패턴 점 그림이 카드 바로 아래
         self.assertTrue(at.button, "후속 질문 버튼이 없다")
         self.assertIn("투자 권유가 아니에요", html)
+        self.assertIn(f"{fs['n']}번 중 {fs['down_pct']}%", html)                       # 카드 좌우 대칭
+        self.assertNotIn("SIGNAL", html)                                              # 라벨은 한국어
+        self.assertIn(f"가장 튀는 점: **{fs['extreme']['event_date']}**", self.text_of(at))
+        cells = next(d.value for d in at.dataframe if "가운데 값 (코스피 대비, %)" in list(getattr(d.value, "data", d.value).columns))
+        cells = getattr(cells, "data", cells)
+        self.assertNotIn("이 평균을 믿을 만한가", list(cells.columns))              # 판정 문구는 연구용 상세로
         firm_tbl = at.dataframe[0].value
         if hasattr(firm_tbl, "data"):                                               # Styler면 원표
             firm_tbl = firm_tbl.data
@@ -144,6 +150,9 @@ class AgentPage(unittest.TestCase):
         side = "\n".join(str(m.value) for m in at.sidebar.markdown) + "\n".join(b.label for b in at.sidebar.button)
         for dev in ("research/", ".csv", "승문", "(거절합니다)", "(유형 전체)", "(기업 사례)"):
             self.assertNotIn(dev, side)
+        # 버튼을 누르면 버튼 글자 그대로 질문이 들어간다
+        at.sidebar.button[1].click().run()
+        self.assertEqual(at.chat_message[0].markdown[0].value, at.sidebar.button[1].label)
 
 
 if __name__ == "__main__":

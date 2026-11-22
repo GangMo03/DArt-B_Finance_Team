@@ -428,6 +428,11 @@ def _firm_summary(cases: list[dict]) -> dict:
     out = {"n": int(len(x)), "up": int((x > 0).sum()), "down": int((x <= 0).sum()),
            "median": float(x.median()) if len(x) else None}
     out["up_pct"] = round(out["up"] / out["n"] * 100) if out["n"] else None
+    out["down_pct"] = 100 - out["up_pct"] if out["n"] else None
+    # 가장 튀는 사례 하나(반응 절댓값이 가장 큰 것) — 점 그림 옆에 짚어 준다. 이유는 지어내지 않는다
+    valid = [c for c in cases if c["car"] is not None]
+    if valid:
+        out["extreme"] = max(valid, key=lambda c: abs(c["car"]))
     for key, labs in (("earn_up", EARN_UP_LABELS), ("earn_dn", EARN_DN_LABELS)):
         g = pd.Series([c["car"] for c in cases if c["earn_label"] in labs], dtype=float).dropna()
         if len(g):
@@ -435,12 +440,21 @@ def _firm_summary(cases: list[dict]) -> dict:
     return out
 
 
-def _cell_plain(rows: list[dict]) -> list[dict]:
-    """유형 안의 세부 셀(예: 영업이익 증가/감소) → 화면 표 한 줄씩. 결론에 못 쓰는 셀은 숫자를 비운다."""
+def _cell_plain(rows: list[dict], ev: pd.DataFrame) -> list[dict]:
+    """유형 안의 세부 셀(예: 영업이익 증가/감소) → 화면 표 한 줄씩.
+
+    화면 표는 **가운데 값·코스피보다 오른 비율**(사례 분포)로 낸다 — 기업 카드가 가운데 값이라 위아래를
+    같은 기준으로 비교하게(3차 피드백). 평균(승문 ③효과)과 '우연인가' 판정은 `effect`·`verdict`에 남겨
+    결론 문장과 연구용 상세가 쓴다. 사례 30건 미만이거나 검증 미통과(③)면 가운데 값도 비운다.
+    """
     out = []
     for r in rows:
         lvl = r.get("level", 0)
-        out.append({"desc": _short(r["desc"]) or r["desc"], "n": r.get("n"),
+        x = ev.loc[ev["cell"] == r["cell"], "깨끗한CAR"].dropna()
+        show = len(x) >= 30 and lvl != 3
+        out.append({"desc": _short(r["desc"]) or r["desc"], "n": r.get("n"), "n_cases": int(len(x)),
+                    "median": float(x.median()) if show else None,
+                    "pos_pct": round(float((x > 0).mean()) * 100) if show else None,
                     "effect": r.get("effect") if lvl in (1, 2) else None,
                     "verdict": (_sig_plain(r["sig"]) if lvl == 1 else
                                 "사례가 적어 참고만" if lvl == 2 else "검증 미통과 — 숫자를 쓰지 않음" if lvl == 3
@@ -568,7 +582,7 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
                       "전년동기 칸을 증감률로 읽은 공시는 같은 기업 1년 전 공시의 당기 금액으로 보완")
     basis += "\n  대표 사례 접수번호: " + ", ".join(r["rcept_no"] for r in rep if r["rcept_no"])
     stats = {"category": label, "cells": cells, "window": "0_1", "corp_name": corp_name,
-             "representative": rep, "cell_rows": _cell_plain(rows), "overall_sentence": overall,
+             "representative": rep, "cell_rows": _cell_plain(rows, ev), "overall_sentence": overall,
              "firm_cases": cases, "firm_summary": fs, **dist}
     if fs:
         stats["firm_n"] = fs["n"]

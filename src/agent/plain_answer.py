@@ -150,7 +150,9 @@ def build_pack(a, question: str) -> str:
             if r["effect"] is None:
                 out.append(f"  - {r['desc']}: {r['verdict']}")
             else:
-                out.append(f"  - {r['desc']}: 평균 {_pc(r['effect'])}, {r['n']:,}건, {r['verdict']}")
+                med = (f", 가운데 값 {_pc(r['median'])}, 코스피보다 오른 비율 {r['pos_pct']}%"
+                       if r.get("median") is not None else "")
+                out.append(f"  - {r['desc']}: 평균 {_pc(r['effect'])}, {r['n']:,}건, {r['verdict']}{med}")
     if s.get("n_calc"):
         out.append(f"  - 전체 사례 {s['n_calc']:,}건의 가운데 값 {_pc(s['median_car'])}, "
                    f"사례 10건 중 8건이 {_pc(s['p10'])} ~ {_pc(s['p90'])} 사이, 시장보다 오른 사례 {s['pos_ratio'] * 100:.0f}%")
