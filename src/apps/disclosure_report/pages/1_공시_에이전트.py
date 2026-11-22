@@ -175,7 +175,8 @@ def ask(question: str) -> dict:
         "cars": s.get("cars") or [],
         "ratios": s.get("ratios") or {}, "ratio_year": s.get("ratio_year"),
         "ratio_period": s.get("ratio_period") or "", "ratio_rows": s.get("ratio_rows") or [],
-        "window": s.get("window", "0_1"),
+        "firm_reactions": s.get("firm_reactions") or [],
+        "window": s.get("window", "0_1"), "order": s.get("order"),
         "values": r.values, "citations": r.citations(),
     }
 
@@ -304,7 +305,7 @@ def render(a: dict, slot: int) -> None:
 
     # ① 결론 — 해석만 1~2문장. 숫자는 바로 아래 카드가 맡는다(같은 숫자를 두 번 읽히지 않는다)
     if a["refused"]:
-        st.info(a["text"].split(". ")[0] + ".", icon=":material/block:")
+        st.info(a["text"].split(". ")[0].rstrip(".") + ".", icon=":material/block:")
     if a["summary"]:
         by_model = str(a["summary_source"]).startswith("해설모델") and "대조 통과" in (a["summary_badge"] or "")
         if by_model:
@@ -317,6 +318,33 @@ def render(a: dict, slot: int) -> None:
         st.markdown(f"**{a['text']}**")
     if a["refused"] and a["note"]:
         st.caption(a["note"])
+    # 해설 모델이 질문을 해석했으면 어떻게 이해했는지 보여 준다 — 잘못 이해했으면 사용자가 바로 고쳐 물을 수 있게
+    for line in str(a.get("note") or "").splitlines():
+        if line.startswith("질문을 이렇게 이해했어요") and not a["refused"]:
+            st.caption(f":material/psychology: {line} (AI가 질문을 해석하고, 숫자는 미리 계산된 표에서 가져와요)")
+
+    # ①-b 기업의 개별 공시별 반응 (interpret → agent200._firm_reactions)
+    if a.get("firm_reactions"):
+        fr = a["firm_reactions"]
+        section("공시별 주가 반응", f"{a['corp_name']} 공시 {len(fr)}건",
+                ("공시 당일~다음 날", "코스피 대비", "반응이 컸던 순" if a.get("order") == "반응큰순" else "최근 순"))
+        if len(fr) == 1:
+            c = fr[0]
+            cards(card("공시", c["event_date"], c["title"]),
+                  card("코스피 대비 반응", _pc(c["car_shown"]),
+                       "같은 날 다른 공시 영향 포함" if c["mixed"] else "같은 날 다른 공시 영향 뺌",
+                       tone_of(c["car_shown"])))
+        fdf = pd.DataFrame([{"공시일": c["event_date"], "공시": c["title"],
+                             "주가 반응(%)": None if c["car_shown"] is None else round(c["car_shown"] * 100, 2),
+                             "같은 날 다른 공시": ("있음 · 섞인 값" if c["mixed"] else "있음 · 영향 뺀 값" if c.get("overlap") else ""),
+                             "원문": c["url"]} for c in fr])
+        st.dataframe(color_pct(fdf, ["주가 반응(%)"]), hide_index=True, width="stretch", key=f"firm_react_{slot}",
+                     column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                                    "주가 반응(%)": st.column_config.NumberColumn(
+                                        format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비")},
+                     alt=f"{a['corp_name']} 공시별 주가 반응 표")
+        st.caption("같은 날 공시가 여러 건이면 한 줄씩 따로 보여요. 그날 주가는 하나라서, 공시별 값은 다른 공시 영향을 "
+                   "통계로 뺀 추정치예요. 반응이 컸다고 그 공시가 원인이라는 뜻은 아니에요.")
 
     # ② 질문한 기업
     fs, cases, name = a["firm_summary"], a["firm_cases"], a["corp_name"]
@@ -419,7 +447,7 @@ def render(a: dict, slot: int) -> None:
                                     for c in ("영업이익률", "매출성장률", "부채/총자산", "유동비율",
                                               "영업현금흐름/총자산", "현금성자산/총자산", "위험점수")},
                      alt="재무비율 연도별 추이 표")
-    elif a["firm_block"] and a["route"] not in ("이벤트반응", "거절"):
+    elif a["firm_block"] and a["route"] not in ("이벤트반응", "거절") and not a.get("firm_reactions"):
         st.markdown("##### 상세")
         st.text(a["firm_block"])
 

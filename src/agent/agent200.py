@@ -690,13 +690,139 @@ def _fact_answer(corp: str, q: str) -> Answer:
                               f"  {AS_OF}까지 공시")
 
 
+def _firm_reactions(corp: str, *, n: int = 5, order: str = "최근순", cells: list[str] | None = None,
+                    label: str | None = None) -> Answer:
+    """기업의 개별 공시 n건과 각각의 주가 반응(이미 계산된 CAR을 고르기만 한다 — 철칙 2).
+
+    '반응큰순'은 **기준일 전 1년** 안에서 반응 절댓값이 큰 순이다. 공시가 '중요한지'는 판단하지 않고,
+    실제로 주가가 크게 움직였던 공시를 보여 준다는 뜻을 문장에 적는다."""
+    name = corp_names().get(corp, corp)
+    sc = companies().set_index("corp_code").loc[corp, "stock_code"]
+    ev = events()
+    ev = ev[ev["stock_code"] == sc]
+    if cells:
+        ev = ev[ev["cell"].isin(cells)]
+    what = f"{label} " if label else ""
+    if ev.empty:
+        return Answer(kind="확인불가", text=f"{name}의 {what}공시 중 주가 반응이 계산된 사례가 {AS_OF} 기준 확인되지 않습니다.",
+                      stage="반응 계산 사례 없음", scope={"corp_code": corp}, stats={"corp_name": name})
+    ev = ev.assign(_car=ev["깨끗한CAR"].fillna(ev["CAR"]))
+    if order == "반응큰순":
+        start = pd.Timestamp(AS_OF) - pd.DateOffset(years=1)
+        ev = ev[ev["event_date"] > start].dropna(subset=["_car"])
+        ev = ev.reindex(ev["_car"].abs().sort_values(ascending=False).index)
+        how = f"최근 1년({start:%Y-%m-%d}~{AS_OF}) 중 주가 반응이 가장 컸던"
+    else:
+        ev = ev.sort_values("event_date", ascending=False)
+        how = "가장 최근"
+    if ev.empty:
+        return Answer(kind="확인불가", text=f"{name}의 최근 1년 {what}공시 중 반응이 계산된 사례가 없습니다.",
+                      stage="반응 계산 사례 없음", scope={"corp_code": corp}, stats={"corp_name": name})
+    cases = _firm_cases(ev.head(n))
+    for c in cases:
+        c["car_shown"] = c["car"] if c["car"] is not None else c["car_obs"]
+        c["mixed"] = c["car"] is None and c["car_obs"] is not None
+    c0 = cases[0]
+    mix = " — 같은 날 다른 공시 영향이 섞인 값" if c0["mixed"] else ""
+    head = (f"{name}의 {how} {what}공시는 {c0['event_date']} '{c0['title']}'이며, "
+            f"공시 당일~다음 날 코스피 대비 반응은 {_pc(c0['car_shown'])}였습니다{mix}.")
+    if len(cases) > 1:
+        head = (f"{name}의 {how} {what}공시 {len(cases)}건과 주가 반응입니다. "
+                f"첫 번째는 {c0['event_date']} '{c0['title']}'({_pc(c0['car_shown'])})입니다.")
+    if order == "반응큰순":
+        head += " 반응이 컸던 순서일 뿐, 공시가 그 반응의 원인이라고 단정하지 않습니다."
+    lines = [f"[{name} {what}공시별 주가 반응] {how} {len(cases)}건 (반응 = {REACTION_WORD})"] + [
+        f"  - {c['event_date']} {c['title']} → {_pc(c['car_shown'])}"
+        + (" (같은 날 다른 공시 포함)" if c["mixed"] else "") + f" ({c['rcept_no']})" for c in cases]
+    evid = [{"rcept_no": c["rcept_no"], "corp_name": name, "report_nm": c["title"], "rcept_dt": c["event_date"]}
+            for c in cases if c["rcept_no"]]
+    basis = (BASIS.format(as_of=AS_OF) + "\n  공시별 반응: 깨끗한 CAR(같은 날 다른 공시 영향 뺌), 없으면 관측 CAR\n"
+             "  접수번호: " + ", ".join(c["rcept_no"] for c in cases if c["rcept_no"]))
+    return Answer(kind="사실조회", text=head, evidence=evid, scope={"corp_code": corp}, summary=head,
+                  summary_source="규칙", firm_block="\n".join(lines), basis_block=basis,
+                  stats={"corp_name": name, "firm_reactions": cases, "order": order})
+
+
+def cells_for(type_name: str, detail: str = "") -> tuple[str | None, list[str]]:
+    """유형명(TYPE_RULES 목록 안) + 세부 말 → (유형 이름, 셀코드). 질문 대신 세부 말로 좁힌다."""
+    tt = type_table()
+    # 같은 유형명이 여러 규칙에 나온다(잠정실적: 월간 판매실적 / 분기 실적, 분할: 물적·인적·일반).
+    # '세부 + 유형명' 글자에 규칙 패턴이 맞는 것을 먼저 고르고, 없으면 그 유형의 첫 규칙.
+    text = f"{detail or ''} {type_name}".strip()
+    hits = [r for r in TYPE_RULES if type_name in r[1]]
+    hits = ([r for r in hits if re.search(r[0], text, re.I)]
+            or [r for r in hits if "" not in r[2]]           # 세부가 없으면 하위 하나로 못 박지 않는 규칙
+            or hits)
+    for _pat, names, narrow in hits[:1]:
+        cells = tt.loc[tt["유형명"].isin(names) & (tt["역할"] == "분석"), "셀코드"].tolist()
+        for npat, ncells in narrow.items():
+            if npat == "" or re.search(npat, detail or "", re.I):
+                cells = [c for c in ncells if c in set(tt["셀코드"])]
+                break
+        return (names[0] if len(names) == 1 else " · ".join(names)), cells
+    return None, []
+
+
+def _blocked(q: str) -> bool:
+    """거절(범위 밖·투자 판단)은 모델 해석보다 먼저 규칙으로 정한다 — 모델이 거절을 풀 수 없게."""
+    return bool((OUT_OF_SCOPE.search(q) and find_corp(q) is None) or ADVICE.search(q))
+
+
+def _answer_plan(question: str, p: dict) -> Answer | None:
+    """검증된 해석(interpret.validate) → 기존 계산 경로. 경로에 필요한 칸이 비면 None(규칙으로)."""
+    corp, intent = p.get("corp"), p["intent"]
+    label, cells = cells_for(p["type"], p.get("detail", "")) if p.get("type") else (None, [])
+    if p.get("company_raw") and not corp:
+        return None                                      # 200개 밖 기업이면 규칙 경로(거절·되묻기)로
+    if intent == "이벤트반응" and cells:
+        return _reaction(question, label, cells, corp)
+    if intent == "기업공시반응" and corp:
+        return _firm_reactions(corp, n=p.get("n") or 5, order=p.get("order") or "최근순",
+                               cells=cells or None, label=label)
+    if intent == "재무위험" and corp:
+        return _ratio_answer(corp, question)
+    if intent in ("항목조회", "최근공시") and corp:
+        # _fact_answer는 질문 글자에서 항목·유형·연도를 읽는다 — 해석 결과로 그 글자를 다시 만든다
+        q2 = " ".join(x for x in (p.get("field") if intent == "항목조회" else None, label,
+                                   f"{p['year']}년" if p.get("year") else None) if x)
+        return _fact_answer(corp, q2)
+    if intent == "되묻기":
+        return None
+    return None
+
+
 def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
     """질문 하나 → `Answer`. 50개 기업 데이터는 읽지 않는다.
 
-    use_llm: None이면 키가 있을 때만(`plain_answer.enabled`) 해설 모델이 요약을 쉬운 말로 다시 쓴다.
-    `text`(채점 대상 핵심 진술)는 언제나 규칙 문장이다 — 모델 응답에 채점이 흔들리지 않게.
+    use_llm: None이면 키가 있을 때만(`plain_answer.enabled`) 해설 모델을 쓴다. 두 군데다.
+      1) 질문 해석(interpret.py) — 규칙이 못 알아듣는 말투를 정해진 경로로 보낸다. 거절은 그 전에 규칙으로.
+      2) 쉬운 말 요약(plain_answer.py) — 숫자 대조를 통과한 문장만.
+    숫자는 어느 경우든 이 모듈이 이미 계산된 산출물에서 고른다(철칙 2).
     """
-    a = _answer_rules(question)
+    q = question.strip()
+    a = None
+    try:
+        import plain_answer as PA                        # noqa: PLC0415
+        llm_on = PA.enabled() if use_llm is None else use_llm
+    except Exception:                                    # noqa: BLE001
+        llm_on = False
+    if llm_on and not _blocked(q):
+        try:
+            import interpret as IP                       # noqa: PLC0415
+            p = IP.interpret(q)
+            if p:
+                a = _answer_plan(q, p)
+                if a is not None:
+                    a.note = ((a.note + "\n") if a.note else "") + \
+                        "질문을 이렇게 이해했어요: " + IP.describe(p, corp_names().get(p.get("corp")))
+        except Exception:                                # noqa: BLE001 — 해석이 깨져도 규칙 답은 나간다
+            a = None
+    if a is None:
+        a = _answer_rules(question)
+    return _rewrite(a, question, use_llm)
+
+
+def _rewrite(a: Answer, question: str, use_llm: bool | None) -> Answer:
     if a.kind in ("이벤트반응", "재무위험") or (a.kind == "거절" and (a.stats or {}).get("category")):
         try:
             import plain_answer as PA                    # noqa: PLC0415
