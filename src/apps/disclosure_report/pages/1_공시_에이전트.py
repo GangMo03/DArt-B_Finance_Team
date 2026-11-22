@@ -63,7 +63,7 @@ html, body, .stApp, .stMarkdown, button, input, textarea {{
 .gs-title, .stMarkdown h3.gs-title {{ padding: 0; font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
 .gs-meta {{ font-size: 11.5px; color: {SLATE}; margin: 0 0 6px; }}
 .gs-excerpt {{ white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin-bottom: .5rem; }}
-.gs-summary {{ font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
+.gs-summary {{ white-space: pre-line; font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
   padding: 0 0 0 12px; margin: 0 0 4px; }}
 .gs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr)); gap: 8px; margin: 4px 0 6px; }}
 .gs-card {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 13px;
@@ -132,6 +132,8 @@ def ask(question: str) -> dict:
         "firm_cases": s.get("firm_cases") or [], "firm_summary": s.get("firm_summary") or {},
         "cell_rows": s.get("cell_rows") or [],
         "plain_explanation": s.get("plain_explanation"),
+        "glossary_examples": s.get("glossary_examples") or [],
+        "event_case": s.get("event_case"), "adjusted_pp": s.get("adjusted_pp"),
         "term": s.get("term"), "period_label": s.get("period_label"), "case_dates": s.get("case_dates"),
         "firm_dates": s.get("firm_dates"), "effect_period": s.get("effect_period"),
         "has_significant": s.get("has_significant"), "earnings_review": s.get("earnings_review"),
@@ -275,8 +277,16 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         st.markdown(f'<div class="gs-summary">{escape(a["summary"])}</div>', unsafe_allow_html=True)
     elif not a["refused"] and a["text"]:
         st.write(a["text"])
+    if a["event_case"] and a["adjusted_pp"]:
+        st.caption(f"같은 시기의 다른 공시를 감안한 추정치는 {a['adjusted_pp']}예요.")
     if a["note"]:
         st.caption(a["note"])
+    if a["glossary_examples"]:
+        with st.expander("용어집 예시로 이해하기", expanded=detailed):
+            for term, example in a["glossary_examples"]:
+                if len(a["glossary_examples"]) > 1:
+                    st.caption(term)
+                st.markdown(example)
 
     src = a["sources"]
     if a["excerpts"]:
@@ -287,7 +297,7 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
             rn = excerpt["rcept_no"]
             if rn in src:
                 _source_link(rn, src[rn])
-    elif src and a["route"] in ("사실조회", "재무위험", "확인불가", "되묻기"):
+    elif src and (a["event_case"] or a["route"] in ("사실조회", "재무위험", "확인불가", "되묻기")):
         first = next(iter(src))
         if a["route"] == "재무위험":
             first = next(reversed(src))
@@ -298,9 +308,9 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
             _source_link(first, src[first])
     if not src and a["route"] == "확인불가" and a["followups"] == []:
         st.markdown("[금융감독원에서 공시 직접 검색하기](https://dart.fss.or.kr/)")
-    if a["plain_explanation"]:
-        with st.expander("AI 용어 해설", expanded=detailed, icon=":material/auto_awesome:"):
-            st.text(a["plain_explanation"])
+    if a["plain_explanation"] and a["plain_explanation"] != a["summary"]:
+        st.markdown("**쉽게 읽는 법**")
+        st.markdown(f'<div class="gs-excerpt">{escape(a["plain_explanation"])}</div>', unsafe_allow_html=True)
 
     if is_reaction and a["n_calc"]:
         fs, cases, name = a["firm_summary"], a["firm_cases"], a["corp_name"]

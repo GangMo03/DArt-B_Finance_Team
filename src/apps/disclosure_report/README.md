@@ -34,7 +34,20 @@ $env:DARTB_DATA = Join-Path $PWD 'data/DArtB_공시데이터'
 .\.venv\Scripts\python.exe src/pipeline/build_chunks_200.py --receipt 20260420800684
 ```
 
-본문 검색 자료가 없거나 원문을 확보하지 못한 공시는 조회 범위와 DART 링크를 보여 줍니다. 키가 없어도 위 기능은 작동합니다. 동일한 규칙 기반 답변으로 시연하려면 실행 전 PowerShell에서 `$env:DARTB_NO_LLM = '1'`을 설정합니다. AI 해설을 사용하려면 `requirements-llm.txt`를 추가 설치하고 `.env`의 `MODEL_EXPLAIN` 및 공급자 키를 설정합니다.
+본문 검색 자료가 없거나 원문을 확보하지 못한 공시는 조회 범위와 DART 링크를 보여 줍니다. 날짜를 모르는 경우에는 기업 이름과 궁금한 항목을, 날짜를 아는 경우에는 접수일 또는 접수번호를 넣으면 조회 범위를 좁힐 수 있습니다.
+
+### 발급받은 API 키로 쉬운 해설 켜기
+
+리포지터리 루트의 `.env`에 공급자 하나를 설정합니다. 예를 들어 OpenAI 키를 발급받았다면 `MODEL_EXPLAIN=openai`와 `OPENAI_API_KEY=` 뒤에 키를 입력합니다. Anthropic은 `anthropic`과 `ANTHROPIC_API_KEY`, Gemini는 `google`과 `GEMINI_API_KEY`를 사용합니다. 계정에서 모델을 지정해야 하면 `MODEL_EXPLAIN=공급자:모델ID` 형식으로 설정할 수 있습니다. `.env`의 기존 데이터 경로와 다른 설정은 유지하세요.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
+.\.venv\Scripts\python.exe src/agent/llm.py --probe
+.\.venv\Scripts\python.exe src/agent/plain_answer.py "유상증자와 무상증자는 뭐가 달라?"
+```
+
+`--probe`는 키의 존재와 SDK 설치 여부를 확인하고, 마지막 명령은 실제 공급자에 요청 한 건을 보냅니다. 해설이 나오면 Streamlit을 다시 실행합니다. 도구가 고른 사실·수치·DART 링크는 기본 답변에 표시하고, 검증을 통과한 해설은 **쉽게 읽는 법**에 표시합니다. 키가 없거나 해설 요청이 지연되면 기본 답변을 제공합니다. 기본 답변만 쓰려면 `.env`에 `DARTB_NO_LLM=1`을 설정합니다.
 
 ### 개별 공시 리포트
 
@@ -134,7 +147,8 @@ $env:DARTB_DATA = Join-Path $PWD 'data/DArtB_공시데이터'
 - **보정 반응**은 공시 당일과 다음 거래일의 코스피 대비 움직임을 동반 공시 모형으로 조정한 추정치다. 사례표에서 보정 전 코스피 대비 값도 확인할 수 있다. 특정 날짜나 기간으로 물으면 접수일로 사례를 고르고, 전체 기간의 추정 평균은 해당 기간의 답에 인용하지 않는다.
 - **실적 증감**은 `datasets_200.load_earnings_basis()`가 잠정실적 본문의 당기·전년동기 금액으로 붙인다. 분류 대조 중인 일부 공시 때문에 영업이익 증감별 추정 평균을 화면에서 보류한다.
 - 재무비율은 기준일까지 공개된 보고서에서 가져온다. 같은 기간 비교 표본 전체가 기준일까지 공개된 경우만 요청에 따라 상대점수와 순위를 안내한다.
-- **AI 용어 해설**은 `MODEL_EXPLAIN`과 공급자 키가 있을 때 선택적으로 표시한다. 수치와 기본 결론은 규칙 답변에서 유지하고, 허용된 해설은 별도로 펼쳐 볼 수 있다. `DARTB_NO_LLM=1`로 해설 모델 호출을 끌 수 있다. 용어 정의는 [확정 소비자 용어집](../../../docs/dictionary/공시용어_설명.md)에서 읽는다.
+- 팀이 확정한 [소비자 용어집](../../../docs/dictionary/공시용어_설명.md)으로 용어 정의와 비교, 예시를 제공한다. 해설 요청에는 관련 용어 정의와 질문 종류만 보내며, 골든셋 정답은 채점에서만 읽는다.
+- 날짜나 접수번호를 넣은 주가 질문은 해당 공시의 이틀간 코스피 대비 움직임과 동반 공시 보정 추정치를 구분해 표시한다. 공시 여러 건이 매칭되면 선택할 수 있게 한다.
 - 공시 항목 조회에는 `data_parsed/filings.csv`와 `data_parsed/observations.csv`가 필요하다. 데이터가 없거나 같은 항목에 후보가 여러 개 나오면 화면에 이유를 알려 준다.
 
 > `pages/`를 쓰는 이유: `app.py`가 `st.navigation`을 쓰지 않는 한 장 앱이라 `pages/` 자동
@@ -154,3 +168,5 @@ python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화�
 에이전트 화면 테스트가 보는 것: 숫자가 `answer.py` 값과 **같은지**(화면에서 다시 계산하지 않는지), 예측 요구와 범위 밖 기업을 **거절하는지**, 방향 판정이 화면에 **있는지**, 금지 표현이 없는지(`report.check_banned` — 생성기와 같은 함수), **키 값이 새지 않는지**, 같은 질문에 같은 숫자가 나오는지.
 
 > 이 테스트가 실제 버그를 하나 잡았습니다 — 같은 질문을 두 번 물으면 같은 인자로 만든 그림이 두 개 생겨 Streamlit이 "같은 자동 ID" 오류로 화면을 멈췄습니다. 그림·표에 답변 순서를 `key=`로 넣어 고쳤습니다.
+
+200개 에이전트의 골든셋 채점은 `python eval/run_agent200_predictions.py --out data/agent200_predictions.jsonl` 후 `python eval/score.py --pred data/agent200_predictions.jsonl --scope all --include-unverified`로 실행합니다. `data/`는 먼저 만들어 둡니다. 자동 채점을 통과한 답과 표현·근거의 수동 검토가 필요한 답을 구분합니다. `--with-llm --detail data/agent200_detail.jsonl`을 함께 쓰면 해설은 별도로 확인할 수 있습니다.

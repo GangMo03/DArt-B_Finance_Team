@@ -120,7 +120,7 @@ class AgentPage(unittest.TestCase):
 
     def test_단일_사례에는_분포_그래프를_그리지_않는다(self):
         at = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
-        self.assertIn("1건 중", self.html_of(at))
+        self.assertIn("코스피와 비교한 주가 움직임", self.html_of(at))
         self.assertFalse(at.get("plotly_chart"))
 
     @staticmethod
@@ -190,9 +190,28 @@ class AgentPage(unittest.TestCase):
         term = self.ask("자사주 소각이 뭐야?")
         self.assertIn("회사가 보유한 자사주를 없애는", self.text_of(term))
         dated = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
-        self.assertIn("2025-10-30 · 접수일 기준", self.text_of(dated))
-        self.assertIn("1건 중", self.text_of(dated))
+        self.assertIn("관측 기간 2025-10-30~2025-10-31", self.text_of(dated))
+        self.assertIn("공시 1건", self.text_of(dated))
+        self.assertIn("20251030800331", self.text_of(dated))
         self.assertNotIn("유형별 검정 기간", self.text_of(dated))
+
+    def test_용어_비교와_검증된_해설을_기본_화면에_보여준다(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        import plain_answer as P
+
+        result = SimpleNamespace(text="주식을 받을 때 새로 돈을 내는지를 살펴보세요.",
+                                 provider="fixture", served_by=None, model="fixture")
+        with patch.object(P, "enabled", return_value=True), patch.object(P.LLM, "generate", return_value=result) as call:
+            at = self.ask("유상증자랑 무상증자는 뭐가 달라?")
+        self.assertIn("유상증자 ·", self.text_of(at))
+        self.assertIn("무상증자 ·", self.text_of(at))
+        self.assertIn("쉽게 읽는 법", self.text_of(at))
+        self.assertIn(result.text, self.text_of(at))
+        call.assert_called_once()
+        self.assertEqual(call.call_args.kwargs["timeout"], P.TIMEOUT)
+        self.assertNotIn("삼성전자", call.call_args.args[0])
 
     def test_후속_질문에서_회사_맥락을_이어간다(self):
         at = self.ask("현대차 실적 발표 나오면 주가 어땠어?")
