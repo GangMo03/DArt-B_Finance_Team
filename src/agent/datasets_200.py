@@ -195,9 +195,9 @@ def type_summary(cell: str) -> dict:
 #   python src/pipeline/fetch_data.py --set core 로 받는다. 위치: <데이터 루트>/data_parsed/
 # ---------------------------------------------------------------------------
 PARSED_DIR = "data_parsed"
-# 기본 상한 = 잠금 홀드아웃 직전일. 2026-07-01~08-31은 열람 금지(eval/locked_holdout/README.md, ADR-026·028)이고
-# 2026-09 이후는 분석 기간 밖(CLAUDE.md 분석 상한 2026-08-31). 잠금 평가 때만 end=None으로 연다.
-ANALYSIS_END = "2026-06-30"
+# 기본 상한 = 에이전트 기준일 2026-10-30 (ADR-031 — 200개 전환과 함께 2026-07~08 잠금을 해제했다).
+# 그 뒤(2026-10-31~11-18) 공시는 기준일 밖이라 기본으로 자른다. 전부 볼 때만 end=None.
+ANALYSIS_END = "2026-10-30"
 # 남의 PC 절대경로가 들어 있는 열 — 화면·답변에 쓸 일이 없어 기본으로 뺀다
 _LOCAL_PATH_COLS = ("raw_path",)
 
@@ -222,7 +222,7 @@ def load_parsed_filings(end: str | None = ANALYSIS_END, in_scope_only: bool = Fa
 
     `parse_status`: structured(항목값 추출) / partial / evidence_only(원문 근거만) / out_of_scope(파싱 대상 아님).
     `stage`·`initial_rcept_no`·`previous_rcept_no`로 정정공시를 원공시에 잇는다.
-    end: 이 날짜 이후 공시를 버린다(기본 2026-06-30 — 잠금 홀드아웃 직전). 잠금 평가 때만 None으로 연다.
+    end: 이 날짜 이후 공시를 버린다(기본 2026-10-30 — 에이전트 기준일, ADR-031). 전부 볼 때만 None.
     """
     f = _read(_parsed_path("filings.csv"))
     f = f.drop(columns=[c for c in _LOCAL_PATH_COLS if c in f.columns])
@@ -278,7 +278,7 @@ def _check_parsed() -> None:
     assert f["corp_code"].nunique() == 200
     miss = int((~d["rcept_no"].isin(f["rcept_no"])).sum())
     late = int((f["published_date"] > ANALYSIS_END).sum())
-    print(f"구조화 파싱 공시 {len(f):,}건 · 유형분류 공시 중 빠진 것 {miss} · 잠금·분석 밖(2026-07 이후) {late:,}건(기본 제외)")
+    print(f"구조화 파싱 공시 {len(f):,}건 · 유형분류 공시 중 빠진 것 {miss} · 기준일(2026-10-30) 이후 {late:,}건(기본 제외)")
     print("  parse_status", f["parse_status"].value_counts().to_dict())
     assert miss == 0
 
