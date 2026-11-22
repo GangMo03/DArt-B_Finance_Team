@@ -1,0 +1,78 @@
+"""검토가 끝난 공시 용어집을 입문자 질문과 연결한다."""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+from pathlib import Path
+
+DICTIONARY = Path(__file__).resolve().parents[2] / "docs" / "dictionary" / "공시용어_설명.md"
+BASICS = {"공시": "공시는 회사가 중요한 결정이나 실적을 공개하는 공식 발표예요. "
+                   "금융감독원 전자공시시스템(DART)에서 원문을 확인할 수 있어요.",
+          "시장 대비 반응": "같은 기간 주가 움직임에서 코스피 지수의 움직임을 뺀 값이에요. "
+                          "주가가 내려도 코스피보다 덜 내리면 시장과 비교한 값은 플러스일 수 있어요."}
+ALIASES = {"자사주": "자기주식(자사주)", "자기주식": "자기주식(자사주)", "자사주 취득": "자기주식 취득",
+           "자사주 매입": "자기주식 취득", "자사주 소각": "자기주식 소각", "주식 소각": "자기주식 소각",
+           "자사주 처분": "자기주식 처분", "CB": "전환사채", "매출": "매출액", "순이익": "당기순이익",
+           "CAR": "시장 대비 반응", "시장 대비 수익률": "시장 대비 반응"}
+_DEF = re.compile(r"이란|란|뜻|정의|의미|뭐(?:야|예요|에요|지)|뭔가요|뭔뜻|무슨말|무엇인가요|(?:쉽게|간단히)(?:설명|알려)|설명해")
+_COMPARE = re.compile(r"차이|어떻게다르|뭐가달라|다른점")
+
+
+def _compact(text: str) -> str:
+    return re.sub(r"\s+", "", text.casefold()).rstrip("?？.!。")
+
+
+@lru_cache(maxsize=1)
+def _entries() -> dict[str, list[str]]:
+    items = re.split(r"(?m)^##\s+([^\n]+)$", DICTIONARY.read_text(encoding="utf-8-sig"))
+    result = {term: [text] for term, text in BASICS.items()}
+    for term, section in zip(items[1::2], items[2::2]):
+        meta, heading, explanation = section.partition("### 이용자에게 제공할 설명")
+        if heading and re.search(r"(?m)^- 상태: 검토 완료 · 확정\s*$", meta):
+            result[term.strip()] = re.split(r"\n\s*\n", explanation.strip())
+    return result
+
+
+@lru_cache(maxsize=1)
+def load_terms() -> dict[str, str]:
+    return {term: re.sub(r"\*\*|`", "", parts[0]) for term, parts in _entries().items()}
+
+
+@lru_cache(maxsize=1)
+def _names() -> dict[str, str]:
+    return {_compact(name): term for name, term in {**{t: t for t in load_terms()}, **ALIASES}.items()
+            if term in load_terms()}
+
+
+def referenced_terms(text: str) -> list[str]:
+    query = _compact(text)
+    if not query:
+        return []
+    # 한 자리에서 '유상증자'와 그 일부인 '증자'가 겹치면 긴 용어를 고른다.
+    pattern = "|".join(re.escape(name) for name in sorted(_names(), key=len, reverse=True))
+    return list(dict.fromkeys(_names()[m[0]] for m in re.finditer(pattern, query)))
+
+
+def definitions(question: str) -> list[tuple[str, str]]:
+    query = _compact(question)
+    terms = load_terms()
+    if query in _names():
+        term = _names()[query]
+        return [(term, terms[term])]
+    # 사실이나 주가를 묻는 말과 정의를 묻는 말을 구분한다.
+    if re.search(r"얼마|수치|몇(?:원|주|퍼센트)|공시일|주가|호재|악재|계약금액|최근|(?:20\d{2})", query):
+        return []
+    found = referenced_terms(query)
+    if len(found) >= 2 and _COMPARE.search(query):
+        return [(term, terms[term]) for term in found[:2]]
+    if len(found) == 1 and _DEF.search(query):
+        term = found[0]
+        after_term = next((query.split(alias, 1)[1] for alias, value in sorted(_names().items(), key=lambda pair: -len(pair[0]))
+                           if value == term and alias in query), "")
+        if _DEF.search(after_term):
+            return [(term, terms[term])]
+    return []
+
+
+def examples(term: str) -> str:
+    return next((p for p in _entries().get(term, ())[1:] if re.match(r"(?:예를 들어|예를 들면|가령)", p)), "")

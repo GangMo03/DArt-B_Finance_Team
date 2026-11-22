@@ -38,6 +38,7 @@ DEFAULT_EFFORT = "high"
 DEFAULT_MAX_TOKENS = 4000
 
 ENV_CHOICE = "MODEL_EXPLAIN"
+ENV_OFF = "DARTB_NO_LLM"
 
 
 @dataclass(frozen=True)
@@ -93,6 +94,27 @@ MODELS = {
 }
 
 PROVIDERS = tuple(MODELS)
+
+
+def _load_dotenv_keys() -> None:
+    """리포 맨 위 `.env`(git에 안 올라감)에서 해설 모델 설정만 환경변수로 올린다.
+
+    이미 환경변수에 있으면 덮어쓰지 않는다(환경변수가 우선). 값은 어디에도 출력하지 않는다.
+    파서는 `src/analysis/paths.load_env` — 데이터 경로(`DARTB_DATA`)와 같은 파일·같은 규칙이다.
+    """
+    wanted = {ENV_CHOICE, ENV_OFF, *(k for s in MODELS.values() for k in s.env_keys)}
+    try:
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+        from paths import load_env
+        for k, v in load_env().items():
+            if k in wanted and v and not os.environ.get(k):
+                os.environ[k] = v
+    except Exception:                                    # noqa: BLE001 — .env가 없어도 그냥 넘어간다
+        pass
+
+
+_load_dotenv_keys()
 
 
 class LLMUnavailable(RuntimeError):
@@ -198,7 +220,7 @@ def _setup_help() -> str:
 # ── 호출 ────────────────────────────────────────────────────────────────────
 def generate(prompt: str, *, system: str = "", provider: str | None = None,
              model: str | None = None, effort: str = DEFAULT_EFFORT,
-             max_tokens: int = DEFAULT_MAX_TOKENS) -> LLMResult:
+             max_tokens: int = DEFAULT_MAX_TOKENS, timeout: float | None = None) -> LLMResult:
     """프롬프트 하나를 보내고 글자만 받는다. 추론 모드는 켠 상태로 부른다."""
     provider, model = resolve(provider, model)
     st = probe(provider)
@@ -206,14 +228,14 @@ def generate(prompt: str, *, system: str = "", provider: str | None = None,
         raise LLMUnavailable(f"{provider}: " + " / ".join(st["todo"]) + "\n\n" + _setup_help())
     fn = {"anthropic": _call_anthropic, "openai": _call_openai,
           "google": _call_google}[provider]
-    return fn(prompt, system, model, effort, max_tokens)
+    return fn(prompt, system, model, effort, max_tokens, timeout)
 
 
-def _call_anthropic(prompt, system, model, effort, max_tokens) -> LLMResult:
+def _call_anthropic(prompt, system, model, effort, max_tokens, timeout=None) -> LLMResult:
     """Messages API. 추론은 상시 켜져 있어 thinking 인자를 넣지 않는다."""
     import anthropic
 
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(**({"timeout": timeout, "max_retries": 0} if timeout else {}))
     kw = dict(model=model, max_tokens=max_tokens,
               output_config={"effort": effort},
               messages=[{"role": "user", "content": prompt}])
@@ -233,13 +255,13 @@ def _call_anthropic(prompt, system, model, effort, max_tokens) -> LLMResult:
                      served_by=getattr(resp, "model", "") or "")
 
 
-def _call_openai(prompt, system, model, effort, max_tokens) -> LLMResult:
+def _call_openai(prompt, system, model, effort, max_tokens, timeout=None) -> LLMResult:
     """Responses API. 추론 깊이는 reasoning.effort."""
     from openai import OpenAI
 
-    client = OpenAI()
+    client = OpenAI(**({"timeout": timeout, "max_retries": 0} if timeout else {}))
     kw = dict(model=model, reasoning={"effort": effort}, input=prompt,
-              max_output_tokens=max_tokens)
+              max_output_tokens=max_tokens, store=False)
     if system:
         kw["instructions"] = system
     resp = client.responses.create(**kw)
@@ -253,11 +275,13 @@ def _call_openai(prompt, system, model, effort, max_tokens) -> LLMResult:
                      stop_reason=getattr(resp, "status", "") or "", usage=usage)
 
 
-def _call_google(prompt, system, model, effort, max_tokens) -> LLMResult:
+def _call_google(prompt, system, model, effort, max_tokens, timeout=None) -> LLMResult:
     """Interactions API. 추론 깊이는 generation_config.thinking_level."""
     from google import genai
+    from google.genai import types
 
-    client = genai.Client()
+    options = types.HttpOptions(timeout=int(timeout * 1000), retry_options=types.HttpRetryOptions(attempts=1)) if timeout else None
+    client = genai.Client(http_options=options)
     cfg = {"thinking_level": effort, "max_output_tokens": max_tokens}
     kw = dict(model=model, input=prompt, generation_config=cfg)
     if system:
