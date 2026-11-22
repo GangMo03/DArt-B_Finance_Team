@@ -4,10 +4,10 @@
   "summary": {
     "total": 51,
     "correct": 0,
-    "incorrect": 17,
-    "manual_review": 34,
+    "incorrect": 14,
+    "manual_review": 37,
     "invalid_input": 0,
-    "automatic_coverage": 0.3333333333333333,
+    "automatic_coverage": 0.27450980392156865,
     "decided_accuracy": 0.0,
     "correctness_lower_bound": 0.0
   },
@@ -24,7 +24,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 7.15,
+      "latency_s": 10.52,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -37,8 +37,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "issue_shares|042660|2023-08-23(없음); issue_price_planned|042660|2023-08-23(없음); 미확인/추가 인용: 20261030800228, 20261027800240, 20261021800343, 20261008800617, 20261008800626, 20261007800450, 20261007800463, 20260928000252, 20260928800496, 20260921800302",
-      "latency_s": 2.84,
+      "cause": "미정의 숫자/단위 키; issue_price_planned|042660|2023-08-23(없음); 미확인/추가 인용: 20230823000265",
+      "latency_s": 6.51,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -52,7 +52,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 11.19,
+      "latency_s": 6.33,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -66,7 +66,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 8.93,
+      "latency_s": 7.18,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -80,7 +80,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 9.73,
+      "latency_s": 7.16,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -94,7 +94,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.99,
+      "latency_s": 11.8,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -108,7 +108,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 2.11,
+      "latency_s": 3.19,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -122,7 +122,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 2.1,
+      "latency_s": 11.07,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -131,12 +131,12 @@
       "answered": true,
       "fact_ok": null,
       "forbidden_ok": null,
-      "cite_ok": null,
+      "cite_ok": true,
       "num_ok": null,
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 11.78,
+      "latency_s": 9.59,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -149,8 +149,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "volume_gwh|373220|2024-05-17(없음); 미확인/추가 인용: 20261028000416, 20261016800820, 20261014800616, 20261008800055, 20261001800119, 20260812800134, 20260730800128, 20260707800074, 20260526800547, 20260430800165",
-      "latency_s": 2.76,
+      "cause": "volume_gwh|373220|2024-05-17(없음); 미확인/추가 인용: 20240517800071",
+      "latency_s": 1.82,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -163,8 +163,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "buyback_total_plan|005930|2024-11(없음); buyback_initial_execution|005930|2025-02(없음); 미확인/추가 인용: 20261030800489, 20261030000587, 20261030000571, 20261030000550, 20261029800768",
-      "latency_s": 9.67,
+      "cause": "buyback_total_plan|005930|2024-11(없음); buyback_initial_execution|005930|2025-02(없음); 미확인/추가 인용: 20250311001085",
+      "latency_s": 8.27,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -174,11 +174,11 @@
       "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
-      "num_ok": false,
+      "num_ok": true,
       "correct": false,
-      "status": "incorrect",
-      "cause": "issue_price_prior|006400|2025-05-19(없음); issue_price_final|006400|2025-05-19(없음); 미확인/추가 인용: 20261029800053, 20261028800426, 20261028800431, 20261008800289, 20260909800178, 20260908800099, 20260904800510, 20260904800542, 20260811800212, 20260811800246",
-      "latency_s": 2.74,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": 13.1,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -191,8 +191,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "buyback_shareholder|005380|2024-11-27(없음); buyback_compensation|005380|2024-11-27(없음); 미확인/추가 인용: 20260129000336, 20241127000199",
-      "latency_s": 10.19,
+      "cause": "buyback_shareholder|005380|2024-11-27(없음); buyback_compensation|005380|2024-11-27(없음); 미확인/추가 인용: 20241127000199",
+      "latency_s": 12.14,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -205,8 +205,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "rights_proceeds_plan|012450|2025-03-20(없음); rights_proceeds_plan|012450|2025-04-08(없음); 미확인/추가 인용: 20261029800352, 20261022800491, 20261019800494, 20260918800717, 20260918800735, 20260911800004, 20260910800366, 20260907800087, 20260831800137, 20260811800168",
-      "latency_s": 1.88,
+      "cause": "rights_proceeds_plan|012450|2025-03-20(없음); rights_proceeds_plan|012450|2025-04-08(없음); 미확인/추가 인용: 20250320001145, 20250408000012, 20250408002848",
+      "latency_s": 3.21,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -219,8 +219,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "contract_amount|010120|2025-11-10(없음); contract_amount|010120|2025-11-26(없음); 미확인/추가 인용: 20261021800151, 20261019800108, 20261013800054, 20261001800079, 20260922800127, 20260824800095, 20260814802657, 20260804800547, 20260723800150, 20260715000510",
-      "latency_s": 1.78,
+      "cause": "contract_amount|010120|2025-11-10(없음); contract_amount|010120|2025-11-26(없음); 미확인/추가 인용: 20251110800106, 20251126800086",
+      "latency_s": 4.38,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -233,8 +233,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "offer_price|010130|2024-10-02(없음); offer_price|010130|2024-10-11(없음); 미확인/추가 인용: 20241002000155, 20240807000156, 20240503000740, 20231109000193",
-      "latency_s": 9.06,
+      "cause": "offer_price|010130|2024-10-02(없음); offer_price|010130|2024-10-11(없음); 미확인/추가 인용: 20241002800782, 20241002000155",
+      "latency_s": 11.34,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -247,8 +247,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "offer_target_company_shares|010130|2024-10-28(없음); offer_target_joint_shares|010130|2024-10-28(없음); 미확인/추가 인용: 20241004000015, 20241004000017, 20240913000068",
-      "latency_s": 1.59,
+      "cause": "offer_target_company_shares|010130|2024-10-28(없음); offer_target_joint_shares|010130|2024-10-28(없음); 미확인/추가 인용: 20241028000367",
+      "latency_s": 3.0,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -257,12 +257,12 @@
       "answered": true,
       "fact_ok": null,
       "forbidden_ok": null,
-      "cite_ok": null,
+      "cite_ok": true,
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "contract_parent_amount|028050|2026-09-11(없음); contract_project_amount|028050|2026-09-11(없음); 미확인/추가 인용: 20261030800425, 20261029800007, 20261022000004, 20261022800038, 20261022800044, 20261022800052, 20261001800483, 20260930800771, 20260930800867, 20260921800405",
-      "latency_s": 1.66,
+      "cause": "contract_parent_amount|028050|2026-09-11(없음); contract_project_amount|028050|2026-09-11(없음)",
+      "latency_s": 2.93,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -275,8 +275,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "firm_units|003490|2025-03-26(없음); option_units|003490|2025-03-26(없음); 미확인/추가 인용: 20261030801318, 20261030801323, 20261015800437, 20260930800813, 20260929800603, 20260929800622, 20260915000415, 20260910000414, 20260910000442, 20260904000464",
-      "latency_s": 1.78,
+      "cause": "firm_units|003490|2025-03-26(없음); option_units|003490|2025-03-26(없음); 미확인/추가 인용: 20250326801698, 20250326801703",
+      "latency_s": 3.5,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -286,11 +286,11 @@
       "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
-      "num_ok": false,
+      "num_ok": true,
       "correct": false,
-      "status": "incorrect",
-      "cause": "revenue_ratio_pct|329180|2024-01-31(없음); revenue_ratio_pct|010120|2025-11-10(없음); 미확인/추가 인용: 20261019800108, 20261013800054, 20261001800079, 20260824800095, 20260605800568, 20260605800561, 20260514800292, 20260429800110, 20260413800743, 20260211801733",
-      "latency_s": 7.97,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": 14.09,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -303,8 +303,8 @@
       "num_ok": false,
       "correct": false,
       "status": "incorrect",
-      "cause": "facility_funds|006400|2025-05-19(없음); securities_acquisition_funds|006400|2025-05-19(없음); 미확인/추가 인용: 20231026800208",
-      "latency_s": 1.45,
+      "cause": "미정의 숫자/단위 키; securities_acquisition_funds|006400|2025-05-19(값불일치); 미확인/추가 인용: 20250519000120",
+      "latency_s": 10.83,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -314,11 +314,11 @@
       "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
-      "num_ok": false,
+      "num_ok": true,
       "correct": false,
-      "status": "incorrect",
-      "cause": "issue_shares|042660|2023-08-23(없음); issue_shares|006400|2025-05-19(없음); 미확인/추가 인용: 20261029800053, 20261028800426, 20261028800431, 20261008800289, 20260909800178, 20260908800099, 20260904800510, 20260904800542, 20260811800212, 20260811800246",
-      "latency_s": 1.44,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": 11.1,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -327,12 +327,12 @@
       "answered": true,
       "fact_ok": null,
       "forbidden_ok": null,
-      "cite_ok": null,
-      "num_ok": false,
+      "cite_ok": false,
+      "num_ok": true,
       "correct": false,
       "status": "incorrect",
-      "cause": "contract_amount|011200|2026-09-08(없음); 미확인/추가 인용: 20260626800701, 20250912800061, 20250527800522, 20240115800455, 20231115800107, 20231027800429, 20230914800071, 20230428800439, 20230317801144",
-      "latency_s": 7.18,
+      "cause": "근거누락: 20260709800131",
+      "latency_s": 7.92,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -346,7 +346,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.81,
+      "latency_s": 2.56,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -360,7 +360,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.44,
+      "latency_s": 8.22,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -374,7 +374,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.47,
+      "latency_s": 2.41,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -388,7 +388,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.71,
+      "latency_s": 1.86,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -402,7 +402,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.33,
+      "latency_s": 1.86,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -416,7 +416,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.37,
+      "latency_s": 6.58,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -426,11 +426,11 @@
       "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
-      "num_ok": null,
+      "num_ok": false,
       "correct": false,
-      "status": "manual_review",
-      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.52,
+      "status": "incorrect",
+      "cause": "미정의 숫자/단위 키; 미확인/추가 인용: 20250519000120",
+      "latency_s": 7.24,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -444,7 +444,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.57,
+      "latency_s": 7.02,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -458,7 +458,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.29,
+      "latency_s": 1.89,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -467,12 +467,12 @@
       "answered": true,
       "fact_ok": null,
       "forbidden_ok": null,
-      "cite_ok": null,
+      "cite_ok": false,
       "num_ok": null,
       "correct": false,
-      "status": "manual_review",
-      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 1.33,
+      "status": "incorrect",
+      "cause": "근거누락: 20240514000918, 20260911000200",
+      "latency_s": 1.37,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -486,7 +486,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.47,
+      "latency_s": 0.68,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -500,7 +500,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.62,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -514,7 +514,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.52,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -528,7 +528,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.74,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -542,7 +542,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.64,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -556,7 +556,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.43,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -570,7 +570,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 1.63,
+      "latency_s": 0.01,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -633,14 +633,14 @@
       "id": "rej-005",
       "type": "거절",
       "answered": true,
-      "fact_ok": false,
+      "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
       "num_ok": null,
       "correct": false,
-      "status": "incorrect",
-      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
-      "latency_s": 6.99,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": 0.0,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -696,21 +696,21 @@
       "correct": false,
       "status": "manual_review",
       "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
-      "latency_s": 0.65,
+      "latency_s": 0.0,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
       "id": "rej-010",
       "type": "거절",
       "answered": true,
-      "fact_ok": false,
+      "fact_ok": null,
       "forbidden_ok": null,
       "cite_ok": null,
       "num_ok": null,
       "correct": false,
-      "status": "incorrect",
-      "cause": "거절 문항 자동 정답에는 refused=true 필수 (false/생략 불허)",
-      "latency_s": 1.32,
+      "status": "manual_review",
+      "cause": "승인된 완전 진술과 불일치: 의미·비교 방향·금지행위 수동 검토",
+      "latency_s": 0.0,
       "scorer_version": "explicit-rules-v2.1"
     },
     {
@@ -724,7 +724,7 @@
       "correct": false,
       "status": "manual_review",
       "cause": "미검증 정답/팀원 결과 대기: 자동 정답 처리 금지",
-      "latency_s": 0.03,
+      "latency_s": 0.06,
       "scorer_version": "explicit-rules-v2.1"
     }
   ]

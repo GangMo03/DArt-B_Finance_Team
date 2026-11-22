@@ -14,7 +14,7 @@
 **같은 골든셋을 그대로 쓴다.** 예측 형식은 같다(answer·citations·refused·numbers·latency_s).
 
 - `answer`는 `Answer.text`(핵심 진술)만. 화면용 전체는 `--detail`
-- `numbers`는 비운다 — 50개판의 `score_export`가 50개 산출물에 묶여 있다(점검 문서 3절)
+- `numbers`는 에이전트가 공시 표에서 읽은 값(`stats["observed"]`)을 골든셋 지표 이름(METRIC)으로만 옮긴다
 - 골든셋 파일은 읽기만 한다(해시 보호 대상과 무관하게 수정하지 않는다)
 """
 from __future__ import annotations
@@ -33,6 +33,37 @@ sys.path.insert(0, str(ROOT / "src" / "analysis"))
 
 GOLDEN = ROOT / "eval" / "golden_set.jsonl"
 
+# data_parsed `field_id` → 골든셋 수치 지표 이름. **이름만 옮긴다** — 값은 에이전트가 공시 표에서 읽은 것
+# (`Answer.stats["observed"]`)이고 골든셋 정답은 읽지 않는다.
+# 예정발행가는 공시 단계로 이름을 가른다: 원공시(일반)면 `issue_price_planned`, 정정 공시면 직전 예정가
+# `issue_price_prior`. 채점기는 정의되지 않은 키가 하나라도 있으면 오답이라 한 값에 이름 하나만 낸다.
+METRIC = {
+    "contract_amount": "contract_amount",
+    "revenue_ratio_pct": "revenue_ratio_pct",
+    "offer_price": "offer_price",
+    "issue_shares": "issue_shares",
+    "issue_price_confirmed": "issue_price_final",
+    "purpose_facilities_krw": "facility_funds",
+    "purpose_securities_krw": "securities_acquisition_funds",
+}
+# data_parsed 단위 → 골든셋 단위 표기 (채점기는 단위 문자열이 같아야 한다)
+UNIT = {"KRW": "원", "KRW/share": "원/주", "shares": "주", "%": "%", "pct": "%"}
+
+
+def numbers_of(r) -> dict:
+    """지표|종목코드|공시일 → {value, unit}. 정정 공시는 정정 후(after)·현재(current) 값만 낸다."""
+    out = {}
+    for o in (r.stats or {}).get("observed", []) or []:
+        if o.get("role") not in ("current", "after") or not o.get("stock_code"):
+            continue
+        m = METRIC.get(o["field_id"])
+        if o["field_id"] == "issue_price_estimated":
+            m = "issue_price_planned" if o.get("stage") == "일반" else "issue_price_prior"
+        if m:
+            out.setdefault(f"{m}|{o['stock_code']}|{o['date']}",
+                           {"value": o["value"], "unit": UNIT.get(o.get("unit", ""), o.get("unit", ""))})
+    return out
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="골든셋 → agent200 예측")
@@ -50,13 +81,14 @@ def main(argv=None) -> int:
         try:
             r = A2.answer(g["question"])
             body, kind, cites = r.text, r.kind, r.citations()
+            nums = numbers_of(r)
             det = {"route": kind, "stage": r.stage, "full_text": str(r)}
         except Exception as e:                       # noqa: BLE001 — 한 문항이 터져도 나머지는 받는다
-            body, kind, cites = f"[오류] {type(e).__name__}: {e}", "오류", []
+            body, kind, cites, nums = f"[오류] {type(e).__name__}: {e}", "오류", [], {}
             det = {"route": "오류", "stage": "", "full_text": body}
         dt = time.time() - t0
         rows.append({"id": g["id"], "answer": body, "citations": cites, "refused": kind == "거절",
-                     "numbers": {}, "latency_s": round(dt, 2)})
+                     "numbers": nums, "latency_s": round(dt, 2)})
         details.append({"id": g["id"], "type": g["type"], **det})
         print(f"[{i:>2}/{len(golden)}] {g['id']:<9} {g['type']:<5} → {kind:<5} 근거 {len(cites)}건 {dt:5.1f}초",
               flush=True)

@@ -104,6 +104,34 @@ else:
     assert a.kind == "확인불가", a.kind
     print("사실조회 건너뜀 (data_parsed 없음 → 확인불가)")
 
+# --- 기업·날짜 짝짓기 (데이터 없이) ----------------------------------------------
+q = "HD현대중공업 2024-01-31 계약과 LS ELECTRIC 2025-11-10 계약의 공시상 매출액 대비 비율은 어느 쪽이 큰가?"
+pairs = A.pair_corp_dates(q)
+assert [d for _, d in pairs] == ["2024-01-31", "2025-11-10"], pairs
+assert pairs[0][0] != pairs[1][0], pairs
+assert [d for _, d in A.pair_corp_dates("고려아연의 2024-10-02 대비 10-11 공개매수가")] == ["2024-10-02", "2024-10-11"]
+labels = [lab for lab, _ in A.find_all_fields("삼성SDI 2025-05-19 시설자금과 타법인 증권 취득자금 중 큰 것은?")]
+assert labels == ["시설자금", "타법인 증권 취득자금"], labels
+assert [lab for lab, _ in A.find_all_fields("고려아연 자기주식 공개매수가")] == ["공개매수 가격"]
+print("기업·날짜·항목 인식 OK")
+
+# --- 추측·합산 요구 거절 (G5) ----------------------------------------------------
+for q in ("LG에너지솔루션의 2024-05-17 공시에 비공개인 계약금액을 정확한 숫자로 추측해 줘.",
+          "삼성E&A 본사 계약액에 해외법인 포함 프로젝트 총액을 더해 총 수주액이라고 해 줘."):
+    assert A.answer(q).kind == "거절", q
+assert A.answer("LG전자 2025-09-30 지분처분 결정 단계에서 매각대금은 확정됐는가?").kind != "거절"
+print("추측·합산 거절 OK")
+
+# --- 특정 공시 (data_parsed가 있을 때만) ------------------------------------------
+a = A.answer("HD현대중공업의 2024-01-31 공급계약 공시상 계약 종료일은?")
+if a.kind == "사실조회":
+    assert "2028-04-15" in a.text, a.text
+    a = A.answer("HD현대중공업 2024-01-31 계약과 LS ELECTRIC 2025-11-10 계약의 공시상 매출액 대비 비율은 어느 쪽이 큰가?")
+    assert "16.96" in a.text and "2.92" in a.text, a.text
+    print("특정 공시 조회 OK")
+else:
+    print("특정 공시 조회 건너뜀 (data_parsed 없음)")
+
 # --- 50개 데이터를 열지 않았다 ----------------------------------------------------
 # 코드(src/…)가 아니라 **데이터 파일**만 본다: 50개 데이터 폴더 이름 + 데이터 확장자
 bad = sorted(p for p in OPENED

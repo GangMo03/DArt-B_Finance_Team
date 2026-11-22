@@ -80,6 +80,7 @@ src/pipeline/       공시 수집·파싱 + 데이터 받기·품질점검
                       dart_collect.py  dart_parse.py  fetch_data.py
                       check_parse_quality.py  inspect_figures.py  cloud_setup.sh
                       check_pipeline.py — 재현성 점검(데이터 버전·파싱 품질·잠금 준수)
+                      build_chunks_200.py — 200개 기업 본문 청크(parsed_200/, ADR-031 후속)
 src/analysis/       결정적 계산 모듈 (+ 테스트 4개)
                       event_study.py  risk_metrics.py  panel.py  keys.py  paths.py
   advanced/           통계 고도화 21개 모듈 (ADR-020·021·023~028) + test_advanced.py
