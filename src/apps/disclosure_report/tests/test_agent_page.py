@@ -215,6 +215,22 @@ class AgentPage(unittest.TestCase):
         self.assertEqual(call.call_args.kwargs["timeout"], P.TIMEOUT)
         self.assertNotIn("삼성전자", call.call_args.args[0])
 
+    def test_계약_후속_질문의_접수번호를_이어간다(self):
+        from unittest.mock import patch
+
+        import agent200 as A
+
+        receipt = "20260420800684"
+        first = A.Answer(kind="사실조회", text="공시의 계약 정보예요.",
+                         evidence=[{"rcept_no": receipt, "report_nm": "공급계약", "rcept_dt": "2026-04-20"}])
+        second = A.Answer(kind="사실조회", text="계약 종료일은 2028-11-30이에요.")
+        with patch.object(A, "answer", side_effect=[first, second]) as answer:
+            at = self.ask("한화시스템이 누구랑 맺었어?")
+            at.chat_input[0].set_value("그럼 언제 끝나요?").run()
+        self.assertFalse(at.exception, at.exception)
+        self.assertEqual(answer.call_args.args[0], f"{receipt} 계약 종료일 알려줘")
+        self.assertIn("공급계약 기준으로 확인했어요", self.text_of(at))
+
     def test_후속_질문에서_회사_맥락을_이어간다(self):
         at = self.ask("현대차 실적 발표 나오면 주가 어땠어?")
         at.chat_input[0].set_value("그 회사 재무 상태는?").run()
