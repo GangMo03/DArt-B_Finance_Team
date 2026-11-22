@@ -439,6 +439,70 @@ class 꼬리위험경고(unittest.TestCase):
         self.assertTrue(any("방향 예측은 하지 않습니다" in x for x in r["근거"]))
 
 
+# ---------------------------------------------------------------- ADR-029 (m1·m2·m2a)
+class TestADR029(unittest.TestCase):
+    """사전등록(ADR-029)한 계산이 명세대로 동작하는가 — 합성 데이터만 쓴다."""
+
+    def test_scar_bmp_kp(self):
+        """SCAR·BMP·KP와 r̄가 사전등록대로 동작하는가 — 합성 데이터로만 (드라이브 불필요)."""
+        import numpy as np, pandas as pd
+        import m1_scar as M1
+
+        # SCAR = CAR/(sigma_pre*sqrt(L))
+        d = pd.DataFrame({"CAR_0_1": [0.02, -0.01], "CAR_0_5": [0.03, -0.02],
+                          "sigma_pre": [0.02, 0.01], "n_est": [200, 200]})
+        out = M1.add_scar(d)
+        assert abs(out["SCAR_0_1"].iloc[0] - 0.02 / (0.02 * np.sqrt(2))) < 1e-12
+        # sigma_pre 관측 부족이면 NaN
+        d2 = d.assign(n_est=[5, 5])
+        assert M1.add_scar(d2)["SCAR_0_1"].isna().all()
+
+        # KP: r̄ <= 0이면 보정하지 않는다 (ADR-029 1-2절)
+        x = np.array([0.5, 0.3, -0.1, 0.2, 0.4, 0.1])
+        assert M1.bmp_kp(x, -0.3)["kp_factor"] == 1.0
+        assert M1.bmp_kp(x, float("nan"))["kp_factor"] == 1.0
+        r = M1.bmp_kp(x, 0.1)
+        assert 0 < r["kp_factor"] < 1 and abs(r["t_kp"]) < abs(r["t_bmp"])
+
+        # 겹치지 않는 사건 쌍은 r̄에 0으로 들어간다
+        cm = pd.DataFrame([[1.0, 0.6], [0.6, 1.0]], index=["000001", "000002"],
+                          columns=["000001", "000002"])
+        g = pd.DataFrame({"stock_code": ["000001", "000002"],
+                          "event_date": pd.to_datetime(["2024-01-02", "2024-06-03"]),
+                          "event_pos": [0, 100]})
+        r_ev, k_ov, k_tot = M1.rbar_events(g, {2024: cm}, L=2)
+        assert k_ov == 0 and k_tot == 1 and r_ev == 0.0
+        g2 = g.assign(event_pos=[0, 1], event_date=pd.to_datetime(["2024-01-02", "2024-01-03"]))
+        r2, k2, t2 = M1.rbar_events(g2, {2024: cm}, L=2)
+        assert k2 == 1 and abs(r2 - 0.6) < 1e-12
+        print("  [OK] ADR-029 SCAR·BMP·KP·r̄")
+
+
+    def test_axes_helpers(self):
+        """축 c·d의 보조 계산 — 절사평균, pinball, overlap 불린 처리."""
+        import numpy as np, pandas as pd
+        import common as C
+        import m2_axes as M2
+
+        assert abs(M2.trimmed_mean(np.array([-100.0, 1, 2, 3, 4, 5, 6, 7, 8, 100.0]), 0.1) - 4.5) < 1e-9
+        # overlap_*은 불린으로 읽어야 한다 (NUMERIC에 있으면 전부 NaN이 된다)
+        assert "overlap_2" in C.BOOLS and "overlap_2" not in C.NUMERIC
+
+        # pinball: 완벽한 예측이면 0에 가깝고, 치우친 예측이면 커진다
+        n = 400
+        rng = np.random.default_rng(0)
+        d = pd.DataFrame({
+            "CAR_0_1": rng.normal(0, 0.02, n), "sigma_pre": 0.02,
+            "corp_code": ["a"] * n, "sub_g1": ["x"] * n,
+            "event_date": pd.to_datetime(["2024-06-01"] * (n // 2) + ["2026-03-01"] * (n // 2)),
+        })
+        r = M2.pinball(d, "sub_g1")
+        assert r["n"] == n // 2 and r["pinball"] > 0 and 0 <= r["커버리지"] <= 1
+        print("  [OK] ADR-029 축 보조 계산")
+
+
+
+
 if __name__ == "__main__":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
     unittest.main(verbosity=2)
