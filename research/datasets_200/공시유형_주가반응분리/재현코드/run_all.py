@@ -1,4 +1,4 @@
-"""공시 겹침 분리 — 200개 기업 최종 공시, 한 번 실행하면 끝까지 자동으로 간다 (승문 개인 작업, 팀 미공유)
+"""공시 겹침 분리 — 200개 기업 최종 공시, 한 번 실행하면 끝까지 자동으로 간다 (승문 개인 작업, 팀 사전등록 전)
 
 입력(이미 준비됨)
   입력/공시목록_200.csv        팀 최종 공시 데이터셋 77,270건. 분석 대상 15,058건은 result (1).csv·DART_Final_Filing_Provenance.xlsx와
@@ -8,6 +8,7 @@
   원문캐시/                     이미 받아 둔 본문 3,468건(50개 기업 실행분). 나머지는 1단계에서 받는다
 
 단계
+  0. 공시 목록 갱신  (--filings 줄 때만) 팀 최종 공시 데이터셋 변경 반영 (update_filings.py)
   1. 원문 수집       OpenDART API — 캐시에 없는 것만(약 6,100건, 약 1시간). 키는 .env에서 읽고 출력하지 않는다
   2. 방향 판정       본문 → 셀(유형 × 방향)                               (direction.py)
   3. 분리 + 검증     일별 AR 패널 회귀로 겹침 분리, V1~V5 검증             (겹침분리_v2.py, 유형 합치기 없음, 가짜 공시 1,000개)
@@ -16,7 +17,11 @@
   6. 정리            공시별 유형 분류 데이터셋을 유형분류/로 복사
 
 실행(Claude Code 입력창에, 맨 앞 ! 포함):
-  python <이 폴더 상위>/재현코드/run_all.py <리포 루트>/.env   (원래 개인 작업 폴더에서는 scripts/ 아래에서 실행했다)
+  python run_all.py <.env 경로>                                   # 지금 공시 목록 그대로 다시 실행
+  python run_all.py <.env 경로> --filings <DART_Final_Filing_Provenance.xlsx>   # 팀 최종 공시가 바뀌었을 때
+    → 0단계 update_filings.py가 새 공시 추가·선정 구분 변경·제외를 반영하고, 새 공시 본문만 1단계에서 받는다
+    → 유형표에 없는 서식 등 문제가 있으면 0단계에서 멈춘다(조용히 빠지는 공시 없음)
+  --skip-fetch : 원문캐시가 이미 다 있으면 1단계를 건너뛴다
 진행 상황: 결과/자동실행_로그.txt   ·   중간에 멈추면 같은 명령을 다시 실행(받은 원문은 건너뜀)
 """
 import os
@@ -32,7 +37,13 @@ IN, OUT, CACHE = ROOT / "입력", ROOT / "결과", ROOT / "원문캐시"
 TYPES = str(ROOT / "유형분류" / "공시유형표_v3_200.csv")
 OUT.mkdir(exist_ok=True)
 LOG = OUT / "자동실행_로그.txt"
-envp = sys.argv[1]
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("env", help="DART_API_KEY가 든 .env 경로(1단계 본문 수집용)")
+ap.add_argument("--filings", help="팀 최종 공시 데이터셋 xlsx(DART_Final_Filing_Provenance.xlsx). 주면 0단계로 공시 목록을 먼저 갱신")
+ap.add_argument("--skip-fetch", action="store_true", help="1단계(본문 수집)를 건너뛴다 — 원문캐시가 이미 다 있을 때")
+A = ap.parse_args()
+envp = A.env
 PY = sys.executable
 
 
@@ -54,9 +65,15 @@ def step(name, args, env=None):
 
 
 log("===== 200개 기업 겹침 분리 자동 실행 시작 =====")
+if A.filings:
+    if not step("0_공시목록갱신", ["update_filings.py", A.filings]):
+        log("✘ 0단계에서 멈춤 — 단계로그_0_공시목록갱신.txt의 [멈춤] 메시지를 고친 뒤 같은 명령을 다시 실행")
+        sys.exit(2)
 need = str(IN / "본문필요_목록_200.csv")
-step("1_원문수집", ["fetch_api.py", need, str(CACHE), envp])
-step("2_방향판정", ["direction.py", need, str(CACHE), str(OUT / "방향판정.csv")])
+if not A.skip_fetch:
+    step("1_원문수집", ["fetch_api.py", need, str(CACHE), envp])
+if not step("2_방향판정", ["direction.py", need, str(CACHE), str(OUT / "방향판정.csv")]):
+    log("✘ 2단계 실패 — 단계로그_2_방향판정.txt 확인"); sys.exit(1)
 env = {"NO_MERGE": "1", "PLACEBO_REPS": "8", "PLACEBO_CELLS": "125", "ANALYSIS_START": "2022-01-01"}
 args = [TYPES, str(IN / "공시목록_200.csv"), str(OUT / "방향판정.csv"), str(ROOT / "market")]
 if step("3_분리_검증", ["겹침분리_v2.py", *args, str(OUT)], env):

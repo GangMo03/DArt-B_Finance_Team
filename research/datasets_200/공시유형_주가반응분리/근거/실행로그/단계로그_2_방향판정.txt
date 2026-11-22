@@ -19,8 +19,8 @@
         EB     EB_TREASURY   14
       GUAR        GUAR_EXT  235
       GUAR      GUAR_INTRA  421
-     GUIDE        GUIDE_DN    3
      GUIDE       GUIDE_NEW  198
+     GUIDE        GUIDE_UP    3
  LIT_FILED         LIT_DEF    7
  LIT_FILED         LIT_PLT    1
 LIT_RULING        LIT_LOSE    3
