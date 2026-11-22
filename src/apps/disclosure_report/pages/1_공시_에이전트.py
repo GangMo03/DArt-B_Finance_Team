@@ -7,8 +7,13 @@
 
 **이 화면은 계산하지 않는다.** 숫자는 전부 `src/agent/agent200.py`가 돌려준 것을 읽어
 배치만 한다(철칙 2). 2026-11-22부터 **코스피 비금융 시총 상위 200개 기업 데이터만** 쓴다(ADR-031) —
-기존 50개 기업 산출물(`parsed/`·`analysis_market_adj/`)은 읽지 않는다. 요약은 규칙 문장이다
-(해설 모델 연결은 50개 기준 근거 묶음에 묶여 있어 200개판에 다시 붙일 때까지 끈다).
+기존 50개 기업 산출물(`parsed/`·`analysis_market_adj/`)은 읽지 않는다. 요약은 해설 모델 키가 있으면
+`plain_answer.py`가 쉬운 말로 다시 쓴 문단(숫자 대조 통과분만), 없으면 규칙 문장이다.
+
+화면 순서 (2026-11-22 일반 투자자 피드백 반영)
+  ① 결론 문단 → ② 질문한 기업의 사례(몇 번 중 몇 번·실적 증감과 반응을 나란히·전부)
+  → ③ 200개 기업 전체 비교(기업 숫자와 섞이지 않게 제목·설명으로 가른다) → ④ 읽을 때 주의(펼치지 않아도 보임)
+  → ⑤ 연구용 상세(CAR·%p·검정)는 접어 둔다
 
 왜 `pages/`인가: 기존 리포트 앱(`app.py`)은 `st.navigation`을 쓰지 않는 한 장 앱이라
 `pages/` 자동 인식이 그대로 동작한다. 앱 본문을 건드리지 않고 메뉴 한 칸만 늘리려는 선택이다
@@ -47,13 +52,17 @@ EXAMPLES = [
 ]
 
 LIMITS = (
-    "과거 같은 유형 공시의 분포이고, 앞일을 말하는 것이 아닙니다.",
-    "기준일은 2026-10-30입니다. 공시·사례·재무비율 모두 그날까지 공개된 것만 씁니다.",
-    "유형별 평균 반응은 승문 200개 기업 겹침 분리 결과(2022-01~2026-08 추정)입니다 — "
-    "같은 날 겹친 다른 공시 몫을 회귀로 걷어냈습니다.",
-    "결론에는 사건 50건 이상·검증 통과(보고 단계 ①) 유형만 씁니다. 그 밖은 '참고'이거나 수치를 말하지 않습니다.",
-    "코스피 시가총액 상위 200개 **비금융** 기업만 다룹니다(금융·보험업과 코스닥 제외). 재무비율은 195개 기업입니다.",
+    "과거 사례를 모은 것이고, 다음 공시 때 주가가 어떻게 될지를 말하는 것이 아닙니다.",
+    "반응 = 공시 당일과 다음 날 이틀 동안 코스피 지수보다 더 오르거나(+) 덜 오른(−) 폭입니다. "
+    "같은 날 나온 다른 공시 영향은 통계로 뺐습니다.",
+    "2026-10-30까지 공개된 공시·주가만 씁니다. 코스피 시가총액 상위 200개 비금융 기업이 대상입니다.",
+    "사례가 30번보다 적으면 '보통 이렇다'고 단정하지 않습니다.",
 )
+
+# 실적 방향 색 — dataviz 기본 팔레트 1·2번(파랑·주황) + 중립 회색. 색만으로 구분하지 않게 범례·표를 같이 낸다
+EARN_COLOR = {"영업이익 늘어남": "#2a78d6", "영업이익 줄어듦·적자": "#eb6834", "그 밖": "#9a9a96"}
+EARN_GROUP = {"증가": "영업이익 늘어남", "흑자전환": "영업이익 늘어남", "감소": "영업이익 줄어듦·적자",
+              "적자전환": "영업이익 줄어듦·적자", "적자지속": "영업이익 줄어듦·적자", "적자": "영업이익 줄어듦·적자"}
 
 
 # ── 데이터·에이전트 (캐시) ──────────────────────────────────────────────────
@@ -71,6 +80,8 @@ def ask(question: str) -> dict:
         "route": r.kind,
         "refused": r.kind == "거절",
         "summary": r.summary, "summary_source": r.summary_source,
+        "firm_cases": s.get("firm_cases") or [], "firm_summary": s.get("firm_summary") or {},
+        "cell_rows": s.get("cell_rows") or [],
         "summary_badge": r.summary_badge,
         "text": r.text, "note": r.note, "stage": r.stage,
         "firm_block": r.firm_block, "stats_block": r.stats_block,
@@ -110,7 +121,7 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
     import plotly.graph_objects as go
     pct = [c * 100 for c in cars]
     fig = go.Figure(go.Histogram(x=pct, nbinsx=40, marker_line_width=0,
-                                 hovertemplate="CAR %{x:.1f}%<br>%{y}건<extra></extra>",
+                                 hovertemplate="반응 %{x:.1f}%<br>%{y}건<extra></extra>",
                                  name="과거 사례"))
     fig.add_vline(x=0, line_dash="dot", line_width=1,
                   annotation_text="시장과 같음(0%)", annotation_position="top")
@@ -119,10 +130,36 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
                       annotation_text=f"중앙값 {median * 100:+.2f}%",
                       annotation_position="top right")
     fig.update_layout(height=280, margin=dict(l=10, r=10, t=30, b=10),
-                      xaxis_title="공시 당일~다음날 누적 반응 (%)",
+                      xaxis_title="공시 직후 이틀 동안 코스피 대비 움직임 (%)",
                       yaxis_title="사례 수", showlegend=False, bargap=0.02)
     st.plotly_chart(fig, width="stretch", key=key,
                     alt=f"{label} 과거 사례 {len(cars)}건의 누적 반응 분포 히스토그램")
+
+
+def firm_chart(cases: list, *, name: str, key: str):
+    """기업 사례 하나하나를 막대로 — 날짜순, 색은 그날 영업이익 방향. 위로 길면 시장보다 더 올랐다."""
+    import plotly.graph_objects as go
+    rows = sorted([c for c in cases if c["car"] is not None], key=lambda c: c["event_date"])
+    fig = go.Figure()
+    for grp, color in EARN_COLOR.items():
+        sel = [c for c in rows if EARN_GROUP.get(c["earn_label"], "그 밖") == grp]
+        if not sel:
+            continue
+        fig.add_bar(x=[c["event_date"] for c in sel], y=[c["car"] * 100 for c in sel], name=grp,
+                    marker_color=color, marker_line_width=0,
+                    customdata=[c["earn_text"] or c["title"] for c in sel],
+                    hovertemplate="%{x}<br>%{customdata}<br>반응 %{y:+.2f}%<extra></extra>")
+    fig.add_hline(y=0, line_width=1, line_color="#9a9a96")
+    fig.update_layout(height=300, margin=dict(l=60, r=10, t=10, b=10), barmode="overlay", bargap=0.35,
+                      xaxis=dict(type="category", categoryorder="array",
+                                 categoryarray=[c["event_date"] for c in rows], tickangle=-45),
+                      yaxis_title="코스피 대비 (%)", legend=dict(orientation="h", y=1.08, x=0))
+    st.plotly_chart(fig, width="stretch", key=key,
+                    alt=f"{name} 공시 {len(rows)}건의 날짜별 주가 반응 막대그림, 색은 영업이익 방향")
+
+
+def _pc(x, d: int = 2) -> str:
+    return "—" if x is None else f"{x * 100:+.{d}f}%"
 
 
 # ── 답변 그리기 ─────────────────────────────────────────────────────────────
@@ -132,69 +169,112 @@ def render(a: dict, slot: int) -> None:
     `slot`은 답변의 순서다. 같은 질문을 두 번 물으면 그림·표가 같은 인자로 두 번
     만들어져 Streamlit이 자동 ID 충돌로 멈추므로, 키에 순서를 넣어 갈라 준다.
     """
-    if a["summary"]:
-        badge = "검증 통과" if "대조 통과" in (a["summary_badge"] or "") else "규칙 요약"
-        color = "green" if badge == "검증 통과" else "gray"
-        st.markdown(f":{color}-badge[{badge}] &nbsp; **{a['summary']}**")
-        if a["summary_source"]:
-            st.caption(f"요약 출처: {a['summary_source']} {a['summary_badge']}")
-    elif a["text"]:
-        st.markdown(f"**{a['text']}**")
-
+    # ① 결론
     if a["refused"]:
-        st.info(a["text"])
-        if a["note"]:
-            st.caption(a["note"])
+        st.info(a["text"].split(". ")[0] + ".", icon=":material/block:")
+    if a["summary"]:
+        by_model = str(a["summary_source"]).startswith("해설모델") and "대조 통과" in (a["summary_badge"] or "")
+        st.markdown(":green-badge[AI 해설 · 숫자 검증 통과]" if by_model else ":gray-badge[요약]")
+        # 기업 이야기와 200개 기업 이야기를 문단으로 가른다(한 덩어리면 같은 숫자로 읽힌다)
+        st.markdown(a["summary"].replace(" 참고로 200개 기업", "\n\n참고로 200개 기업"))
+        if by_model:
+            st.caption("AI가 아래 표의 숫자만 써서 풀어 쓴 문장입니다. 숫자가 표와 다르면 내보내지 않습니다.")
+    elif a["text"] and not a["refused"]:
+        st.markdown(f"**{a['text']}**")
+    if a["refused"] and a["note"]:
+        st.caption(a["note"])
 
-    # 핵심 숫자 3개
-    if a["n_calc"]:
+    # ② 질문한 기업의 사례
+    fs, cases = a["firm_summary"], a["firm_cases"]
+    name = a["corp_name"]
+    if fs.get("n"):
+        st.markdown(f"#### {name}의 {a['category']} 공시 {fs['n']}번")
         c1, c2, c3 = st.columns(3)
-        # 큰 숫자 3개는 언제나 **유형 전체(200개 기업)** 사례다. 기업 사례는 아래 "이 기업의 사례"에 따로 낸다
-        who = (a["category"] or "유형") + " 전체 (200개 기업)"
-        c1.metric("비교한 과거 사례", f"{a['n_calc']:,}건", help=f"기준: {who}")
+        c1.metric("시장보다 더 오른 때", f"{fs['up']}번", help="공시 직후 이틀 동안 코스피보다 더 오른 횟수")
+        c2.metric("덜 오르거나 내린 때", f"{fs['down']}번")
+        c3.metric("가운데 값", _pc(fs["median"]),
+                  help="절반은 이보다 높고 절반은 낮았던 값. 코스피 대비 움직임입니다")
+        if fs.get("earn_up") or fs.get("earn_dn"):
+            d1, d2 = st.columns(2)
+            for col, key, word in ((d1, "earn_up", "영업이익 늘었을 때"), (d2, "earn_dn", "영업이익 줄었을 때(적자 포함)")):
+                g = fs.get(key)
+                if g:
+                    col.metric(f"{word} · {g['n']}번", _pc(g["median"]),
+                               help=f"가운데 값. {g['n']}번 중 시장보다 더 오른 때 {g['up']}번")
+        firm_chart(cases, name=name, key=f"firm_{slot}")
+        has_earn = any(c["earn_text"] for c in cases)
+        table = []
+        for c in cases:
+            row = {"공시일": c["event_date"]}
+            if has_earn:
+                row["그날 발표한 실적"] = c["earn_text"] or "—"
+            else:
+                row["공시"] = c["title"]
+            row["주가 반응(%)"] = None if c["car"] is None else round(c["car"] * 100, 2)
+            row["원문"] = c["url"]
+            table.append(row)
+        st.dataframe(table, hide_index=True, width="stretch", key=f"firm_tbl_{slot}",
+                     height=35 * (len(table) + 1) + 3,      # 표 안에서 스크롤하지 않게 — 잘린 것처럼 보인다
+                     column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                                    "주가 반응(%)": st.column_config.NumberColumn(
+                                        format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비. 같은 날 다른 공시 영향은 뺀 값")},
+                     alt=f"{name} 공시 {len(table)}건 전체 — 날짜·실적·주가 반응·원문 링크")
+        notes = [f"{fs['n']}건 전부입니다(최근 순)."]
+        if any(c.get("earn_filled") for c in cases):
+            notes.append("일부 실적 증감은 공시 본문의 '전년동기' 칸을 읽지 못해 1년 전 같은 분기 공시의 금액과 비교했습니다.")
+        st.caption(" ".join(notes))
+    elif name and a["route"] in ("이벤트반응", "거절") and a["category"]:
+        st.caption(f"{name}의 {a['category']} 공시 사례는 찾지 못했습니다. 아래는 200개 기업 전체 사례입니다.")
+
+    # ③ 200개 기업 전체 비교
+    if a["n_calc"]:
+        st.markdown("#### 200개 기업 전체와 비교" if fs.get("n") else f"#### 200개 기업의 {a['category']} 공시")
+        if fs.get("n"):
+            st.caption(f"아래 숫자는 {a['category']} 공시를 낸 **200개 기업 전체** 기준입니다 — {name}만의 숫자가 아닙니다.")
+        if a["cell_rows"]:
+            st.dataframe(
+                [{"공시 내용": r["desc"], "사례 수": r["n"],
+                  "평균 반응(%)": None if r["effect"] is None else round(r["effect"] * 100, 2),
+                  "이 평균을 믿을 만한가": r["verdict"]} for r in a["cell_rows"]],
+                hide_index=True, width="stretch", key=f"cells_{slot}",
+                column_config={"평균 반응(%)": st.column_config.NumberColumn(format="%+.2f")},
+                alt="세부 공시 내용별 200개 기업 평균 반응")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("전체 사례 수", f"{a['n_calc']:,}건", help=f"{a['category']} 공시, 200개 기업 전체")
         if a["median_car"] is not None:
-            c2.metric("가운데 반응 (중앙값)", f"{a['median_car'] * 100:+.2f}%",
-                      help="공시 당일~다음날 시장 대비 누적 반응. 평균이 아니라 중앙값입니다")
+            c2.metric("전체 가운데 값", f"{a['median_car'] * 100:+.2f}%",
+                      help="공시 직후 이틀 동안 코스피 대비. 평균이 아니라 가운데 값입니다")
         if a["pos_ratio"] is not None:
-            c3.metric("오른 사례", f"{a['pos_ratio'] * 100:.0f}%",
-                      help="과거 사례 중 시장보다 더 오른 비율. 50%에 가까우면 반반입니다")
+            c3.metric("시장보다 오른 비율", f"{a['pos_ratio'] * 100:.0f}%",
+                      help="50%에 가까우면 오른 때와 내린 때가 반반입니다")
+        box = st.expander("전체 사례 분포 그림 보기", icon=":material/bar_chart:") if fs.get("n") else st.container()
+        with box:
+            if a["cars"]:
+                histogram(a["cars"], median=a["median_car"], label=a["category"] or "", key=f"hist_{slot}")
+            if a["p10"] is not None:
+                st.caption(f"사례 10건 중 8건이 {a['p10'] * 100:+.2f}% ~ {a['p90'] * 100:+.2f}% 사이였습니다. "
+                           "같은 공시라도 이만큼 넓게 흩어집니다.")
+
+    if a["representative"] and not fs.get("n"):
+        st.markdown("##### 대표 사례")
+        st.caption("반응이 작은 쪽부터 큰 쪽까지 고르게 골랐습니다 — 많이 오른 사례만 고르지 않습니다.")
+        st.dataframe(
+            [{"기업": r["corp_name"], "공시일": r["event_date"], "공시명": r["report_nm"],
+              "주가 반응(%)": r["car_pct"], "원문": DART_URL.format(rcept_no=r["rcept_no"])}
+             for r in a["representative"]],
+            hide_index=True, width="stretch", key=f"peers_{slot}",
+            column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                           "주가 반응(%)": st.column_config.NumberColumn(format="%+.2f")},
+            alt="대표 사례 표 — 기업·공시일·공시명·주가 반응·DART 원문 링크")
 
     if a["ratios"]:
         st.markdown(f"##### 재무비율 ({a['ratio_year']}, %)")
         cols = st.columns(len(a["ratios"]))
         for col, (k, v) in zip(cols, a["ratios"].items()):
             col.metric(k, f"{v:,.1f}")
-
-    if a["firm_block"]:
-        st.markdown("##### 이 기업의 사례" if a["route"] in ("이벤트반응", "거절") else "##### 상세")
+    if a["firm_block"] and a["route"] not in ("이벤트반응", "거절"):
+        st.markdown("##### 상세")
         st.text(a["firm_block"])
-
-    if a["cars"]:
-        st.markdown("##### 과거 반응 분포")
-        histogram(a["cars"], median=a["median_car"], label=a["category"] or "",
-                  key=f"hist_{slot}")
-        if a["p10"] is not None:
-            st.caption(f"사례 10건 중 8건이 {a['p10'] * 100:+.2f}% ~ "
-                       f"{a['p90'] * 100:+.2f}% 사이였습니다.")
-
-    if a["direction_block"]:
-        st.markdown("##### 보통 오르나 내리나")
-        st.warning(a["direction_block"].split("\n", 1)[-1].strip())
-
-    if a["representative"]:
-        st.markdown("##### 대표 사례")
-        st.caption("반응이 작은 쪽부터 큰 쪽까지 골랐습니다 — 많이 오른 사례만 고르지 않습니다. "
-                   "누적 반응은 겹친 다른 공시 몫을 걷어낸 값(깨끗한 CAR)입니다.")
-        st.dataframe(
-            [{"기업": r["corp_name"], "공시일": r["event_date"],
-              "공시명": r["report_nm"], "누적 반응(%)": r["car_pct"],
-              "DART 원문": DART_URL.format(rcept_no=r["rcept_no"]),
-              "접수번호": r["rcept_no"]} for r in a["representative"]],
-            hide_index=True, width="stretch", key=f"peers_{slot}",
-            column_config={"DART 원문": st.column_config.LinkColumn(
-                "DART 원문", display_text="원문 보기"),
-                "누적 반응(%)": st.column_config.NumberColumn(format="%+.2f")},
-            alt="대표 사례 표 — 기업·공시일·공시명·누적 반응·DART 원문 링크")
 
     if a["values"]:
         st.markdown("##### 공시 원문에서 읽은 수치")
@@ -206,12 +286,18 @@ def render(a: dict, slot: int) -> None:
             for i, s in enumerate(a["checks"], 1):
                 st.markdown(f"{i}. {s}")
 
-    with st.expander("이 숫자를 읽을 때의 한계", icon=":material/info:"):
-        for s in LIMITS:
-            st.markdown(f"- {s}")
-        if a["basis_block"]:
-            st.caption("근거")
-            st.text(a["basis_block"])
+    # ④ 읽을 때 주의 — 접지 않는다(접힌 제목만 보이면 빈 섹션처럼 읽힌다)
+    if a["route"] in ("이벤트반응", "거절", "재무위험") and (a["n_calc"] or a["ratios"]):
+        st.markdown("##### 읽을 때 주의")
+        st.caption("\n".join(f"- {s}" for s in LIMITS))
+
+    # ⑤ 연구용 상세
+    if a["stats_block"] or a["basis_block"]:
+        with st.expander("연구용 상세 수치와 근거 (CAR·통계 검정·접수번호)", icon=":material/science:"):
+            if a["stats_block"]:
+                st.text(a["stats_block"])
+            if a["basis_block"]:
+                st.text(a["basis_block"])
 
     if a["route"] == "확인불가" and a["stage"]:
         st.caption(f"어디서 막혔나: {a['stage']}")
@@ -241,8 +327,15 @@ with st.sidebar:
     st.divider()
     st.error("**예측·투자 권유를 하지 않습니다.** \"사라/팔라\", \"오를 것이다\"를 "
              "답하지 않습니다. 과거 사례가 어땠는지까지만 말합니다.", icon=":material/block:")
-    st.caption("방향(\"보통 오른다/내린다\")은 검증을 통과하고 0과 구분되는 유형에서만, "
+    st.caption("\"보통 오른다/내린다\"는 사례가 충분하고 우연으로 보기 어려운 차이가 난 유형에서만, "
                "\"과거 평균은 플러스/마이너스였다\"까지만 말합니다.")
+    try:
+        import plain_answer as PA
+        llm_on = PA.enabled()
+    except Exception:                                    # noqa: BLE001
+        llm_on = False
+    st.caption("AI 해설: " + ("켜짐 — 숫자 검증을 통과한 문장만 냅니다" if llm_on
+                              else "꺼짐(API 키 없음) — 규칙 문장으로 답합니다"))
 
 if "messages" not in st.session_state:
     st.session_state.messages = []

@@ -37,6 +37,7 @@ class AgentPage(unittest.TestCase):
     def setUpClass(cls):
         cls._tmp = tempfile.TemporaryDirectory()
         os.environ["DARTB_DATA"] = cls._tmp.name          # 50개 데이터·data_parsed 없음
+        os.environ["DARTB_NO_LLM"] = "1"                   # 해설 모델 호출 없이 규칙 문장으로
         from streamlit.testing.v1 import AppTest     # noqa: PLC0415
         cls.AppTest = AppTest
 
@@ -62,15 +63,32 @@ class AgentPage(unittest.TestCase):
         import agent200 as A                          # noqa: PLC0415
         at = self.ask(Q_TYPE)
         labels = {m.label for m in at.metric}
-        self.assertTrue({"비교한 과거 사례", "가운데 반응 (중앙값)", "오른 사례"} <= labels, labels)
+        self.assertTrue({"전체 사례 수", "전체 가운데 값", "시장보다 오른 비율"} <= labels, labels)
         s = A.answer(Q_TYPE).stats
-        n = next(m.value for m in at.metric if m.label == "비교한 과거 사례")
-        med = next(m.value for m in at.metric if m.label == "가운데 반응 (중앙값)")
+        n = next(m.value for m in at.metric if m.label == "전체 사례 수")
+        med = next(m.value for m in at.metric if m.label == "전체 가운데 값")
         self.assertEqual(n, f"{s['n_calc']:,}건")
         self.assertEqual(med, f"{s['median_car'] * 100:+.2f}%")
         self.assertTrue(at.dataframe, "대표 사례 표가 없다")
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
-        self.assertIn("+1.81%p", self.text_of(at))
+        self.assertIn("+1.81%", self.text_of(at))
+        self.assertIn("읽을 때 주의", self.text_of(at))           # 접힌 빈 섹션처럼 보이지 않게 펼쳐 둔다
+
+    def test_기업_질문은_기업_사례가_먼저_전부_나온다(self):
+        import agent200 as A                          # noqa: PLC0415
+        q = "현대차 실적 공시가 나오면 주가가 어떻게 됐어?"
+        at = self.ask(q)
+        fs = A.answer(q, use_llm=False).stats["firm_summary"]
+        labels = [m.label for m in at.metric]
+        self.assertLess(labels.index("시장보다 더 오른 때"), labels.index("전체 사례 수"))   # 기업이 먼저
+        self.assertEqual(next(m.value for m in at.metric if m.label == "시장보다 더 오른 때"), f"{fs['up']}번")
+        firm_tbl = at.dataframe[0].value
+        self.assertEqual(len(firm_tbl), fs["n"])                          # 잘라 내지 않는다
+        self.assertIn("그날 발표한 실적", list(firm_tbl.columns))
+        text = self.text_of(at)
+        self.assertIn("200개 기업 전체", text)
+        self.assertIn(f"{fs['n']}건 전부", text)
+        self.assertNotIn("0과 구분", "\n".join(str(m.value) for m in at.main.markdown))
 
     def test_금지_표현이_없다(self):
         for q in (Q_TYPE, "유상증자 하면 주가 떨어질까?", "아시아나항공 재무위험 어때?"):
@@ -105,6 +123,11 @@ class AgentPage(unittest.TestCase):
         at.chat_input[0].set_value(Q_TYPE).run()
         self.assertFalse(at.exception, at.exception)
         self.assertEqual(len(at.get("plotly_chart")), 2)
+
+    def test_해설_모델은_키가_없으면_끈다(self):
+        at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
+        side = "\n".join(str(c.value) for c in at.sidebar.caption)
+        self.assertIn("AI 해설", side)
 
 
 if __name__ == "__main__":

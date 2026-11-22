@@ -31,6 +31,7 @@ def _hook(ev, args):
 
 sys.addaudithook(_hook)
 
+os.environ["DARTB_NO_LLM"] = "1"      # 규칙 문장만 본다(해설 모델 호출 없음)
 import agent200 as A  # noqa: E402
 
 try:
@@ -60,7 +61,7 @@ print("라우팅·금지어 OK")
 eff = A.effects().set_index("셀코드")
 a = A.answer("유상증자 공시가 나오면 주가가 어떻게 반응했어?")
 assert "일반공모" not in a.summary, a.summary              # 8건 — 보고 대상 아님
-assert "-1.69%p" in a.summary and "주주배정" in a.summary, a.summary
+assert "-1.69%" in a.summary and "주주배정" in a.summary, a.summary
 assert int(eff.loc["SEO_RIGHTS", "보고단계_번호"]) == 1
 print("결론 ①만 OK")
 
@@ -103,6 +104,32 @@ if a.kind == "사실조회":
 else:
     assert a.kind == "확인불가", a.kind
     print("사실조회 건너뜀 (data_parsed 없음 → 확인불가)")
+
+# --- 쉬운 말: 기업을 물으면 그 기업이 먼저, 사례는 잘라 내지 않고 실적 증감을 붙인다 ------------
+a = A.answer("현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
+s = a.stats
+fs, cases = s["firm_summary"], s["firm_cases"]
+assert a.summary.startswith("현대차가 잠정실적 공시를 낸"), a.summary
+assert fs["n"] == len(cases) == fs["up"] + fs["down"] >= 10, fs
+assert a.summary.index("현대차") < a.summary.index("200개 기업 전체"), a.summary
+for word in ("CAR", "%p", "0과 구분", "표준오차"):
+    assert word not in a.summary, (word, a.summary)
+assert all(c["earn_label"] for c in cases), [c for c in cases if not c["earn_label"]]
+# 2025-10-30 3분기: 본문 '전년동기' 칸이 증감률로 읽혀 원 분류는 EARN_UP — 1년 전 공시 금액으로 보완하면 감소
+c = next(c for c in cases if c["event_date"] == "2025-10-30")
+assert c["earn_label"] == "감소" and c["earn_filled"] and abs(c["earn_change"] + 0.2914) < 1e-3, c
+assert "20251030800331" not in a.firm_block                # 접수번호는 본문이 아니라 근거 블록에
+assert "20251030800331" in a.basis_block and "20251030800331" in a.citations()
+print(f"쉬운 말·기업 우선 OK (현대차 {fs['n']}건)")
+
+# --- 해설 모델 검사: 근거 밖 숫자·예측·연구용 표기를 거른다 (모델 호출 없음) -------------------
+import plain_answer as P  # noqa: E402
+pack = P.build_pack(a, "현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
+assert not P.check(f"현대차는 {fs['n']}번 중 {fs['up']}번 시장보다 더 올랐습니다.", pack)
+why = P.check("현대차 CAR은 37%였고 앞으로 오를 것으로 보입니다.", pack)
+assert any("근거 밖" in w for w in why) and any("연구용" in w for w in why) and any("예측" in w for w in why), why
+assert "매수하세요" in P.system_prompt() and "이렇게 바꿔 쓴다" in P.system_prompt()
+print("해설 모델 검사 OK")
 
 # --- 50개 데이터를 열지 않았다 ----------------------------------------------------
 # 코드(src/…)가 아니라 **데이터 파일**만 본다: 50개 데이터 폴더 이름 + 데이터 확장자

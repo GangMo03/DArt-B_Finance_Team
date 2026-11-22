@@ -342,6 +342,129 @@ BASIS = ("[근거]\n  유형별 반응: 승문 200개 기업 겹침 분리(시�
          "  사례: 200개 기업 2022-01-03 ~ {as_of} · 다른 공시 몫을 걷어낸 '깨끗한 CAR'\n"
          "  결론에는 보고 단계 ①(50건 이상·검증 통과) 유형만 씁니다 (ADR-031)")
 
+# 화면·요약에 쓰는 쉬운 말. 연구용 용어(CAR·%p·유의)는 [과거 반응 통계](자세히 보기)에만 남긴다.
+REACTION_WORD = "공시 당일과 다음 날 이틀 동안 코스피 지수보다 더 오르거나(+) 덜 오른(−) 폭"
+SIG_PLAIN = {"유의": "우연으로 보기 어려운 차이", "유의하지 않음": "우연일 수도 있는 수준",
+             "경계": "우연인지 아닌지 경계선"}
+EARN_UP_LABELS = ("증가", "흑자전환")
+EARN_DN_LABELS = ("감소", "적자전환", "적자지속", "적자")
+
+
+def _josa(word: str, pair: str) -> str:
+    """받침에 맞춰 조사를 붙인다. pair='이가'|'은는'. 한글이 아니면 받침 없는 쪽."""
+    ch = (word or "")[-1:]
+    has = "가" <= ch <= "힣" and (ord(ch) - 0xAC00) % 28 != 0
+    return word + (pair[0] if has else pair[1])
+
+
+def _pc(x, digits: int = 2) -> str:
+    """소수 → '+1.23%'. 쉬운 말 화면용(%p 대신 %, 뜻은 REACTION_WORD로 풀어 둔다)."""
+    return "—" if x is None or pd.isna(x) else f"{float(x) * 100:+.{digits}f}%"
+
+
+def _sig_plain(sig: str) -> str:
+    return SIG_PLAIN.get(str(sig), SIG_PLAIN["경계"] if "경계" in str(sig) else "우연일 수도 있는 수준")
+
+
+def _title_short(t: str) -> str:
+    """'연결재무제표기준영업(잠정)실적(공정공시)' → '영업(잠정)실적'. 소비자 화면에 긴 서식명을 줄인다."""
+    t = re.sub(r"^\[[^\]]*\]\s*", "", str(t or ""))
+    t = re.sub(r"\((공정공시|자율공시|안내공시)\)", "", t)
+    t = t.replace("연결재무제표기준", "").replace("ㆍ", "·").strip()
+    return t or "공시"
+
+
+@lru_cache(maxsize=1)
+def earnings_basis() -> pd.DataFrame:
+    """잠정실적 공시별 영업이익 증감(`datasets_200.load_earnings_basis`). 기준일 이후는 버린다."""
+    e = D2.load_earnings_basis()
+    return e[e["date"] <= pd.Timestamp(AS_OF)].set_index("rcept_no")
+
+
+def _earn_text(label: str, change) -> str:
+    if label in ("증가", "감소") and change is not None and pd.notna(change):
+        return f"영업이익 {'늘어남' if label == '증가' else '줄어듦'} ({_pc(change, 1)}, 전년 같은 분기 대비)"
+    return {"흑자전환": "영업이익 흑자로 돌아섬", "적자전환": "영업이익 적자로 돌아섬",
+            "적자지속": "영업이익 적자 이어짐", "적자": "영업손실(적자)",
+            "확인 필요": "실적 방향 확인 필요", "같음": "영업이익 전년과 같음"}.get(label, "전년 비교 없음")
+
+
+def _firm_cases(firm_ev: pd.DataFrame) -> list[dict]:
+    """기업 사례 전부(잘라 내지 않는다). 잠정실적이면 그날 영업이익 증감을 옆에 붙인다."""
+    eb = earnings_basis()
+    out = []
+    for _, r in firm_ev.iterrows():
+        rn = r.get("rcept_no") or ""
+        lab, chg = None, None
+        if rn in eb.index:
+            x = eb.loc[rn]
+            lab, chg = str(x["label"]), (None if pd.isna(x["change"]) else float(x["change"]))
+            filled = x["prev_source"] == "1년 전 공시"
+        else:
+            filled = False
+        out.append({"event_date": f"{r['event_date']:%Y-%m-%d}", "title": _title_short(r.get("title") or r["cell"]),
+                    "earn_label": lab, "earn_change": chg, "earn_text": _earn_text(lab, chg) if lab else "",
+                    "earn_filled": bool(filled),
+                    "car": None if pd.isna(r["깨끗한CAR"]) else float(r["깨끗한CAR"]),
+                    "car_obs": None if pd.isna(r["CAR"]) else float(r["CAR"]),
+                    "overlap": bool(r.get("겹침")), "rcept_no": rn,
+                    "url": DART_URL.format(rn) if rn else ""})
+    return out
+
+
+def _firm_summary(cases: list[dict]) -> dict:
+    """기업 사례 요약: 몇 번 중 몇 번 올랐나·가운데 값, 실적 방향별로도. 집계만 한다(철칙 2)."""
+    x = pd.Series([c["car"] for c in cases], dtype=float).dropna()
+    out = {"n": int(len(x)), "up": int((x > 0).sum()), "down": int((x <= 0).sum()),
+           "median": float(x.median()) if len(x) else None}
+    for key, labs in (("earn_up", EARN_UP_LABELS), ("earn_dn", EARN_DN_LABELS)):
+        g = pd.Series([c["car"] for c in cases if c["earn_label"] in labs], dtype=float).dropna()
+        if len(g):
+            out[key] = {"n": int(len(g)), "up": int((g > 0).sum()), "median": float(g.median())}
+    return out
+
+
+def _cell_plain(rows: list[dict]) -> list[dict]:
+    """유형 안의 세부 셀(예: 영업이익 증가/감소) → 화면 표 한 줄씩. 결론에 못 쓰는 셀은 숫자를 비운다."""
+    out = []
+    for r in rows:
+        lvl = r.get("level", 0)
+        out.append({"desc": _short(r["desc"]) or r["desc"], "n": r.get("n"),
+                    "effect": r.get("effect") if lvl in (1, 2) else None,
+                    "verdict": (_sig_plain(r["sig"]) if lvl == 1 else
+                                "사례가 적어 참고만" if lvl == 2 else "검증 미통과 — 숫자를 쓰지 않음" if lvl == 3
+                                else "사례가 적어 숫자를 쓰지 않음"),
+                    "usable": lvl == 1, "sig": r.get("sig")})
+    return out
+
+
+def _overall_sentence(label: str, usable: list[dict], firm_first: bool) -> str:
+    """전체 200개 기업 기준 한두 문장. 기업 질문이면 '참고로'로 시작해 기업 통계와 헷갈리지 않게 한다."""
+    if not usable:
+        return ""
+    parts = [f"'{_short(r['desc'])}' 공시는 평균 {_pc(r['effect'])}({r['n']:,}건, {_sig_plain(r['sig'])})"
+             for r in sorted(usable, key=lambda r: -r["n"])]
+    head = "참고로 200개 기업 전체로 넓혀 보면 " if firm_first else (f"200개 기업의 과거 '{label}' 공시 뒤 이틀 동안 "
+                                                                    "주가가 코스피 지수와 비교해 어땠는지 보면 ")
+    return head + ", ".join(parts) + "였습니다."
+
+
+def _firm_sentence(name: str, label: str, fs: dict) -> str:
+    s = (f"{_josa(name, '이가')} {label} 공시를 낸 {fs['n']}번 중, 공시 직후 이틀 동안 주가가 코스피보다 더 오른 때는 "
+         f"{fs['up']}번, 덜 오르거나 내린 때는 {fs['down']}번이었습니다(가운데 값 {_pc(fs['median'])}).")
+    if "earn_up" in fs or "earn_dn" in fs:
+        bits = []
+        if "earn_up" in fs:
+            g = fs["earn_up"]
+            bits.append(f"영업이익이 늘었다고 발표한 {g['n']}번은 가운데 값 {_pc(g['median'])}")
+        if "earn_dn" in fs:
+            g = fs["earn_dn"]
+            bits.append(f"줄었다고 발표한 {g['n']}번은 {_pc(g['median'])}")
+        s += " " + ", ".join(bits) + "였습니다."
+    if fs["n"] < 30:
+        s += f" 다만 {fs['n']}번뿐이라 '{_josa(name, '은는')} 보통 이렇다'고 단정하기는 어렵습니다."
+    return s
+
 
 def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: bool = False) -> Answer:
     ev = events()
@@ -349,62 +472,76 @@ def _reaction(q: str, label: str, cells: list[str], corp: str | None, refused: b
     lines, rows = _cell_lines(cells)
     dist = _dist(ev)
     usable = [r for r in rows if r.get("level") == 1]
-    if usable:
-        # 결론에 쓸 수 있는 셀(①)을 모두 말한다. 하나만 고르면 유의한 셀을 빠뜨릴 수 있다
-        parts = [f"{_short(r['desc'])} {_pp(r['effect'])}({r['n']}건{', 0과 구분됨' if r['sig'] == '유의' else ''})"
-                 for r in sorted(usable, key=lambda r: -r["n"])]
-        text = f"과거 '{label}' 공시에서 다른 공시 몫을 걷어낸 평균 반응은 " + " · ".join(parts) + "였습니다."
-    elif dist["n_calc"]:
-        text = (f"과거 '{label}' 공시 {dist['n_calc']}건이 있지만 검증을 통과한 결론이 없어 "
-                f"평균 반응을 결론으로 말하지 않습니다.")
-    else:
-        text = f"'{label}' 공시의 과거 사례가 데이터에서 확인되지 않습니다."
-    summary = text
-    if refused:
-        text = "투자 판단·주가 예측은 답변하지 않습니다. 대신 과거 사례 분포를 보여 드립니다. " + text
 
-    firm_block, firm_ev = "", pd.DataFrame()
-    corp_name = None
+    corp_name, firm_ev, cases, fs = None, pd.DataFrame(), [], {}
     if corp:
         corp_name = corp_names().get(corp)
         sc = companies().set_index("corp_code").loc[corp, "stock_code"]
         firm_ev = ev[ev["stock_code"] == sc].sort_values("event_date", ascending=False)
-        if firm_ev.empty:
-            firm_block = f"[{corp_name}의 {label} 공시 사례]\n  0건 — 유형 전체 사례로 대신 보여 드립니다."
-        else:
-            fl = [f"[{corp_name}의 {label} 공시 사례] {len(firm_ev)}건"
-                  + (" — 30건 미만이라 '보통 이렇다'로 말하지 않습니다" if len(firm_ev) < 30 else "")]
-            for _, r in firm_ev.head(8).iterrows():
-                fl.append(f"  - {r['event_date']:%Y-%m-%d} {r.get('title') or r['cell']} · 관측 CAR {_pp(r['CAR'])}"
-                          f" · 깨끗한 CAR {_pp(r['깨끗한CAR'])} ({r.get('rcept_no') or '접수번호 없음'})")
-            firm_block = "\n".join(fl)
+        cases = _firm_cases(firm_ev)
+        fs = _firm_summary(cases) if cases else {}
 
-    stats_block = "[과거 반응 통계]\n" + "\n".join(lines)
+    # ── 결론 문장: 기업을 물었으면 그 기업이 먼저, 전체 기업은 '참고로' 뒤에 ──────────────
+    firm_first = bool(fs and fs["n"])
+    sents = []
+    if firm_first:
+        sents.append(_firm_sentence(corp_name, label, fs))
+    elif corp:
+        sents.append(f"{corp_name}의 {label} 공시 사례는 데이터에서 찾지 못해 200개 기업 전체 사례로 대신 보여 드립니다.")
+    overall = _overall_sentence(label, usable, firm_first)
+    if overall:
+        sents.append(overall)
+    elif dist["n_calc"]:
+        sents.append(f"200개 기업의 과거 '{label}' 공시 {dist['n_calc']:,}건이 있지만, 검증을 통과한 평균이 없어 "
+                     "'보통 이렇다'고 말하지 않습니다.")
+    else:
+        sents.append(f"'{label}' 공시의 과거 사례가 데이터에서 확인되지 않습니다.")
+    text = " ".join(sents)
+    summary = text
+    if refused:
+        text = "투자 판단·주가 예측은 답변하지 않습니다. 대신 과거 사례가 어땠는지 보여 드립니다. " + text
+
+    # ── 터미널용 블록 (화면은 stats를 읽어 따로 그린다) ────────────────────────────────
+    firm_block = ""
+    if corp and not cases:
+        firm_block = f"[{corp_name}의 {label} 공시 사례]\n  0건 — 200개 기업 전체 사례로 대신 보여 드립니다."
+    elif cases:
+        fl = [f"[{corp_name}의 {label} 공시 {fs['n']}건 한눈에] 오른 때 {fs['up']}번 · 덜 오르거나 내린 때 "
+              f"{fs['down']}번 · 가운데 값 {_pc(fs['median'])}",
+              f"  (반응 = {REACTION_WORD}. 같은 날 나온 다른 공시 영향은 뺐습니다)"]
+        for c in cases:
+            earn = f" · {c['earn_text']}" if c["earn_text"] else ""
+            fl.append(f"  - {c['event_date']} {c['title']}{earn} → 반응 {_pc(c['car'])}")
+        firm_block = "\n".join(fl)
+
+    stats_block = "[과거 반응 통계 — 연구용 표기]\n" + "\n".join(lines)
     if dist["n_calc"]:
         stats_block += (f"\n  사례 분포(깨끗한 CAR, {dist['n_calc']}건): 중앙값 {_pp(dist['median_car'])} · "
                         f"10~90% 범위 {_pp(dist['p10'])} ~ {_pp(dist['p90'])} · 시장보다 오른 사례 {dist['pos_ratio'] * 100:.0f}%")
-    sig = [r for r in usable if r["sig"] == "유의"]
-    if sig:
-        direction = "[보통 오르나 내리나]\n  " + " / ".join(
-            f"{r['desc']}: 과거 평균은 {'플러스' if r['effect'] > 0 else '마이너스'}({_pp(r['effect'])})였고 0과 구분됩니다"
-            for r in sig) + " — 개별 공시가 그렇게 움직인다는 뜻은 아닙니다."
-    else:
-        direction = "[보통 오르나 내리나]\n  검증을 통과하고 0과 구분되는 방향이 없어 '보통 오른다/내린다'고 말하지 않습니다."
+    if cases:
+        stats_block += "\n  기업 사례 관측 CAR(겹친 공시 포함): " + ", ".join(
+            f"{c['event_date']} {_pp(c['car_obs'])}" for c in cases)
 
     rep = _representative(ev)
-    shown = firm_ev.head(8) if not firm_ev.empty else ev.head(0)
     evid = [{"rcept_no": r["rcept_no"], "corp_name": r["corp_name"], "report_nm": r["report_nm"],
              "rcept_dt": r["event_date"]} for r in rep if r["rcept_no"]]
-    evid += [{"rcept_no": r.get("rcept_no"), "corp_name": r["firm"], "report_nm": r.get("title") or "",
-              "rcept_dt": f"{r['event_date']:%Y-%m-%d}"} for _, r in shown.iterrows() if r.get("rcept_no")]
-    basis = BASIS.format(as_of=AS_OF) + "\n  대표 사례 접수번호: " + ", ".join(r["rcept_no"] for r in rep if r["rcept_no"])
+    evid += [{"rcept_no": c["rcept_no"], "corp_name": corp_name, "report_nm": c["title"],
+              "rcept_dt": c["event_date"]} for c in cases if c["rcept_no"]]
+    basis = BASIS.format(as_of=AS_OF)
+    if cases:
+        basis += f"\n  {corp_name} 사례 접수번호: " + ", ".join(c["rcept_no"] for c in cases if c["rcept_no"])
+        if any(c["earn_label"] for c in cases):
+            basis += ("\n  영업이익 증감: 잠정실적 본문 표의 당기·전년동기 금액(본문_방향판정_200기업.csv). "
+                      "전년동기 칸을 증감률로 읽은 공시는 같은 기업 1년 전 공시의 당기 금액으로 보완")
+    basis += "\n  대표 사례 접수번호: " + ", ".join(r["rcept_no"] for r in rep if r["rcept_no"])
     stats = {"category": label, "cells": cells, "window": "0_1", "corp_name": corp_name,
-             "representative": rep, **dist}
-    if corp and not firm_ev.empty and len(firm_ev) >= 1:
-        stats["firm_n"] = int(len(firm_ev))
+             "representative": rep, "cell_rows": _cell_plain(rows), "overall_sentence": overall,
+             "firm_cases": cases, "firm_summary": fs, **dist}
+    if fs:
+        stats["firm_n"] = fs["n"]
     return Answer(kind="거절" if refused else "이벤트반응", text=text, evidence=evid, stats=stats,
                   scope={"corp_code": corp, "cells": cells}, summary=summary, summary_source="규칙",
-                  stats_block=stats_block, firm_block=firm_block, direction_block=direction, basis_block=basis)
+                  stats_block=stats_block, firm_block=firm_block, direction_block="", basis_block=basis)
 
 
 def _ratio_answer(corp: str, q: str) -> Answer:
@@ -500,8 +637,30 @@ def _fact_answer(corp: str, q: str) -> Answer:
                               f"  {AS_OF}까지 공시")
 
 
-def answer(question: str, **_ignored) -> Answer:
-    """질문 하나 → `Answer`. 50개 기업 데이터는 읽지 않는다."""
+def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
+    """질문 하나 → `Answer`. 50개 기업 데이터는 읽지 않는다.
+
+    use_llm: None이면 키가 있을 때만(`plain_answer.enabled`) 해설 모델이 요약을 쉬운 말로 다시 쓴다.
+    `text`(채점 대상 핵심 진술)는 언제나 규칙 문장이다 — 모델 응답에 채점이 흔들리지 않게.
+    """
+    a = _answer_rules(question)
+    if a.kind in ("이벤트반응", "재무위험") or (a.kind == "거절" and (a.stats or {}).get("category")):
+        try:
+            import plain_answer as PA                    # noqa: PLC0415
+            on = PA.enabled() if use_llm is None else use_llm
+            if on:
+                r = PA.compose(a, question)
+                if r and r.get("text"):
+                    a.summary, a.summary_source = r["text"], f"해설모델 {r['provider']}/{r['model']}"
+                    a.summary_badge = "(숫자 대조 통과)"
+                elif r:
+                    a.note = (a.note + "\n" if a.note else "") + "해설 모델 답을 쓰지 않았습니다(검사 미통과·호출 실패) — 규칙 문장입니다."
+        except Exception:                                # noqa: BLE001 — 해설이 없어도 숫자·근거는 나간다
+            pass
+    return a
+
+
+def _answer_rules(question: str) -> Answer:
     q = question.strip()
     corp = find_corp(q)
     label, cells = find_cells(q)
