@@ -76,7 +76,9 @@ jobs:
             echo "::endgroup::"
           done
           # 공시 리포트 화면(P1) — 합성 산출물을 임시 폴더에 만들어 돌므로 드라이브 데이터가 필요 없다
-          for t in src/apps/disclosure_report/tests/test_plain.py src/apps/disclosure_report/tests/test_app.py; do
+          for t in src/apps/disclosure_report/tests/test_plain.py \
+                   src/apps/disclosure_report/tests/test_app.py \
+                   src/apps/disclosure_report/tests/test_agent_page.py; do
             echo "::group::$t"
             python -u "$t"
             echo "::endgroup::"
