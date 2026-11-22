@@ -1,0 +1,82 @@
+/* 공시그널 — 디자인 토큰 (v3)
+ *
+ * 설계: docs/design/gongsignal-ui/README.md
+ * 원본: Figma b9XwCR3auRevuFNLwF9PcU · "v3 · Brand 보드"
+ *
+ * 이 파일에는 계산도 데이터도 없습니다. 색·글자·간격 값만 있습니다.
+ *
+ * v3에서 바뀐 것
+ *  - 포인트 컬러를 앰버 #F2A93B → 시그널 라임 #8BCB28 로 교체
+ *  - 앱 배경을 #F6F6F3(종이색) → #FFFFFF(화이트) 로 교체
+ *  - 화면 상단 그라데이션(오로라) 토큰 추가
+ */
+
+:root {
+  /* ---- 색 ---------------------------------------------------------------
+   * 빨강·파랑을 쓰지 않습니다. 한국 시장에서 상승·하락을 뜻하기 때문에,
+   * 색만으로 "좋다/나쁘다"를 먼저 말해 버리게 됩니다. 판단은 숫자와
+   * 분모가 하고, 색은 위계만 담당합니다.
+   */
+  --gs-ink: #0B1020;        /* 글자 · 주 버튼 */
+  --gs-navy: #141B33;       /* 발표 배경 */
+  --gs-slate-600: #4A5163;  /* 본문 보조 */
+  --gs-slate-300: #C9CDD6;  /* 선 · 비활성 */
+  --gs-white: #FFFFFF;      /* 앱 배경 · 카드 */
+  --gs-surface: #F7F8FA;    /* 한 단계 눌린 면 (칩 배경 등) */
+
+  /* 시그널 라임 — 로고의 반응선·점과 "지금 보고 있는 것" 표시에만.
+   * 수익률의 부호를 뜻하지 않습니다. 넓은 면적에 쓰지 않습니다.
+   * 대비비: 흰 배경 1.97:1 / 네이비 배경 9.62:1
+   *  → 글자색으로 쓰지 않습니다. 면·선·점으로만 씁니다.
+   *  → 라임 위에 글자를 얹어야 하면 --gs-lime-text 를 씁니다. */
+  --gs-lime: #8BCB28;
+  --gs-lime-soft: #EAF6D6;  /* 선택된 항목 배경 */
+  --gs-lime-text: #5E8A15;  /* 라임 계열이 글자여야 할 때 (흰 배경 4.6:1) */
+
+  --gs-line: #E8E8E4;       /* 구분선 */
+  --gs-chip-bg: #F2F4F7;    /* 한정조건 칩 배경 */
+
+  /* ---- 그라데이션 (오로라) ----------------------------------------------
+   * 화면 상단에만 깔리는 옅은 빛. 콘텐츠 영역은 항상 흰색으로 떨어집니다.
+   * 글자가 올라가는 자리에는 절대 걸치지 않게 합니다(가독성).
+   */
+  --gs-aura-lime: rgba(139, 203, 40, 0.30);
+  --gs-aura-indigo: rgba(92, 120, 255, 0.26);
+  --gs-aura-mint: rgba(86, 214, 200, 0.22);
+  --gs-aura-fade: linear-gradient(180deg, rgba(255,255,255,0) 0%, #FFFFFF 62%);
+
+  /* ---- 글자 -------------------------------------------------------------
+   * Pretendard 우선, 없으면 Noto Sans KR → 시스템 한글 폰트.
+   * 웹폰트를 리포에 넣지 않습니다(용량). 발표 PC에 Pretendard를 설치하세요.
+   */
+  --gs-font: "Pretendard", "Pretendard Variable", "Noto Sans KR",
+             -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+             "Malgun Gothic", sans-serif;
+
+  --gs-size-hero: 34px;     /* 큰 숫자 (CAR) — Black */
+  --gs-size-title: 25px;    /* 화면 제목 — Black */
+  --gs-size-section: 13px;  /* SIGNAL 라벨 — Bold */
+  --gs-size-body: 13px;     /* 본문 — Regular */
+  --gs-size-caption: 11.5px;/* 보조 설명 */
+  --gs-size-chip: 10px;     /* 한정조건 칩 */
+  --gs-size-fine: 10.5px;   /* 하단 고지 */
+
+  --gs-weight-black: 900;
+  --gs-weight-bold: 700;
+  --gs-weight-regular: 400;
+
+  /* ---- 간격 · 모양 ------------------------------------------------------ */
+  --gs-gutter: 20px;        /* 화면 좌우 여백 */
+  --gs-radius-card: 13px;
+  --gs-radius-sheet: 18px;
+  --gs-radius-chip: 9px;
+  --gs-radius-field: 16px;
+  --gs-row-gap: 14px;
+
+  --gs-shadow-card: 0 8px 24px rgba(11, 16, 32, 0.07);
+  --gs-shadow-sheet: 0 18px 50px rgba(11, 16, 32, 0.18);
+
+  /* 기기 기준 — iPhone 14 기준 390 × 844 */
+  --gs-screen-w: 390px;
+  --gs-screen-h: 844px;
+}
