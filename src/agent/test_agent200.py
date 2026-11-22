@@ -179,6 +179,30 @@ with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
         text="해당 기업의 부채가 줄어들었어요.", provider="fixture", served_by=None, model="fixture")):
     rejected = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=True)
     assert not rejected.stats.get("plain_explanation") and rejected.summary == focus.summary
+# 같은 질문 틀을 복제하지 않고 표현·의도·근거 범위를 각각 검증한다.
+short_term = A.answer("아시아나항공 당장 갚을 돈을 감당할 체력이 있어?", use_llm=False)
+assert short_term.kind == "재무위험" and short_term.stats["selected_ratio"] == "유동비율"
+assert A.answer("현대차는 뭘 팔아서 돈 벌어?", use_llm=False).kind != "거절"
+assert A.answer("삼성전자 주식 지금 담아도 돼?", use_llm=False).kind == "거절"
+assert "실시간 주가" in A.answer("삼성전자 주가 지금 얼마야?", use_llm=False).text
+assert A.answer("현대차 2025년 실적 발표 후 시장보다 선방했어?", use_llm=False).kind == "이벤트반응"
+q_intent = "아시아나항공 2025년 급전이 필요할 때 버틸 여력이 있는지 궁금해"
+raw = A.answer(q_intent, use_llm=False)
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text='{"option":"short_term"}')) as classifier:
+    interpreted = A.answer(q_intent, use_llm=True)
+    assert interpreted.kind == "재무위험" and interpreted.citations(), interpreted
+    assert interpreted.stats["ratio_year"] == "2025" and interpreted.stats["selected_ratio"] == "유동비율"
+    assert interpreted.stats["interpreted_question"] == "아시아나항공 2025년 유동비율"
+    classifier.assert_called_once()
+for response in ('{"option":"short_term","company":"삼성전자"}', '{"option":"nonexistent"}', '', '{"option":null}'):
+    with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text=response)):
+        invalid = A.answer(q_intent, use_llm=True)
+        assert (invalid.kind, invalid.text, invalid.citations()) == (raw.kind, raw.text, raw.citations())
+with patch.object(P.LLM, "generate") as classifier:
+    assert A.answer("삼성전자 지금 담아도 돼?", use_llm=True).kind == "거절"
+    assert A.answer("테슬라 급전이 필요할 때 버틸 여력이 있어?", use_llm=True).kind == "되묻기"
+    classifier.assert_not_called()
+assert "접수일 기준" in A._intent_options("아시아나항공 2025년 기준 사업보고서에 뭐가 있어?")["business"].question
 print("해설 모델 검사 OK")
 
 # --- 기업·날짜 짝짓기 (데이터 없이) ----------------------------------------------

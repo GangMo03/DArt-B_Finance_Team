@@ -132,6 +132,7 @@ def ask(question: str) -> dict:
         "firm_cases": s.get("firm_cases") or [], "firm_summary": s.get("firm_summary") or {},
         "cell_rows": s.get("cell_rows") or [],
         "plain_explanation": s.get("plain_explanation"),
+        "interpreted_question": s.get("interpreted_question"),
         "glossary_examples": s.get("glossary_examples") or [],
         "event_case": s.get("event_case"), "adjusted_pp": s.get("adjusted_pp"),
         "term": s.get("term"), "period_label": s.get("period_label"), "case_dates": s.get("case_dates"),
@@ -279,6 +280,8 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         text = ("투자 판단·주가 예측은 답변하지 않습니다. 아래에서 과거 사례를 볼 수 있어요."
                 if is_reaction else a["text"])
         st.info(text, icon=":material/info:")
+    if a["interpreted_question"]:
+        st.caption(f"이렇게 이해했어요 · {a['interpreted_question']}")
     if a["term"]:
         st.subheader(a["term"], anchor=False)
     if a["summary"]:
@@ -458,12 +461,19 @@ if prompt:
         target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
     query = f"{previous} {target[1]}" if previous and target else prompt
     context = previous if query != prompt else None
-    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*공시(?:에서|의|는|에)?\s*(.+)$", prompt)
+    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
     sources = last_answer.get("sources", {})
-    if ref and last_answer.get("route") == "사실조회" and len(sources) == 1:
+    if last_answer.get("route") == "사실조회" and len(sources) == 1:
         receipt, source = next(iter(sources.items()))
-        query = f"{receipt} {ref[1]}"
-        context = source.get("report_nm") or receipt
+        title = source.get("report_nm") or ""
+        contract_end = re.fullmatch(r"(?:(?:그럼|그러면)\s+)?(?:언제|며칠에)\s*끝(?:나|나요|났어)\s*[?？.!]?", prompt)
+        if "계약" in title and contract_end:
+            query = f"{receipt} 계약 종료일 알려줘"
+        elif ref:
+            tail = f"건 {ref[1]}" if "계약" in title else ref[1]
+            query = f"{receipt} {tail}"
+        if ref or ("계약" in title and contract_end):
+            context = title or receipt
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
         try:
