@@ -102,6 +102,47 @@ def load_done(index_path: Path) -> dict[str, dict]:
         return {r["rcept_no"]: r for r in csv.DictReader(fh)}
 
 
+def _form(report_nm: str) -> str:
+    """'[기재정정]주요사항보고서(유상증자결정)' → '주요사항보고서(유상증자결정)' — 서식별로 묶을 때 쓴다."""
+    s = re.sub(r"^\[[^\]]*\]", "", str(report_nm)).strip()
+    return re.sub(r"\s*\(\d{4}\.\d{2}\)$", "", s)
+
+
+def write_missing(todo, root: Path, out: Path) -> None:
+    """아직 원문이 없는 공시(드라이브 목록에도 없음)를 업로드 요청용 CSV로.
+
+    `drive_path`는 드라이브에 이미 쓰는 이름 규칙 그대로다:
+    `{연도}/{회사명}({corp_code}) - {업종}/MMDD_{공시명} ({rcept_no}).zip`. 회사 폴더 이름은 같은 회사의
+    기존 폴더에서 가져오고, 처음 보는 회사면 `{회사명}({corp_code})`만 적는다.
+    `golden`은 골든셋 근거 공시라 먼저 올리면 평가가 바로 움직인다.
+    """
+    import drive_zips as DZ  # noqa: PLC0415
+    didx = DZ.load_index(root).get("files", {})
+    miss = todo[~todo["rcept_no"].isin(didx)].copy()
+    # 회사 폴더 이름: 드라이브 목록의 기존 ZIP 이름에서는 폴더명을 알 수 없으므로 회사명·corp_code로 만든다
+    folder = {}
+    for v in didx.values():
+        folder.setdefault(v["corp_code"], None)
+    gpath = REPO / "eval" / "results" / "agent200_골든셋_원인.csv"
+    golden = set()
+    if gpath.exists():
+        with open(gpath, encoding="utf-8-sig") as fh:
+            golden = {r for row in csv.DictReader(fh) for r in row["dart_rcept_nos"].split()}
+    miss["form"] = miss["report_nm"].map(_form)
+    miss["golden"] = miss["rcept_no"].isin(golden)
+    miss["drive_path"] = [
+        f"{d[:4]}/{n}({c}) - <업종>/{d[5:7]}{d[8:10]}_{re.sub(r'[\\\\/:*?\"<>|]', '', nm)} ({r}).zip"
+        for d, n, c, nm, r in zip(miss["published_date"], miss["corp_name"], miss["corp_code"],
+                                   miss["report_nm"], miss["rcept_no"])]
+    cols = ["golden", "rcept_no", "published_date", "corp_code", "corp_name", "report_nm", "form",
+            "parse_status", "source_status", "drive_path"]
+    miss = miss.sort_values(["golden", "published_date"], ascending=[False, True])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    miss[cols].to_csv(out, index=False, encoding="utf-8-sig")
+    print(f"드라이브에 원문이 없는 공시 {len(miss):,}건 (골든셋 근거 {int(miss['golden'].sum())}건) → {out}")
+    print(miss["form"].value_counts().head(15).to_string())
+
+
 def build_offsets(chunks_path: Path) -> dict[str, list[int]]:
     off: dict[str, list[int]] = {}
     with open(chunks_path, "rb") as fh:
@@ -128,6 +169,7 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int, help="이번에 처리할 최대 공시 수")
     ap.add_argument("--redo-failed", action="store_true")
     ap.add_argument("--check", action="store_true", help="받지 않고 상태만")
+    ap.add_argument("--missing-out", help="드라이브에 원문이 없는 공시 목록을 이 CSV로 쓴다(업로드 요청용). 받지 않는다")
     ap.add_argument("--data", help="데이터 루트 (기본: paths.data_dir)")
     a = ap.parse_args(argv)
 
@@ -151,6 +193,9 @@ def main(argv=None) -> int:
         for v in done.values():
             st[v["status"]] = st.get(v["status"], 0) + 1
         print("상태:", st, "· 청크 파일", f"{chunks_path.stat().st_size / 1e6:,.1f}MB" if chunks_path.exists() else "없음")
+        return 0
+    if a.missing_out:
+        write_missing(todo, root, Path(a.missing_out))
         return 0
     if a.limit:
         todo = todo.head(a.limit)
