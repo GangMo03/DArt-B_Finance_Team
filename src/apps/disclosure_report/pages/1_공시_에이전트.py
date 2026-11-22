@@ -256,10 +256,18 @@ def _source_link(receipt: str, source: dict) -> None:
     st.markdown(f"금융감독원 공시 원문 · [{link_label}]({DART_URL.format(rcept_no=receipt)})")
 
 
+def queue_question(question: str) -> None:
+    st.session_state.pending = question
+
+
+def clear_chat() -> None:
+    st.session_state.messages = []
+    st.session_state.pending = None
+
+
 def show_followups(questions: list[str], slot: int) -> None:
     for i, q in enumerate(questions):
-        if st.button(q, key=f"next_{slot}_{i}", width="stretch"):
-            st.session_state.pending = q
+        st.button(q, key=f"next_{slot}_{i}", width="stretch", on_click=queue_question, args=(q,))
 
 
 def render(a: dict, slot: int, *, detailed: bool) -> None:
@@ -434,11 +442,40 @@ st.markdown(CSS, unsafe_allow_html=True)
 st.title("공시그널", anchor=False)
 st.session_state.setdefault("messages", [])
 st.session_state.setdefault("pending", None)
+with (st.bottom if hasattr(st, "bottom") else st.container()):
+    detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히",
+                                  key="answer_detail") == "자세히"
+    typed = st.chat_input("기업 이름과 궁금한 공시 내용을 물어보세요")
+
+prompt = typed or st.session_state.pending
+st.session_state.pending = None
+if prompt:
+    last = st.session_state.messages[-1] if st.session_state.messages else {}
+    last_answer = last.get("answer") or {}
+    previous = last_answer.get("corp_name")
+    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    if not target:
+        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
+    query = f"{previous} {target[1]}" if previous and target else prompt
+    context = previous if query != prompt else None
+    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*공시(?:에서|의|는|에)?\s*(.+)$", prompt)
+    sources = last_answer.get("sources", {})
+    if ref and last_answer.get("route") == "사실조회" and len(sources) == 1:
+        receipt, source = next(iter(sources.items()))
+        query = f"{receipt} {ref[1]}"
+        context = source.get("report_nm") or receipt
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
+        try:
+            answer = ask(query)
+        except Exception:
+            LOG.exception("공시 에이전트 답변 실패")
+            answer = None
+    st.session_state.messages.append({"role": "assistant", "answer": answer, "context": context})
+
 with st.sidebar:
-    if st.session_state.messages and st.button("새 대화", width="stretch"):
-        st.session_state.messages = []
-        st.session_state.pending = None
-        st.rerun()
+    if st.session_state.messages:
+        st.button("새 대화", width="stretch", on_click=clear_chat)
     with st.expander("데이터 범위"):
         st.markdown("- **2026년 10월 30일** 자료 기준\n"
                     "- 코스피 시총 상위 **200개** 비금융 기업\n"
@@ -448,56 +485,16 @@ if not st.session_state.messages:
     st.markdown("### 무엇을 알아볼까요?")
     for column, pair in zip(st.columns(2), (STARTERS[::2], STARTERS[1::2])):
         for label, question in pair:
-            if column.button(label, width="stretch", help=question, key=f"start_{label}"):
-                st.session_state.pending = question
+            column.button(label, width="stretch", help=question, key=f"start_{label}",
+                          on_click=queue_question, args=(question,))
 
-with (st.bottom if hasattr(st, "bottom") else st.container()):
-    detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히",
-                                  key="answer_detail") == "자세히"
-    typed = st.chat_input("기업 이름과 궁금한 공시 내용을 물어보세요")
-
-for slot, m in enumerate(st.session_state.messages):
-    with st.chat_message(m["role"]):
-        if m["role"] == "user":
-            st.write(m["content"])
-        else:
-            if m.get("context"):
-                st.caption(f"{m['context']} 기준으로 확인했어요.")
-            render(m["answer"], slot, detailed=detailed)
-
-prompt = typed or st.session_state.pending
-st.session_state.pending = None
-if prompt:
-    last = st.session_state.messages[-1] if st.session_state.messages else {}
-    previous = last.get("answer", {}).get("corp_name")
-    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
-    if not target:
-        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
-    query = f"{previous} {target[1]}" if previous and target else prompt
-    context = previous if query != prompt else None
-    last_answer = last.get("answer", {})
-    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*공시(?:에서|의|는|에)?\s*(.+)$", prompt)
-    sources = last_answer.get("sources", {})
-    if ref and last_answer.get("route") == "사실조회" and len(sources) == 1:
-        receipt, source = next(iter(sources.items()))
-        query = f"{receipt} {ref[1]}"
-        context = source.get("report_nm") or receipt
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.write(prompt)
-    with st.chat_message("assistant"):
-        with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
-            try:
-                a = ask(query)
-            except Exception:
-                LOG.exception("공시 에이전트 답변 실패")
-                a = None
-        if a is None:
+for slot, message in enumerate(st.session_state.messages):
+    with st.chat_message(message["role"]):
+        if message["role"] == "user":
+            st.write(message["content"])
+        elif message["answer"] is None:
             st.error("지금은 답변을 불러오기 어려워요. 잠시 후 다시 시도해 주세요.")
         else:
-            if context:
-                st.caption(f"{context} 기준으로 확인했어요.")
-            render(a, len(st.session_state.messages), detailed=detailed)
-            st.session_state.messages.append({"role": "assistant", "answer": a,
-                                              "context": context})
-            st.rerun()
+            if message["context"]:
+                st.caption(f"{message['context']} 기준으로 확인했어요.")
+            render(message["answer"], slot, detailed=detailed)

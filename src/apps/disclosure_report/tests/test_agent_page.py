@@ -51,6 +51,7 @@ class AgentPage(unittest.TestCase):
         self.assertFalse(at.exception, at.exception)
         at.chat_input[0].set_value(question).run()
         self.assertFalse(at.exception, at.exception)
+        self.assertEqual(len(at.chat_message), 2)
         return at
 
     @staticmethod
