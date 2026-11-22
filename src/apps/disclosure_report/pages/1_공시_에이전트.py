@@ -12,7 +12,8 @@
 
 화면 순서 (2026-11-22 일반 투자자 피드백 반영)
   ① 결론 문단 → ② 질문한 기업의 사례(몇 번 중 몇 번·실적 증감과 반응을 나란히·전부)
-  → ③ 200개 기업 전체 비교(기업 숫자와 섞이지 않게 제목·설명으로 가른다) → ④ 읽을 때 주의(펼치지 않아도 보임)
+  → ③ 200개 기업 전체 비교(기업 숫자와 섞이지 않게 제목·설명으로 가른다) → ④ 하단 고지 2줄
+  2026-11-22 2차: 기본으로 펼친 영역을 절반으로 — 사례 표는 접고, 기업 질문의 200개 비교는 2행 표만 남긴다.
   → ⑤ 연구용 상세(CAR·%p·검정)는 접어 둔다
 
 왜 `pages/`인가: 기존 리포트 앱(`app.py`)은 `st.navigation`을 쓰지 않는 한 장 앱이라
@@ -53,14 +54,10 @@ EXAMPLES = [
     ("카카오뱅크 대출 잔액", "카카오뱅크 작년 대출 잔액 알려줘"),
 ]
 
-LIMITS = (
-    "과거 사례를 모은 것이고, 다음 공시 때 주가가 어떻게 될지를 말하는 것이 아닙니다.",
-    "반응 = 공시 당일과 다음 날 이틀 동안 코스피 지수보다 더 오르거나(+) 덜 오른(−) 폭입니다. "
-    "같은 날 나온 다른 공시 영향은 통계로 뺐습니다.",
-    "2026-10-30까지 공개된 공시·주가만 씁니다. 코스피 시가총액 상위 200개 비금융 기업이 대상입니다.",
-    "사례가 30번보다 적으면 '보통 이렇다'고 단정하지 않습니다.",
-)
-FOOT = "과거 반응일 뿐 투자 권유가 아니에요 · 반응 = 종목 수익률 − 코스피 수익률 (공시 당일~다음 날)"
+# 하단 고지 — 모든 답에 고정. '읽을 때 주의' 4줄·사이드바 경고와 같은 말을 세 번 하지 않게 여기 2줄로 모았다
+FOOT = ("과거 반응일 뿐 투자 권유가 아니에요 · 반응 = 공시 당일~다음 날 종목 수익률 − 코스피 수익률 "
+        "(같은 날 다른 공시 영향 제외)<br>2026-10-30까지 공개된 자료 · 사례가 30건보다 적으면 "
+        "'보통 이렇다'고 단정하지 않아요")
 
 # ── 디자인 토큰 — docs/design/gongsignal-ui/tokens.css (민주, PR #63 · v3) ─────────────
 # 예외 하나: 상승 빨강·하락 파랑. 토큰 문서는 "빨강·파랑을 쓰지 않는다"지만 2026-11-22 사용자 피드백
@@ -78,21 +75,19 @@ html, body, .stApp, .stMarkdown, button, input, textarea {{
   radial-gradient(34% 190px at 55% 0, rgba(92,120,255,.20), transparent 70%),
   radial-gradient(30% 170px at 92% 0, rgba(86,214,200,.22), transparent 70%), #FFFFFF;
   background-repeat: no-repeat; color: {INK}; }}
-.gs-label {{ font-size: 12px; font-weight: 700; letter-spacing: .08em; color: {LIME_TEXT}; margin: 18px 0 2px; }}
-.gs-title {{ font-size: 21px; font-weight: 900; color: {INK}; margin: 0 0 6px; }}
-.gs-summary {{ font-size: 16px; line-height: 1.65; color: {INK}; border-left: 3px solid {LIME};
-  padding: 2px 0 2px 12px; margin: 4px 0 6px; }}
-.gs-chips {{ margin: 0 0 10px; }}
-.gs-chip {{ display: inline-block; background: #F2F4F7; color: {SLATE}; border-radius: 9px;
-  padding: 2px 9px; font-size: 11.5px; margin: 0 5px 4px 0; }}
-.gs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 10px; }}
+.gs-label {{ font-size: 12px; font-weight: 700; letter-spacing: .08em; color: {LIME_TEXT}; margin: 12px 0 0; }}
+.gs-title {{ font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
+.gs-meta {{ font-size: 11.5px; color: {SLATE}; margin: 0 0 6px; }}
+.gs-summary {{ font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
+  padding: 0 0 0 12px; margin: 0 0 4px; }}
+.gs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 4px 0 6px; }}
 .gs-card {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 13px;
-  box-shadow: 0 8px 24px rgba(11,16,32,.07); padding: 12px 14px; }}
-.gs-card .lab {{ font-size: 12.5px; color: {SLATE}; }}
-.gs-card .val {{ font-size: 30px; font-weight: 900; line-height: 1.2; margin-top: 2px; }}
-.gs-card .sub {{ font-size: 11.5px; color: {SLATE}; margin-top: 2px; }}
-.gs-gauge {{ display: flex; height: 12px; border-radius: 7px; overflow: hidden; background: #F2F4F7; }}
-.gs-gauge-legend {{ display: flex; justify-content: space-between; font-size: 12px; color: {SLATE}; margin: 4px 0 8px; }}
+  box-shadow: 0 6px 18px rgba(11,16,32,.06); padding: 8px 12px; }}
+.gs-card .lab {{ font-size: 12px; color: {SLATE}; }}
+.gs-card .val {{ font-size: 24px; font-weight: 900; line-height: 1.2; }}
+.gs-card .sub {{ font-size: 11px; color: {SLATE}; }}
+.gs-gauge {{ display: flex; height: 10px; border-radius: 6px; overflow: hidden; background: #F2F4F7; }}
+.gs-gauge-legend {{ display: flex; justify-content: space-between; font-size: 11.5px; color: {SLATE}; margin: 3px 0 4px; }}
 .gs-foot {{ font-size: 11px; color: {SLATE}; border-top: 1px solid {LINE}; padding-top: 8px; margin-top: 14px; }}
 </style>
 """
@@ -129,9 +124,10 @@ def gauge(up: int, down: int, up_word: str = "코스피보다 더 오름", down_
 
 
 def section(label: str, title: str, chips: tuple = ()) -> None:
-    chip_html = "".join(f'<span class="gs-chip">{escape(c)}</span>' for c in chips)
-    st.markdown(f'<div class="gs-label">{escape(label)}</div><div class="gs-title">{escape(title)}</div>'
-                + (f'<div class="gs-chips">{chip_html}</div>' if chips else ""), unsafe_allow_html=True)
+    """섹션 머리 — 라벨·제목 + 조건을 한 줄 글자로(알약 4개는 세로 자리를 많이 먹어 첫 화면을 밀어냈다)."""
+    meta = f'<div class="gs-meta">{" · ".join(escape(c) for c in chips)}</div>' if chips else ""
+    st.markdown(f'<div class="gs-label">{escape(label)}</div><div class="gs-title">{escape(title)}</div>{meta}',
+                unsafe_allow_html=True)
 
 
 def color_pct(df, cols):
@@ -311,7 +307,8 @@ def render(a: dict, slot: int) -> None:
         st.info(a["text"].split(". ")[0] + ".", icon=":material/block:")
     if a["summary"]:
         by_model = str(a["summary_source"]).startswith("해설모델") and "대조 통과" in (a["summary_badge"] or "")
-        st.markdown(":green-badge[AI 해설 · 숫자 검증 통과]" if by_model else ":gray-badge[요약]")
+        if by_model:
+            st.markdown(":green-badge[AI 해설 · 숫자 검증 통과]")
         st.markdown(f'<div class="gs-summary">{escape(a["summary"]).replace(" 참고로 200개 기업", "<br><br>참고로 200개 기업")}</div>',
                     unsafe_allow_html=True)
         if by_model:
@@ -326,37 +323,38 @@ def render(a: dict, slot: int) -> None:
     if fs.get("n"):
         section("SIGNAL · 이 기업의 과거 반응", f"{name}의 {a['category']} 공시 {fs['n']}번",
                 ("공시 당일~다음 날", "코스피 대비", "같은 날 다른 공시 영향 뺌",
-                 f"{fs['n']}건 · " + ("30건 이상" if fs["n"] >= 30 else "30건 미만 — 판정 안 함")))
+                 f"{fs['n']}건" + ("" if fs["n"] >= 30 else "(30건 미만이라 판정 안 함)")))
         cards(card("코스피보다 더 오른 날", f"{fs['up']}번", f"{fs['n']}번 중 {fs.get('up_pct')}%", "up"),
               card("덜 오르거나 내린 날", f"{fs['down']}번", f"{fs['n']}번 중", "down"),
-              card("가운데 값 (코스피 대비)", _pc(fs["median"]), "절반은 이보다 높고 절반은 낮았어요",
+              card("가운데 값 (코스피 대비)", _pc(fs["median"]), "절반은 이보다 높았어요",
                    tone_of(fs["median"])))
         gauge(fs["up"], fs["down"])
         items = []
         for key, word in (("earn_up", "영업이익 늘었을 때"), ("earn_dn", "영업이익 줄었을 때")):
             g = fs.get(key)
             if g:
-                items.append(card(f"{word} · 코스피 대비 가운데 값", _pc(g["median"]),
+                items.append(card(f"{word} (코스피 대비 가운데 값)", _pc(g["median"]),
                                   f"{g['n']}번 중 {g['up']}번 더 오름", tone_of(g["median"])))
         if items:
             cards(*items)
         pattern_chart(cases, fs, name=name, key=f"pattern_{slot}")
 
-        has_earn = any(c["earn_text"] for c in cases)
+        # 사례 표는 접는다 — 19줄이 펼쳐져 있으면 200개 비교·후속 질문을 화면 밖으로 밀어낸다(2차 피드백)
+        has_earn = any(c.get("earn_short") for c in cases)
+        earn_col = "그날 발표한 실적 (전년 같은 분기 대비)"
         df = pd.DataFrame([{"공시일": c["event_date"],
-                            **({"그날 발표한 실적": c["earn_text"] or "—"} if has_earn else {"공시": c["title"]}),
+                            **({earn_col: c.get("earn_short") or "—"} if has_earn else {"공시": c["title"]}),
                             "주가 반응(%)": None if c["car"] is None else round(c["car"] * 100, 2),
                             "원문": c["url"]} for c in cases])
-        st.markdown(f"**사례 {fs['n']}건 전부** (최근 순)")
-        st.dataframe(color_pct(df, ["주가 반응(%)"]), hide_index=True, width="stretch", key=f"firm_tbl_{slot}",
-                     height=35 * (len(df) + 1) + 3,      # 표 안에서 스크롤하지 않게 — 잘린 것처럼 보인다
-                     column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
-                                    "주가 반응(%)": st.column_config.NumberColumn(
-                                        format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비. 같은 날 다른 공시 영향은 뺀 값")},
-                     alt=f"{name} 공시 {len(df)}건 전체 — 날짜·실적·주가 반응·원문 링크")
-        if any(c.get("earn_filled") for c in cases):
-            st.caption("일부 실적 증감은 공시 본문의 '전년동기' 칸을 읽지 못해 1년 전 같은 분기 공시의 금액과 비교했습니다.")
-        with st.expander("날짜순 막대로 보기", icon=":material/bar_chart:"):
+        with st.expander(f"과거 사례 {fs['n']}건 상세 표 보기 (최근 순)", icon=":material/table_rows:"):
+            st.dataframe(color_pct(df, ["주가 반응(%)"]), hide_index=True, width="stretch", key=f"firm_tbl_{slot}",
+                         height=35 * (len(df) + 1) + 3,      # 표 안에서 또 스크롤하지 않게
+                         column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                                        "주가 반응(%)": st.column_config.NumberColumn(
+                                            format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비. 같은 날 다른 공시 영향은 뺀 값")},
+                         alt=f"{name} 공시 {len(df)}건 전체 — 날짜·실적·주가 반응·원문 링크")
+            if any(c.get("earn_filled") for c in cases):
+                st.caption("일부 실적 증감은 공시 본문의 '전년동기' 칸을 읽지 못해 1년 전 같은 분기 공시의 금액과 비교했습니다.")
             firm_chart(cases, name=name, key=f"firm_{slot}")
     elif name and a["route"] in ("이벤트반응", "거절") and a["category"]:
         st.caption(f"{name}의 {a['category']} 공시 사례는 찾지 못했습니다. 아래는 200개 기업 전체 사례입니다.")
@@ -364,9 +362,8 @@ def render(a: dict, slot: int) -> None:
     # ③ 200개 기업 전체
     if a["n_calc"]:
         section("SIGNAL · 200개 기업 전체", "200개 기업 전체와 비교" if fs.get("n") else f"200개 기업의 {a['category']} 공시",
-                ("공시 당일~다음 날", "코스피 대비", f"{a['n_calc']:,}건"))
-        if fs.get("n"):
-            st.caption(f"아래 숫자는 {a['category']} 공시를 낸 **200개 기업 전체** 기준입니다 — {name}만의 숫자가 아닙니다.")
+                ((f"{a['category']} 공시를 낸 200개 기업 전체 기준 — {name}만의 숫자가 아니에요",) if fs.get("n")
+                 else ("공시 당일~다음 날", "코스피 대비", f"{a['n_calc']:,}건")))
         if a["cell_rows"]:
             cdf = pd.DataFrame([{"공시 내용": r["desc"], "사례 수": r["n"],
                                  "평균 반응(%)": None if r["effect"] is None else round(r["effect"] * 100, 2),
@@ -374,15 +371,15 @@ def render(a: dict, slot: int) -> None:
             st.dataframe(color_pct(cdf, ["평균 반응(%)"]), hide_index=True, width="stretch", key=f"cells_{slot}",
                          column_config={"평균 반응(%)": st.column_config.NumberColumn(format="%+.2f")},
                          alt="세부 공시 내용별 200개 기업 평균 반응")
-        up_n = a.get("n_up")
-        cards(card("전체 사례 수", f"{a['n_calc']:,}건", f"{a['category']} 공시"),
-              card("전체 가운데 값 (코스피 대비)", _pc(a["median_car"]), "평균이 아니라 가운데 값",
-                   tone_of(a["median_car"])),
-              card("코스피보다 오른 비율", f"{a['pos_ratio'] * 100:.0f}%", "50%면 반반이에요"))
-        if up_n is not None:
-            gauge(up_n, a["n_calc"] - up_n)
-        box = st.expander("전체 사례 분포 그림 보기", icon=":material/bar_chart:") if fs.get("n") else st.container()
-        with box:
+        # 기업을 물었으면 200개 전체는 '비교용' — 위 2행 표만 남긴다. 같은 모양 카드를 두 번 보이면 숫자가 헷갈린다
+        if not fs.get("n"):
+            up_n = a.get("n_up")
+            cards(card("전체 사례 수", f"{a['n_calc']:,}건", f"{a['category']} 공시"),
+                  card("가운데 값 (코스피 대비)", _pc(a["median_car"]), "평균이 아니라 가운데 값",
+                       tone_of(a["median_car"])),
+                  card("코스피보다 오른 비율", f"{a['pos_ratio'] * 100:.0f}%", "50%면 반반이에요"))
+            if up_n is not None:
+                gauge(up_n, a["n_calc"] - up_n)
             if a["cars"]:
                 histogram(a["cars"], median=a["median_car"], label=a["category"] or "", key=f"hist_{slot}")
             if a["p10"] is not None:
@@ -418,11 +415,6 @@ def render(a: dict, slot: int) -> None:
         with st.expander("확인할 점", icon=":material/checklist:"):
             for i, s in enumerate(a["checks"], 1):
                 st.markdown(f"{i}. {s}")
-
-    # ④ 읽을 때 주의 — 접지 않는다(접힌 제목만 보이면 빈 섹션처럼 읽힌다)
-    if a["route"] in ("이벤트반응", "거절", "재무위험") and (a["n_calc"] or a["ratios"]):
-        st.markdown("##### 읽을 때 주의")
-        st.caption("\n".join(f"- {s}" for s in LIMITS))
 
     # ⑤ 연구용 상세
     if a["stats_block"] or a["basis_block"]:
@@ -466,8 +458,7 @@ with st.sidebar:
         "- 재무 수치는 2023년 ~ 2026년 상반기 사업·반기보고서")
 
     st.divider()
-    st.warning("**사라·팔라, 오를 것이다 같은 말은 하지 않아요.** 과거에 어땠는지만 보여 드려요.",
-               icon=":material/block:")
+    st.caption("사라·팔라, 오를 것이다 같은 말은 하지 않아요. 과거에 어땠는지만 보여 드려요.")
     try:
         import plain_answer as PA
         if PA.enabled():

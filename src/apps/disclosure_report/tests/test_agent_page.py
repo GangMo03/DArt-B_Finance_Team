@@ -64,14 +64,14 @@ class AgentPage(unittest.TestCase):
         at = self.ask(Q_TYPE)
         s = A.answer(Q_TYPE).stats
         html = self.html_of(at)
-        for lab in ("전체 사례 수", "전체 가운데 값 (코스피 대비)", "코스피보다 오른 비율"):
+        for lab in ("전체 사례 수", "가운데 값 (코스피 대비)", "코스피보다 오른 비율"):
             self.assertIn(lab, html)
         self.assertIn(f"{s['n_calc']:,}건", html)                 # 화면 숫자 = 에이전트 숫자
         self.assertIn(f"{s['median_car'] * 100:+.2f}%", html)
         self.assertTrue(at.dataframe, "대표 사례 표가 없다")
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
         self.assertIn("+1.81%", self.text_of(at))
-        self.assertIn("읽을 때 주의", self.text_of(at))           # 접힌 빈 섹션처럼 보이지 않게 펼쳐 둔다
+        self.assertIn("투자 권유가 아니에요", self.html_of(at))   # 하단 고지 2줄(주의 문구를 한 곳에 모았다)
 
     @staticmethod
     def html_of(at) -> str:
@@ -83,7 +83,9 @@ class AgentPage(unittest.TestCase):
         at = self.ask(q)
         fs = A.answer(q, use_llm=False).stats["firm_summary"]
         html = self.html_of(at)
-        self.assertLess(html.index("코스피보다 더 오른 날"), html.index("전체 사례 수"))   # 기업이 먼저
+        self.assertLess(html.index("코스피보다 더 오른 날"), html.index("200개 기업 전체와 비교"))   # 기업이 먼저
+        self.assertNotIn("전체 사례 수", html)          # 기업 질문에선 200개 전체 큰 카드를 다시 그리지 않는다
+        self.assertIn("상세 표 보기", "\n".join(e.label for e in at.expander))  # 사례 표는 접어 둔다
         self.assertIn(f"▲ {fs['up']}번", html)                                       # 오른 날 = 빨강 ▲
         self.assertIn("#D93025", html)
         self.assertIn("gs-gauge", html)                                              # 7 대 12 비율 막대
@@ -97,10 +99,10 @@ class AgentPage(unittest.TestCase):
         if hasattr(firm_tbl, "data"):                                               # Styler면 원표
             firm_tbl = firm_tbl.data
         self.assertEqual(len(firm_tbl), fs["n"])                          # 잘라 내지 않는다
-        self.assertIn("그날 발표한 실적", list(firm_tbl.columns))
+        earn_col = next(c for c in firm_tbl.columns if c.startswith("그날 발표한 실적"))
+        self.assertNotIn("전년 같은 분기 대비", "".join(firm_tbl[earn_col]))           # 기준은 열 제목에만
         text = self.text_of(at)
         self.assertIn("200개 기업 전체", text)
-        self.assertIn(f"{fs['n']}건 전부", html)
         self.assertNotIn("0과 구분", "\n".join(str(m.value) for m in at.main.markdown))
 
     def test_금지_표현이_없다(self):

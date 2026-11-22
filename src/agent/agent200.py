@@ -390,6 +390,14 @@ def _earn_text(label: str, change) -> str:
             "확인 필요": "실적 방향 확인 필요", "같음": "영업이익 전년과 같음"}.get(label, "전년 비교 없음")
 
 
+def _earn_short(label: str, change) -> str:
+    """표 칸용 짧은 말 — 기준(전년 같은 분기 대비)은 열 제목이 맡는다."""
+    if label in ("증가", "감소") and change is not None and pd.notna(change):
+        return f"영업이익 {_pc(change, 1)}"
+    return {"흑자전환": "흑자 전환", "적자전환": "적자 전환", "적자지속": "적자 지속", "적자": "적자",
+            "확인 필요": "확인 필요", "같음": "변화 없음"}.get(label, "—")
+
+
 def _firm_cases(firm_ev: pd.DataFrame) -> list[dict]:
     """기업 사례 전부(잘라 내지 않는다). 잠정실적이면 그날 영업이익 증감을 옆에 붙인다."""
     eb = earnings_basis()
@@ -405,6 +413,7 @@ def _firm_cases(firm_ev: pd.DataFrame) -> list[dict]:
             filled = False
         out.append({"event_date": f"{r['event_date']:%Y-%m-%d}", "title": _title_short(r.get("title") or r["cell"]),
                     "earn_label": lab, "earn_change": chg, "earn_text": _earn_text(lab, chg) if lab else "",
+                    "earn_short": _earn_short(lab, chg) if lab else "",
                     "earn_filled": bool(filled),
                     "car": None if pd.isna(r["깨끗한CAR"]) else float(r["깨끗한CAR"]),
                     "car_obs": None if pd.isna(r["CAR"]) else float(r["CAR"]),
