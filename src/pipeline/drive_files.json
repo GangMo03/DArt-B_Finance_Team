@@ -7,7 +7,7 @@
   },
   "sets": {
     "small": "meta 표 + market 주가 패널 + 문서 + docs_index·validation (약 83MB) — 공시 목록·재무 API·기업 목록·주가/지수",
-    "core": "small + chunks.jsonl + sections.jsonl (약 1.7GB) — 에이전트 검색·텍스트 분석까지",
+    "core": "small + chunks.jsonl + sections.jsonl (약 1.7GB) — 에이전트 검색·텍스트 분석까지 + data_parsed/ 200개 기업 구조화 파싱(약 220MB)",
     "full": "core + tables.jsonl (약 3.8GB) — 공시 표에서 피처를 뽑을 때"
   },
   "files": [
@@ -174,6 +174,38 @@
       "id": "1C3txgw2lKIT3eb0t7WgbuTj7B7D7iICL",
       "size": 233110,
       "set": "small"
+    },
+    {
+      "path": "data_parsed/filings.csv",
+      "id": "19-1rkyGYPXUxHykoDbge2pPP04tVmVX3",
+      "size": 39815793,
+      "set": "core"
+    },
+    {
+      "path": "data_parsed/observations.csv",
+      "id": "1JsAGtPgrOD5Xr3giM61KkrDsoUNcsRnF",
+      "size": 160628434,
+      "set": "core"
+    },
+    {
+      "path": "data_parsed/changes.csv",
+      "id": "1l6pXajP2coWa364HW2YNR2Ejf7xzD3H_",
+      "size": 20078999,
+      "set": "core"
+    },
+    {
+      "path": "data_parsed/review.csv",
+      "id": "1j-ejgEdYrU9agrZGZUxd_AqEsu8RfU74",
+      "size": 252938,
+      "set": "core"
+    }
+  ],
+  "folders_extra": [
+    {
+      "name": "data_parsed",
+      "id": "1uyKIsPprq1E3IVf2rjTvzU0Pkp1RhVD4",
+      "url": "https://drive.google.com/drive/folders/1uyKIsPprq1E3IVf2rjTvzU0Pkp1RhVD4",
+      "설명": "200개 기업 × 2022-01~2026-11 공시의 구조화 파싱 결과(2026-11-22 추가). 공시 메타·항목값·정정 전후·검토 목록. 로컬 경로 data_parsed/"
     }
   ]
 }

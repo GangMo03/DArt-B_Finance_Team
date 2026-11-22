@@ -191,6 +191,98 @@ def type_summary(cell: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# 구조화 파싱 (드라이브 data_parsed/, 2026-11-22 추가) — 리포가 아니라 데이터 루트에 있다
+#   python src/pipeline/fetch_data.py --set core 로 받는다. 위치: <데이터 루트>/data_parsed/
+# ---------------------------------------------------------------------------
+PARSED_DIR = "data_parsed"
+# 기본 상한 = 잠금 홀드아웃 직전일. 2026-07-01~08-31은 열람 금지(eval/locked_holdout/README.md, ADR-026·028)이고
+# 2026-09 이후는 분석 기간 밖(CLAUDE.md 분석 상한 2026-08-31). 잠금 평가 때만 end=None으로 연다.
+ANALYSIS_END = "2026-06-30"
+# 남의 PC 절대경로가 들어 있는 열 — 화면·답변에 쓸 일이 없어 기본으로 뺀다
+_LOCAL_PATH_COLS = ("raw_path",)
+
+
+def _parsed_path(name: str) -> Path:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+    from paths import data_file
+    try:
+        return data_file(PARSED_DIR, name)
+    except FileNotFoundError as e:
+        raise FileNotFoundError(f"{e}\n  받는 법: python src/pipeline/fetch_data.py --set core "
+                                f"--only {PARSED_DIR}/{name}") from None
+
+
+def _cut(df: pd.DataFrame, end: str | None) -> pd.DataFrame:
+    return df if end is None else df[df["published_date"] <= end]
+
+
+def load_parsed_filings(end: str | None = ANALYSIS_END, in_scope_only: bool = False) -> pd.DataFrame:
+    """공시 메타 85,915건(200개 기업, 2022-01-03~2026-11-18). 한 행 = 접수번호.
+
+    `parse_status`: structured(항목값 추출) / partial / evidence_only(원문 근거만) / out_of_scope(파싱 대상 아님).
+    `stage`·`initial_rcept_no`·`previous_rcept_no`로 정정공시를 원공시에 잇는다.
+    end: 이 날짜 이후 공시를 버린다(기본 2026-06-30 — 잠금 홀드아웃 직전). 잠금 평가 때만 None으로 연다.
+    """
+    f = _read(_parsed_path("filings.csv"))
+    f = f.drop(columns=[c for c in _LOCAL_PATH_COLS if c in f.columns])
+    if in_scope_only:
+        f = f[f["parse_status"] != "out_of_scope"]
+    return _cut(f, end).reset_index(drop=True)
+
+
+def load_observations(fields: list[str] | None = None, rcept_nos: list[str] | None = None,
+                      end: str | None = ANALYSIS_END, observed_only: bool = True) -> pd.DataFrame:
+    """공시에서 뽑은 항목값 52.9만 행. 한 행 = 접수번호 × 항목(field_id) × 맥락.
+
+    field_id 예: contract_amount·revenue_ratio_pct(공급계약), sales·operating_profit(잠정실적),
+    holdings·holding_pct(지분), dividend_per_share(배당), treasury_shares(자사주).
+    `snapshot_role`: current / before / after / delta. `value_status`가 observed가 아니면 값이 확정되지 않았다.
+    160MB라 조각으로 읽으며 거른다(CLAUDE.md: 큰 파일은 통째로 읽지 않는다).
+    """
+    fs, rs, out = (set(fields) if fields else None), (set(rcept_nos) if rcept_nos else None), []
+    for ch in pd.read_csv(_parsed_path("observations.csv"), dtype=str, chunksize=200_000):
+        if fs is not None:
+            ch = ch[ch["field_id"].isin(fs)]
+        if rs is not None:
+            ch = ch[ch["rcept_no"].isin(rs)]
+        if observed_only:
+            ch = ch[ch["value_status"] == "observed"]
+        out.append(_cut(ch, end))
+    o = pd.concat(out, ignore_index=True)
+    o["value_num"] = pd.to_numeric(o["value"], errors="coerce")  # 날짜·문자 항목은 NaN
+    return o
+
+
+def load_changes(end: str | None = ANALYSIS_END) -> pd.DataFrame:
+    """정정공시의 항목별 정정 전·후 값(before_value / after_value). 한 행 = 정정 항목."""
+    return _cut(_read(_parsed_path("changes.csv")), end).reset_index(drop=True)
+
+
+def load_review() -> pd.DataFrame:
+    """사람이 더 봐야 하는 공시 목록(연결 미확정·원문 미확보 등). 답변 근거로 쓰기 전에 거른다.
+    `detail`의 남의 PC 경로는 `<local>`로 가린다."""
+    r = _read(_parsed_path("review.csv"))
+    r["detail"] = r["detail"].str.replace(r"\\\\\?\\C:\\Users\\[^\\]+", "<local>", regex=True)
+    return r
+
+
+def _check_parsed() -> None:
+    try:
+        f = load_parsed_filings(end=None)
+    except FileNotFoundError:
+        print("data_parsed/ 없음 — 구조화 파싱 점검 건너뜀 (fetch_data.py --set core)")
+        return
+    d = load_disclosures()
+    assert f["rcept_no"].is_unique and f["rcept_no"].str.len().eq(14).all()
+    assert f["corp_code"].nunique() == 200
+    miss = int((~d["rcept_no"].isin(f["rcept_no"])).sum())
+    late = int((f["published_date"] > ANALYSIS_END).sum())
+    print(f"구조화 파싱 공시 {len(f):,}건 · 유형분류 공시 중 빠진 것 {miss} · 잠금·분석 밖(2026-07 이후) {late:,}건(기본 제외)")
+    print("  parse_status", f["parse_status"].value_counts().to_dict())
+    assert miss == 0
+
+
 def _self_check() -> None:
     c = load_companies()
     assert len(c) == 200 and c["stock_code"].str.len().eq(6).all() and c["corp_code"].str.len().eq(8).all()
@@ -208,6 +300,7 @@ def _self_check() -> None:
     print(f"사건별(분석 대상) {len(ev):,}행 · 유형 {ev['cell'].nunique()} · corp_code 못 붙임 {int(ev['corp_code'].isna().sum())}")
     print("예) type_summary('BUY') =", type_summary("BUY"))
     assert miss_cell == 0 and miss_stock == 0 and ev["corp_code"].notna().all()
+    _check_parsed()
     print("자기 점검 통과")
 
 
