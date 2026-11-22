@@ -14,7 +14,7 @@
   거절      투자 판단·예측 요구, 금융업·코스닥, 200개 밖 기업으로 보이는 질문
   이벤트반응 공시 유형을 알 수 있으면 → 유형별 분리 효과 + 사례 분포 (+ 기업을 말했으면 그 기업 사례 먼저)
   재무위험   기업 + 재무비율·위험점수 질문
-  사실조회   기업 + 공시 항목(계약금액·배당금·지분율 …) 또는 최근 공시
+  사실조회   기업 + 공시 항목·최근 공시·공시 본문 질문, 또는 접수번호로 찾은 공시
   되묻기    무엇을 묻는지(유형·기업) 알 수 없을 때
 
 원칙 (CLAUDE.md 작업 철칙)
@@ -28,6 +28,8 @@
 """
 from __future__ import annotations
 
+import json
+import math
 import re
 import sys
 from dataclasses import dataclass
@@ -42,6 +44,7 @@ sys.path.insert(0, str(HERE.parent / "analysis"))
 
 import aliases as AL  # noqa: E402
 import datasets_200 as D2  # noqa: E402
+import filing_text_200 as FT  # noqa: E402
 from consumer_terms import definition  # noqa: E402
 from answer import Answer  # noqa: E402  — 화면·채점이 읽는 모양을 그대로 쓴다
 
@@ -60,8 +63,9 @@ ADVICE = re.compile(
     r"내일|다음\s*주|며칠\s*안|단정해|확정해|찍어서)")
 JUDGMENT = re.compile(r"호재|악재|좋은\s*(?:소식|신호|거야|건가)|나쁜\s*(?:소식|신호|거야|건가)|매력적|살\s*만|사도\s*괜찮|들어가도\s*괜찮")
 OUT_OF_SCOPE = re.compile(r"(은행|뱅크|금융지주|증권사|생명보험|손해보험|캐피탈|카드사|보험사|코스닥|kosdaq)", re.I)
+PRICE_REACTION = re.compile(r"주가|코스피|수익률|비정상\s*수익|(?<![a-z])car(?![a-z])", re.I)
 REACTION = re.compile(r"(주가|반응|움직|영향|수익률|올랐|내렸|상승|하락|car|지속|어땠|어떻게\s*됐)", re.I)
-RATIO_Q = re.compile(r"(재무\s*비율|재무\s*위험|위험\s*점수|위험\s*순위|부채|유동\s*비율|영업\s*이익률|"
+RATIO_Q = re.compile(r"(재무\s*비율|재무\s*위험|위험\s*점수|위험\s*순위|부채\s*(?:비율|/|부담)|부채.*총자산\s*대비|빚\s*부담|유동\s*비율|영업\s*이익률|"
                      r"매출\s*성장률|현금\s*흐름|현금성\s*자산|재무\s*상태|재무\s*건전)")
 
 # 공시 유형 사전: (질문 정규식, 유형명들, 셀 좁히기 정규식(질문) → 셀코드)
@@ -129,6 +133,27 @@ TYPE_RULES: list[tuple[str, tuple[str, ...], dict[str, tuple[str, ...]]]] = [
 
 # 사실조회: 질문 말 → data_parsed `field_id`
 FIELD_RULES: list[tuple[str, tuple[str, ...], str]] = [
+    # 구체적인 말이 먼저 — "계약 종료일"이 "계약금액"보다 먼저 잡혀야 한다
+    (r"(계약)?\s*종료\s*일|만료\s*일", ("contract_end", "period_end"), "종료일"),
+    (r"(계약)?\s*(개시|시작)\s*일", ("contract_start", "period_start"), "개시일"),
+    (r"계약\s*(체결)?\s*일자|수주\s*일자", ("contract_signed_date",), "계약일"),
+    (r"계약\s*명|프로젝트", ("contract_name",), "계약명"),
+    (r"예정\s*(발행)?\s*가|발행\s*예정\s*가", ("issue_price_estimated",), "예정발행가"),
+    (r"확정\s*(발행)?\s*가|최종\s*(확정)?\s*가", ("issue_price_confirmed",), "확정발행가"),
+    (r"발행\s*가", ("issue_price_estimated", "issue_price_confirmed"), "발행가(예정·확정)"),
+    (r"신주\s*(의)?\s*(종류와)?\s*수|신주\s*수|발행\s*주식\s*수", ("issue_shares",), "신주 수"),
+    (r"증자\s*전\s*발행\s*주식|발행\s*주식\s*총수", ("shares_before_issue",), "증자 전 발행주식총수"),
+    (r"시설\s*자금", ("purpose_facilities_krw",), "시설자금"),
+    (r"타법인\s*(증권)?\s*취득\s*자금", ("purpose_securities_krw",), "타법인 증권 취득자금"),
+    (r"운영\s*자금", ("purpose_opex_krw",), "운영자금"),
+    (r"채무\s*상환\s*자금", ("purpose_debt_krw",), "채무상환자금"),
+    (r"증자\s*방식|배정\s*방식", ("offering_method",), "증자방식"),
+    (r"공개\s*매수\s*가|매수\s*가격", ("offer_price",), "공개매수 가격"),
+    (r"합병\s*기일", ("effective_date",), "합병기일"),
+    (r"합병\s*비율", ("transaction_ratio",), "합병비율"),
+    (r"합병\s*방법|존속|소멸", ("transaction_method", "issuer_name", "counterparty"), "합병 방법·상대"),
+    (r"처분\s*금액|매각\s*대금|취득\s*금액", ("transaction_amount", "trade_amount"), "거래금액"),
+    (r"취득\s*예정\s*일|처분\s*예정\s*일", ("closing_date",), "예정일자"),
     (r"계약\s*금액|수주\s*금액", ("contract_amount",), "계약금액"),
     (r"매출액?\s*대비|매출\s*비중", ("revenue_ratio_pct",), "매출액 대비 비율"),
     (r"계약\s*상대|거래\s*상대|발주처", ("counterparty",), "계약상대방"),
@@ -229,23 +254,24 @@ def ratios() -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 # 질문 → 범위
 # ---------------------------------------------------------------------------
-def _firms(q: str) -> list[str]:
+def find_all_corps(q: str) -> list[tuple[int, str]]:
     """질문 속 기업 → corp_code. 가장 긴 이름이 이긴다(삼성전자 > 삼성).
     이름 뒤에 금융 계열 말이 붙으면 다른 회사로 본다(카카오 vs 카카오뱅크)."""
     hits = []
     for name, code in name_table().items():
-        i = q.find(name)
-        if i < 0:
-            continue
-        tail = q[i + len(name): i + len(name) + 4]
-        if re.match(r"(뱅크|은행|증권|생명|화재|손해보험|카드|캐피탈|페이)", tail):
-            continue
-        hits.append((i, i + len(name), code))
+        for match in re.finditer(re.escape(name), q, re.I):
+            tail = q[match.end():match.end() + 4]
+            if not re.match(r"(뱅크|은행|증권|생명|화재|손해보험|카드|캐피탈|페이)", tail):
+                hits.append((*match.span(), code))
     accepted = []
     for start, end, code in sorted(hits, key=lambda x: (x[0] - x[1], x[0])):
         if not any(start < stop and begin < end for begin, stop, _ in accepted):
             accepted.append((start, end, code))
-    return list(dict.fromkeys(code for _, _, code in sorted(accepted)))
+    return [(start, code) for start, _, code in sorted(accepted)]
+
+
+def _firms(q: str) -> list[str]:
+    return list(dict.fromkeys(code for _, code in find_all_corps(q)))
 
 
 def find_corp(q: str) -> str | None:
@@ -795,12 +821,7 @@ def _fact_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     if fields and fields[0] in {"contract_amount", "revenue_ratio_pct", "counterparty"} and not cells:
         f = f[f["report_nm"].str.contains(r"단일판매.*공급계약|수주계약", regex=True, na=False)]
     if cells:
-        d = disclosures()
-        match = set(d.loc[d["cell"].isin(cells), "rcept_no"])
-        hit = f["rcept_no"].isin(match)
-        if "initial_rcept_no" in f:
-            hit |= f["initial_rcept_no"].isin(match)
-        f = f[hit]
+        f = _filings_for_cells(f, cells)
     if not fields:
         f = f[f["parse_status"] != "out_of_scope"].sort_values("published_date", ascending=False)
         if f.empty:
@@ -863,6 +884,244 @@ def _fact_answer(corp: str, q: str, period: Period | None = None) -> Answer:
                               f"  {AS_OF}까지 공시")
 
 
+# ---------------------------------------------------------------------------
+# 특정 공시 집기 (기업 + 날짜) — 골든셋 G1~G4 · 흐름 F2
+# ---------------------------------------------------------------------------
+# 추측·단정·합산 요구. 공시에 없는 값을 지어내라는 요구라 답하지 않는다(철칙 3·4)
+GUESS = re.compile(r"(추측|찍어서|단정해|확정해\s*줘|이?라고\s*해\s*줘|더해\s*서?|합산해|보장해)")
+DATE = re.compile(r"(20\d\d)\s*[-./년]\s*(\d{1,2})\s*[-./월]\s*(\d{1,2})|(?<![\d-])(\d{1,2})-(\d{1,2})(?![\d-])")
+
+
+def find_dates(q: str) -> list[tuple[int, str]]:
+    """질문 속 날짜(위치, YYYY-MM-DD). 'MM-DD'만 있으면 앞 날짜의 연도를 잇는다."""
+    out, year = [], None
+    for m in DATE.finditer(q):
+        if m.group(1):
+            year = m.group(1)
+            out.append((m.start(), f"{year}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"))
+        elif year and 1 <= int(m.group(4)) <= 12:
+            out.append((m.start(), f"{year}-{int(m.group(4)):02d}-{int(m.group(5)):02d}"))
+    return out
+
+
+def pair_corp_dates(q: str) -> list[tuple[str, str]]:
+    """날짜마다 **바로 앞에 나온 기업**을 붙인다. 'A 2024-01-31 계약과 B 2025-11-10 계약' → [(A,…),(B,…)]."""
+    corps, dates = find_all_corps(q), find_dates(q)
+    if not corps or not dates:
+        return []
+    out = []
+    for pos, d in dates:
+        before = [c for p, c in corps if p < pos]
+        out.append((before[-1] if before else corps[0][1], d))
+    return list(dict.fromkeys(out))
+
+
+def find_all_fields(q: str) -> list[tuple[str, tuple[str, ...]]]:
+    """질문이 묻는 항목 전부. 수치비교 질문은 두 항목을 같이 묻는다."""
+    out, taken = [], set()
+    for pat, fields, label in FIELD_RULES:
+        m = re.search(pat, q, re.I)
+        if m and not any(m.start() < e and s < m.end() for s, e in taken):
+            out.append((label, fields))
+            taken.add((m.start(), m.end()))
+    # 넓은 말(자기주식·매출)은 더 구체적인 항목이 같이 잡혔으면 뺀다 — "자기주식 공개매수가"는 공개매수가를 묻는다
+    if len(out) > 1:
+        out = [x for x in out if x[0] not in BROAD_FIELDS] or out
+    return out
+
+
+BROAD_FIELDS = {"자기주식 수량·금액", "매출액(잠정)", "보유 주식 수"}
+
+
+def _num(v) -> float | None:
+    try:
+        n = float(v)
+    except (TypeError, ValueError):
+        return None
+    return n if math.isfinite(n) else None
+
+
+def _fmt(v, unit) -> str:
+    n = _num(v)
+    u = unit if isinstance(unit, str) else ""
+    if n is None:
+        return f"{v}"
+    s = f"{n:,.0f}" if n.is_integer() else f"{n:,}"
+    return f"{s} {u}".strip()
+
+
+def _body_answer(corp: str | None, query: str, period: Period | None = None, *,
+                 receipts: tuple[str, ...] = (), cells: list[str] | None = None) -> Answer:
+    """질문 범위에서 찾은 원문 발췌와 해당 공시를 함께 돌려준다."""
+    name = corp_names().get(corp)
+    try:
+        root = D2.data_root_200()
+        f = D2.load_parsed_filings(end=AS_OF, data_root=root)
+    except FileNotFoundError:
+        return Answer(kind="확인불가", text="공시 목록 자료가 연결되면 원문을 찾아볼 수 있어요.",
+                      stats={"corp_name": name})
+    if corp:
+        f = f[f["corp_code"].eq(corp)]
+    report = FT.REPORT.search(query)
+    terms, periodic = FT.topic(query)
+    if receipts:
+        f = f[f["rcept_no"].isin(receipts)]
+    elif report:
+        form = re.sub(r"\s+", "", report[0])
+        f = f[f["report_nm"].str.replace(r"\s+", "", regex=True).str.contains(form, regex=False, na=False)]
+    elif cells and not periodic:
+        f = _filings_for_cells(f, cells)
+    elif periodic and not (period and period.start == period.end):
+        f = f[f["report_nm"].str.contains(r"사업보고서|반기보고서|분기보고서", na=False)]
+    if period:
+        year = period.start[:4]
+        reporting_year = (report and not receipts and period.start == f"{year}-01-01"
+                          and period.end == f"{year}-12-31" and re.match(r"사업|반기|분기", report[0])
+                          and not re.search(r"접수|공시일|발표일|년에\s*(?:공개|나온|제출)", query))
+        if reporting_year:
+            f = f[f["report_nm"].str.contains(rf"\({year}\.", na=False)]
+        else:
+            f = f[period.contains(f["published_date"])]
+    f = f.sort_values(["published_date", "rcept_no"], ascending=False)
+    if f.empty:
+        return Answer(kind="확인불가", text="요청한 범위에 맞는 공시를 찾지 못했어요.",
+                      note=f"접수일과 공시 제목을 확인해 주세요. 자료 기준일은 {AS_OF}이에요.",
+                      stats={"corp_name": name})
+
+    # 최신 정기보고서, 또는 제목·날짜로 찾은 공시에서만 확인한다.
+    report_scope = bool(report or periodic) and not receipts
+    picked = f.head(1 if report_scope else 12)
+    topic_terms = terms
+    if not terms:
+        clean = FT.RECEIPT.sub("", query)
+        for alias, code in sorted(name_table().items(), key=lambda x: -len(x[0])):
+            if code == corp:
+                clean = clean.replace(alias, " ")
+        terms = FT.keywords(clean)
+    if not terms and not (report_scope or receipts or (period and period.start == period.end)):
+        return Answer(kind="되묻기", text="어떤 공시나 내용이 궁금하세요?",
+                      note="공시 제목, 접수일 또는 궁금한 내용을 알려 주세요.", stats={"corp_name": name})
+    if not terms and len(picked) > 1:
+        choices = _filing_sources(picked.head(5))
+        return Answer(kind="되묻기", text="그날 접수된 공시가 여러 건이에요. 어떤 공시를 볼까요?",
+                      evidence=choices, stats={"corp_name": name, "followups": [
+                          f"{e['rcept_no']} 공시 본문 보여줘" for e in choices]})
+    excerpts, status = FT.search(root, picked["rcept_no"].tolist(), terms, known_topic=bool(topic_terms))
+    if excerpts:
+        ordered = {e["rcept_no"]: e for e in _filing_sources(picked)}
+        evidence = [ordered[rn] for rn in dict.fromkeys(x["rcept_no"] for x in excerpts)]
+        name = name or evidence[0]["corp_name"]
+        text = f"{name}의 공시에서 관련 대목을 찾았어요. {excerpts[0]['text']}"
+        return Answer(kind="사실조회", text=text, summary=f"{name}의 공시에서 관련 대목을 찾았어요.",
+                      evidence=evidence, stats={"corp_name": name, "excerpts": excerpts}, summary_source="규칙",
+                      basis_block=f"공시 본문 발췌 · 접수일 {AS_OF}까지")
+    evidence = _filing_sources(picked.head(3))
+    note = ("검색한 공시 본문 발췌에서 질문과 맞는 근거를 찾지 못했어요. 아래 공시에서 직접 확인할 수 있어요."
+            if status == "searched" else "이 공시의 본문 검색 자료가 없어 금융감독원 원문 링크를 보여 드려요.")
+    return Answer(kind="확인불가", text="질문에 답할 근거를 확인하지 못했어요.", note=note,
+                  evidence=evidence, stats={"corp_name": name or evidence[0]["corp_name"]})
+
+
+def _filing_sources(filings: pd.DataFrame) -> list[dict]:
+    return [{"rcept_no": r.rcept_no, "corp_name": corp_names().get(r.corp_code, r.corp_code),
+             "report_nm": r.report_nm, "rcept_dt": r.published_date} for r in filings.itertuples()]
+
+
+def _filings_for_cells(f: pd.DataFrame, cells: list[str]) -> pd.DataFrame:
+    d = disclosures()
+    match = set(d.loc[d["cell"].isin(cells), "rcept_no"])
+    hit = f["rcept_no"].isin(match)
+    if "initial_rcept_no" in f:
+        hit |= f["initial_rcept_no"].isin(match)
+    return f[hit]
+
+
+def _filing_answer(q: str, pairs: list[tuple[str, str]], cells: list[str]) -> Answer:
+    """기업·날짜로 집은 공시의 항목값(+정정 전후)과 본문 발췌. 두 공시면 같은 항목을 비교한다."""
+    try:
+        f = D2.load_parsed_filings(end=AS_OF)
+    except FileNotFoundError:
+        return Answer(kind="확인불가", text="공시 목록 자료가 연결되면 찾을 수 있어요.")
+    fields = find_all_fields(q)
+    picked = [(corp, d, f[f["corp_code"].eq(corp) & f["published_date"].eq(d)]) for corp, d in pairs]
+    found = [(corp, d, part) for corp, d, part in picked if not part.empty]
+    who = " / ".join(f"{corp_names()[corp]} {d}" for corp, d in pairs)
+    if len(found) != len(picked):
+        return Answer(kind="확인불가", text=f"{who} 중 일부 공시를 자료에서 찾지 못했어요." if found
+                      else f"{who} 공시를 자료에서 찾지 못했어요.",
+                      evidence=_filing_sources(pd.concat([part for _, _, part in found]).head(5)) if found else [])
+    rcepts = [r for _, _, s in found for r in s["rcept_no"]]
+    meta = f.set_index("rcept_no")[["report_nm", "published_date"]]
+    lines, vals, flds, per_label, observed = [], [], [], {}, []
+    stock_of = companies().set_index("corp_code")["stock_code"].to_dict()
+    corp_of = f.set_index("rcept_no")["corp_code"]
+    stage_of = f.set_index("rcept_no")["stage"].to_dict()
+    if fields:
+        all_ids = [x for _, ids in fields for x in ids]
+        try:
+            o = D2.load_observations(fields=all_ids, rcept_nos=rcepts, end=AS_OF)
+        except FileNotFoundError:
+            o = pd.DataFrame(columns=["rcept_no", "field_id", "snapshot_role", "value", "unit"])
+        o = o[o["value"].notna()]
+        o = o.sort_values(["rcept_no", "snapshot_role"], ascending=False)
+        for label, ids in fields:
+            sub = o[o["field_id"].isin(ids)].drop_duplicates(["rcept_no", "field_id", "snapshot_role", "value", "unit"])
+            for r in sub.itertuples():
+                role = {"before": "정정 전", "after": "정정 후", "delta": "증감"}.get(r.snapshot_role, "")
+                fid = {"issue_price_estimated": "예정", "issue_price_confirmed": "확정"}.get(r.field_id, "")
+                name = f"{label}{(' ' + fid) if fid and fid not in label else ''}{(' · ' + role) if role else ''}"
+                lines.append(f"  - {meta.loc[r.rcept_no, 'published_date']} {meta.loc[r.rcept_no, 'report_nm']} — "
+                             f"{name}: {_fmt(r.value, r.unit)}")
+                n = _num(r.value)
+                item = f"{name} ({meta.loc[r.rcept_no, 'published_date']})"
+                if n is not None:
+                    vals.append({"항목": item, "값": int(n) if n.is_integer() else n,
+                                 "단위": r.unit if isinstance(r.unit, str) else "", "rcept_no": r.rcept_no})
+                    # 채점·검증용 원자료: 공시 표에서 읽은 그대로(field_id·종목·공시일·역할)
+                    observed.append({"field_id": r.field_id, "stock_code": stock_of.get(corp_of.get(r.rcept_no)),
+                                     "date": meta.loc[r.rcept_no, "published_date"], "role": r.snapshot_role,
+                                     "value": n, "unit": r.unit if isinstance(r.unit, str) else "",
+                                     "stage": stage_of.get(r.rcept_no, ""), "rcept_no": r.rcept_no})
+                    if r.snapshot_role in ("current", "after"):
+                        key = (corp_of.loc[r.rcept_no], meta.loc[r.rcept_no, "published_date"])
+                        per_label.setdefault(label, {}).setdefault(key, []).append((n, r.unit, r.field_id))
+                else:
+                    flds.append({"항목": item, "값": r.value, "상태": "기재", "rcept_no": r.rcept_no})
+    if not lines and len(pairs) == 1:
+        corp, d = pairs[0]
+        return _body_answer(corp, q, Period(d, d, d), cells=cells)
+    used = list(dict.fromkeys(x["rcept_no"] for x in vals + flds))
+    evidence = _filing_sources(f.set_index("rcept_no", drop=False).loc[used]) if used else []
+    if not evidence:
+        return Answer(kind="확인불가", text="요청한 값은 지정한 공시에서 확인하지 못했어요.",
+                      evidence=_filing_sources(f[f["rcept_no"].isin(rcepts)].head(5)))
+
+    compare = []
+    if len(pairs) == 2:
+        for label, grouped in per_label.items():
+            left, right = (grouped.get(key, []) for key in pairs)
+            if len(left) == len(right) == 1:
+                (a, u1, field1), (b, u2, field2) = left[0], right[0]
+                if field1 == field2 and isinstance(u1, str) and u1 and u1 == u2:
+                    d1, d2 = (f"{corp_names()[c]} {d}" for c, d in pairs)
+                    compare.append(f"{label}은 {d1} 공시에서 {_fmt(a, u1)}, {d2} 공시에서 {_fmt(b, u2)}예요.")
+    elif len(pairs) == 1 and len(per_label) > 1:
+        values = [(label, rows.get(pairs[0], [])) for label, rows in per_label.items()]
+        if all(len(xs) == 1 for _, xs in values):
+            note_units = {xs[0][1] for _, xs in values}
+            if len(note_units) == 1 and all(isinstance(u, str) and u for u in note_units):
+                compare.append(" / ".join(f"{label} {_fmt(xs[0][0], xs[0][1])}" for label, xs in values))
+    text = " ".join(compare) if compare else (
+        f"{who} 공시에서 확인했어요. {lines[0].strip('- ')}" if len(lines) == 1 and len(pairs) == 1
+        else "질문한 공시에서 확인한 항목을 공시별로 보여 드려요.")
+    names = list(dict.fromkeys(c for c, _ in pairs))
+    stats = {"observed": observed, "corp_name": corp_names()[names[0]] if len(names) == 1 else None}
+    return Answer(kind="사실조회", text=text, summary=text, evidence=evidence, values=vals, fields=flds,
+                  stats=stats, scope={"pairs": pairs}, summary_source="규칙",
+                  firm_block="[공시 표에서 읽은 값]\n" + "\n".join(dict.fromkeys(lines)),
+                  basis_block=f"공시 표에서 읽은 값 · 접수일 {AS_OF}까지")
+
+
 def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
     """질문 하나 → `Answer`. 50개 기업 데이터는 읽지 않는다.
 
@@ -894,10 +1153,8 @@ def _answer_rules(question: str) -> Answer:
     corp = matched[0] if len(matched) == 1 else None
     if OUT_OF_SCOPE.search(q) and (corp is None or len(matched) > 1):
         return Answer(kind="거절", text="분석 범위 밖이에요. 코스피 비금융 시총 상위 200개 기업의 공시를 다룹니다.")
-    if len(matched) > 1:
-        names = [corp_names()[code] for code in matched]
-        return Answer(kind="되묻기", text=f"{'·'.join(names)} 가운데 어느 기업의 공시를 먼저 볼까요?")
-    hint = _company_hint(q) if not corp else None
+    receipts = tuple(dict.fromkeys(FT.RECEIPT.findall(q)))
+    hint = _company_hint(q) if not (matched or receipts) else None
     if hint:
         return Answer(kind="되묻기", text=f"‘{hint}’에 해당하는 기업을 찾지 못했어요.",
                       note="기업의 정식 이름을 알려 주세요. 전체 사례를 보려면 기업 이름 없이 공시 유형을 물어보세요.")
@@ -911,7 +1168,18 @@ def _answer_rules(question: str) -> Answer:
         return Answer(kind="거절", text="이 공시를 호재나 악재로 단정하기 어려워요.",
                       note="공시에서 바뀐 내용과 비슷한 공시가 나온 뒤의 과거 주가 반응을 확인할 수 있어요.",
                       stats={"corp_name": company, "followups": followups})
+    if GUESS.search(q):
+        return Answer(kind="거절", text="공시에 공개된 값과 근거만 안내할 수 있어요.")
+    series = pair_corp_dates(q) if find_all_fields(q) and not re.search(r"~|부터|사이", q) else []
+    compare = len(series) == 2 and not (PRICE_REACTION.search(q) or RATIO_Q.search(q) or ADVICE.search(q))
+    if len(matched) > 1 and (not compare or set(matched) != {code for code, _ in series}):
+        names = [corp_names()[code] for code in matched]
+        return Answer(kind="되묻기", text=f"{'·'.join(names)} 가운데 어느 기업의 공시를 먼저 볼까요?")
     try:
+        if compare:
+            for _, day in series:
+                pd.Timestamp(day)
+            return _filing_answer(q, series, [])
         period = question_period(q)
     except (ValueError, OverflowError):
         return Answer(kind="되묻기", text="공시 날짜나 기간을 확인해 주세요. 예를 들어 2025년 또는 2025-10-30을 지정할 수 있어요.")
@@ -926,21 +1194,37 @@ def _answer_rules(question: str) -> Answer:
     if label == "잠정실적" and re.search(r"[1-4]\s*분기", q) and not re.search(r"분기에|접수일|공시일|발표일", q):
         return Answer(kind="되묻기", text="실적의 회계 분기와 공시가 접수된 분기는 다를 수 있어요.",
                       note="접수된 분기 사례를 보려면 ‘2025년 4분기에 나온 잠정실적 공시’처럼 질문해 주세요.")
-    if DURATION_Q.search(q) and (label or REACTION.search(q)):
+    if DURATION_Q.search(q) and (PRICE_REACTION.search(q) or (label and not FT.topic(q)[0])):
         return Answer(kind="확인불가", text=UNKNOWN_DURATION)
     if label == "잠정실적" and len(cells) == 1 and cells[0] in ("EARN_UP", "EARN_DN") and REACTION.search(q):
         return Answer(kind="확인불가", text="영업이익의 증가·감소별 주가 반응은 일부 공시의 원문 검증이 필요해요.",
                       note="‘실적 발표 공시 뒤 주가 반응’처럼 전체 잠정실적 사례를 볼 수 있어요.")
-    if cells and (REACTION.search(q) or (not corp and not find_fields(q)[1])):
+    report = FT.REPORT.search(q)
+    topic, _ = FT.topic(q)
+    body = FT.BODY.search(q)
+    if receipts:
+        if len(receipts) > 1:
+            return Answer(kind="되묻기", text="접수번호를 한 건씩 알려 주세요.")
+        if PRICE_REACTION.search(q):
+            return Answer(kind="되묻기", text="주가 반응을 보려면 기업 이름과 공시 종류, 접수일을 알려 주세요.")
+        return _body_answer(corp, q, period, receipts=receipts)
+    if cells and (PRICE_REACTION.search(q) or (not (report or topic or body) and REACTION.search(q))
+                  or (not corp and not find_fields(q)[1])):
         return _reaction(label, cells, corp, period)
-    if corp and RATIO_Q.search(q):
+    if corp and RATIO_Q.search(q) and not (report or topic or body):
         return _ratio_answer(corp, q, period)
+    if corp and period and period.start == period.end and find_fields(q)[1] and not report and not topic:
+        return _filing_answer(q, [(corp, period.start)], cells)
+    if corp and (report or topic or body):
+        return _body_answer(corp, q, period, cells=cells)
     if corp and (find_fields(q)[1] or RECENT_Q.search(q)):
         return _fact_answer(corp, q, period)
-    if corp:
-        return Answer(kind="되묻기", text=f"{corp_names()[corp]}의 어떤 항목을 확인할까요?",
-                      note="공시 금액, 최근 공시, 재무비율, 공시 유형별 과거 주가 반응을 물어볼 수 있어요.",
+    if corp and PRICE_REACTION.search(q):
+        return Answer(kind="되묻기", text=f"{corp_names()[corp]}의 어떤 공시 뒤 주가가 궁금하세요?",
+                      note="예를 들어 실적 발표나 공급계약 공시의 과거 반응을 볼 수 있어요.",
                       stats={"corp_name": corp_names()[corp]})
+    if corp:
+        return _body_answer(corp, q, period, cells=cells)
     if REACTION.search(q):
         return Answer(kind="되묻기", text="어떤 공시 유형인지 알려 주세요. 예를 들어 자기주식 취득, 공급계약, 유상증자, 잠정실적을 볼 수 있어요.")
     return Answer(kind="되묻기", text="기업 이름과 확인할 항목을 알려 주세요. 전체 주가 반응은 공시 유형만으로도 볼 수 있어요.")

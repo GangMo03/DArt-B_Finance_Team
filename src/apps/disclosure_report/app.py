@@ -151,11 +151,11 @@ def term(key: str) -> str:
 st.sidebar.header("공시 고르기")
 try:
     panel = load_panel()
-except FileNotFoundError as e:
+except FileNotFoundError:
     st.title("공시 리포트")
-    st.info(f"데이터가 없습니다 — {e}\n\n"
-            "`python src/pipeline/fetch_data.py --set small` 다음 "
-            "`python src/analysis/build_event_panel.py`를 돌린 뒤 다시 띄워 주세요.")
+    st.info("개별 공시 리포트에 필요한 50개 기업 분석 자료가 연결되지 않았어요. "
+            "200개 기업 공시 에이전트는 아래에서 열 수 있어요.")
+    st.page_link("pages/1_공시_에이전트.py", label="공시 에이전트 열기")
     st.stop()
 
 mode = st.sidebar.radio("고르는 방법", ["예시에서 고르기", "기업·유형으로 찾기", "접수번호 직접"],

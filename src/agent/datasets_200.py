@@ -276,29 +276,44 @@ ANALYSIS_END = "2026-10-30"
 _LOCAL_PATH_COLS = ("raw_path",)
 
 
-def _parsed_path(name: str) -> Path:
+def data_root_200(explicit=None) -> Path:
+    """같은 PC 설정과 fetch_data.py 기본 경로를 200개 자료에서 공통으로 쓴다."""
+    import os
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
-    from paths import data_file
-    try:
-        return data_file(PARSED_DIR, name)
-    except FileNotFoundError as e:
-        raise FileNotFoundError(f"{e}\n  받는 법: python src/pipeline/fetch_data.py --set core "
-                                f"--only {PARSED_DIR}/{name}") from None
+    from paths import ENV_KEY, data_dir, load_env, repo_root
+
+    configured = explicit or os.environ.get(ENV_KEY) or load_env().get(ENV_KEY)
+    bundled = repo_root() / "data" / "DArtB_공시데이터"
+    if configured:
+        path = Path(configured).expanduser()
+        if not path.is_dir():
+            raise FileNotFoundError("DARTB_DATA에 적힌 데이터 폴더를 열 수 없습니다.")
+        return path
+    return bundled if bundled.is_dir() else data_dir()
+
+
+def _parsed_path(name: str, data_root=None) -> Path:
+    path = data_root_200(data_root) / PARSED_DIR / name
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} 없음. 받는 법: python src/pipeline/fetch_data.py --set core "
+                                f"--only {PARSED_DIR}/{name}")
+    return path
 
 
 def _cut(df: pd.DataFrame, end: str | None) -> pd.DataFrame:
     return df if end is None else df[df["published_date"] <= end]
 
 
-def load_parsed_filings(end: str | None = ANALYSIS_END, in_scope_only: bool = False) -> pd.DataFrame:
+def load_parsed_filings(end: str | None = ANALYSIS_END, in_scope_only: bool = False, *,
+                        data_root=None) -> pd.DataFrame:
     """공시 메타 85,915건(200개 기업, 2022-01-03~2026-11-18). 한 행 = 접수번호.
 
     `parse_status`: structured(항목값 추출) / partial / evidence_only(원문 근거만) / out_of_scope(파싱 대상 아님).
     `stage`·`initial_rcept_no`·`previous_rcept_no`로 정정공시를 원공시에 잇는다.
     end: 이 날짜 이후 공시를 버린다(기본 2026-10-30 — 에이전트 기준일, ADR-031). 전부 볼 때만 None.
     """
-    f = _read(_parsed_path("filings.csv"))
+    f = _read(_parsed_path("filings.csv", data_root))
     f = f.drop(columns=[c for c in _LOCAL_PATH_COLS if c in f.columns])
     if in_scope_only:
         f = f[f["parse_status"] != "out_of_scope"]

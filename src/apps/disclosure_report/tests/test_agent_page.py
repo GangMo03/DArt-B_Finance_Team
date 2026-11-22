@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -72,6 +73,55 @@ class AgentPage(unittest.TestCase):
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
         self.assertIn("+1.81%", self.text_of(at))
         self.assertIn("시장 대비 움직임은 +1%p", self.text_of(at))   # 하단 고지 2줄(주의 문구를 한 곳에 모았다)
+
+    def test_본문은_질문한_회사와_보고기간의_원문에_연결한다(self):
+        import agent200 as A
+        from unittest.mock import patch
+
+        corp = A.find_corp("삼성전자")
+        other = A.find_corp("현대차")
+        receipts = ("20260310000001", "20260901000002", "20261110000003", "20250311000004")
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"DARTB_DATA": directory}):
+            root = Path(directory)
+            (root / "data_parsed").mkdir()
+            (root / "parsed_200").mkdir()
+            (root / "data_parsed/filings.csv").write_text(
+                "rcept_no,corp_code,published_date,report_nm\n"
+                f"{receipts[0]},{corp},2026-03-10,사업보고서 (2025.12)\n"
+                f"{receipts[1]},{other},2026-09-01,사업보고서 (2025.12)\n"
+                f"{receipts[2]},{corp},2026-11-10,사업보고서 (2025.12)\n"
+                f"{receipts[3]},{corp},2025-03-11,사업보고서 (2024.12)\n", encoding="utf-8")
+            offsets = {}
+            with (root / "parsed_200/chunks.jsonl").open("wb") as handle:
+                for rn, subject in zip(receipts, ("반도체 제조", "타사 전용", "기준일 이후", "전년도 사업")):
+                    offsets[rn] = [handle.tell()]
+                    row = {"rcept_no": rn, "kind": "text", "section_path": "사업의 내용 > 사업의 개요",
+                           "text": f"주요 사업은 {subject}입니다. 당사는 국내외 고객에게 제품을 판매합니다."}
+                    handle.write((json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
+            offsets[receipts[0]].insert(0, offsets[receipts[1]][0])  # 다른 공시를 가리키는 잘못된 오프셋
+            (root / "parsed_200/offsets.json").write_text(json.dumps(offsets), encoding="utf-8")
+
+            at = self.ask("삼성전자의 2025년 사업보고서에 주요 사업은 뭐라고 나와?")
+            text = self.text_of(at)
+            self.assertIn("반도체 제조", text)
+            self.assertIn(receipts[0], text)
+            for term in ("타사 전용", "기준일 이후", "전년도 사업", *receipts[1:]):
+                self.assertNotIn(term, text)
+            self.assertFalse(at.get("plotly_chart"))
+            self.assertEqual(A.answer(f"{receipts[2]} 공시 원문 보여줘", use_llm=False).kind, "확인불가")
+            self.assertEqual(A.answer(f"{receipts[0]} 공시 본문 보여줘", use_llm=False).citations(), [receipts[0]])
+            no_hit = A.answer("삼성전자 사업보고서에 직원 통근버스 노선이 있어?", use_llm=False)
+            self.assertEqual(no_hit.kind, "확인불가")
+            self.assertIn("맞는 근거를 찾지 못했어요", no_hit.note)
+            (root / "parsed_200/offsets.json").unlink()
+            at = self.ask("삼성전자 사업보고서 주요 사업 알려줘")
+            self.assertIn("본문 검색 자료가 없어", self.text_of(at))
+            self.assertIn(receipts[0], self.text_of(at))
+
+    def test_단일_사례에는_분포_그래프를_그리지_않는다(self):
+        at = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
+        self.assertIn("1건 중", self.html_of(at))
+        self.assertFalse(at.get("plotly_chart"))
 
     @staticmethod
     def html_of(at) -> str:

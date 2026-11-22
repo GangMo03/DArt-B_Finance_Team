@@ -6,29 +6,39 @@
 - 만든 사람: 경모 (2026-11-19). **앱 영역은 병익 담당**이라 인수인계 전제로 만들었습니다 — 화면 구성·배치는 바꾸셔도 됩니다
 - P0(생성기 `src/agent/report.py`)가 만든 JSON을 **읽어서 보여 주는 것**이 이 앱의 전부입니다
 
-## 띄우기
+## 다른 PC에서 공시 에이전트 열기
 
-```bash
-pip install -r src/apps/disclosure_report/requirements.txt
-streamlit run src/apps/disclosure_report/app.py
+리포지터리 루트에서 Python 3.13으로 실행합니다. PowerShell에서는 다음 명령을 사용합니다.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt -r src/apps/disclosure_report/requirements.txt
+$env:DARTB_DATA = Join-Path $PWD 'data/DArtB_공시데이터'
+.\.venv\Scripts\python.exe src/pipeline/fetch_data.py --set core
+.\.venv\Scripts\python.exe -m streamlit run src/apps/disclosure_report/app.py
 ```
 
-화면이 **두 장**입니다. 왼쪽 메뉴에서 고릅니다.
+왼쪽 메뉴에서 **공시 에이전트**를 엽니다. 접속 주소는 [http://localhost:8501/공시_에이전트](http://localhost:8501/공시_에이전트)입니다. 팀 드라이브를 이미 동기화했다면 `DARTB_DATA`에 `data_parsed` 폴더를 포함한 **내 PC의 폴더 경로**를 지정하고 다운로드 명령을 생략할 수 있습니다. 팀원이 같은 데이터로 재현하려면 같은 `data_parsed`와 `parsed_200` 스냅샷을 사용합니다. 화면 테마와 공유 분석 자료는 Git으로 받습니다.
 
-| 메뉴 | 무엇을 하나 | 파일 |
-|---|---|---|
-| **app**(기본) | 공시 **1건**을 골라 "무슨 일이 있었고 주가가 어떻게 반응했나" | `app.py` |
-| **공시 에이전트** | **말로 물어보기** — 질문 → 과거 유사 공시의 반응 범위 + 근거 | `pages/1_공시_에이전트.py` |
+| 에이전트 기능 | 필요한 자료 |
+|---|---|
+| 과거 주가 반응, 재무비율, 용어 | 리포지터리에 포함된 200개 기업 자료 및 용어집 |
+| 최근 공시, 공시 표에 적힌 수치 | `data_parsed/filings.csv`, `data_parsed/observations.csv` |
+| 공시 원문에서 기업 정보 찾기 | 정리된 본문 `parsed_200/chunks.jsonl`과 `parsed_200/offsets.json` |
 
-필요한 것 — `fetch_data.py --set small` 다음 `build_event_panel.py`가 만든 산출물입니다.
+팀에 본문 검색 자료가 있으면 두 파일을 함께 복사합니다. 한화시스템 공급계약 예시를 직접 준비할 경우 아래 명령으로 드라이브의 원문을 찾아 본문 검색 자료를 만듭니다. `--index`는 드라이브의 기업 폴더를 훑으므로 최초 실행에 시간이 걸립니다. 같은 원문 ZIP이 이미 있으면 `--index`와 `--get`을 생략하고 마지막 줄에 `--zip-dir '원문 ZIP이 있는 폴더'`를 추가합니다.
 
-| 파일 | 쓰임 | 없으면 |
-|---|---|---|
-| `analysis_market_adj/event_panel.csv` | 사건·CAR·재무·유형 | **못 띄웁니다** (안내 문구를 보여 주고 멈춤) |
-| `analysis_market_adj/ar_panel.csv.gz` | 경로 그래프 | 그래프만 빠지고 나머지는 나옵니다 |
-| `parsed/chunks.jsonl`·`tables.jsonl` | ② 공시 원문 수치 | ②가 "집계 없음"으로 빕니다 |
+```powershell
+.\.venv\Scripts\python.exe src/pipeline/drive_zips.py --index
+.\.venv\Scripts\python.exe src/pipeline/drive_zips.py --get 20260420800684
+.\.venv\Scripts\python.exe src/pipeline/build_chunks_200.py --receipt 20260420800684
+```
 
-데이터 위치는 `DARTB_DATA` 또는 `data/DArtB_공시데이터`에서 찾습니다(`src/analysis/paths.py` 규약).
+본문 검색 자료가 없거나 원문을 확보하지 못한 공시는 조회 범위와 DART 링크를 보여 줍니다. 키가 없어도 위 기능은 작동합니다. 동일한 규칙 기반 답변으로 시연하려면 실행 전 PowerShell에서 `$env:DARTB_NO_LLM = '1'`을 설정합니다. AI 해설을 사용하려면 `requirements-llm.txt`를 추가 설치하고 `.env`의 `MODEL_EXPLAIN` 및 공급자 키를 설정합니다.
+
+### 개별 공시 리포트
+
+기본 메뉴 `app.py`의 리포트는 기존 50개 기업 연구용 화면입니다. `fetch_data.py --legacy50 --set small`과 `build_event_panel.py`로 만든 `analysis_market_adj/event_panel.csv`가 필요합니다. `ar_panel.csv.gz`가 있으면 개별 사건의 주가 경로 그래프도 표시합니다. 200개 기업 에이전트만 실행할 때는 이 자료가 필요하지 않습니다.
 
 ## 두 겹으로 보여 준다 — "쉬운 보기"와 "자세히 보기"
 
@@ -113,12 +123,14 @@ streamlit run src/apps/disclosure_report/app.py
 
 | 순서 | 소비자 화면 |
 |---|---|
-| 처음 | 물어볼 수 있는 주제와 예시 질문 |
+| 처음 | 용어, 공시 원문과 금액, 주가 반응, 재무비율 예시 질문 |
 | 답변 | 질문에서 지정한 기업과 기간을 먼저 표시. 기업 사례 숫자·표본 주의·전체 비교를 순서대로 제공 |
 | 근거 | 재무비율이나 공시 항목 답변 바로 아래에 해당 DART 원문 링크 제공. 주가 반응은 사례별 원문 제공 |
-| 자세히 | 사례표·반응 분포·검정 기간·계산 기준을 펼쳐서 확인 |
+| 시각화 | 기업의 과거 사례는 점 그래프, 유형 전체는 구간별 건수를 막대로 표시 |
+| 자세히 | 사례표·검정 기간·계산 기준을 펼쳐서 확인 |
 
-- 질문창 위의 **간단히 / 자세히**에서 설명 수준을 바꿀 수 있다. ‘그 회사’로 시작한 후속 질문은 앞선 기업 문맥을 사용하고 적용한 기업을 표시한다.
+- 질문창 위의 **간단히 / 자세히**에서 설명 수준을 바꿀 수 있다. ‘그 회사’는 앞 답변에서 다룬 기업, ‘그 공시’는 앞 답변에 근거 공시가 한 건일 때 해당 접수번호를 이어서 사용한다.
+- 기업의 주요 사업·제품·계약 목적 같은 질문은 공시 본문에서 찾는다. 보고서와 연도를 함께 지정하면 보고 대상 연도를, 접수일을 명시하면 공개 시점을 기준으로 찾는다. 뽑은 원문 대목과 출처를 함께 보여 준다.
 - **보정 반응**은 공시 당일과 다음 거래일의 코스피 대비 움직임을 동반 공시 모형으로 조정한 추정치다. 사례표에서 보정 전 코스피 대비 값도 확인할 수 있다. 특정 날짜나 기간으로 물으면 접수일로 사례를 고르고, 전체 기간의 추정 평균은 해당 기간의 답에 인용하지 않는다.
 - **실적 증감**은 `datasets_200.load_earnings_basis()`가 잠정실적 본문의 당기·전년동기 금액으로 붙인다. 분류 대조 중인 일부 공시 때문에 영업이익 증감별 추정 평균을 화면에서 보류한다.
 - 재무비율은 기준일까지 공개된 보고서에서 가져온다. 같은 기간 비교 표본 전체가 기준일까지 공개된 경우만 요청에 따라 상대점수와 순위를 안내한다.
@@ -134,7 +146,7 @@ streamlit run src/apps/disclosure_report/app.py
 ```bash
 python src/apps/disclosure_report/tests/test_plain.py       # 판정 기준·문장 틀 11개
 python src/apps/disclosure_report/tests/test_app.py         # 리포트 화면 7개
-python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화면 11개
+python src/apps/disclosure_report/tests/test_agent_page.py  # 에이전트 화면
 ```
 
 합성 산출물을 임시 폴더에 만들고 `DARTB_DATA`로 가리켜 돌립니다 — **드라이브 데이터 없이 CI에서도 같은 결과**가 나와야 합니다. 보는 것: 섹션이 다 뜨는지, 지표가 패널 값 그대로인지, 표본 부족을 경고하는지, 유사 사례 목록이 비교 집단과 같은지, 없는 접수번호에 오류를 보여 주는지.
