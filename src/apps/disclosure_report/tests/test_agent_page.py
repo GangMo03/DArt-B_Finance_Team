@@ -72,7 +72,7 @@ class AgentPage(unittest.TestCase):
         self.assertIn(f"{s['median_car'] * 100:+.2f}%", html)
         self.assertIn("금융감독원 공시 원문", self.text_of(at))
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
-        self.assertIn("+1.81%", self.text_of(at))
+        self.assertIn("+2.13%", self.text_of(at))  # 찐최종 공시 목록(2026-11-22) 기준 자사주 직접 취득 ③효과. 이전 목록 +1.81%
         self.assertIn("시장 대비 움직임은 +1%p", self.text_of(at))   # 하단 고지 2줄(주의 문구를 한 곳에 모았다)
 
     def test_본문은_질문한_회사와_보고기간의_원문에_연결한다(self):

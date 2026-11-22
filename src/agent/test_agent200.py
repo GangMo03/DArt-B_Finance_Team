@@ -61,7 +61,7 @@ print("라우팅·금지어 OK")
 eff = A.effects().set_index("셀코드")
 a = A.answer("유상증자 공시가 나오면 주가가 어떻게 반응했어?")
 assert "일반공모" not in a.summary, a.summary              # 8건 — 보고 대상 아님
-assert "-1.69%" in a.summary and "주주배정" in a.summary, a.summary
+assert "-1.75%" in a.summary and "주주배정" in a.summary, a.summary  # 찐최종 공시 목록(2026-11-22) 기준 주주배정 ③효과. 이전 목록 -1.69%
 assert int(eff.loc["SEO_RIGHTS", "보고단계_번호"]) == 1
 print("결론 ①만 OK")
 
