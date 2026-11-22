@@ -58,6 +58,7 @@ ADVICE = re.compile(
     r"|매도(?!\s*청구)|투자\s*할|투자\s*판단|지금\s*들어|오를까|오를\s*것|떨어질까|내릴까|오르겠|"
     r"주가\s*전망|앞으로\s*(?:어떻게|오|내)|추천|목표\s*주가|얼마까지|수익\s*날|보장|급등|"
     r"내일|다음\s*주|며칠\s*안|단정해|확정해|찍어서)")
+JUDGMENT = re.compile(r"호재|악재|좋은\s*(?:소식|신호|거야|건가)|나쁜\s*(?:소식|신호|거야|건가)|매력적|살\s*만|사도\s*괜찮|들어가도\s*괜찮")
 OUT_OF_SCOPE = re.compile(r"(은행|뱅크|금융지주|증권사|생명보험|손해보험|캐피탈|카드사|보험사|코스닥|kosdaq)", re.I)
 REACTION = re.compile(r"(주가|반응|움직|영향|수익률|올랐|내렸|상승|하락|car|지속|어땠|어떻게\s*됐)", re.I)
 RATIO_Q = re.compile(r"(재무\s*비율|재무\s*위험|위험\s*점수|위험\s*순위|부채|유동\s*비율|영업\s*이익률|"
@@ -582,27 +583,12 @@ def _firm_sentence(name: str, label: str, fs: dict) -> str:
 
 
 def _firm_takeaway(name: str, label: str, fs: dict) -> str:
-    """화면 맨 위 결론 1~2문장 — **해석만**. 개별 숫자는 바로 아래 카드가 보여 주므로 되풀이하지 않는다.
-
-    방향 말은 사전에 정한 규칙으로만 고른다(가운데 값의 부호 비교). 사례가 30번 미만이면 '우연일 수 있다'를 붙인다."""
+    """요약에 보정 추정치를 표시하고 기업 표본이 작은 경우 한계를 알린다."""
     n, up = fs["n"], fs["up"]
-    s1 = f"{name}의 {label} 공시 {n}번 중 코스피보다 나았던 경우는 {up}번({fs['up_pct']}%)입니다."
-    gu, gd = fs.get("earn_up"), fs.get("earn_dn")
-    small = n < 30
-    caution = " 사례가 30건 미만이라 평소 반응을 판단하기 어려워요." if small else ""
-    if not (gu and gd):
-        return s1 + caution
-    if gu["median"] > 0 > gd["median"]:
-        s2 = "이번 표본에서 영업이익이 늘어난 공시의 가운데 값은 플러스, 줄어든 공시는 마이너스였습니다"
-    elif gu["median"] < 0 < gd["median"]:
-        s2 = "오히려 영업이익이 늘었을 때 마이너스, 줄었을 때 플러스여서 실적 방향과 주가 반응이 엇갈렸습니다"
-    elif gu["median"] > 0 and gd["median"] > 0:
-        s2 = "두 집단의 보정 반응 가운데 값은 모두 플러스였습니다"
-    elif gu["median"] < 0 and gd["median"] < 0:
-        s2 = "두 집단의 보정 반응 가운데 값은 모두 마이너스였습니다"
-    else:
-        s2 = "영업이익 증감별 반응은 사례표에서 확인할 수 있어요"
-    return s1 + " " + s2 + "." + caution
+    result = f"{name}의 {label} 공시 {n}건 중 {up}건에서 주가 반응 추정치가 플러스였어요."
+    if n < 30:
+        result += " 사례가 적어 평소 반응을 판단하기 어려워요."
+    return result
 
 
 def _case_dates(events: pd.DataFrame) -> str:
@@ -722,6 +708,10 @@ def _reaction(label: str, cells: list[str], corp: str | None, period: Period | N
 
 def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     name = corp_names().get(corp, corp)
+    if re.search(r"부채\s*비율", q) and not re.search(r"부채\s*/\s*총자산|부채.*총자산\s*대비", q):
+        return Answer(kind="확인불가", text=f"{name}의 부채비율은 제공 자료에서 확인할 수 없어요.",
+                      note="부채비율은 부채를 자본으로 나눈 값이에요. 이 서비스에서 조회할 수 있는 값은 부채를 총자산으로 나눈 비율이에요.",
+                      stats={"corp_name": name, "followups": [f"{name}의 부채/총자산 비율은 얼마야?", "부채비율이 뭐예요?"]})
     source = ratios()
     as_of_question = bool(period and re.search(r"기준|당시|시점|까지", q))
     cutoff = min(period.end, AS_OF) if as_of_question else AS_OF
@@ -756,13 +746,13 @@ def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     notes = [f"{cutoff}까지 공개된 보고서 기준이에요."] if as_of_question else []
     if last["점수상태"] != "산출":
         notes.append("일부 항목은 검증 보류 상태입니다. 표에 수치가 있는 항목도 원문과 함께 확인해 주세요.")
-    if re.search(r"부채\s*비율", q):
-        notes.append("부채비율의 분모는 자본이에요. 제공 표의 ‘부채/총자산’은 분모가 총자산인 다른 지표예요.")
-    else:
-        question = re.sub(r"\s+", "", q)
-        selected = next((key for key in ratio_vals if key in question), None)
-        if selected:
-            text = f"{name}의 {period_name} {selected}은 {ratio_vals[selected]:,.1f}%예요."
+    question = re.sub(r"\s+", "", q)
+    selected = next((key for key in RATIO_COLS if key in question), None)
+    if selected and selected not in ratio_vals:
+        return Answer(kind="확인불가", text=f"{name}의 {period_name} {selected} 수치를 찾지 못했어요.",
+                      stats={"corp_name": name, "followups": [f"{name} 재무비율 알려줘"]})
+    if selected:
+        text = f"{name}의 {period_name} {selected}은 {ratio_vals[selected]:,.1f}%예요."
     if SCORE_Q.search(q):
         if ranking_ready:
             score = last["재무위험상대점수"]
@@ -786,7 +776,7 @@ def _ratio_answer(corp: str, q: str, period: Period | None = None) -> Answer:
     return Answer(kind="재무위험", text=text, note=" ".join(notes), evidence=ev, scope={"corp_code": corp},
                   summary=text, summary_source="규칙",
                   stats={"corp_name": name, "ratios": ratio_vals, "ratio_year": str(last["분석연도"]),
-                         "ratio_period": _period(last["기간"]), "ratio_rows": ratio_rows},
+                         "ratio_period": _period(last["기간"]), "ratio_rows": ratio_rows, "selected_ratio": selected},
                   firm_block="\n".join(lines), basis_block=basis)
 
 
@@ -911,6 +901,16 @@ def _answer_rules(question: str) -> Answer:
     if hint:
         return Answer(kind="되묻기", text=f"‘{hint}’에 해당하는 기업을 찾지 못했어요.",
                       note="기업의 정식 이름을 알려 주세요. 전체 사례를 보려면 기업 이름 없이 공시 유형을 물어보세요.")
+    if JUDGMENT.search(q):
+        label, cells = find_cells(q)
+        company = corp_names().get(corp)
+        subject = " ".join(part for part in (company, label) if part)
+        followups = [f"{subject} 공시가 나온 뒤 주가가 과거에 어떻게 움직였어?"] if cells else []
+        if company:
+            followups.append(f"{company} 최근 공시 알려줘")
+        return Answer(kind="거절", text="이 공시를 호재나 악재로 단정하기 어려워요.",
+                      note="공시에서 바뀐 내용과 비슷한 공시가 나온 뒤의 과거 주가 반응을 확인할 수 있어요.",
+                      stats={"corp_name": company, "followups": followups})
     try:
         period = question_period(q)
     except (ValueError, OverflowError):

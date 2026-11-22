@@ -112,7 +112,7 @@ a = A.answer("현대차 실적 공시가 나오면 주가가 어떻게 됐어?")
 s = a.stats
 fs, cases = s["firm_summary"], s["firm_cases"]
 assert a.summary.startswith("현대차의 잠정실적 공시"), a.summary           # 화면 맨 위: 해석 1~2문장
-assert f"{fs['up']}번({fs['up_pct']}%)" in a.summary and "200개" not in a.summary, a.summary
+assert f"{fs['n']}건 중 {fs['up']}건" in a.summary and "200개" not in a.summary, a.summary
 assert a.text.index("현대차") < a.text.index("200개 기업 전체"), a.text   # 채점용 핵심 진술은 숫자 전부
 assert fs["n"] == len(cases) == fs["up"] + fs["down"] >= 10, fs
 for word in ("CAR", "%p", "0과 구분", "표준오차"):
@@ -136,6 +136,16 @@ assert A.answer("삼성전자와 현대차 실적 공시 주가 반응", use_llm
 assert A.answer("공급계약 공시 영향이 얼마나 지속됐어?", use_llm=False).kind == "확인불가"
 assert A.answer("자사주 소각이 뭐야?", use_llm=False).kind == "용어설명"
 assert A.events()["event_date"].max() < __import__("pandas").Timestamp(A.AS_OF)
+assert A.answer("공시가 뭐예요?", use_llm=False).kind == "용어설명"
+assert A.answer("유상증자를 쉽게 설명해줘", use_llm=False).kind == "용어설명"
+for judgment in ("유상증자는 호재야?", "삼성전자 자사주 소각이면 좋은 소식이야?"):
+    assessed = A.answer(judgment, use_llm=False)
+    assert assessed.kind == "거절" and assessed.stats["followups"], assessed
+    assert not assessed.values and not assessed.stats.get("n_calc"), assessed
+mismatch = A.answer("아시아나항공 부채비율이 얼마야?", use_llm=False)
+assert mismatch.kind == "확인불가" and not mismatch.stats.get("ratios") and "자본으로" in mismatch.note
+focus = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=False)
+assert focus.stats["selected_ratio"] == "유동비율"
 print("소비자 질문 범위·용어·컷오프 OK")
 
 # --- 해설 모델 검사: 근거 밖 숫자·예측·연구용 표기를 거른다 (모델 호출 없음) -------------------

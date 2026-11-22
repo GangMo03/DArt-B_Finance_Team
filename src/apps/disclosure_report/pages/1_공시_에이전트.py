@@ -21,26 +21,31 @@ import agent200 as A  # noqa: E402
 LOG = logging.getLogger(__name__)
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
 
-# 사이드바 예시 질문 — 답 종류(이벤트반응·재무위험·사실조회·거절 2종)를 하나씩 보여 준다.
-# 버튼 글자는 사용자 말로 쓴다(이전의 "(유형 전체)"·"(거절합니다)" 같은 시험용 꼬리표는 뺐다).
-# 50개 기준 골든셋(eval/golden_set.jsonl)은 200개판과 맞지 않아 여기서 쓰지 않는다(ADR-031 4절).
-EXAMPLES = [   # 버튼 글자 = 실제로 묻는 문장 (누르면 똑같은 문장이 질문으로 들어간다)
-    "자사주 사들이면 주가 어땠어?",
-    "현대차 실적 발표 나오면 주가 어땠어?",
-    "아시아나항공 재무 상태 어때?",
-    "한국카본 계약금액 알려줘",
-    "유상증자하면 주가 떨어질까?",
-    "카카오뱅크 대출 잔액 알려줘",
-]
-
-REACTION_NOTE = ("공시 당일과 다음 거래일을 대상으로 계산해요. ‘보정 반응’은 주가 움직임을 코스피와 비교한 뒤 "
-                 "동반 공시의 영향을 모형으로 보정한 추정치예요. 양수여도 그날 실제 주가가 올랐다는 뜻은 아니에요.")
-FOOT = "과거 사례는 투자 권유가 아니에요."
+STARTERS = (
+    ("공시 용어부터 알아보기", "공시가 뭐예요?"),
+    ("공시에 적힌 금액 확인하기", "한국카본 계약금액 알려줘"),
+    ("공시 뒤 주가 움직임 보기", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
+    ("기업 재무비율 알아보기", "아시아나항공 재무 상태 어때?"),
+)
+REACTION_NOTE = (
+    "코스피는 코스피 시장의 주가 흐름을 보여주는 지수예요. "
+    "예를 들어 주가가 1% 내리고 코스피가 2% 내리면, 시장 대비 움직임은 +1%p예요. "
+    "이 화면의 추정치는 같은 시기에 나온 다른 공시의 영향도 통계 모형으로 조정한 값이에요. "
+    "가운데 값은 사례를 작은 값부터 줄 세웠을 때 중간에 있는 값이에요."
+)
+RATIO_HELP = {
+    "영업이익률": "매출 100원당 본업에서 남긴 이익이나 손실",
+    "매출성장률": "비교 기간에 비해 매출이 얼마나 늘거나 줄었는지",
+    "부채/총자산": "자산 100원당 부채가 몇 원인지",
+    "유동비율": "곧 갚아야 할 부채 100원당 단기에 쓸 수 있는 자산이 몇 원인지",
+    "영업현금흐름/총자산": "자산 100원당 본업에서 들어오고 나간 현금의 차이",
+    "현금성자산/총자산": "자산 100원당 현금과 현금으로 쉽게 바꿀 수 있는 자산",
+}
 
 # ── 디자인 토큰 — docs/design/gongsignal-ui/tokens.css (민주, PR #63 · v3) ─────────────
 # 예외 하나: 상승 빨강·하락 파랑. 토큰 문서는 "빨강·파랑을 쓰지 않는다"지만 2026-11-22 사용자 피드백
 # (숫자 대비가 없어 일일이 읽어야 한다)으로 경모가 결정했다. 색만으로 말하지 않게 ▲▼ 기호를 같이 붙인다.
-INK, SLATE, LINE, LIME, LIME_TEXT = "#0B1020", "#4A5163", "#E8E8E4", "#8BCB28", "#5E8A15"
+INK, SLATE, LINE, LIME = "#0B1020", "#4A5163", "#E8E8E4", "#8BCB28"
 UP, DOWN, NEUTRAL = "#D93025", "#1A73E8", "#9A9A96"      # 흰 배경 대비 4.6:1 · 4.5:1 (글자로 써도 된다)
 
 CSS = f"""
@@ -53,8 +58,8 @@ html, body, .stApp, .stMarkdown, button, input, textarea {{
   radial-gradient(34% 190px at 55% 0, rgba(92,120,255,.20), transparent 70%),
   radial-gradient(30% 170px at 92% 0, rgba(86,214,200,.22), transparent 70%), #FFFFFF;
   background-repeat: no-repeat; color: {INK}; }}
-.gs-label {{ font-size: 12px; font-weight: 700; letter-spacing: .02em; color: {LIME_TEXT}; margin: 12px 0 0; }}
-.gs-title {{ font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
+.gs-label {{ font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #4B7110; margin: 12px 0 0; }}
+.gs-title, .stMarkdown h3.gs-title {{ padding: 0; font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
 .gs-meta {{ font-size: 11.5px; color: {SLATE}; margin: 0 0 6px; }}
 .gs-summary {{ font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
   padding: 0 0 0 12px; margin: 0 0 4px; }}
@@ -64,9 +69,6 @@ html, body, .stApp, .stMarkdown, button, input, textarea {{
 .gs-card .lab {{ font-size: 12px; color: {SLATE}; }}
 .gs-card .val {{ overflow-wrap: anywhere; font-size: clamp(18px, 3vw, 24px); font-weight: 900; line-height: 1.2; }}
 .gs-card .sub {{ font-size: 11px; color: {SLATE}; }}
-.gs-gauge {{ display: flex; height: 22px; border-radius: 8px; overflow: hidden; background: #F2F4F7; margin: 2px 0 8px; }}
-.gs-gauge > div {{ min-width: 0; color: #FFFFFF; font-size: 12px; font-weight: 700; line-height: 22px; text-align: center;
-  white-space: nowrap; overflow: hidden; }}
 /* 후속 질문 버튼 글자가 '…'로 잘리지 않게 줄바꿈 허용 */
 .stButton button p {{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }}
 [data-testid="stMainBlockContainer"] {{ padding-top: 4rem; }}
@@ -97,18 +99,10 @@ def cards(*items: str) -> None:
     st.markdown('<div class="gs-grid">' + "".join(items) + "</div>", unsafe_allow_html=True)
 
 
-def gauge(above: int, other: int) -> None:
-    """표본 비율. 좁은 영역의 숫자는 바로 위 카드에서 읽을 수 있다."""
-    segments = "".join(f'<div style="flex:0 0 {pct}%;background:{color}">{str(pct) + "%" if pct >= 12 else ""}</div>'
-                       for pct, color in ((above, UP), (other, DOWN)) if pct)
-    st.markdown(f'<div class="gs-gauge" role="img" aria-label="코스피 대비 플러스 {above}%, '
-                f'같거나 낮음 {other}%">{segments}</div>', unsafe_allow_html=True)
-
-
 def section(label: str, title: str, chips: tuple = ()) -> None:
     """섹션 머리 — 라벨·제목 + 조건을 한 줄 글자로(알약 4개는 세로 자리를 많이 먹어 첫 화면을 밀어냈다)."""
     meta = f'<div class="gs-meta">{" · ".join(escape(c) for c in chips)}</div>' if chips else ""
-    st.markdown(f'<div class="gs-label">{escape(label)}</div><div class="gs-title">{escape(title)}</div>{meta}',
+    st.markdown(f'<div class="gs-label">{escape(label)}</div><h3 class="gs-title">{escape(title)}</h3>{meta}',
                 unsafe_allow_html=True)
 
 
@@ -155,6 +149,7 @@ def ask(question: str) -> dict:
         "cars": s.get("cars") or [],
         "ratios": s.get("ratios") or {}, "ratio_year": s.get("ratio_year"),
         "ratio_period": s.get("ratio_period") or "", "ratio_rows": s.get("ratio_rows") or [],
+        "selected_ratio": s.get("selected_ratio"), "followups": s.get("followups") or [],
         "values": r.values, "fields": r.fields,
         "sources": {e["rcept_no"]: e for e in r.evidence
                     if str(e.get("rcept_no")) in receipts},
@@ -188,16 +183,16 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
     bins = dict(start=lo, end=hi, size=(hi - lo) / 40 or 1)
     for sel, color, nm in (([v for v in pct if v > 0], UP, "더 오름"), ([v for v in pct if v <= 0], DOWN, "덜 오르거나 내림")):
         fig.add_histogram(x=sel, xbins=bins, marker_color=color, marker_line_width=0, name=nm, opacity=.85,
-                          hovertemplate="반응 %{x:.1f}%<br>%{y}건<extra></extra>")
+                          hovertemplate="반응 %{x:.1f}%p<br>%{y}건<extra></extra>")
     fig.update_layout(barmode="overlay")
     fig.add_vline(x=0, line_dash="dot", line_width=1,
                   annotation_text="시장과 같음(0%)", annotation_position="top")
     if median is not None:
         fig.add_vline(x=median * 100, line_width=2,
-                      annotation_text=f"가운데 값 {median * 100:+.2f}%", line_color=INK,
+                      annotation_text=f"가운데 값 {median * 100:+.2f}%p", line_color=INK,
                       annotation_position="top right")
     fig.update_layout(height=280, margin=dict(l=10, r=10, t=30, b=10),
-                      xaxis_title="동반 공시를 보정한 코스피 대비 반응 (%)",
+                      xaxis_title="동반 공시를 보정한 코스피 대비 반응 (%p)",
                       yaxis_title="사례 수", showlegend=False, bargap=0.02)
     st.plotly_chart(fig, width="stretch", key=key,
                     alt=f"{label} 과거 사례 {len(cars)}건의 누적 반응 분포 히스토그램")
@@ -219,16 +214,16 @@ def pattern_chart(cases: list, fs: dict, *, name: str, key: str):
                         marker=dict(size=13, color=[UP if v > 0 else DOWN for v in ys], opacity=.85,
                                     line=dict(width=2, color="#FFFFFF")),
                         customdata=[[c["event_date"], c["earn_text"] or c["title"]] for c in sel],
-                        hovertemplate="%{customdata[0]}<br>%{customdata[1]}<br>반응 %{x:+.2f}%<extra></extra>")
+                        hovertemplate="%{customdata[0]}<br>%{customdata[1]}<br>반응 %{x:+.2f}%p<extra></extra>")
         # 가운데 값은 에이전트가 낸 것을 그대로 쓴다(화면에서 계산하지 않는다)
         g_key = {"영업이익 늘었을 때": "earn_up", "영업이익 줄었을 때": "earn_dn"}.get(g)
         med = (fs[g_key]["median"] if g_key else fs["median"]) * 100
         fig.add_scatter(x=[med], y=[g], mode="markers", showlegend=False,
                         marker=dict(symbol="line-ns", size=26, line=dict(width=3, color=INK)),
-                        hovertemplate=f"{g} 가운데 값 %{{x:+.2f}}%<extra></extra>")
+                        hovertemplate=f"{g} 가운데 값 %{{x:+.2f}}%p<extra></extra>")
     fig.add_vline(x=0, line_width=1, line_dash="dot", line_color=NEUTRAL)
     fig.update_layout(height=90 + 60 * len(groups), margin=dict(l=10, r=10, t=10, b=10),
-                      xaxis=dict(title="동반 공시를 보정한 코스피 대비 반응 (%)",
+                      xaxis=dict(title="동반 공시를 보정한 코스피 대비 반응 (%p)",
                                  zeroline=False, gridcolor="#F0F0EC"),
                       yaxis=dict(autorange="reversed"), plot_bgcolor="#FFFFFF")
     st.plotly_chart(fig, width="stretch", key=key,
@@ -241,9 +236,17 @@ def _pc(x, d: int = 2) -> str:
 
 def next_questions(a: dict) -> list:
     """후속 질문 3개(설계 02 화면). 버튼 글자 = 실제 질문(사이드바와 같은 말투). 숫자를 만들지 않는다."""
+    if a["followups"]:
+        return a["followups"]
+    if a["term"] == "공시":
+        return ["잠정실적이 뭐예요?", "정정공시가 뭐예요?"]
+    if a["term"]:
+        return ["공시가 뭐예요?"]
     corp, cat = a["corp_name"], a["category"]
     out = []
     if corp:
+        if a["route"] == "되묻기":
+            return [f"{corp} 최근 공시 알려줘", f"{corp} 재무 상태 어때?"]
         if a["route"] != "재무위험":
             out.append(f"{corp} 재무 상태 어때?")
         if cat != "잠정실적":
@@ -262,8 +265,14 @@ def _source_link(receipt: str, source: dict) -> None:
     title = source.get("report_nm") or "공시 원문"
     title = re.sub(r"[\[\]\n|]", " ", str(title))
     date = re.match(r"^20\d{2}-\d{2}-\d{2}", str(source.get("rcept_dt") or ""))
-    st.markdown(f"[DART 원문 · {title}]({DART_URL.format(rcept_no=receipt)})"
-                + (f" · {date[0]}" if date else ""))
+    link_label = title + (f" · {date[0]}" if date else "")
+    st.markdown(f"금융감독원 공시 원문 · [{link_label}]({DART_URL.format(rcept_no=receipt)})")
+
+
+def show_followups(questions: list[str], slot: int) -> None:
+    for i, q in enumerate(questions):
+        if st.button(q, key=f"next_{slot}_{i}", width="stretch"):
+            st.session_state.pending = q
 
 
 def render(a: dict, slot: int, *, detailed: bool) -> None:
@@ -290,37 +299,38 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         if a["route"] == "재무위험":
             first = next(reversed(src))
         _source_link(first, src[first])
+    if not src and a["route"] == "확인불가" and a["followups"] == []:
+        st.markdown("[금융감독원에서 공시 직접 검색하기](https://dart.fss.or.kr/)")
     if a["plain_explanation"]:
         with st.expander("AI 용어 해설", expanded=detailed, icon=":material/auto_awesome:"):
             st.text(a["plain_explanation"])
 
     if is_reaction and a["n_calc"]:
         fs, cases, name = a["firm_summary"], a["firm_cases"], a["corp_name"]
-        st.caption(REACTION_NOTE)
+        st.caption("공시일이 거래일이면 그날부터, 휴장일이면 다음 거래일부터 이틀을 봤어요. "
+                   "코스피 흐름과 같은 시기의 다른 공시를 감안한 추정치예요. "
+                   "주가가 내려도 코스피보다 덜 내리면 비교값은 플러스일 수 있어요.")
         if a["earnings_review"]:
-            st.caption("일부 잠정실적의 영업이익 증감을 원문과 대조하고 있어요.")
+            st.caption("일부 실적 공시는 원문을 대조하고 있어 영업이익 증감별 평균은 보류했어요.")
         if fs.get("n"):
-            section("기업 사례", f"{name}의 {a['category']} 공시",
-                    tuple(filter(None, (a["firm_dates"], "접수일 기준", a["period_label"]))))
-            cards(card("코스피보다 나았던 경우", f"{fs['up']}번", f"{fs['n']}번 중 {fs['up_pct']}%", "up"),
-                  card("코스피와 같거나 낮았던 경우", f"{fs['down']}번", f"{fs['n']}번 중 {fs['down_pct']}%", "down"),
-                  card("가운데 값 (코스피 대비)", _pc(fs["median"]), "보정 반응", tone_of(fs["median"])))
-            gauge(fs["up_pct"], fs["down_pct"])
-            if fs["n"] < 30:
-                st.info("기업 사례가 30건 미만이에요. 숫자는 이 기업에서 관찰한 과거 사례에 한해 읽어 주세요.")
+            section("질문한 기업", f"{name}의 과거 사례",
+                    tuple(filter(None, (a["firm_dates"], "공시 접수일 기준", a["period_label"]))))
+            cards(card("반응 추정치가 플러스인 사례", f"{fs['n']}건 중 {fs['up']}건"),
+                  card("사례의 가운데 값", _pc(fs["median"]) + "p", "코스피와 다른 공시를 감안한 값",
+                       tone_of(fs["median"])))
             has_earn = any(c.get("earn_short") for c in cases)
             df = pd.DataFrame([{"접수일": c.get("filing_date") or None, "반응 기준 거래일": c["event_date"],
                                 "공시": c["title"],
                                 **({"영업이익 (전년 동기 대비)": c.get("earn_short") or None} if has_earn else {}),
-                                "보정 반응 (%)": None if c["car"] is None else round(c["car"] * 100, 2),
-                                "보정 전 코스피 대비 (%)": None if c["car_obs"] is None else round(c["car_obs"] * 100, 2),
+                                "보정 반응 (%p)": None if c["car"] is None else round(c["car"] * 100, 2),
+                                "보정 전 코스피 대비 (%p)": None if c["car_obs"] is None else round(c["car_obs"] * 100, 2),
                                 "원문": c["url"]} for c in cases])
             with st.expander("기업 사례와 DART 원문", expanded=detailed, icon=":material/table_rows:"):
-                st.dataframe(color_pct(df, ["보정 반응 (%)", "보정 전 코스피 대비 (%)"]), hide_index=True,
+                st.dataframe(color_pct(df, ["보정 반응 (%p)", "보정 전 코스피 대비 (%p)"]), hide_index=True,
                              width="stretch", key=f"firm_tbl_{slot}", height=min(360, 35 * (len(df) + 1) + 3),
                              column_config={"원문": st.column_config.LinkColumn(display_text="DART에서 보기"),
-                                            "보정 반응 (%)": st.column_config.NumberColumn(format="%+.2f"),
-                                            "보정 전 코스피 대비 (%)": st.column_config.NumberColumn(format="%+.2f")})
+                                            "보정 반응 (%p)": st.column_config.NumberColumn(format="%+.2f"),
+                                            "보정 전 코스피 대비 (%p)": st.column_config.NumberColumn(format="%+.2f")})
                 if any(c.get("earn_filled") for c in cases):
                     st.caption("일부 영업이익 증감은 1년 전 공시 금액과 비교했어요.")
                 pattern_chart(cases, fs, name=name, key=f"pattern_{slot}")
@@ -328,29 +338,28 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         section("전체 표본", "200개 기업 전체와 비교" if fs.get("n") else f"{a['category']} 공시의 과거 반응",
                 tuple(filter(None, (a["case_dates"], "접수일 기준", a["period_label"]))))
         if fs.get("n") and a["n_calc"] >= 30:
-            st.caption(f"전체 {a['n_calc']:,}건 · 코스피 대비 보정 반응의 가운데 값 {_pc(a['median_car'])}")
+            st.caption(f"전체 {a['n_calc']:,}건 · 보정 추정치의 가운데 값 {_pc(a['median_car'])}p")
         elif not fs.get("n"):
             up = a["pos_ratio"]
             median = a["median_car"]
             if a["n_calc"] >= 30:
                 cards(card("전체 사례 수", f"{a['n_calc']:,}건"),
-                      card("가운데 값 (코스피 대비)", _pc(median), "보정 반응", tone_of(median)),
-                      card("코스피보다 나았던 비율", f"{up:.0%}", "보정 반응이 플러스였던 사례"))
-                gauge(round(up * 100), 100 - round(up * 100))
-                st.caption(f"가운데 80%의 보정 반응이 {_pc(a['p10'])}에서 {_pc(a['p90'])} 사이였어요.")
+                      card("사례의 가운데 값", _pc(median) + "p", "코스피와 다른 공시를 감안한 값", tone_of(median)),
+                      card("반응 추정치가 플러스인 사례", f"{up:.0%}"))
+                st.caption(f"가운데 80%의 보정 반응이 {_pc(a['p10'])}p에서 {_pc(a['p90'])}p 사이였어요.")
                 with st.expander("반응 분포 그래프", expanded=detailed):
                     histogram(a["cars"], median=median, label=a["category"] or "", key=f"hist_{slot}")
             else:
                 st.info(f"전체 사례 {a['n_calc']:,}건. 30건 미만이어서 범위를 요약하기 어려워요.")
         if a["cell_rows"]:
             cdf = pd.DataFrame([{"공시 세부 유형": r["desc"], "사례 수": r["n_cases"],
-                                 "가운데 값 (코스피 대비, %)": None if r.get("median") is None else round(r["median"] * 100, 2),
+                                 "가운데 값 (코스피 대비, %p)": None if r.get("median") is None else round(r["median"] * 100, 2),
                                  "플러스 비율 (%)": r.get("pos_pct"), "읽는 법": r["verdict"]}
                                 for r in a["cell_rows"]])
             with st.expander("세부 유형별 비교", expanded=detailed):
-                st.dataframe(color_pct(cdf, ["가운데 값 (코스피 대비, %)"]), hide_index=True,
+                st.dataframe(color_pct(cdf, ["가운데 값 (코스피 대비, %p)"]), hide_index=True,
                              width="stretch", key=f"cells_{slot}",
-                             column_config={"가운데 값 (코스피 대비, %)": st.column_config.NumberColumn(format="%+.2f"),
+                             column_config={"가운데 값 (코스피 대비, %p)": st.column_config.NumberColumn(format="%+.2f"),
                                             "플러스 비율 (%)": st.column_config.NumberColumn(format="%d%%")})
         if a["effect_period"] and not a["has_significant"]:
             st.caption("전체 기간 검정에서 방향을 판단할 만한 차이가 확인되지 않았어요.")
@@ -363,11 +372,18 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
                     rn = entry["rcept_no"]
                     if rn in src:
                         _source_link(rn, src[rn])
-        st.caption(FOOT)
+        with st.expander("이 숫자는 어떻게 읽나요?", expanded=detailed):
+            st.write(REACTION_NOTE)
 
     if a["ratios"]:
         section("보고서 기준 재무비율", f"{a['ratio_year']}년 {a['ratio_period']}")
-        cards(*(card(k, f"{v:,.1f}%") for k, v in a["ratios"].items()))
+        focus = a["selected_ratio"]
+        if focus:
+            st.caption(RATIO_HELP[focus])
+            with st.expander("다른 재무비율"):
+                cards(*(card(k, f"{v:,.1f}%", RATIO_HELP[k]) for k, v in a["ratios"].items() if k != focus))
+        else:
+            cards(*(card(k, f"{v:,.1f}%", RATIO_HELP[k]) for k, v in a["ratios"].items()))
     if a["ratio_rows"]:
         with st.expander("이전 보고서의 재무비율", expanded=detailed):
             history = pd.DataFrame(a["ratio_rows"])
@@ -397,42 +413,39 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
                 st.text(a["basis_block"])
 
     nq = next_questions(a)
-    if nq:
+    if nq and a["route"] in ("되묻기", "거절", "확인불가", "용어설명"):
+        show_followups(nq, slot)
+    elif nq:
         with st.expander("이어서 물어보기"):
-            for i, q in enumerate(nq):
-                if st.button(q, key=f"next_{slot}_{i}", width="stretch"):
-                    st.session_state.pending = q
+            show_followups(nq, slot)
 
 
 # ── 화면 ────────────────────────────────────────────────────────────────────
 st.markdown(CSS, unsafe_allow_html=True)
 st.title("공시그널", anchor=False)
-st.caption("공시 원문, 과거 주가 반응, 기업 재무비율")
-
+st.session_state.setdefault("messages", [])
+st.session_state.setdefault("pending", None)
 with st.sidebar:
-    st.subheader("예시 질문", anchor=False)
-    for q in EXAMPLES:
-        if st.button(q, width="stretch", key=f"ex_{q}"):
-            st.session_state.pending = q
+    if st.session_state.messages and st.button("새 대화", width="stretch"):
+        st.session_state.messages = []
+        st.session_state.pending = None
+        st.rerun()
     with st.expander("데이터 범위"):
         st.markdown("- **2026년 10월 30일** 자료 기준\n"
                     "- 코스피 시총 상위 **200개** 비금융 기업\n"
                     "- 재무비율은 그중 195개 기업의 연간·상반기 보고서")
 
-st.session_state.setdefault("messages", [])
-st.session_state.setdefault("pending", None)
 if not st.session_state.messages:
-    st.markdown("#### 무엇을 확인하고 싶으세요?")
-    st.caption("기업 이름과 공시 유형을 함께 쓰면 해당 기업의 사례부터 볼 수 있어요. ‘유상증자가 뭐야?’처럼 용어도 물어보세요.")
-    for i, col in enumerate(st.columns(2)):
-        for q in EXAMPLES[i * 2:i * 2 + 2]:
-            if col.button(q, width="stretch", key=f"home_{q}"):
-                st.session_state.pending = q
+    st.markdown("### 무엇을 알아볼까요?")
+    for column, pair in zip(st.columns(2), (STARTERS[:2], STARTERS[2:])):
+        for label, question in pair:
+            if column.button(label, width="stretch", help=question, key=f"start_{label}"):
+                st.session_state.pending = question
 
 with (st.bottom if hasattr(st, "bottom") else st.container()):
-    detailed = st.segmented_control("설명 수준", ["간단히", "자세히"], default="간단히",
-                                  key="answer_detail", label_visibility="collapsed") == "자세히"
-    typed = st.chat_input(f"예: {EXAMPLES[1]}")
+    detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히",
+                                  key="answer_detail") == "자세히"
+    typed = st.chat_input("기업 이름이나 궁금한 공시 용어를 입력하세요")
 
 for slot, m in enumerate(st.session_state.messages):
     with st.chat_message(m["role"]):
@@ -446,9 +459,11 @@ for slot, m in enumerate(st.session_state.messages):
 prompt = typed or st.session_state.pending
 st.session_state.pending = None
 if prompt:
-    previous = next((m["answer"]["corp_name"] for m in reversed(st.session_state.messages)
-                     if m["role"] == "assistant" and m["answer"]["corp_name"]), None)
-    target = re.match(r"^(?:그럼\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    last = st.session_state.messages[-1] if st.session_state.messages else {}
+    previous = last.get("answer", {}).get("corp_name")
+    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    if not target:
+        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
     query = f"{previous} {target[1]}" if previous and target else prompt
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):

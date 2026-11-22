@@ -64,14 +64,14 @@ class AgentPage(unittest.TestCase):
         at = self.ask(Q_TYPE)
         s = A.answer(Q_TYPE).stats
         html = self.html_of(at)
-        for lab in ("전체 사례 수", "가운데 값 (코스피 대비)", "코스피보다 나았던 비율"):
+        for lab in ("전체 사례 수", "사례의 가운데 값", "반응 추정치가 플러스인 사례"):
             self.assertIn(lab, html)
         self.assertIn(f"{s['n_calc']:,}건", html)                 # 화면 숫자 = 에이전트 숫자
         self.assertIn(f"{s['median_car'] * 100:+.2f}%", html)
-        self.assertIn("DART 원문", self.text_of(at))
+        self.assertIn("금융감독원 공시 원문", self.text_of(at))
         self.assertTrue(at.get("plotly_chart"), "분포 히스토그램이 없다")
         self.assertIn("+1.81%", self.text_of(at))
-        self.assertIn("투자 권유가 아니에요", self.text_of(at))   # 하단 고지 2줄(주의 문구를 한 곳에 모았다)
+        self.assertIn("시장 대비 움직임은 +1%p", self.text_of(at))   # 하단 고지 2줄(주의 문구를 한 곳에 모았다)
 
     @staticmethod
     def html_of(at) -> str:
@@ -83,22 +83,20 @@ class AgentPage(unittest.TestCase):
         at = self.ask(q)
         fs = A.answer(q, use_llm=False).stats["firm_summary"]
         html = self.html_of(at)
-        self.assertLess(html.index("코스피보다 나았던 경우"), html.index("200개 기업 전체와 비교"))   # 기업이 먼저
+        self.assertLess(html.index("반응 추정치가 플러스인 사례"), html.index("200개 기업 전체와 비교"))   # 기업이 먼저
         self.assertNotIn("전체 사례 수", html)          # 기업 질문에선 200개 전체 큰 카드를 다시 그리지 않는다
         self.assertIn("기업 사례와 DART 원문", "\n".join(e.label for e in at.expander))  # 사례 표는 접어 둔다
-        self.assertIn(f"▲ {fs['up']}번", html)                                       # 오른 날 = 빨강 ▲
-        self.assertIn("#D93025", html)
-        self.assertIn("gs-gauge", html)                                              # 7 대 12 비율 막대
-        self.assertIn("(코스피 대비)", html)                                          # 큰 숫자에 기준을 붙인다
+        self.assertIn(f"{fs['n']}건 중 {fs['up']}건", html)
+        self.assertIn("코스피와 다른 공시를 감안한 값", html)
+        self.assertTrue(any("주가가 내려도 코스피보다 덜 내리면" in c.value for c in at.caption))
         summ = next(str(m.value) for m in at.markdown if "gs-summary" in str(m.value))
         self.assertNotIn(f"{fs['median'] * 100:+.2f}%", summ)                         # 요약은 숫자 나열을 하지 않는다
         self.assertGreaterEqual(len(at.get("plotly_chart")), 1)                     # 패턴 점 그림이 카드 바로 아래
         self.assertTrue(at.button, "후속 질문 버튼이 없다")
-        self.assertIn("투자 권유가 아니에요", self.text_of(at))
-        self.assertIn(f"{fs['n']}번 중 {fs['down_pct']}%", html)                       # 카드 좌우 대칭
+        self.assertIn("시장 대비 움직임은 +1%p", self.text_of(at))
         self.assertNotIn("SIGNAL", html)                                              # 라벨은 한국어
-        self.assertIn("보정한 추정치", self.text_of(at))
-        cells = next(d.value for d in at.dataframe if "가운데 값 (코스피 대비, %)" in list(getattr(d.value, "data", d.value).columns))
+        self.assertIn("통계 모형으로 조정한 값", self.text_of(at))
+        cells = next(d.value for d in at.dataframe if "가운데 값 (코스피 대비, %p)" in list(getattr(d.value, "data", d.value).columns))
         cells = getattr(cells, "data", cells)
         self.assertNotIn("이 평균을 믿을 만한가", list(cells.columns))              # 판정 문구는 연구용 상세로
         firm_tbl = at.dataframe[0].value
@@ -135,7 +133,7 @@ class AgentPage(unittest.TestCase):
         self.assertTrue(at.dataframe, "연도별 추이 표가 없다")
         self.assertIn("영업이익률", list(at.dataframe[0].value.columns))
         self.assertNotIn("1위", self.text_of(at))
-        first = next(m.value for m in at.markdown if "DART 원문 ·" in m.value)
+        first = next(m.value for m in at.markdown if "금융감독원 공시 원문" in m.value)
         self.assertIn("2026 반기", first)
 
     def test_용어와_답변_범위를_표시한다(self):
@@ -143,7 +141,7 @@ class AgentPage(unittest.TestCase):
         self.assertIn("회사가 보유한 자사주를 없애는", self.text_of(term))
         dated = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
         self.assertIn("2025-10-30 · 접수일 기준", self.text_of(dated))
-        self.assertIn("1번 중", self.text_of(dated))
+        self.assertIn("1건 중", self.text_of(dated))
         self.assertNotIn("유형별 검정 기간", self.text_of(dated))
 
     def test_후속_질문에서_회사_맥락을_이어간다(self):
@@ -151,7 +149,7 @@ class AgentPage(unittest.TestCase):
         at.chat_input[0].set_value("그 회사 재무 상태는?").run()
         self.assertFalse(at.exception, at.exception)
         self.assertIn("현대차 기준으로 확인했어요", self.text_of(at))
-        self.assertIn("DART 원문 ·", self.text_of(at))
+        self.assertIn("금융감독원 공시 원문", self.text_of(at))
 
     def test_사이드바가_200개_기준이다(self):
         at = self.AppTest.from_file(str(PAGE), default_timeout=180).run()
@@ -171,9 +169,21 @@ class AgentPage(unittest.TestCase):
         side = "\n".join(str(m.value) for m in at.sidebar.markdown) + "\n".join(b.label for b in at.sidebar.button)
         for dev in ("research/", ".csv", "승문", "(거절합니다)", "(유형 전체)", "(기업 사례)"):
             self.assertNotIn(dev, side)
-        # 버튼을 누르면 버튼 글자 그대로 질문이 들어간다
-        at.sidebar.button[1].click().run()
-        self.assertEqual(at.chat_message[0].markdown[0].value, at.sidebar.button[1].label)
+        at.button(key="start_공시 용어부터 알아보기").click().run()
+        self.assertEqual(at.chat_message[0].markdown[0].value, "공시가 뭐예요?")
+        self.assertIn("회사", self.text_of(at))
+        self.assertTrue(any(b.label == "잠정실적이 뭐예요?" for b in at.button))
+
+    def test_호재_질문에서_과거_자료를_바로_판정으로_꺼내지_않는다(self):
+        at = self.ask("유상증자는 호재야?")
+        self.assertFalse(at.get("plotly_chart"))
+        self.assertTrue(any("과거에 어떻게 움직였어?" in button.label for button in at.button))
+
+    def test_모르는_분모와_확인한_지표를_구별한다(self):
+        at = self.ask("아시아나항공 부채비율이 얼마야?")
+        self.assertIn("부채를 자본으로 나눈 값", self.text_of(at))
+        self.assertNotIn("98.2%", self.text_of(at))
+        self.assertTrue(any("부채/총자산" in button.label for button in at.button))
 
 
 if __name__ == "__main__":
