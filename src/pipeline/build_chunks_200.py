@@ -9,9 +9,12 @@
 **원문 ZIP → `dart_parse.parse_zip` → 청크 정책 v3(`dart_parse.make_chunks`)** 로 50개판과 같은
 방식의 청크를 200개 기업 공시에 대해 만든다. 파서·청크 규칙을 새로 쓰지 않는다(재파싱 결과와 같게).
 
-    # 1) 원문 ZIP이 폴더에 있을 때 (수집자 PC·드라이브 동기화 폴더). 하위 폴더까지 찾는다
-    python src/pipeline/build_chunks_200.py --zip-dir "G:/내 드라이브/학술제/dart_dataset_final"
-    # 2) 없으면 OpenDART에서 받는다 (환경변수 DART_API_KEY 필요, 하루 20,000건 한도 → 이어 받기)
+    # 1) 팀 드라이브에서 (기본 경로 — 2022~2026 연도·회사 폴더의 원문 ZIP)
+    python src/pipeline/drive_zips.py --index                 # 한 번: 접수번호 → 파일 ID 목록 (약 1분 30초)
+    python src/pipeline/build_chunks_200.py --drive
+    # 2) 원문 ZIP이 로컬 폴더에 있을 때 (하위 폴더까지 찾는다)
+    python src/pipeline/build_chunks_200.py --zip-dir "G:/내 드라이브/DArtB 200/2024"
+    # 3) 드라이브에도 없는 공시만 OpenDART에서 (환경변수 DART_API_KEY, 하루 20,000건 한도 → 이어 받기)
     python src/pipeline/build_chunks_200.py --api --scope in_scope
     # 상태만
     python src/pipeline/build_chunks_200.py --check
@@ -119,7 +122,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="200개 기업 공시 본문 청크 만들기")
     ap.add_argument("--scope", choices=("in_scope", "golden", "all"), default="in_scope")
     ap.add_argument("--zip-dir", action="append", default=[], help="원문 ZIP 폴더 (여러 번 가능, 하위 폴더 포함)")
-    ap.add_argument("--api", action="store_true", help="폴더에 없으면 OpenDART document.xml로 받는다 (DART_API_KEY)")
+    ap.add_argument("--drive", action="store_true",
+                    help="팀 드라이브 원문 ZIP(drive_zips.py 목록)에서 받는다 — 기본 경로")
+    ap.add_argument("--api", action="store_true", help="폴더·드라이브에 없으면 OpenDART document.xml로 받는다 (DART_API_KEY)")
     ap.add_argument("--limit", type=int, help="이번에 처리할 최대 공시 수")
     ap.add_argument("--redo-failed", action="store_true")
     ap.add_argument("--check", action="store_true", help="받지 않고 상태만")
@@ -150,7 +155,30 @@ def main(argv=None) -> int:
     if a.limit:
         todo = todo.head(a.limit)
 
-    zidx = zip_index(a.zip_dir + ([str(zips_dir)] if zips_dir.exists() else []))
+    drive_zip_dir = root / "raw_200" / "zips"
+    if a.drive:
+        # 팀 드라이브(drive_files.json `folder`)에서 필요한 ZIP만 병렬로 받는다 — 목록은 drive_zips --index
+        import drive_zips as DZ  # noqa: PLC0415
+        didx = DZ.load_index(root).get("files", {})
+        if not didx:
+            raise SystemExit("드라이브 ZIP 목록이 없습니다 — python src/pipeline/drive_zips.py --index")
+        need = [r for r in todo["rcept_no"] if r in didx and not (drive_zip_dir / f"{r}.zip").exists()]
+        print(f"드라이브에서 받을 ZIP {len(need):,}건 (목록에 없는 {int((~todo['rcept_no'].isin(didx)).sum()):,}건은 no_zip)")
+        from concurrent.futures import ThreadPoolExecutor  # noqa: PLC0415
+
+        def _dl(r):
+            try:
+                DZ.download(r, didx[r]["id"], drive_zip_dir)
+                return None
+            except Exception as e:  # noqa: BLE001
+                return f"{r}: {e}"
+        with ThreadPoolExecutor(8) as ex:
+            for k, err in enumerate(ex.map(_dl, need), 1):
+                if err:
+                    print("  받기 실패", err[:160])
+                if k % 1000 == 0:
+                    print(f"  받기 {k:,}/{len(need):,}", flush=True)
+    zidx = zip_index(a.zip_dir + [str(d) for d in (zips_dir, drive_zip_dir) if d.exists()])
     client = None
     if a.api:
         key = os.environ.get("DART_API_KEY")
