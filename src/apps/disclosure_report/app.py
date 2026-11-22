@@ -78,7 +78,7 @@ html, body, .stApp, .stMarkdown, button, input, textarea {{
 .gs-title, .stMarkdown h3.gs-title {{ padding: 0; font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
 .gs-meta {{ font-size: 11.5px; color: {SLATE}; margin: 0 0 6px; }}
 .gs-excerpt {{ white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin-bottom: .5rem; }}
-.gs-summary {{ font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
+.gs-summary {{ white-space: pre-line; font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
   padding: 0 0 0 12px; margin: 0 0 4px; }}
 .gs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr)); gap: 8px; margin: 4px 0 6px; }}
 .gs-card {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 13px;
@@ -160,6 +160,8 @@ def ask(question: str) -> dict:
         "firm_cases": s.get("firm_cases") or [], "firm_summary": s.get("firm_summary") or {},
         "cell_rows": s.get("cell_rows") or [],
         "plain_explanation": s.get("plain_explanation"),
+        "glossary_examples": s.get("glossary_examples") or [],
+        "event_case": s.get("event_case"), "adjusted_pp": s.get("adjusted_pp"),
         "term": s.get("term"), "period_label": s.get("period_label"), "case_dates": s.get("case_dates"),
         "firm_dates": s.get("firm_dates"), "effect_period": s.get("effect_period"),
         "has_significant": s.get("has_significant"), "earnings_review": s.get("earnings_review"),
@@ -174,10 +176,10 @@ def ask(question: str) -> dict:
         "checks": _checks(cat),
         "cars": s.get("cars") or [],
         "ratios": s.get("ratios") or {}, "ratio_year": s.get("ratio_year"),
-        "ratio_period": s.get("ratio_period") or "", "ratio_annualized": s.get("ratio_annualized"),
-        "ratio_rows": s.get("ratio_rows") or [],
+        "ratio_period": s.get("ratio_period") or "", "ratio_rows": s.get("ratio_rows") or [],
         "selected_ratio": s.get("selected_ratio"), "followups": s.get("followups") or [],
         "ratio_pct": s.get("ratio_pct") or {}, "ratio_n": s.get("ratio_n"),
+        "ratio_annualized": s.get("ratio_annualized"),
         "plain_label": s.get("plain_label") or cat, "term_note": s.get("term_note"),
         "values": r.values, "fields": r.fields, "excerpts": s.get("excerpts") or [],
         "sources": {e["rcept_no"]: e for e in r.evidence
@@ -287,10 +289,18 @@ def _source_link(receipt: str, source: dict) -> None:
     st.markdown(f"금융감독원 공시 원문 · [{link_label}]({DART_URL.format(rcept_no=receipt)})")
 
 
+def queue_question(question: str) -> None:
+    st.session_state.pending = question
+
+
+def clear_chat() -> None:
+    st.session_state.messages = []
+    st.session_state.pending = None
+
+
 def show_followups(questions: list[str], slot: int) -> None:
     for i, q in enumerate(questions):
-        if st.button(q, key=f"next_{slot}_{i}", width="stretch"):
-            st.session_state.pending = q
+        st.button(q, key=f"next_{slot}_{i}", width="stretch", on_click=queue_question, args=(q,))
 
 
 def render(a: dict, slot: int, *, detailed: bool) -> None:
@@ -308,6 +318,8 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         st.markdown(f'<div class="gs-summary">{escape(a["summary"])}</div>', unsafe_allow_html=True)
     elif not a["refused"] and a["text"]:
         st.write(a["text"])
+    if a["event_case"] and a["adjusted_pp"]:
+        st.caption(f"같은 시기의 다른 공시를 감안한 추정치는 {a['adjusted_pp']}예요.")
     if a["note"]:
         st.caption(a["note"])
     if a.get("term_note") and not a["term"]:
@@ -315,6 +327,12 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         word, meaning = a["term_note"]
         st.markdown(f'<div class="gs-term"><b>{escape(word)}</b> · {escape(meaning)}</div>',
                     unsafe_allow_html=True)
+    if a["glossary_examples"]:
+        with st.expander("용어집 예시로 이해하기", expanded=detailed):
+            for term, example in a["glossary_examples"]:
+                if len(a["glossary_examples"]) > 1:
+                    st.caption(term)
+                st.markdown(example)
 
     src = a["sources"]
     if a["excerpts"]:
@@ -325,7 +343,7 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
             rn = excerpt["rcept_no"]
             if rn in src:
                 _source_link(rn, src[rn])
-    elif src and a["route"] in ("사실조회", "재무위험", "확인불가", "되묻기"):
+    elif src and (a["event_case"] or a["route"] in ("사실조회", "재무위험", "확인불가", "되묻기")):
         first = next(iter(src))
         if a["route"] == "재무위험":
             first = next(reversed(src))
@@ -336,9 +354,9 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
             _source_link(first, src[first])
     if not src and a["route"] == "확인불가" and a["followups"] == []:
         st.markdown("[금융감독원에서 공시 직접 검색하기](https://dart.fss.or.kr/)")
-    if a["plain_explanation"]:
-        with st.expander("AI 용어 해설", expanded=detailed, icon=":material/auto_awesome:"):
-            st.text(a["plain_explanation"])
+    if a["plain_explanation"] and a["plain_explanation"] != a["summary"]:
+        st.markdown("**쉽게 읽는 법**")
+        st.markdown(f'<div class="gs-excerpt">{escape(a["plain_explanation"])}</div>', unsafe_allow_html=True)
 
     if is_reaction and a["n_calc"]:
         fs, cases, name = a["firm_summary"], a["firm_cases"], a["corp_name"]
@@ -476,12 +494,42 @@ st.markdown(TAGLINE)
 st.session_state.setdefault("messages", [])
 st.session_state.setdefault("pending", None)
 with st.sidebar:
-    if st.session_state.messages and st.button("새 대화", width="stretch"):
-        st.session_state.messages = []
-        st.session_state.pending = None
-        st.rerun()
     detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히", key="answer_detail",
                                     help="자세히: 표·원문 목록을 펼치고 연구용 상세도 보여 줘요. 숫자는 같아요.") == "자세히"
+with (st.bottom if hasattr(st, "bottom") else st.container()):
+    # 고지를 입력창 **위**에 둔다 — 아래에 두면 Streamlit이 입력창을 세로로 크게 늘렸다(2026-11-22 실측)
+    st.markdown(f'<div class="gs-foot">{DISCLAIMER}</div>', unsafe_allow_html=True)
+    typed = st.chat_input("기업 이름과 궁금한 공시 내용을 물어보세요")
+
+prompt = typed or st.session_state.pending
+st.session_state.pending = None
+if prompt:
+    last = st.session_state.messages[-1] if st.session_state.messages else {}
+    last_answer = last.get("answer") or {}
+    previous = last_answer.get("corp_name")
+    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    if not target:
+        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
+    query = f"{previous} {target[1]}" if previous and target else prompt
+    context = previous if query != prompt else None
+    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*공시(?:에서|의|는|에)?\s*(.+)$", prompt)
+    sources = last_answer.get("sources", {})
+    if ref and last_answer.get("route") == "사실조회" and len(sources) == 1:
+        receipt, source = next(iter(sources.items()))
+        query = f"{receipt} {ref[1]}"
+        context = source.get("report_nm") or receipt
+    st.session_state.messages.append({"role": "user", "content": prompt})
+    with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
+        try:
+            answer = ask(query)
+        except Exception:
+            LOG.exception("공시 에이전트 답변 실패")
+            answer = None
+    st.session_state.messages.append({"role": "assistant", "answer": answer, "context": context})
+
+with st.sidebar:
+    if st.session_state.messages:
+        st.button("새 대화", width="stretch", on_click=clear_chat)
     with st.expander("데이터 범위"):
         st.markdown("- **2026년 10월 30일** 자료 기준\n"
                     "- 코스피 시총 상위 **200개** 비금융 기업\n"
@@ -491,59 +539,16 @@ if not st.session_state.messages:
     st.markdown("##### 이렇게 물어보세요")
     for column, pair in zip(st.columns(2), (STARTERS[::2], STARTERS[1::2])):
         for label, question in pair:
-            if column.button(question, width="stretch", help=label, key=f"start_{label}"):
-                st.session_state.pending = question
+            column.button(question, width="stretch", help=label, key=f"start_{label}",
+                          on_click=queue_question, args=(question,))
 
-with (st.bottom if hasattr(st, "bottom") else st.container()):
-    st.markdown(f'<div class="gs-foot">{DISCLAIMER}</div>', unsafe_allow_html=True)
-    typed = st.chat_input("기업 이름과 궁금한 공시 내용을 물어보세요")
-
-for slot, m in enumerate(st.session_state.messages):
-    with st.chat_message(m["role"]):
-        if m["role"] == "user":
-            st.write(m["content"])
-        elif m.get("error"):
-            st.error(m["error"])
+for slot, message in enumerate(st.session_state.messages):
+    with st.chat_message(message["role"]):
+        if message["role"] == "user":
+            st.write(message["content"])
+        elif message["answer"] is None:
+            st.error("지금은 답변을 불러오기 어려워요. 질문을 조금 바꿔 보거나 잠시 후 다시 시도해 주세요.")
         else:
-            if m.get("context"):
-                st.caption(f"{m['context']} 기준으로 확인했어요.")
-            render(m["answer"], slot, detailed=detailed)
-
-prompt = typed or st.session_state.pending
-st.session_state.pending = None
-if prompt:
-    last = st.session_state.messages[-1] if st.session_state.messages else {}
-    previous = last.get("answer", {}).get("corp_name")
-    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
-    if not target:
-        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
-    query = f"{previous} {target[1]}" if previous and target else prompt
-    context = previous if query != prompt else None
-    last_answer = last.get("answer", {})
-    ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*공시(?:에서|의|는|에)?\s*(.+)$", prompt)
-    sources = last_answer.get("sources", {})
-    if ref and last_answer.get("route") == "사실조회" and len(sources) == 1:
-        receipt, source = next(iter(sources.items()))
-        query = f"{receipt} {ref[1]}"
-        context = source.get("report_nm") or receipt
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.write(prompt)
-    with st.chat_message("assistant"):
-        with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
-            try:
-                a = ask(query)
-            except Exception:
-                LOG.exception("공시 에이전트 답변 실패")
-                a = None
-        if a is None:
-            msg = "지금은 답변을 불러오기 어려워요. 질문을 조금 바꿔 보거나 잠시 후 다시 시도해 주세요."
-            st.error(msg)
-            st.session_state.messages.append({"role": "assistant", "error": msg})
-        else:
-            if context:
-                st.caption(f"{context} 기준으로 확인했어요.")
-            render(a, len(st.session_state.messages), detailed=detailed)
-            st.session_state.messages.append({"role": "assistant", "answer": a,
-                                              "context": context})
-            st.rerun()
+            if message["context"]:
+                st.caption(f"{message['context']} 기준으로 확인했어요.")
+            render(message["answer"], slot, detailed=detailed)

@@ -70,6 +70,7 @@ def main(argv=None) -> int:
     ap.add_argument("--golden", default=str(GOLDEN))
     ap.add_argument("--out", required=True)
     ap.add_argument("--detail")
+    ap.add_argument("--with-llm", action="store_true", help="설정된 API로 보충 설명을 만들고 detail에 별도 출력")
     a = ap.parse_args(argv)
 
     import agent200 as A2
@@ -79,10 +80,11 @@ def main(argv=None) -> int:
     for i, g in enumerate(golden, 1):
         t0 = time.time()
         try:
-            r = A2.answer(g["question"])
+            r = A2.answer(g["question"], use_llm=None if a.with_llm else False)
             body, kind, cites = r.text, r.kind, r.citations()
             nums = numbers_of(r)
-            det = {"route": kind, "stage": r.stage, "full_text": str(r)}
+            det = {"route": kind, "stage": r.stage, "full_text": str(r),
+                   "explanation": (r.stats or {}).get("plain_explanation")}
         except Exception as e:                       # noqa: BLE001 — 한 문항이 터져도 나머지는 받는다
             body, kind, cites, nums = f"[오류] {type(e).__name__}: {e}", "오류", [], {}
             det = {"route": "오류", "stage": "", "full_text": body}

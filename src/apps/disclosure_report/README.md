@@ -37,7 +37,23 @@ $env:DARTB_DATA = Join-Path $PWD 'data/DArtB_공시데이터'
 .\.venv\Scripts\python.exe src/pipeline/build_chunks_200.py --receipt 20260420800684
 ```
 
-키가 없어도 모든 기능이 작동합니다. 규칙 답변만으로 시연하려면 실행 전 `$env:DARTB_NO_LLM = '1'`. AI 용어 해설을 쓰려면 `requirements-llm.txt`를 추가 설치하고 `.env`에 `MODEL_EXPLAIN`과 공급자 키를 둡니다.
+본문 검색 자료가 없거나 원문을 확보하지 못한 공시는 조회 범위와 DART 링크를 보여 줍니다. 날짜를 모르는 경우에는 기업 이름과 궁금한 항목을, 날짜를 아는 경우에는 접수일 또는 접수번호를 넣으면 조회 범위를 좁힐 수 있습니다. 키가 없어도 모든 기능이 작동합니다.
+
+### 발급받은 API 키로 쉬운 해설 켜기
+
+리포지터리 루트의 `.env`에 공급자 하나를 설정합니다. 예를 들어 OpenAI 키를 발급받았다면 `MODEL_EXPLAIN=openai`와 `OPENAI_API_KEY=` 뒤에 키를 입력합니다. Anthropic은 `anthropic`과 `ANTHROPIC_API_KEY`, Gemini는 `google`과 `GEMINI_API_KEY`를 사용합니다. 계정에서 모델을 지정해야 하면 `MODEL_EXPLAIN=공급자:모델ID` 형식으로 설정할 수 있습니다. `.env`의 기존 데이터 경로와 다른 설정은 유지하세요.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
+.\.venv\Scripts\python.exe src/agent/llm.py --probe
+.\.venv\Scripts\python.exe src/agent/plain_answer.py "유상증자와 무상증자는 뭐가 달라?"
+```
+
+`--probe`는 키의 존재와 SDK 설치 여부를 확인하고, 마지막 명령은 실제 공급자에 요청 한 건을 보냅니다. 도구가 고른 사실·수치·DART 링크는 기본 답변에 표시하고, 검증을 통과한 해설은 따로 표시합니다. 키가 없거나 해설 요청이 지연되면 기본 답변을 제공합니다. 기본 답변만 쓰려면 `.env`에 `DARTB_NO_LLM=1`을 설정합니다.
+
+- 팀이 확정한 [소비자 용어집](../../../docs/dictionary/공시용어_설명.md)으로 용어 정의와 비교, 예시를 제공합니다. 해설 요청에는 관련 용어 정의와 질문 종류만 보내며, 골든셋 정답은 채점에서만 읽습니다.
+- 날짜나 접수번호를 넣은 주가 질문은 해당 공시의 이틀간 코스피 대비 움직임과 동반 공시 보정 추정치를 구분해 표시합니다. 공시 여러 건이 매칭되면 선택할 수 있게 합니다.
 
 ## 화면 구성
 
@@ -88,3 +104,5 @@ python src/apps/disclosure_report/tests/test_app.py     # 화면 15개
 화면 테스트는 50개 데이터를 없는 경로(`DARTB_DATA`)로 가리고 돕니다 — 드라이브 데이터 없이 CI에서도 같은 결과가 나와야 합니다.
 보는 것: 요약 숫자 = 카드 숫자 = 에이전트 숫자, 용어 풀이·고정 고지·위치 막대가 있는지, 30건 미만 기업 카드에 색·화살표가 없는지,
 예측·범위 밖 거절, 금지 표현, 같은 질문 두 번(자동 ID 충돌), "자사주가 뭐예요?" 버튼이 멈추지 않는지.
+
+200개 에이전트의 골든셋 채점은 `python eval/run_agent200_predictions.py --out data/agent200_predictions.jsonl` 후 `python eval/score.py --pred data/agent200_predictions.jsonl --scope all --include-unverified`로 실행합니다. `data/`는 먼저 만들어 둡니다. `--with-llm --detail data/agent200_detail.jsonl`을 함께 쓰면 해설은 별도로 확인할 수 있습니다.

@@ -152,6 +152,13 @@ mismatch = A.answer("아시아나항공 부채비율이 얼마야?", use_llm=Fal
 assert mismatch.kind == "확인불가" and not mismatch.stats.get("ratios") and "자본으로" in mismatch.note
 focus = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=False)
 assert focus.stats["selected_ratio"] == "유동비율"
+assert A.answer("주식 소각이 뭔 뜻이야?", use_llm=False).kind == "용어설명"
+assert A.answer("재무제표에서 유동비율이 무슨 말이야?", use_llm=False).kind == "용어설명"
+assert A.answer("삼성전자 20251030800331 공시 뒤 주가 반응", use_llm=False).kind == "확인불가"
+by_receipt = A.answer("20251030800331 공시 뒤 주가 반응", use_llm=False)
+assert by_receipt.kind == "이벤트반응" and by_receipt.citations() == ["20251030800331"]
+assert "관측 기간 2025-10-30~2025-10-31" in by_receipt.note
+assert A._money_for_reader("91975189750", "KRW") == "919억 7,518만 9,750원"
 print("소비자 질문 범위·용어·컷오프 OK")
 
 # --- 해설 모델 검사: 근거 밖 숫자·예측·연구용 표기를 거른다 (모델 호출 없음) -------------------
@@ -171,6 +178,13 @@ with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
     plus = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=True)
     rule = A.answer("현대차 실적 발표 나오면 주가 어땠어?", use_llm=False)
     assert plus.summary == rule.summary and plus.stats["plain_explanation"]
+with patch.object(P.LLM, "generate", side_effect=TimeoutError("sensitive-provider-details")):
+    rejected = P.compose(focus, "유동비율 알려줘")
+    assert rejected == {"text": None, "error": "TimeoutError"}
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
+        text="해당 기업의 부채가 줄어들었어요.", provider="fixture", served_by=None, model="fixture")):
+    rejected = A.answer("아시아나항공 유동비율이 얼마야?", use_llm=True)
+    assert not rejected.stats.get("plain_explanation") and rejected.summary == focus.summary
 print("해설 모델 검사 OK")
 
 # --- 기업·날짜 짝짓기 (데이터 없이) ----------------------------------------------
@@ -212,8 +226,9 @@ print("50개 데이터 미사용 OK")
 
 # --- 2026-11-22 소비자 화면 보완 (docs/에이전트-보완점검-20261122.md) -------------------------
 # T1·T2: 괄호 별칭 용어 — 예전에는 KeyError로 답변이 멈췄다
-for q, want in (("자사주가 뭐예요?", "자기주식"), ("자기주식이 뭐예요?", "자기주식"), ("CB가 뭐야?", "전환사채"),
-                ("전환사채가 뭐야?", "전환사채"), ("BW 뜻", "신주인수권부사채")):
+for q, want in (("자사주가 뭐예요?", "자기주식(자사주)"), ("자기주식이 뭐예요?", "자기주식(자사주)"),
+                ("CB가 뭐야?", "전환사채(CB)"), ("전환사채가 뭐야?", "전환사채(CB)"),   # 예전엔 '사채'로 갔다
+                ("BW 뜻", "신주인수권부사채(BW)"), ("사채가 뭐야?", "사채")):
     t = A.answer(q, use_llm=False)
     assert t.kind == "용어설명" and t.stats["term"] == want, (q, t.kind, t.stats)
 # T3: 유형 답에 용어집 풀이가 붙는다
