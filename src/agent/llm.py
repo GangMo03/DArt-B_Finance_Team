@@ -95,6 +95,27 @@ MODELS = {
 PROVIDERS = tuple(MODELS)
 
 
+def _load_dotenv_keys() -> None:
+    """리포 맨 위 `.env`(git에 안 올라감)에서 해설 모델 설정만 환경변수로 올린다.
+
+    이미 환경변수에 있으면 덮어쓰지 않는다(환경변수가 우선). 값은 어디에도 출력하지 않는다.
+    파서는 `src/analysis/paths.load_env` — 데이터 경로(`DARTB_DATA`)와 같은 파일·같은 규칙이다.
+    """
+    wanted = {ENV_CHOICE, *(k for s in MODELS.values() for k in s.env_keys)}
+    try:
+        from pathlib import Path
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
+        from paths import load_env
+        for k, v in load_env().items():
+            if k in wanted and v and not os.environ.get(k):
+                os.environ[k] = v
+    except Exception:                                    # noqa: BLE001 — .env가 없어도 그냥 넘어간다
+        pass
+
+
+_load_dotenv_keys()
+
+
 class LLMUnavailable(RuntimeError):
     """키가 없거나 SDK가 없어 부를 수 없다. 무엇을 하면 되는지 메시지에 적는다."""
 
