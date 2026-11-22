@@ -205,8 +205,9 @@ class AgentPage(unittest.TestCase):
                                  provider="fixture", served_by=None, model="fixture")
         with patch.object(P, "enabled", return_value=True), patch.object(P.LLM, "generate", return_value=result) as call:
             at = self.ask("유상증자랑 무상증자는 뭐가 달라?")
-        self.assertIn("유상증자 ·", self.text_of(at))
-        self.assertIn("무상증자 ·", self.text_of(at))
+        self.assertIn("유상증자는 회사가", self.text_of(at))
+        self.assertIn("무상증자는 회사가", self.text_of(at))
+        self.assertTrue(any(x.value == "유상증자와 무상증자" for x in at.subheader))
         self.assertIn("쉽게 읽는 법", self.text_of(at))
         self.assertIn(result.text, self.text_of(at))
         call.assert_called_once()

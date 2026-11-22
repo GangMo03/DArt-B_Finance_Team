@@ -1236,10 +1236,12 @@ def _answer_rules(question: str) -> Answer:
     q = question.strip()
     lookup = definitions(q)
     if lookup:
-        multi = len(lookup) > 1
-        text = "\n".join(f"{term} · {meaning}" if multi else meaning for term, meaning in lookup)
+        text = "\n".join(meaning for _, meaning in lookup)
+        title = lookup[0][0]
+        if len(lookup) > 1:
+            title = f"{_josa(title, '과와')} {lookup[1][0]}"
         return Answer(kind="용어설명", text=text, summary=text,
-                      stats={"term": "과 ".join(term for term, _ in lookup) if multi else lookup[0][0],
+                      stats={"term": title,
                              "glossary_examples": [(term, example) for term, _ in lookup if (example := examples(term))]})
     matched = _firms(q)
     corp = matched[0] if len(matched) == 1 else None
