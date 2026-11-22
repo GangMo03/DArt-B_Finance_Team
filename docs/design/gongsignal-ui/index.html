@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공시그널 — 에이전트 화면 설계 v3</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* ──────────────────────────────────────────────────────────────
+   이 파일은 설계서입니다. 계산도 데이터 연결도 없습니다.
+   화면에 박힌 숫자는 전부 예시입니다. (README 참고)
+   색·글자 값은 tokens.css 에만 있습니다. 여기서 새 색을 만들지 마세요.
+   ────────────────────────────────────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--gs-font);background:#EDEFF3;color:var(--gs-ink);padding:40px 32px 80px}
+h1.doc{font-size:28px;font-weight:var(--gs-weight-black);letter-spacing:-.6px}
+p.doc{font-size:14px;color:var(--gs-slate-600);line-height:1.7;margin-top:8px;max-width:860px}
+.warn{margin:20px 0 32px;max-width:860px;background:#fff;border:1px solid var(--gs-line);
+  border-left:4px solid var(--gs-lime);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.7;color:var(--gs-slate-600)}
+.warn b{color:var(--gs-ink)}
+.rail{display:flex;gap:36px;align-items:flex-start;overflow-x:auto;padding:8px 0 28px}
+.wrap{display:flex;flex-direction:column;gap:10px;align-items:center;flex:none}
+.cap{font-size:12.5px;font-weight:var(--gs-weight-bold);color:var(--gs-slate-600)}
+.cap span{font-weight:var(--gs-weight-regular);color:var(--gs-slate-300)}
+
+/* ── 기기 ───────────────────────────────────────── */
+.phone{width:var(--gs-screen-w);height:var(--gs-screen-h);background:var(--gs-white);
+  border-radius:34px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(11,16,32,.14)}
+
+/* ── 오로라 그라데이션: 상단에만, 콘텐츠로 내려오며 흰색으로 소멸 ── */
+.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.aura::before{content:"";position:absolute;left:-18%;top:-16%;width:86%;height:46%;
+  background:radial-gradient(circle at 50% 50%, var(--gs-aura-lime), rgba(139,203,40,0) 68%);filter:blur(34px)}
+.aura::after{content:"";position:absolute;right:-26%;top:-6%;width:92%;height:52%;
+  background:radial-gradient(circle at 50% 50%, var(--gs-aura-indigo), rgba(92,120,255,0) 68%);filter:blur(40px)}
+.aura i{position:absolute;left:12%;top:20%;width:80%;height:34%;
+  background:radial-gradient(circle at 50% 50%, var(--gs-aura-mint), rgba(86,214,200,0) 70%);filter:blur(44px)}
+.aura u{position:absolute;left:0;right:0;top:46%;height:54%;background:var(--gs-aura-fade)}
+
+.scr{position:relative;height:100%;display:flex;flex-direction:column}
+.bar{height:46px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 22px;font-size:12px;font-weight:var(--gs-weight-bold)}
+.body{flex:1;overflow:hidden;padding:0 var(--gs-gutter)}
+
+/* ── 브랜드 ─────────────────────────────────────── */
+.mark{display:flex;align-items:center;gap:9px}
+.wm{font-size:17px;font-weight:var(--gs-weight-black);letter-spacing:-.4px}
+.wm b{color:var(--gs-lime)}
+.hero{padding:30px 0 20px}
+.hero h1{font-size:var(--gs-size-title);font-weight:var(--gs-weight-black);line-height:1.38;letter-spacing:-.6px}
+.hero p{margin-top:9px;font-size:var(--gs-size-body);color:var(--gs-slate-600);line-height:1.6}
+
+/* ── 질문창 + 설명 수준 칩 ───────────────────────── */
+.ask{display:flex;align-items:center;gap:8px;background:var(--gs-white);
+  border:1px solid rgba(11,16,32,.10);border-radius:var(--gs-radius-field);
+  padding:9px 9px 9px 12px;box-shadow:var(--gs-shadow-card)}
+.chip{display:flex;align-items:center;gap:5px;background:var(--gs-chip-bg);
+  border-radius:var(--gs-radius-chip);padding:6px 9px;font-size:12px;
+  font-weight:var(--gs-weight-bold);white-space:nowrap}
+.chip .dot{width:6px;height:6px;border-radius:3px;background:var(--gs-lime)}
+.chip .car{font-size:9px;color:var(--gs-slate-600)}
+.ask input{flex:1;border:0;outline:0;font-size:13.5px;color:var(--gs-slate-300);font-family:inherit;background:transparent}
+.send{width:32px;height:32px;border-radius:10px;background:var(--gs-ink);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:13px}
+
+/* ── 리스트 ─────────────────────────────────────── */
+.lab{font-size:11px;font-weight:var(--gs-weight-bold);color:var(--gs-slate-600);letter-spacing:.6px;margin:22px 0 10px}
+.ex{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid rgba(11,16,32,.07);
+  border-radius:var(--gs-radius-card);padding:13px 14px;margin-bottom:8px;display:flex;align-items:center;gap:11px}
+.ex .tag{font-size:10px;font-weight:var(--gs-weight-bold);color:var(--gs-slate-600);
+  background:var(--gs-chip-bg);border-radius:5px;padding:3px 6px;white-space:nowrap}
+.ex .nm{font-size:13.5px;font-weight:var(--gs-weight-bold)}
+.ex .dt{font-size:11px;color:var(--gs-slate-300);margin-left:auto}
+.fine{font-size:var(--gs-size-fine);color:var(--gs-slate-300);line-height:1.6;padding:14px 0 16px;text-align:center}
+
+/* ── SIGNAL 블록 ───────────────────────────────── */
+.sig{margin-bottom:14px}
+.sighd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sigbar{width:22px;height:3px;border-radius:2px;background:var(--gs-lime)}
+.signum{font-size:10.5px;font-weight:var(--gs-weight-bold);color:var(--gs-slate-600);letter-spacing:.8px}
+.sigttl{font-size:12.5px;font-weight:var(--gs-weight-bold)}
+.box{background:var(--gs-white);border:1px solid var(--gs-line);border-radius:var(--gs-radius-card);padding:14px}
+.box p{font-size:12.5px;line-height:1.65}
+.box .sub{font-size:var(--gs-size-caption);color:var(--gs-slate-600);line-height:1.6;margin-top:5px}
+.big{font-size:var(--gs-size-hero);font-weight:var(--gs-weight-black);letter-spacing:-1px}
+.cond{font-size:11px;color:var(--gs-slate-600);margin-left:7px}
+.dist{height:7px;border-radius:4px;background:#EFF1F4;margin:11px 0 7px;position:relative}
+.dist span{position:absolute;top:-3px;width:4px;height:13px;border-radius:2px;background:var(--gs-ink)}
+.pill{display:inline-block;font-size:var(--gs-size-chip);font-weight:var(--gs-weight-bold);
+  color:var(--gs-slate-600);background:var(--gs-chip-bg);border-radius:5px;padding:3px 7px;margin:7px 5px 0 0}
+
+/* ── 다음으로 살펴볼 시그널 (후속 질문) ─────────── */
+.next{margin-top:4px}
+.nexthd{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+.nexthd b{font-size:13px;font-weight:var(--gs-weight-black)}
+.nexthd em{font-style:normal;font-size:9.5px;font-weight:var(--gs-weight-bold);color:var(--gs-lime-text);letter-spacing:1px}
+.q{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.8);
+  border:1px solid rgba(11,16,32,.08);border-radius:12px;padding:11px 13px;margin-bottom:7px}
+.q .n{font-size:10px;font-weight:var(--gs-weight-bold);color:var(--gs-lime-text);padding-top:1px}
+.q .t{font-size:12.5px;line-height:1.5}
+.q .r{font-size:10px;color:var(--gs-slate-300);margin-top:3px}
+
+/* ── 설명 수준 시트 ─────────────────────────────── */
+.dim{position:absolute;inset:0;background:rgba(11,16,32,.22);z-index:4}
+.sheet{position:absolute;left:14px;right:14px;bottom:86px;background:var(--gs-white);
+  border-radius:var(--gs-radius-sheet);border:1px solid rgba(11,16,32,.08);
+  box-shadow:var(--gs-shadow-sheet);padding:8px;z-index:5}
+.opt{display:flex;gap:11px;padding:13px;border-radius:var(--gs-radius-card);align-items:flex-start}
+.opt.on{background:var(--gs-lime-soft);outline:1.5px solid var(--gs-lime)}
+.opt .ck{width:16px;height:16px;border-radius:8px;border:1.5px solid var(--gs-slate-300);margin-top:2px;flex:none}
+.opt.on .ck{border-color:var(--gs-lime);background:var(--gs-lime);position:relative}
+.opt.on .ck::after{content:"";position:absolute;left:5px;top:2.5px;width:4px;height:7px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.opt h4{font-size:13.5px;font-weight:var(--gs-weight-black);display:flex;align-items:center;gap:6px}
+.opt h4 small{font-size:9.5px;font-weight:var(--gs-weight-bold);color:var(--gs-lime-text);
+  background:var(--gs-lime-soft);border-radius:5px;padding:2px 5px}
+.opt p{font-size:var(--gs-size-caption);color:var(--gs-slate-600);line-height:1.6;margin-top:4px}
+.opt .egg{font-size:11px;color:var(--gs-slate-300);line-height:1.55;margin-top:5px}
+.shnote{font-size:var(--gs-size-fine);color:var(--gs-slate-300);text-align:center;padding:4px 0 8px}
+
+/* ── 거절 · 안내 ───────────────────────────────── */
+.stop{margin-top:26px;background:var(--gs-white);border:1px solid var(--gs-line);
+  border-radius:var(--gs-radius-card);padding:18px}
+.stop h3{font-size:15px;font-weight:var(--gs-weight-black);line-height:1.5}
+.stop p{font-size:12.5px;color:var(--gs-slate-600);line-height:1.65;margin-top:7px}
+.can{margin-top:12px}
+.can div{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.5;margin-bottom:8px}
+.can i{width:5px;height:5px;border-radius:3px;background:var(--gs-lime);margin-top:7px;flex:none}
+
+/* ── 근거 목록 ─────────────────────────────────── */
+.ev{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--gs-line)}
+.ev .d{font-size:11px;color:var(--gs-slate-300);width:64px;flex:none}
+.ev .c{font-size:12.5px;font-weight:var(--gs-weight-bold);flex:1}
+.ev .v{font-size:12.5px;font-weight:var(--gs-weight-bold)}
+.ev .l{font-size:10px;color:var(--gs-slate-300);margin-left:6px}
+
+/* ── 흐름표 ────────────────────────────────────── */
+table.flow{border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;
+  box-shadow:var(--gs-shadow-card);font-size:13px;max-width:1000px;margin-top:10px}
+table.flow th,table.flow td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--gs-line)}
+table.flow th{background:var(--gs-surface);font-size:12px;color:var(--gs-slate-600)}
+table.flow td b{font-weight:var(--gs-weight-bold)}
+h2.doc{font-size:18px;font-weight:var(--gs-weight-black);margin:36px 0 4px}
+</style>
+</head>
+<body>
+
+<h1 class="doc">공시그널 — 에이전트 화면 설계 <span style="color:var(--gs-slate-300)">v3</span></h1>
+<p class="doc">공시 내용 → 기업의 재무 상태 → 과거 시장 반응. 세 가지 신호로 나눠서 보여주는 에이전트의 화면 설계입니다.
+포인트 컬러는 시그널 라임 <b>#8BCB28</b>, 배경은 화이트, 상단에만 옅은 오로라 그라데이션이 깔립니다.</p>
+
+<div class="warn">
+<b>이건 앱이 아니라 설계서입니다.</b> 계산도 데이터 연결도 없고, 화면 속 숫자(<code>+4.46%</code>, <code>439건</code> 등)는
+2026-11 기준 <b>코스피 비금융 50개사</b> 산출물에서 가져온 예시입니다. 표본을 <b>상위 200개사</b>로 확대하기로 했으므로
+전부 다시 만들어야 합니다. 실제 숫자는 <code>src/analysis/event_study.py</code> 산출물에서만 가져옵니다(철칙 2 · ADR-006).
+</div>
+
+<div class="rail">
+
+<!-- ═══ 01 홈 ═══════════════════════════════════════════ -->
+<div class="wrap"><div class="cap">01 홈 <span>· 시작</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 112 112"><rect width="112" height="112" rx="26" fill="#0B1020"/><rect x="34" y="26" width="45" height="60" rx="5" fill="#fff"/><rect x="41" y="35" width="23" height="3" rx="1.5" fill="#C9CDD6"/><rect x="41" y="44" width="23" height="3" rx="1.5" fill="#C9CDD6"/><path d="M11 69 H43 L49 48 L59 87 L65 62 H100" stroke="#8BCB28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="69" r="3.5" fill="#8BCB28"/></svg>
+      <div class="wm">공<b>시그</b>널</div>
+    </div>
+    <div class="hero">
+      <h1>오늘의 공시,<br>함께 읽어볼까요?</h1>
+      <p>공시 내용 → 기업의 재무 상태 → 과거 시장 반응.<br>세 가지 신호로 나눠서 알려드려요.</p>
+    </div>
+    <div class="ask">
+      <div class="chip"><span class="dot"></span>쉽게<span class="car">▾</span></div>
+      <input value="이 공시에 대해 질문하기" disabled>
+      <div class="send">↑</div>
+    </div>
+    <div class="lab">이런 공시부터 볼까요</div>
+    <div class="ex"><span class="tag">공급계약</span><span class="nm">한화시스템</span><span class="dt">2024.06.18</span></div>
+    <div class="ex"><span class="tag">자기주식</span><span class="nm">셀트리온</span><span class="dt">2023.06.22</span></div>
+    <div class="ex"><span class="tag">영업잠정</span><span class="nm">삼성전기</span><span class="dt">2025.10.29</span></div>
+    <div class="ex"><span class="tag">유상증자</span><span class="nm">한화에어로스페이스</span><span class="dt">2025.04.18</span></div>
+    <div class="ex"><span class="tag">공급계약</span><span class="nm">한미반도체</span><span class="dt">2024.03.22</span></div>
+  </div>
+  <div class="fine">과거 반응일 뿐 투자 권유가 아니에요<br>반응 = 종목 − KOSPI 수익률</div>
+</div></div></div>
+
+<!-- ═══ 02 답변 ═════════════════════════════════════════ -->
+<div class="wrap"><div class="cap">02 답변 <span>· 비교 공시 30건 이상</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div style="display:flex;align-items:center;gap:8px;padding-bottom:12px">
+      <div class="chip"><span class="dot"></span>쉽게<span class="car">▾</span></div>
+      <div style="font-size:12px;color:var(--gs-slate-600)">한화시스템 · 공급계약 · 2024.06.18</div>
+    </div>
+
+    <div class="sig">
+      <div class="sighd"><span class="sigbar"></span><span class="signum">SIGNAL 01</span><span class="sigttl">공시에서 발견한 핵심 내용</span></div>
+      <div class="box"><p>계약 금액 2,486억 원, 최근 매출액의 <b>11.2%</b>에 해당하는 공급계약이에요.</p>
+        <div class="sub">DART 원문 보기 ›</div></div>
+    </div>
+
+    <div class="sig">
+      <div class="sighd"><span class="sigbar"></span><span class="signum">SIGNAL 02</span><span class="sigttl">기업의 재무적 특징</span></div>
+      <div class="box"><p>부채비율 <b>148%</b> · 이자보상배율 <b>4.2배</b></p>
+        <div class="sub">번 돈으로 이자를 4배 넘게 감당할 수 있는 상태예요. 재무위험도 분류는 <b>중위</b>입니다.</div></div>
+    </div>
+
+    <div class="sig">
+      <div class="sighd"><span class="sigbar"></span><span class="signum">SIGNAL 03</span><span class="sigttl">과거 시장의 반응</span></div>
+      <div class="box">
+        <span class="big">+4.46%</span><span class="cond">공시 다음 날까지 · 시장 대비</span>
+        <div class="dist"><span style="left:83%"></span></div>
+        <p style="font-size:12px">비슷한 공급계약 공시 <b>439건</b> 가운데 위에서 <b>17%</b>. 큰 편이에요.</p>
+        <div><span class="pill">30건 이상</span><span class="pill">다른 요인 섞임</span><span class="pill">미리 반영 가능</span></div>
+      </div>
+    </div>
+
+    <div class="next">
+      <div class="nexthd"><b>다음으로 살펴볼 시그널</b><em>SIGNAL PICKS</em></div>
+      <div class="q"><span class="n">01</span><div><div class="t">이 기업의 재무 상태는 지금 어떤가요?</div><div class="r">재무적 특성 확인</div></div></div>
+      <div class="q"><span class="n">02</span><div><div class="t">재무위험도가 높은 기업은 반응이 달랐나요?</div><div class="r">과거 시장반응 비교</div></div></div>
+      <div class="q"><span class="n">03</span><div><div class="t">이번 계약에서 눈여겨볼 조건은 무엇인가요?</div><div class="r">공시 세부 내용 확인</div></div></div>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- ═══ 03 설명 수준 ════════════════════════════════════ -->
+<div class="wrap"><div class="cap">03 설명 수준 <span>· 칩을 누르면 열림</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="mark">
+      <svg width="26" height="26" viewBox="0 0 112 112"><rect width="112" height="112" rx="26" fill="#0B1020"/><rect x="34" y="26" width="45" height="60" rx="5" fill="#fff"/><rect x="41" y="35" width="23" height="3" rx="1.5" fill="#C9CDD6"/><rect x="41" y="44" width="23" height="3" rx="1.5" fill="#C9CDD6"/><path d="M11 69 H43 L49 48 L59 87 L65 62 H100" stroke="#8BCB28" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="32" cy="69" r="3.5" fill="#8BCB28"/></svg>
+      <div class="wm">공<b>시그</b>널</div>
+    </div>
+    <div class="hero"><h1>오늘의 공시,<br>함께 읽어볼까요?</h1>
+      <p>공시 내용 → 기업의 재무 상태 → 과거 시장 반응.<br>세 가지 신호로 나눠서 알려드려요.</p></div>
+    <div class="ask"><div class="chip"><span class="dot"></span>쉽게<span class="car">▾</span></div>
+      <input value="이 공시에 대해 질문하기" disabled><div class="send">↑</div></div>
+    <div class="lab">이런 공시부터 볼까요</div>
+    <div class="ex"><span class="tag">공급계약</span><span class="nm">한화시스템</span><span class="dt">2024.06.18</span></div>
+    <div class="ex"><span class="tag">자기주식</span><span class="nm">셀트리온</span><span class="dt">2023.06.22</span></div>
+  </div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="opt on"><span class="ck"></span><div>
+      <h4>쉽게 이해하기 <small>입문자 추천</small></h4>
+      <p>금융 용어가 낯설어도 괜찮아요. 어려운 말은 일상적인 표현으로 바꿔 설명해요.</p>
+      <div class="egg">예 · “시장보다 4.46% 더 올랐어요. 비슷한 공시 439건 중 위에서 17%예요.”</div>
+    </div></div>
+    <div class="opt"><span class="ck"></span><div>
+      <h4>자세히 이해하기</h4>
+      <p>금융적 의미와 분석 근거까지. 전문 용어를 쓰면서 지표의 뜻과 해석 시 유의점을 함께 설명해요.</p>
+      <div class="egg">예 · “CAR(0,+1) = +4.46%, 동일 하위유형 n=439, 상위 17퍼센타일.”</div>
+    </div></div>
+    <div class="shnote">말만 바뀌고 숫자·분모·조건은 그대로예요 · 언제든 변경할 수 있어요</div>
+  </div>
+</div></div></div>
+
+<!-- ═══ 04 거절 ═════════════════════════════════════════ -->
+<div class="wrap"><div class="cap">04 거절 답변 <span>· 매매·예측 질문</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div style="display:flex;align-items:center;gap:8px;padding-bottom:4px">
+      <div class="chip"><span class="dot"></span>쉽게<span class="car">▾</span></div>
+    </div>
+    <div style="background:var(--gs-surface);border-radius:13px;padding:12px 14px;margin-top:10px;font-size:13px">
+      “이 공시 보니까 지금 사도 될까?”</div>
+    <div class="stop">
+      <h3>앞으로 오를지 내릴지는<br>말씀드릴 수 없어요.</h3>
+      <p>공시그널은 과거에 비슷한 공시가 나왔을 때 시장이 어떻게 움직였는지만 보여드려요.
+        앞으로의 주가를 예측하거나 매매를 권하지 않습니다.</p>
+      <div class="can">
+        <div><i></i><span>이 공시가 어떤 내용인지 쉽게 풀어드릴게요</span></div>
+        <div><i></i><span>이 기업의 재무 상태가 어떤지 보여드릴게요</span></div>
+        <div><i></i><span>비슷한 공시 뒤 시장이 어떻게 반응했는지 찾아드릴게요</span></div>
+        <div><i></i><span>재무위험도가 다른 기업끼리 반응이 달랐는지 비교해드릴게요</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="fine">과거 반응일 뿐 투자 권유가 아니에요</div>
+</div></div></div>
+
+<!-- ═══ 05 표본 부족 ════════════════════════════════════ -->
+<div class="wrap"><div class="cap">05 표본 부족 <span>· 비교 공시 30건 미만</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div style="display:flex;align-items:center;gap:8px;padding-bottom:12px">
+      <div class="chip"><span class="dot"></span>쉽게<span class="car">▾</span></div>
+      <div style="font-size:12px;color:var(--gs-slate-600)">OO기업 · 회생절차 · 2025.02.11</div>
+    </div>
+    <div class="sig">
+      <div class="sighd"><span class="sigbar"></span><span class="signum">SIGNAL 03</span><span class="sigttl">과거 시장의 반응</span></div>
+      <div class="box">
+        <span class="big">−2.81%</span><span class="cond">공시 다음 날까지 · 시장 대비</span>
+        <p style="font-size:12.5px;margin-top:10px">비슷한 공시가 <b>12건</b>밖에 없어서,
+          이 숫자가 큰지 작은지는 <b>말씀드리지 않을게요.</b></p>
+        <div class="sub">같은 유형의 공시가 30건 이상 모여야 분포 안에서의 위치를 말할 수 있어요.
+          12건은 한두 건에 따라 결과가 크게 흔들립니다.</div>
+        <div><span class="pill">30건 미만</span><span class="pill">판정 안 함</span></div>
+      </div>
+    </div>
+    <div class="next">
+      <div class="nexthd"><b>대신 이렇게 볼 수 있어요</b></div>
+      <div class="q"><span class="n">01</span><div><div class="t">12건을 하나씩 보여주세요</div><div class="r">사례 목록으로</div></div></div>
+      <div class="q"><span class="n">02</span><div><div class="t">상위 유형(회생·파산)으로 넓히면 몇 건인가요?</div><div class="r">표본 넓히기</div></div></div>
+    </div>
+  </div>
+  <div class="fine">n &lt; 30이면 크다·작다를 판정하지 않습니다</div>
+</div></div></div>
+
+<!-- ═══ 06 근거 목록 ════════════════════════════════════ -->
+<div class="wrap"><div class="cap">06 근거 공시 목록 <span>· 02에서 “근거 보기”</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div style="padding:6px 0 4px"><div style="font-size:17px;font-weight:var(--gs-weight-black)">이 숫자의 근거</div>
+      <div style="font-size:12px;color:var(--gs-slate-600);margin-top:5px">
+        공급계약 공시 439건 · 2023.01 ~ 2026.08 · 코스피 비금융</div></div>
+    <div style="margin-top:12px">
+      <div class="ev"><span class="d">2026.07.02</span><span class="c">A사</span><span class="v">+6.12%</span></div>
+      <div class="ev"><span class="d">2026.05.21</span><span class="c">B사</span><span class="v">+4.88%</span></div>
+      <div class="ev"><span class="d">2026.03.14</span><span class="c">C사</span><span class="v">+2.07%</span></div>
+      <div class="ev"><span class="d">2025.11.28</span><span class="c">D사</span><span class="v">−0.44%</span></div>
+      <div class="ev"><span class="d">2025.09.03</span><span class="c">E사</span><span class="v">+1.93%</span></div>
+      <div class="ev"><span class="d">2025.06.17</span><span class="c">F사</span><span class="v">+8.55%</span></div>
+      <div class="ev"><span class="d">2025.04.02</span><span class="c">G사</span><span class="v">−1.20%</span></div>
+    </div>
+    <div style="font-size:11.5px;color:var(--gs-slate-300);margin-top:14px;line-height:1.7">
+      각 행을 누르면 DART 원문으로 이동합니다.<br>
+      반응 = 종목 수익률 − KOSPI 수익률, 공시일과 다음 거래일 누적.</div>
+  </div>
+</div></div></div>
+
+<!-- ═══ 07 못 찾음 ══════════════════════════════════════ -->
+<div class="wrap"><div class="cap">07 못 찾음 · 분석 제외 <span>· 범위 밖</span></div>
+<div class="phone"><div class="aura"><i></i><u></u></div><div class="scr">
+  <div class="bar"><span>9:41</span><span>●●●</span></div>
+  <div class="body">
+    <div class="stop" style="margin-top:30px">
+      <h3>이 공시는 분석 대상이 아니에요.</h3>
+      <p>정정 공시, 지분 사후보고, 절차·안내 성격의 공시는 “새로운 정보가 나온 순간”으로 보기 어려워서
+        분석에서 빼두었어요. 이 공시는 <b>정정 공시(R1)</b>에 해당합니다.</p>
+      <div class="can">
+        <div><i></i><span>원래 공시를 찾아서 보여드릴까요?</span></div>
+        <div><i></i><span>같은 기업의 다른 공시를 볼까요?</span></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--gs-slate-300);margin-top:12px;line-height:1.7">
+        분류 기준 보기 › <br>R1 정정 · R2 지분 사후보고 · R3 회사 아닌 제출인 · R4 후속·절차 ·
+        R5 정기·절차 · R6 예고·안내 · R7 공정위 규제공시 · R8 포괄서식</div>
+    </div>
+  </div>
+  <div class="fine">범위 — 코스피 상위 200개사(비금융) · 2023.01 ~ 2026.08</div>
+</div></div></div>
+
+</div><!-- /rail -->
+
+<h2 class="doc">화면 흐름</h2>
+<table class="flow">
+  <tr><th>#</th><th>화면</th><th>들어가는 조건</th><th>핵심</th></tr>
+  <tr><td>01</td><td><b>홈</b></td><td>시작</td><td>예시 공시 5건 · 질문창 · 설명 수준 칩</td></tr>
+  <tr><td>02</td><td><b>답변</b></td><td>비교 공시 <b>30건 이상</b></td><td>SIGNAL 01–03 + 분모 + 분포 위치 + 한정조건 칩 + 후속 질문 3개</td></tr>
+  <tr><td>03</td><td><b>설명 수준</b></td><td>칩 누름</td><td>쉽게 / 자세히. 전용 화면이 아니라 어디서나 열리는 시트</td></tr>
+  <tr><td>04</td><td><b>거절 답변</b></td><td>매매·예측 질문</td><td>못 하는 것 + <b>할 수 있는 것 4가지</b></td></tr>
+  <tr><td>05</td><td><b>표본 부족</b></td><td>비교 공시 <b>30건 미만</b></td><td>숫자는 보여주되 <b>크다·작다를 판정하지 않음</b></td></tr>
+  <tr><td>06</td><td><b>근거 공시 목록</b></td><td>02에서 “근거 보기”</td><td>비슷한 공시 + DART 원문 링크</td></tr>
+  <tr><td>07</td><td><b>못 찾음 · 제외</b></td><td>범위 밖 기업 · 제외 공시(R1–R8)</td><td>왜 없는지 + 분류 기준</td></tr>
+</table>
+
+</body>
+</html>
