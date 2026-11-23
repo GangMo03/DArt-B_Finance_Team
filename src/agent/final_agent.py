@@ -497,7 +497,8 @@ def _add_event_context(result: Answer, data: Dataset, question: str) -> None:
         return
     receipt = result.evidence[0]["rcept_no"]
     filing = next(data.catalog[data.catalog["receipt"].eq(receipt)].itertuples(index=False))
-    if finance := final_financials.snapshot(data.catalog, filing.stock, filing.date):
+    if finance := final_financials.snapshot(data.catalog, filing.stock, filing.date,
+                                            history_path=data.root / final_financials.HISTORY_FILE):
         stats["financial_context"] = finance
     if (parsed := parsed_source.load()) is not None:
         if contract := parsed_source.contract_context(parsed, filing, data.catalog):
@@ -570,10 +571,10 @@ def _event_finance(data: Dataset, catalog: pd.DataFrame, stock: str | None, peri
         before = pd.Timestamp(period.start)
     else:
         return Answer("되묻기", "당시 재무상태를 찾을 수 있도록 기업명과 날짜 또는 공시 접수번호를 알려 주세요.")
-    finance = final_financials.snapshot(data.catalog, stock, before)
+    finance = final_financials.snapshot(data.catalog, stock, before, history_path=data.root / final_financials.HISTORY_FILE)
     if finance is None:
         return Answer("확인불가", f"{before.date()}보다 먼저 공개된 재무비율을 확인하지 못했어요.",
-                      note="최종 엑셀은 2023년 회계연도부터 제공해요.")
+                      note="2023년 이전 재무이력은 원문에서 확인된 보고서가 있을 때 제공해요.")
     name = label_of(data, stock)
     source = finance["source"]
     ratios = " · ".join(f"{key} {value:.2f}%" for key, value in finance["ratios"].items())
