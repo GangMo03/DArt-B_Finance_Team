@@ -1,4 +1,4 @@
-"""공시선례 Streamlit 진입점 — 금융 지식이 없는 사람도 바로 읽을 수 있게 (2026-11-23 개편).
+"""공시 EZ Streamlit 진입점 — 금융 지식이 없는 사람도 바로 읽을 수 있게 (2026-11-23 개편).
 
 이 화면이 답하는 질문
   - "이런 공시가 나왔을 때 주가는 어땠나?"를 전문 용어 없이, 첫 줄에서 바로 답하는가?
@@ -35,8 +35,8 @@ LOG = logging.getLogger(__name__)
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
 
 # ── 이름 — 바꾸려면 이 두 줄만 ───────────────────────────────────────────────────
-BRAND = "공시선례"
-TAGLINE = "이런 공시가 나왔을 때, 주가는 어땠을까?"
+BRAND = "공시 EZ"
+TAGLINE = "어려운 공시, 이지하게 읽다"            # 부제 — 제목보다 작게(.gs-subtitle)
 INTRO = ("과거에 같은 종류의 공시가 나온 뒤 주가가 코스피보다 앞섰는지 뒤처졌는지, "
          "실제 공시 원문과 함께 보여 드려요.")
 SCOPE = "코스피 200개 기업(금융사 제외) · 2026년 10월 30일까지 공시"
@@ -461,7 +461,8 @@ def _landing() -> None:
                     for i, (a, b) in enumerate(STEP_CARDS, 1))
     html(f'<div class="gs-hero"><div class="gs-pill"><span></span>{escape(SCOPE)}</div>'
          f'<div class="gs-titlerow"><div class="gs-logo">{LOGO}</div><h1>{escape(BRAND)}</h1></div>'
-         f'<p>{escape(TAGLINE)} {escape(INTRO)}</p><div class="gs-steps">{steps}</div></div>')
+         f'<div class="gs-subtitle">{escape(TAGLINE)}</div>'
+         f'<p>{escape(INTRO)}</p><div class="gs-steps">{steps}</div></div>')
 
 
 def _starters() -> None:
