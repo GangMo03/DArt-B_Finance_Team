@@ -27,7 +27,7 @@ STARTERS = (
     ("주가 반응", "공급계약 공시 뒤 주가가 어땠어?"),
     ("기업 + 주가 반응", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
     ("공시 건수", "2025년 전체 공시는 몇 건이야?"),
-    ("공시 원문", "한화시스템 2026-04-20 공급계약 원문 보여줘"),
+    ("공시 항목", "한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘"),
 )
 HERO = """<div class="gs-hero"><div><h1>공시그널</h1>
 <p>기업 공시를 찾고, 같은 유형의 공시 뒤 주가가 어떻게 움직였는지 살펴보세요.</p>
@@ -188,6 +188,53 @@ def _case_windows(rows: list[dict], slot: int) -> None:
     st.caption("공시 목록 첫 건의 CAR예요. 같은 공시를 두 사건일 기준에서 관측했습니다.")
 
 
+def _parsed_case(case: dict, slot: int, *, detailed: bool, selected: bool) -> None:
+    section("공시에서 확인한 항목", case["title"], tuple(x for x in (case["date"], case["group"], case["stage"]) if x))
+    _source_link(case["receipt"], {"report_nm": case["title"], "rcept_dt": case["date"]})
+    if case["label_review"]:
+        st.caption("이 공시는 유형 분류를 다시 확인할 대상으로 표시돼 있어요.")
+    rows = case["rows"] if selected or detailed else (case["core"] or case["rows"])[:6]
+    if rows:
+        st.dataframe([{k: row[k] for k in ("항목", "값", "범위")} for row in rows],
+                     hide_index=True, width="stretch", key=f"parsed_{slot}")
+    else:
+        st.caption("이 접수번호의 파싱값을 확인할 수 없어요.")
+    excerpts = [row for row in rows if not row["unit"] and len(row["값"]) > 80]
+    if excerpts:
+        with st.expander("공시 설명 펼쳐 보기", expanded=selected or detailed):
+            for row in excerpts:
+                st.text(" · ".join(filter(None, (row["항목"], row["범위"]))))
+                st.markdown(f'<div class="gs-excerpt">{escape(row["값"])}</div>', unsafe_allow_html=True)
+    if case["termination"]:
+        st.caption("계약 해지 공시입니다. 표시된 해지금액은 신규 계약금액과 구분해 주세요.")
+    if case["contract"]:
+        with st.expander("공급계약 보조 지표", expanded=detailed):
+            st.dataframe(case["contract"], hide_index=True, width="stretch", key=f"contract_{slot}")
+    if case["rows"]:
+        with st.expander("항목별 원문 위치", expanded=detailed):
+            evidence = []
+            for row in case["rows"]:
+                src = row["evidence"]
+                location = " · ".join(f"{name} {src[key]}" for key, name in (("table", "표"), ("row", "행"), ("column", "열"))
+                                      if src.get(key) not in (None, ""))
+                evidence.append({"항목": row["항목"], "값": row["값"], "범위": row["범위"], "원문 위치": location,
+                                 "근거 키": src.get("field_key", "")})
+            st.dataframe(evidence, hide_index=True, width="stretch", key=f"parsed_sources_{slot}")
+
+
+def _contract_comparison(result: dict, slot: int) -> None:
+    import plotly.express as px
+
+    section("공급계약과 주가 반응", "매출 대비 계약 규모별 비교",
+            (f"CAR {result['window']} 거래일", f"조회 범위 내 선별 공시 {result['base_count']:,}건"))
+    table = result["table"]
+    fig = px.bar(table, x="매출 대비 비율 구간", y="CAR 크기 가운데 값 (%p)",
+                 color_discrete_sequence=["#267560"], text_auto=True)
+    fig.update_layout(height=230, margin=dict(l=10, r=10, t=18, b=10))
+    st.plotly_chart(fig, width="stretch", key=f"contract_comparison_{slot}")
+    st.dataframe(table, hide_index=True, width="stretch", key=f"contract_stats_{slot}")
+
+
 def render(a, slot: int, *, detailed: bool) -> None:
     stats = a.stats or {}
     if stats.get("term"):
@@ -207,11 +254,23 @@ def render(a, slot: int, *, detailed: bool) -> None:
     result = stats.get("final_result")
     if result and result["kind"] == "distribution":
         _distribution(result, slot, detailed=detailed)
+    elif result and result["kind"] == "contract_comparison":
+        _contract_comparison(result, slot)
+    elif result and result["kind"] == "parsed":
+        _parsed_case(result["case"], slot, detailed=detailed, selected=True)
+        if reaction := result["reaction"]:
+            with st.expander("같은 공시의 시장 반응", expanded=detailed):
+                section("주가 반응", f"시장모형 CAR {reaction['window']} 거래일")
+                cards(*(card(label, _pc(reaction[mode]) if reaction[mode] is not None else "자료 없음")
+                        for label, mode in (("접수 당일 기준", "same"), ("다음 거래일 기준", "next"))))
+                st.caption(A.METHOD_NOTE)
     elif result:
         labels = (f"시장모형 CAR {result['window']} 거래일",) if "window" in result else ()
         section("공시 조회", result["label"], labels)
+        if parsed := stats.get("parsed_case"):
+            _parsed_case(parsed, slot, detailed=detailed, selected=False)
         if result.get("focus"):
-            if source := result.get("focus_source"):
+            if (source := result.get("focus_source")) and not stats.get("parsed_case"):
                 _source_link(source["rcept_no"], source)
             _case_windows(result["focus"], slot)
         _filings_table(result["rows"], slot)
@@ -289,6 +348,7 @@ def run() -> None:
             st.markdown("- **2026년 10월 30일**까지 접수된 공시\n"
                         "- 코스피 시총 상위 **200개** 기업\n"
                         "- 주가 반응은 최종 엑셀 선별 공시 기준\n"
+                        f"- [11개 유형 공시 파싱 자료]({A.parsed_source.REPOSITORY})\n"
                         f"- [최종자료들 Google Drive]({A.FOLDER_URL})")
 
     if not messages:
