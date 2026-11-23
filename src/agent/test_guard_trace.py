@@ -167,6 +167,52 @@ class WithData(unittest.TestCase):
         old = A.answer("삼성전자 2025-10-30 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
         self.assertIn("2024년 연간 기준", " ".join(old["background"]))                    # 2025-10-30엔 2025 연간 보고서가 아직 없음(엑셀에 2025 반기는 없음)
 
+    def test_사용자가_보고한_질문_2026_11_23(self):
+        # ① 그 기업에 없는 유형 → '없다'로 끝내지 않고 다른 기업 사례로
+        a = A.answer("현대차의 전환사채 발행공시와 다른 기업의 과거 비슷한 사례 주가반응과 비교해줘", use_llm=False)
+        self.assertEqual(a.kind, "이벤트반응")
+        self.assertIn("전환사채", a.text)
+        self.assertIn("현대차에는", a.note)
+        # ② 연도 없는 날짜 + 금액 질문 → 그날 전에 공개된 보고서의 금액
+        a = A.answer("sk하이닉스 10월30일 현재 가지고 있는 현금 및 현금성자산 어떻게 돼?", use_llm=False)
+        self.assertIn("현금및현금성자산은 약 26조", a.text)
+        self.assertIn("2026-06-30 기준", a.text)
+        # ③ 'SK 하이닉스'(띄어 씀)는 한 기업, 두 요구는 나눠서 각각
+        q = ("SK 하이닉스가 최근 자사주 매입을 한다고 뉴스에서 봤는데 자사주 매입 했을 때 과거 시장이 어떻게 반응 했는지 알려줘, "
+             "그리고 현재 재무비율도 알려줘")
+        self.assertEqual(A.company_in("SK 하이닉스 공시"), "SK하이닉스")
+        parts = A.split_asks(q)
+        self.assertEqual(len(parts), 2)
+        self.assertTrue(parts[1].startswith("SK하이닉스"))
+        kinds = [A.answer(p, use_llm=False).stats["final_result"]["kind"] for p in parts]
+        self.assertEqual(kinds, ["filings", "ratios"])
+        self.assertIn("전체 기업으로 넓히면", A.answer(parts[0], use_llm=False).text)
+
+    def test_점검_질문_묶음(self):
+        cases = {
+            "현대차 전환사채 발행한 적 있어?": ("사실조회", "없어요"),
+            "NAVER 배당 공시": ("사실조회", "배당"),
+            "KB금융 배당 공시": ("확인불가", "금융사"),
+            "테슬라 공시 보여줘": ("되묻기", "테슬라"),
+            "반도체 회사 공시 뒤 주가": ("기업공시반응", "반도체 업종"),
+            "2차전지 기업 공급계약 공시 반응": ("이벤트반응", "이차전지 업종"),
+            "삼성전자 시설투자 금액 얼마야?": ("사실조회", "84.4조원"),
+            "공정공시가 뭐야?": ("용어설명", "모든 투자자"),
+            "SK하이닉스 지난주 공시": ("사실조회", "2026-10-19~2026-10-25"),
+            "삼성전자 2025년 2분기 영업이익 얼마야?": ("사실조회", "4조 6,761억 원"),
+            "삼성전자랑 SK하이닉스 비교해줘": ("되묻기", "무엇을 비교"),
+        }
+        for q, (kind, word) in cases.items():
+            a = A.answer(q, use_llm=False)
+            self.assertEqual(a.kind, kind, (q, a.text))
+            self.assertIn(word, a.text, q)
+        self.assertNotIn("해지", A.answer("엘지엔솔 공급계약 금액 얼마야?", use_llm=False).text)   # 체결 공시 먼저
+        self.assertEqual(A.split_asks("삼성전자와 하이닉스 자사주 매입 반응 비교"),
+                         ["삼성전자 자사주 매입 반응 비교", "SK하이닉스 자사주 매입 반응 비교"])
+        self.assertEqual(A.split_asks("현대차 실적 발표 뒤 주가 어땠어? 그리고 기아는?")[1], "기아 실적 발표 뒤 주가 어땠어?")
+        lg = A.answer("LG화학 2025년 3분기 실적 공시 내용", use_llm=False)
+        self.assertEqual(lg.evidence[0]["rcept_dt"], "2025-10-31")                       # 3분기 '실적', 접수는 10월
+
     def test_기업_이어_쓰기_판정(self):
         self.assertTrue(A.needs_company("반기보고서는?"))
         self.assertTrue(A.needs_company("배당 공시 언제 나왔어?"))
