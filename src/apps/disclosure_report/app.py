@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import base64
 import logging
 import re
 import sys
@@ -202,11 +203,13 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
                           hovertemplate="코스피 대비 %{x:.1f}%<br>%{y}건<extra></extra>")
     fig.add_vline(x=0, line_dash="dot", line_width=1, line_color=P("muted"))
     if median is not None:
-        fig.add_vline(x=median * 100, line_width=2, line_color=P("ink"),
-                      annotation_text=f"가운데 {median * 100:+.1f}%", annotation_position="top right",
-                      annotation_font_color=P("ink"))
-    style_fig(fig, barmode="overlay", height=260, showlegend=False,
+        fig.add_vline(x=median * 100, line_width=2, line_color=P("ink"))
+        # 가운데 값 글자는 막대와 겹치지 않게 그림 위쪽 여백에
+        fig.add_annotation(x=median * 100, y=1.0, yref="paper", yanchor="bottom", showarrow=False,
+                           text=f"가운데 {median * 100:+.1f}%", font=dict(color=P("ink"), size=12))
+    style_fig(fig, barmode="overlay", height=270, showlegend=False,
               xaxis_title="코스피 대비 (%)", yaxis_title="공시 수", bargap=.03)
+    fig.update_layout(margin=dict(t=34))
     st.plotly_chart(fig, width="stretch", key=key, alt=f"{label} 과거 사례 {len(cars)}건의 분포")
 
 
@@ -214,14 +217,18 @@ def windows_chart(rows: list[dict], key: str):
     """같은 공시를 여러 기간으로 본 값 — 자세히 보기 안에서만. 막대 색 = 부호(빨강·파랑), 진하기 = 세는 시작일."""
     import plotly.graph_objects as go
     fig = go.Figure()
-    for col, name, alpha in (("same", "공시 당일부터 셈", 1.0), ("next", "다음 날부터 셈", .45)):
+    # 다음 날부터 센 막대는 옅게 하면 다크 모드에서 바탕에 묻힌다 — 같은 색에 빗금으로 구분
+    for col, name, pattern in (("same", "공시 당일부터 셈", ""), ("next", "다음 날부터 셈", "/")):
         ys = [None if r[col] is None else r[col] * 100 for r in rows]
-        fig.add_bar(name=name, x=[win_word(r["window"]) for r in rows], y=ys, opacity=alpha,
-                    marker_color=[P("up") if (y or 0) > 0 else P("down") for y in ys],
+        colors = [P("up") if (y or 0) > 0 else P("down") for y in ys]
+        fig.add_bar(name=name, x=[win_word(r["window"]) for r in rows], y=ys,
+                    marker=dict(color=colors if not pattern else [P("up_soft") if (y or 0) > 0 else P("down_soft") for y in ys],
+                                line=dict(color=colors, width=1.5),
+                                pattern=dict(shape=pattern, fgcolor=colors, size=6, solidity=.45)),
                     hovertemplate=name + " %{y:+.2f}%<extra></extra>", texttemplate="%{y:+.1f}", textposition="outside")
     style_fig(fig, barmode="group", height=250, legend=dict(orientation="h", y=1.15), yaxis_title="코스피 대비 (%)")
     st.plotly_chart(fig, width="stretch", key=key, alt="같은 공시를 기간별로 본 코스피 대비 반응")
-    st.caption("진한 막대 = 공시 당일부터 셈, 옅은 막대 = 다음 날부터 셈 · 빨강 = 코스피보다 앞섬, 파랑 = 뒤처짐")
+    st.caption("꽉 찬 막대 = 공시 당일부터 셈, 빗금 막대 = 다음 날부터 셈 · 빨강 = 코스피보다 앞섬, 파랑 = 뒤처짐")
 
 
 # ── 답변 종류별 ────────────────────────────────────────────────────────────────
@@ -706,13 +713,15 @@ def render(a, slot: int, *, detailed: bool) -> None:
 
 
 # ── 화면 ──────────────────────────────────────────────────────────────────────
-LOGO = ('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" '
-        'stroke-linecap="round"><rect x="4" y="12" width="3.2" height="7" rx="1.6"/><rect x="10.4" y="8" width="3.2" '
-        'height="11" rx="1.6"/><rect x="16.8" y="4" width="3.2" height="15" rx="1.6"/></svg>')
+# 로고 — 팀 시안(2026-11-23)의 EZ·화살표 마크만 잘라 배경을 투명하게(assets/logo_mark.png). 글자 '공시 EZ'는 화면 글자로 둔다
+LOGO_FILE = HERE / "assets" / "logo_mark.png"
+LOGO = (f'<img src="data:image/png;base64,{base64.b64encode(LOGO_FILE.read_bytes()).decode()}" alt="공시 EZ 로고">'
+        if LOGO_FILE.exists() else "📊")
 STEP_CARDS = (("데이터 출처", "공시와 DART 원문"), ("비교 방법", "코스피와 비교한 주가 반응"), ("패턴 도출", "앞선 사례와 비교"))
-CHIPS = (("✦", "삼성전자 최근 공시 뒤 주가는 어땠어?"), ("?", "자사주가 뭐예요?"),
-         ("↗", "공급계약 공시 뒤 주가가 어땠어?"), ("↗", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
-         ("#", "2025년 전체 공시는 몇 건이야?"), ("▤", "한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘"))
+CHIPS = ((":material/auto_awesome:", "삼성전자 최근 공시 뒤 주가는 어땠어?"), (":material/help:", "자사주가 뭐예요?"),
+         (":material/trending_up:", "공급계약 공시 뒤 주가가 어땠어?"),
+         (":material/show_chart:", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
+         (":material/tag:", "2025년 전체 공시는 몇 건이야?"), (":material/description:", "한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘"))
 
 
 def _landing() -> None:
@@ -728,7 +737,7 @@ def _starters() -> None:
     html('<div class="gs-chiphead"><span>질문으로 시작하기</span><span>누르면 바로 물어봐요</span></div>')
     with st.container(key="chips"):
         for i, (icon, q) in enumerate(CHIPS):
-            st.button(f"{icon}  {q}", key=f"start_{i}", on_click=queue_question, args=(q,))
+            st.button(q, key=f"start_{i}", icon=icon, on_click=queue_question, args=(q,))
 
 
 def _theme_toggle() -> None:
@@ -870,5 +879,5 @@ def run() -> None:
 
 
 # 명시적 페이지 등록으로 이전 체크아웃에 남은 pages/도 메뉴에 추가되지 않는다.
-st.set_page_config(page_title=BRAND, page_icon="📊", layout="wide")
+st.set_page_config(page_title=BRAND, page_icon=str(LOGO_FILE) if LOGO_FILE.exists() else "📊", layout="wide")
 st.navigation([st.Page(run, title=BRAND, default=True)], position="hidden").run()
