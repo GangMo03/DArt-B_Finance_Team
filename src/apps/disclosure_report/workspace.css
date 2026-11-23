@@ -202,3 +202,8 @@ a { color: var(--brand) !important; }
 .gs-dir.down { color: var(--down); }
 .gs-part { display: inline-block; font-size: .78rem; font-weight: 650; color: var(--brand); background: var(--brand-soft);
   border-radius: 999px; padding: .2rem .7rem; margin-bottom: .45rem; }
+/* 로고 마크(이미지) — 초록 상자 없이 마크만 */
+.gs-logo:has(img) { background: none; box-shadow: none; width: 64px; height: 64px; border-radius: 0; }
+.gs-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gs-logo.sm:has(img) { width: 30px; height: 30px; }
+.st-key-chips button [data-testid="stIconMaterial"] { color: var(--brand) !important; }
