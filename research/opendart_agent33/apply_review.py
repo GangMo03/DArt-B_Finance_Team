@@ -46,7 +46,7 @@ def verify_quote(row: dict, paths: list[Path]) -> tuple[dict | None, str]:
 
 def apply(review: Path, data_root: Path, zip_roots: list[Path]) -> dict:
     data = load(data_root)
-    selected = set(data.car["receipt"])
+    selected = data.car.set_index("receipt")["parser_family"].to_dict()
     catalog = {row.receipt: row for row in data.catalog.itertuples(index=False)}
     reviews = list(read_csv(review))
     receipts = {r["rcept_no"] for r in reviews}
@@ -59,19 +59,20 @@ def apply(review: Path, data_root: Path, zip_roots: list[Path]) -> dict:
         filing = catalog.get(rid)
         family = r["parser_family"]
         decision = r["decision_status"]
-        if (not re.fullmatch(r"[0-9]{14}", rid) or filing is None or rid not in selected
+        if (not re.fullmatch(r"[0-9]{14}", rid) or filing is None
                 or comparable(r["title"]) != comparable(filing.title)
                 or comparable(r["company"]) != comparable(filing.name)
                 or r["dart_url"] != DART + rid):
             raise ValueError(f"R9의 공시와 일치하지 않는 검토 행: {rid}")
         if decision == "accepted":
-            if family not in SCHEMA or r["event_subtype"] not in SCHEMA[family]["variants"]:
+            if (family not in SCHEMA or r["event_subtype"] not in SCHEMA[family]["variants"]
+                    or selected.get(rid) != family):
                 raise ValueError(f"정의되지 않은 검토 유형 또는 세부 유형: {rid}")
             verified, state = verify_quote(r, indexed.get(rid, []))
             if verified:
                 accepted.append(r)
                 evidence[rid] = verified
-        elif decision == "review" and family == "REVIEW":
+        elif decision == "review" and family == "REVIEW" and rid not in selected:
             state = "review"
         else:
             raise ValueError(f"정의되지 않은 검토 상태: {rid}")

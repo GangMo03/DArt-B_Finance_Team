@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO / "src" / "agent"))
 sys.path.insert(0, str(REPO / "eval"))
 
 import final_agent as A
-from final_data import CAR_HEADER, FULL_REPORT, WORKBOOK, FinalDataError, load
+from final_data import CAR_HEADER, CLASSIFIED_HEADER, CLASSIFIED_WORKBOOK, FULL_REPORT, WORKBOOK, FinalDataError, load
 from run_agent200_predictions import numbers_of
 
 Q_TYPE = "공급계약 공시 뒤 주가가 어땠어?"
@@ -35,9 +35,14 @@ def fixture(root: Path) -> None:
     book = Workbook()
     sheet = book.active
     sheet.title = "④ CAR 공시별"
+    classified = Workbook()
+    latest = classified.active
+    latest.title = sheet.title
     for _ in range(5):
         sheet.append(["자료 설명"])
+        latest.append(["자료 설명"])
     sheet.append(CAR_HEADER)
+    latest.append(CLASSIFIED_HEADER)
     for i in range(31):
         day = datetime(2025, 4, 1) + timedelta(days=i)
         receipt = f"{day:%Y%m%d}000002"
@@ -45,13 +50,17 @@ def fixture(root: Path) -> None:
         catalog.append([receipt, day.strftime("%Y%m%d"), "00126380", "005930", "삼성전자", "반도체",
                         title, "B", "0", "downloaded", "Y"])
         # 모든 CAR의 값은 소수다. 당일은 +1%p, 다음 거래일은 -2%p로 고정한다.
-        sheet.append([receipt, day, "005930", "삼성전자", "R05", "계약·투자·구조개편", "공급·서비스 계약", "본인",
-                      title, day, .01, .03, None, None, None, 100, "계산 완료",
-                      day + timedelta(days=1), -.02, -.04, None, None, None, 101, "계산 완료"])
+        row = [receipt, day, "005930", "삼성전자", "R05", "계약·투자·구조개편", "공급·서비스 계약", "본인",
+               title, day, .01, .03, None, None, None, 100, "계산 완료",
+               day + timedelta(days=1), -.02, -.04, None, None, None, 101, "계산 완료"]
+        latest.append([*row[:4], "COMMERCIAL_CONTRACT", "B", "공급·용역·수주·기술 계약", *row[7:]])
+        row[11] = .50  # 이전 엑셀은 집계 그룹만 참조한다.
+        sheet.append(row)
     for receipt, name, title in ((CATALOG_ONLY, "삼성전자", "사업보고서"), (FUTURE, "삼성전자", "풍문 해명")):
         catalog.append([receipt, receipt[:8], "00126380", "005930", name, "반도체",
                         title, "A", "0", "downloaded", "Y"])
     book.save(root / WORKBOOK)
+    classified.save(root / CLASSIFIED_WORKBOOK)
     (root / FULL_REPORT).write_text('<script id="car-eda-data" type="application/json">'
                                     + json.dumps({"master": catalog}) + '</script>', encoding="utf-8")
 

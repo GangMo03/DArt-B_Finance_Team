@@ -936,7 +936,7 @@ def _fetch_once() -> str | None:
     받은 뒤에도 없으면 원래 안내 문구를 돌려준다. 서버가 다시 켜지기 전까지 한 번만 돈다."""
     try:
         import fetch_final_data as F
-        for item in F.FILES[:2]:
+        for item in F.REQUIRED_FILES:
             F.fetch_locked(item, F.DATA_DIR)
     except Exception:                                    # noqa: BLE001
         LOG.exception("최종 자료 자동 내려받기 실패")

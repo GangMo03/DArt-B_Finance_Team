@@ -811,6 +811,7 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 
 SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
 REVIEWED_Q = re.compile(r"내용|본문|요약|무슨\s*(?:공시|일)|어떤\s*공시|공시\s*(?:종류|유형)|뭐라고")
+FILING_TYPE_Q = re.compile(r"무슨\s*공시|어떤\s*공시|공시\s*(?:종류|유형)")
 
 
 def _reviewed_filing(data: Dataset, rows: pd.DataFrame, window: str, *, with_reaction: bool) -> Answer | None:
@@ -1192,6 +1193,11 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         result = _reviewed_filing(data, fact_catalog, window, with_reaction=is_price)
         if result is not None:
             return result
+        if not is_price and FILING_TYPE_Q.search(q) and len(selected) == 1:
+            filing = selected.iloc[0]
+            group_name = filing["parser_family_name"]
+            return Answer("사실조회", f"최종 분류에서 ‘{filing['title'].strip()}’는 ‘{group_name}’ 공시예요.",
+                          _evidence(fact_catalog))
     if ((stock or receipts) and CONTRACT_CONTEXT_Q.search(q)
             and (group == "R05" or parsed_group == "H04" or receipts)
             and (exact or recent or not is_price)):

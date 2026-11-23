@@ -70,6 +70,8 @@ python -m pip install -r research/opendart_agent33/requirements.txt
 python research/opendart_agent33/apply_review.py --review "review_final.csv" --zip-root "C:\프로젝트\dart_dataset_final"
 ```
 
-검토 CSV의 접수번호·기업·공시 제목을 R9 목록과 대조합니다. 채택으로 표시된 행은 해당 ZIP의 원문 파일 및 인용문도 일치해야 앱으로 전달됩니다. 원문 기준으로 603건의 인용문이 일치했고, 그중 193건에서 유형별 항목도 추출했습니다. 검토 대기 51건은 그대로 유지됩니다. 이 집계는 검토 CSV에 포함된 654건을 대상으로 합니다.
+검토 CSV의 접수번호·기업·공시 제목을 R9 전체 목록과 대조합니다. 채택 행은 선별 19,178건의 33개 유형과 일치해야 하며, 같은 ZIP의 원문 파일 및 인용문을 확인한 뒤 앱으로 전달됩니다. 603건의 인용문이 일치했고, 그중 193건에서 원문 표의 유형별 항목도 추출했습니다. 선별에서 빠진 검토 대기 51건은 전체 공시 목록에서 원문을 조회할 수 있습니다. 이 집계는 검토 CSV에 포함된 654건을 대상으로 합니다.
+
+팀 공유 배포본의 전체 33개 유형 조회 도구와 산출물 명세는 [통합 파싱 자료 안내](../opendart_agent_data/README.md)에 있습니다.
 
 `data/gongsignal_final/opendart_agent33_review/`에 실행 결과가 생깁니다. 다른 PC에서는 `review_agent_input.jsonl.gz`를 같은 위치에 두면 공시 EZ에서도 같은 데이터를 읽습니다. 접수번호별 대조 결과는 `review_verification.csv`에서 볼 수 있습니다.

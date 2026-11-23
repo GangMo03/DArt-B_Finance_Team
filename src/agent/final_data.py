@@ -14,7 +14,7 @@ from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
-from fetch_final_data import DATA_DIR, FULL_REPORT, WORKBOOK
+from fetch_final_data import CLASSIFIED_WORKBOOK, DATA_DIR, FULL_REPORT, WORKBOOK
 
 AS_OF = "2026-10-30"  # 엑셀과 Real_Final의 공통 접수 상한
 WINDOWS = ("[-1,+1]", "[0,+1]", "[-5,+5]", "[0,+5]", "[0,+20]")
@@ -26,6 +26,9 @@ CAR_COLUMNS = ("receipt", "date", "stock", "name", "group", "family", "label", "
 CAR_HEADER = ("접수번호", "접수일", "종목코드", "기업명", "그룹코드", "상위그룹", "그룹명", "공시주체", "공시제목",
               "당일 사건일", *(f"당일 {w}" for w in WINDOWS), "당일 추정 관측치", "당일 기준 CAR 상태",
               "다음일 사건일", *(f"다음일 {w}" for w in WINDOWS), "다음일 추정 관측치", "다음일 기준 CAR 상태")
+CLASSIFIED_HEADER = (*CAR_HEADER[:4], "유형 코드", "DART 대분류", "최종 공시 유형", *CAR_HEADER[7:])
+CLASSIFIED_COLUMNS = (*CAR_COLUMNS[:4], "parser_family", "dart_category", "parser_family_name", *CAR_COLUMNS[7:])
+CAR_KEY = ["receipt", "date", "stock"]
 MASTER = re.compile(r'<script id="car-eda-data" type="application/json">\s*\{\s*"master"\s*:\s*')
 
 
@@ -55,13 +58,14 @@ def _catalog(path: Path) -> pd.DataFrame:
     return frame[frame["date"].le(AS_OF)].copy()
 
 
-def _workbook(path: Path) -> pd.DataFrame:
+def _workbook(path: Path, *, classified: bool = False) -> pd.DataFrame:
     book = load_workbook(path, read_only=True, data_only=True)
+    header, columns = (CLASSIFIED_HEADER, CLASSIFIED_COLUMNS) if classified else (CAR_HEADER, CAR_COLUMNS)
     try:
-        rows = book["④ CAR 공시별"].iter_rows(min_row=6, max_col=len(CAR_HEADER), values_only=True)
-        if next(rows, None) != CAR_HEADER:
+        rows = book["④ CAR 공시별"].iter_rows(min_row=6, max_col=len(header), values_only=True)
+        if next(rows, None) != header:
             raise FinalDataError("최종 엑셀의 공시별 CAR 열 구성이 달라졌습니다.")
-        frame = pd.DataFrame((r for r in rows if any(v is not None for v in r)), columns=CAR_COLUMNS)
+        frame = pd.DataFrame((r for r in rows if any(v is not None for v in r)), columns=columns)
     finally:
         book.close()
     frame["date"] = pd.to_datetime(frame["date"])
@@ -80,16 +84,20 @@ def _workbook(path: Path) -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
-def _load(catalog_path: Path, car_path: Path, version: tuple) -> Dataset:
+def _load(catalog_path: Path, car_path: Path, grouping_path: Path, version: tuple) -> Dataset:
     catalog = _catalog(catalog_path)
-    car = _workbook(car_path)
+    car = _workbook(car_path, classified=True)
+    # 기존 질문의 세부 집계에는 R코드가 필요하다. CAR와 선별 범위는 33개 유형판에서 읽는다.
+    grouping = _workbook(grouping_path)[CAR_KEY + ["group", "family", "label"]]
+    car = car.merge(grouping, how="left", on=CAR_KEY, validate="one_to_one")
+    if car["group"].isna().any():
+        raise FinalDataError("33개 유형 공시를 기존 질문의 집계 유형과 연결할 수 없습니다.")
     for frame in (catalog, car):
         if (frame.empty or not frame["receipt"].str.fullmatch(r"\d{14}").fillna(False).all()
                 or not frame["stock"].str.fullmatch(r"\d{6}").fillna(False).all()
                 or frame["receipt"].duplicated().any()):
             raise FinalDataError("최종 자료의 접수번호 또는 종목코드를 확인해 주세요.")
-    joined = car.merge(catalog[["receipt", "date", "stock", "sector"]], how="inner",
-                       on=["receipt", "date", "stock"], validate="one_to_one")
+    joined = car.merge(catalog[CAR_KEY + ["sector"]], how="inner", on=CAR_KEY, validate="one_to_one")
     if len(joined) != len(car):
         raise FinalDataError("최종 엑셀과 전체 목록의 공시 키 또는 접수일이 일치하지 않습니다.")
     companies = catalog[["stock", "name"]].drop_duplicates()
@@ -97,11 +105,11 @@ def _load(catalog_path: Path, car_path: Path, version: tuple) -> Dataset:
 
 
 def load(root: Path = DATA_DIR) -> Dataset:
-    full, workbook = root / FULL_REPORT, root / WORKBOOK
+    full, workbook, grouping = root / FULL_REPORT, root / CLASSIFIED_WORKBOOK, root / WORKBOOK
     try:
-        infos = (full.stat(), workbook.stat())
+        infos = (full.stat(), workbook.stat(), grouping.stat())
         version = tuple((info.st_size, info.st_mtime_ns) for info in infos)
-        return _load(full, workbook, version)
+        return _load(full, workbook, grouping, version)
     except FileNotFoundError as exc:
         raise FinalDataError("최종 공시 자료가 아직 내려받아지지 않았어요.") from exc
     except FinalDataError:
