@@ -27,7 +27,7 @@
 찾는 순서
   1) 함수 인자        2) 환경변수 DARTB_DATA     3) 리포 루트의 `.env`
   4) Colab이면 /content/drive/MyDrive/DArtB_공시데이터
-  5) ./dart_data      6) ./data
+  5) ./data/DArtB_공시데이터 (fetch_data.py 기본 위치)  6) ./dart_data  7) ./data
   앞에서 찾으면 뒤는 보지 않는다. 넷 다 없으면 **무엇을 하라는 안내와 함께** 예외를 던진다.
 
 주의
@@ -45,7 +45,8 @@ ENV_KEY = "DARTB_DATA"
 ENV_FILE = ".env"
 # 파이프라인이 만드는 폴더 (src/pipeline/데이터_설명.md)
 SUBDIRS = ("meta", "parsed", "raw", "market")
-FALLBACKS = ("dart_data", "data")
+# fetch_data.py 기본 저장 위치(data/DArtB_공시데이터)를 먼저 본다 — .env 없이 받은 PC에서 data/만 보고 못 찾던 문제(2026-11-22)
+FALLBACKS = ("data/DArtB_공시데이터", "dart_data", "data")
 # 드라이브 공유 폴더 이름. 수집을 돌린 Colab 스크립트가 쓴 이름과 같아야 한다
 DRIVE_FOLDER = "DArtB_공시데이터"
 # Colab에서 drive.mount("/content/drive") 했을 때 생기는 경로
