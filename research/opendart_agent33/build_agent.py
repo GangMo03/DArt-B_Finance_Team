@@ -305,6 +305,10 @@ def parse_raw(filing, document):
                         if old and old[0] not in carry:
                             emit(aliases[label_key(label)],label,old[1],table_no,row_no,column,header,role=stage)
                 continue
+            if family == "CREDIT_SUPPORT" and label_key(cells[0][1]) == "채무자" and label_key(cells[1][1]) in {
+                "관계", "보증제공처(금융기관등)", "채권자",
+            }:
+                continue
             # Use the rightmost known row label. Explicit sublabels keep share class and amount role.
             anchors=[(i,c,label) for i,(c,label) in enumerate(cells[:-1]) if label_key(label) in aliases]
             if family=="RIGHT_EXERCISE" and cells[0][1].startswith("2. 행사주식수 누계"):
@@ -318,6 +322,10 @@ def parse_raw(filing, document):
                 if label_key(val) in {"보통주식","종류주식","우선주식"} and i+2<len(cells):
                     qualifiers["share_class"]=val
                     col,val=cells[i+2]
+                if family == "COMMERCIAL_CONTRACT" and field == "terms" and i + 2 < len(cells):
+                    if label_key(val) in {"계약금선급금유무", "대금지급조건등", "대금지급조건"}:
+                        label = val
+                        col, val = cells[i+2]
                 trailing=cells[-1][1] if col!=cells[-1][0] else ""
                 if family=="COMMERCIAL_CONTRACT" and field=="amount":
                     qualifiers["amount_kind"]=("termination" if "해지" in label or filing["event_subtype"]=="terminate" else
@@ -369,9 +377,16 @@ def add_changes(data, filings, path):
 
 
 def label_inputs(labels, review):
-    items={r["rcept_no"]:r for r in read_csv(labels)}
-    if not items or any(r["parser_family"] not in {*SCHEMA,"REVIEW"} for r in items.values()):
-        raise ValueError("라벨 파일이 비었거나 정의되지 않은 유형이 있습니다.")
+    items = {}
+    for row in read_csv(labels):
+        rid, family = row["rcept_no"], row["parser_family"]
+        if not re.fullmatch(r"[0-9]{14}", rid) or rid in items:
+            raise ValueError(f"유효하지 않거나 중복된 접수번호: {rid}")
+        if family != "REVIEW" and (family not in SCHEMA or row["event_subtype"] not in SCHEMA[family]["variants"]):
+            raise ValueError(f"정의되지 않은 유형 또는 세부 유형: {rid}")
+        items[rid] = row
+    if not items:
+        raise ValueError("라벨 파일이 비어 있습니다.")
     if review:
         seen=set()
         for r in read_csv(review):

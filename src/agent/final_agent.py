@@ -22,6 +22,7 @@ import interpret
 import parsed_evidence as parsed_source
 import plain_answer
 import reaction_context
+import reviewed_evidence
 from answer import Answer
 from consumer_terms import definitions, examples
 from final_data import AS_OF, DEFAULT_WINDOW, WINDOWS, Dataset, FinalDataError, load
@@ -633,6 +634,34 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 
 
 SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
+REVIEWED_Q = re.compile(r"내용|본문|요약|무슨\s*(?:공시|일)|어떤\s*공시|공시\s*(?:종류|유형)|뭐라고")
+
+
+def _reviewed_filing(data: Dataset, rows: pd.DataFrame, window: str, *, with_reaction: bool) -> Answer | None:
+    filing = next(rows.itertuples(index=False))
+    reviewed = reviewed_evidence.case(data.root, filing)
+    if reviewed is None:
+        return None
+    if reviewed["quote"]:
+        lead = f"{filing.name}의 {reviewed['date']} 공시는 ‘{reviewed['group']}’에 해당해요."
+        text = f"{lead} 공시 원문 발췌\n{reviewed['quote']}"
+    else:
+        lead = f"{filing.name}의 {reviewed['date']} 공시는 유형을 검토 중이에요."
+        text = lead
+    reaction = None
+    if with_reaction:
+        joined = data.car[data.car["receipt"].eq(filing.receipt) & data.car["stock"].eq(filing.stock)
+                          & data.car["date"].eq(filing.date)]
+        if len(joined) == 1 and pd.notna(joined.iloc[0][f"same_{window}"]):
+            reaction = {"window": window, "same": float(joined.iloc[0][f"same_{window}"])}
+            text += f"\n이 공시의 {window} 구간 시장모형 CAR는 {reaction['same'] * 100:+.2f}%p였어요."
+        else:
+            text += "\n이 공시에 연결된 시장 반응 수치는 없어요."
+    _t("33개 유형 검토", "접수번호와 원문 인용문 일치" if reviewed["quote"] else "유형 검토 대기")
+    return Answer("사실조회" if reviewed["quote"] else "확인불가", text, _evidence(rows), summary=lead,
+                  stats={"corp_name": filing.name, "final_result": {
+                      "kind": "reviewed_filing", "case": reviewed, "reaction": reaction,
+                      "reaction_requested": with_reaction}})
 
 
 def _ratio_source(catalog: pd.DataFrame, snap) -> pd.DataFrame:
@@ -921,7 +950,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     asks_finance = bool(language.RATIO_Q.search(q) or intent == "재무위험" or EVENT_FINANCE_Q.search(q))
     if asks_finance and is_price:
         return Answer("확인불가", "재무상태별 주가 반응을 비교할 검증 결과가 아직 없어요.", stats={"corp_name": label})
-    if EVENT_FINANCE_Q.search(q) and (receipts or not (stock and period)):
+    event_as_of = single_date and re.search(r"당시|그때|공시\s*전", q)
+    if EVENT_FINANCE_Q.search(q) and (receipts or not (stock and period) or event_as_of):
         return _event_finance(data, fact_catalog, stock, period, receipts)
     if asks_finance and stock and not period:
         _t("규칙", "기업 재무비율 질문에 기준일 없음 → 되묻기")
@@ -931,6 +961,12 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                       stats={"corp_name": label, "pending": RATIO_PENDING})
     if asks_finance:
         return _ratio_answer(data, stock, label, q, period)
+    if (not requested_fields and (receipts or (stock and single_date)) and len(fact_catalog) == 1
+            and not re.search(r"원문\s*(?:링크|보여|열어)", q) and not RECOVERY_Q.search(q)
+            and not BASELINE_Q.search(q) and REVIEWED_Q.search(q)):
+        result = _reviewed_filing(data, fact_catalog, window, with_reaction=is_price)
+        if result is not None:
+            return result
     if ((stock or receipts) and CONTRACT_CONTEXT_Q.search(q)
             and (group == "R05" or parsed_group == "H04" or receipts)
             and (exact or recent or not is_price)):

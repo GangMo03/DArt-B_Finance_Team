@@ -1,6 +1,7 @@
 """공시그널 단일 화면과 최종 Drive 자료의 키·표본·수치를 확인한다."""
 from __future__ import annotations
 
+import gzip
 import json
 import sys
 import tempfile
@@ -148,6 +149,9 @@ class AgentPage(unittest.TestCase):
             at = self.page(f"{SELECTED} 공시 당시 재무상태", data=data)
             self.assertIn("2023년 연간", self.text(at))
             self.assertIn("20250331000001", self.text(at))
+            with patch.object(A, "load", return_value=data):
+                dated = A.answer("삼성전자 2025-04-01 당시 재무상태", use_llm=False)
+                self.assertEqual(dated.citations(), ["20250331000001"])
             as_of_later = finance.snapshot(catalog, "005930", pd.Timestamp("2025-04-02"))
             self.assertEqual(as_of_later["year"], 2024)
             self.assertEqual(as_of_later["source"]["rcept_no"], SELECTED)
@@ -170,6 +174,37 @@ class AgentPage(unittest.TestCase):
             self.assertEqual(before["ratios"], {"부채/총자산": 30})
             self.assertEqual(after["ratios"], {"부채/총자산": 40})
             self.assertEqual(after["source"]["rcept_no"], "20230307000542")
+
+    def test_33개_유형_검토는_같은_공시의_검증된_내용만_보여준다(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            data = A.Dataset(self.data.catalog, self.data.car, self.data.companies, root=root)
+            path = root / A.reviewed_evidence.RELATIVE_PATH
+            path.parent.mkdir()
+            record = {
+                "rcept_no": SELECTED, "corp_code": "00126380", "stock_code": "005930",
+                "rcept_date": "2025-04-01", "report_title": "단일판매ㆍ공급계약체결",
+                "label_status": "assigned", "verification": "verified",
+                "parser_family": "COMMERCIAL_CONTRACT", "event_subtype": "agreement",
+                "review_quote": {"text": "제품을 공급하는 계약을 체결했습니다.",
+                                 "document_member": "filing.xml", "source_sha256": "a" * 64},
+            }
+            pending = {**record, "rcept_no": CATALOG_ONLY, "report_title": "사업보고서", "verification": "review"}
+            other_issuer = {**record, "rcept_no": "20250402000002", "rcept_date": "2025-04-02", "stock_code": "000000"}
+            with gzip.open(path, "wt", encoding="utf-8") as handle:
+                for row in (record, pending, other_issuer):
+                    handle.write(json.dumps(row) + "\n")
+            at = self.page(f"{SELECTED} 공시 내용과 주가 반응", f"{CATALOG_ONLY} 공시 유형", data=data)
+            self.assertIn("제품을 공급하는 계약을 체결했습니다.", self.text(at))
+            self.assertIn("+3.0%", self.text(at))
+            self.assertIn("유형을 검토 중", self.text(at))
+            with patch.object(A, "load", return_value=data):
+                answer = A.answer(f"{CATALOG_ONLY} 공시 내용", use_llm=False)
+                self.assertEqual(answer.kind, "확인불가")
+                self.assertNotIn(record["review_quote"]["text"], answer.text)
+                self.assertEqual(answer.citations(), [CATALOG_ONLY])
+                another = A.answer("20250402000002 공시 내용", use_llm=False)
+                self.assertNotIn(record["review_quote"]["text"], another.text)
 
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
         at = self.page(Q_TYPE, Q_TYPE)
