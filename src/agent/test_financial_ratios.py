@@ -44,6 +44,15 @@ class Ratios(unittest.TestCase):
         self.assertEqual(snaps["2025년 연간"], "2026-04-01")
         self.assertEqual(snaps["2026년 상반기"], "2026-09-01")
 
+    def test_산식과_좋은_방향은_엑셀_설명_시트와_같다(self):
+        sheet = pd.read_excel(F.source(), sheet_name="읽는 방법과 산식", header=None, dtype=str)
+        rows = {r[1]: (r[2], r[3]) for r in sheet.itertuples(index=False) if str(r[1]) in {x.col for x in F.RATIOS}}
+        for x in F.RATIOS:
+            formula, high = rows[x.col]
+            self.assertEqual(x.formula, formula, x.col)
+            # 엑셀 '높을수록' 칸이 부담·주의를 말하면 낮을수록 좋은 지표
+            self.assertEqual(x.better, "낮을수록" if "부담 큼" in high else "높을수록", x.col)
+
     def test_쉬운_말과_순위(self):
         self.assertEqual(F.level(10), "위험 신호 낮은 편")
         self.assertEqual(F.level(50), "중간")

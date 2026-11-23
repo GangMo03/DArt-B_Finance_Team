@@ -534,8 +534,8 @@ def _ratio_answer(data, stock: str | None, label: str | None, q: str) -> Answer:
             _t("규칙", f"기업 없는 재무 질문 → {period} 재무위험 상대점수 {word} 순")
             out = [{"순위": int(float(r["위험순위"])), "기업명": r["기업명"],
                     "재무위험 상대점수": round(float(r["재무위험상대점수"]), 1),
-                    **{c: round(float(r[c]), 1) if pd.notna(pd.to_numeric(r[c], errors="coerce")) else None
-                       for c, _, _ in financial_ratios.RATIOS}} for _, r in rows.iterrows()]
+                    **{x.col: round(float(r[x.col]), 1) if pd.notna(pd.to_numeric(r[x.col], errors="coerce")) else None
+                       for x in financial_ratios.RATIOS}} for _, r in rows.iterrows()]
             msg = f"{period} 기준, 200개 기업 중 재무위험 상대점수가 가장 {word} 곳은 {out[0]['기업명']}이에요."
             return Answer("사실조회", msg, summary=msg, note=financial_ratios.SCORE_NOTE,
                           stats={"corp_name": None, "final_result": {"kind": "ratio_rank", "label": f"{period} 재무위험 상대점수 {word} 순",
@@ -550,18 +550,20 @@ def _ratio_answer(data, stock: str | None, label: str | None, q: str) -> Answer:
     msg = (f"{label}의 가장 최근 재무비율은 {latest.label} 기준이에요({latest.available} 공개 보고서). "
            + (f"200개 기업 중 재무위험 신호가 {financial_ratios.level(latest.score).replace('위험 신호 ', '')}이에요 "
               f"(상대점수 {latest.score:.0f}점)." if latest.score is not None else "6개 비율이 다 계산되지 않아 점수는 없어요."))
-    table = [{"기간": s.label, **{c: None if s.values[c] is None else round(s.values[c], 1)
-                                  for c, _, _ in financial_ratios.RATIOS},
+    table = [{"기간": s.label, **{x.col: None if s.values[x.col] is None else round(s.values[x.col], 1)
+                                  for x in financial_ratios.RATIOS},
               "재무위험 상대점수": None if s.score is None else round(s.score, 1),
               "위험 높은 순": None if s.rank is None else f"{s.rank}위/{s.peers or 200}",
               "공개일": s.available} for s in reversed(snaps)]
-    latest_view = [{"col": c, "name": c, "meaning": meaning, "value": latest.values[c],
-                    "level": financial_ratios.level(latest.risk[c])} for c, meaning, _ in financial_ratios.RATIOS]
+    latest_view = [{"col": x.col, "name": x.col, "meaning": x.meaning, "formula": x.formula, "better": x.better,
+                    "value": latest.values[x.col], "level": financial_ratios.level(latest.risk[x.col])}
+                   for x in financial_ratios.RATIOS]
     return Answer("사실조회", msg, _evidence(_ratio_source(data.catalog, latest)), summary=msg,
                   note=financial_ratios.SCORE_NOTE,
                   stats={"corp_name": label, "final_result": {"kind": "ratios", "label": f"{label} 재무비율",
                                                               "period": latest.label, "score": latest.score,
                                                               "rank": latest.rank, "peers": latest.peers,
+                                                              "formula_note": financial_ratios.FORMULA_NOTE,
                                                               "latest": latest_view, "rows": table}})
 
 

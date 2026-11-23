@@ -502,10 +502,17 @@ def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
         return
     subject(result.get("label", ""), f"{result.get('period', '')} 기준")
     html('<div class="gs-stats gs-ratio-stats">' + "".join(
-        stat(x["name"], "—" if x["value"] is None else f"{x['value']:,.1f}%", x["level"]) for x in result["latest"]) + "</div>")
-    html('<div class="gs-ratio-help">' + "".join(
-        f'<div><b>{escape(x["name"])}</b> {escape(x["meaning"])}</div>'
-        for x in result["latest"]) + "</div>")
+        stat(x["name"], "—" if x["value"] is None else f"{x['value']:,.1f}%",
+             f"{x['better']} 좋음 · {x['level']}") for x in result["latest"]) + "</div>")
+    # 재무비율 읽는 법 — 좋은 방향 · 뜻 · 산식(재무비율 엑셀 '읽는 방법과 산식' 시트)
+    html('<div class="gs-h4">재무비율 읽는 법</div><div class="gs-ratio-table"><table><thead><tr>'
+         '<th>재무비율</th><th>일반적으로 좋은 방향</th><th>의미</th><th>어떻게 계산했나요?</th></tr></thead><tbody>'
+         + "".join(f'<tr><td>{escape(x["name"])}</td><td><b class="gs-dir">{escape(x["better"])}</b></td>'
+                   f'<td>{escape(x["meaning"])}</td><td class="gs-formula">{escape(x["formula"])}</td></tr>'
+                   for x in result["latest"])
+         + "</tbody></table></div>")
+    if result.get("formula_note"):
+        st.caption(result["formula_note"])
     if result.get("score") is not None:
         note(f"재무위험 상대점수 {result['score']:.1f}점 · 위험 높은 순 {result['rank']}위/{result.get('peers') or 200}곳. "
              + (a.note or ""))
