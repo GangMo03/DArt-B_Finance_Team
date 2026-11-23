@@ -71,7 +71,8 @@ def main(argv=None) -> int:
     print(f"\n답 {n}개 · 실패 {failed} · " + " · ".join(f"{k} {v}" for k, v in sorted(flags.items())))
     wrong = labeled(verbose=a.all)
     broken = dialogs(verbose=a.all)
-    return 1 if failed or wrong or broken else 0
+    off = generated(verbose=a.all)
+    return 1 if failed or wrong or broken or off else 0
 
 
 def dialogs(verbose: bool = False) -> int:
@@ -130,6 +131,58 @@ def labeled(verbose: bool = False) -> int:
             print(f"{'OK ' if ok else 'XX '} {q}\n     기대 {kind}·'{must}' / 실제 {ans.kind} | {ans.text[:120]}")
     print(f"정답 라벨 {len(rows)}문항 · 맞음 {len(rows) - wrong} · 틀림 {wrong}")
     return wrong
+
+
+def generated(verbose: bool = False, path: Path | None = None) -> int:
+    """생성 질문(generated.tsv, generate.py) — 기대 답 종류·기업·공시 종류·기간 말과 실제 답을 맞춘다. 어긋난 개수를 돌려준다.
+    한 질문이 여러 요구로 나뉘면 하나라도 맞으면 통과."""
+    import json
+    path = path or Path(__file__).parent / "generated.tsv"
+    if not path.exists():
+        print("생성 질문 없음 — python eval/consumer_sweep/generate.py")
+        return 0
+    names = dict(A.load().companies[["name", "stock"]].itertuples(index=False, name=None))
+    by_cat, off, n = collections.Counter(), collections.Counter(), 0
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        cat, q, exp = line.split("\t")
+        exp = json.loads(exp)
+        n += 1
+        by_cat[cat] += 1
+        why = []
+        for part in A.split_asks(q):
+            try:
+                ans = A.answer(part, use_llm=False)
+            except Exception as exc:  # noqa: BLE001
+                why = [f"EXC {type(exc).__name__}: {exc}"]
+                break
+            text = " ".join([ans.text, ans.note or ""])
+            why = []
+            if GENERIC in ans.text:
+                why.append("막연한 되묻기")
+            if ans.kind not in exp["kinds"]:
+                why.append(f"답 종류 {ans.kind}")
+            if (c := exp.get("corp")) and c not in text and not any(
+                    e.get("stock_code") == names.get(c) for e in ans.evidence):
+                why.append(f"기업 {c} 없음")
+            if (t := exp.get("type")) and ans.kind != "거절" and not any(x and x in text for x in t + ["없어요", "찾지 못"]):
+                why.append(f"종류 {t[0]} 없음")
+            want = exp.get("text") or []
+            for w in [want] if isinstance(want, str) else want:
+                if ans.kind in ("사실조회", "기업공시반응") and w not in text:
+                    why.append(f"'{w}' 없음")
+            if (w := exp.get("window")) and w not in text and A.WINDOW_WORDS.get(w, w) not in text:
+                why.append(f"창 {w} 없음")
+            if not why:
+                break
+        if why:
+            off[cat] += 1
+        if verbose or why:
+            print(f"{'XX ' if why else 'OK '}[{cat}] {q}\n     {ans.kind} | {ans.text[:130]}" + (f"\n     >>> {'; '.join(why)}" if why else ""))
+    print(f"생성 질문 {n}문항 · 어긋남 {sum(off.values())} · " +
+          " · ".join(f"{c} {by_cat[c] - off[c]}/{by_cat[c]}" for c in by_cat))
+    return sum(off.values())
 
 
 if __name__ == "__main__":

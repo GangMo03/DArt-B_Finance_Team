@@ -74,8 +74,8 @@ def definitions(question: str) -> list[tuple[str, str]]:
         term = _names()[query]
         return [(term, terms[term])]
     # 사실이나 주가를 묻는 말과 정의를 묻는 말을 구분한다.
-    # '자사주가'의 '주가'는 주가 질문이 아니다
-    if re.search(r"얼마|수치|몇(?:원|주|퍼센트)|공시일|(?<!자사)주가|호재|악재|계약금액|최근|(?:20\d{2})", query):
+    # '자사주가'·'신주가'의 '주가'는 주가 질문이 아니다
+    if re.search(r"얼마|수치|몇(?:원|주|퍼센트)|공시일|(?<!자사)(?<!신)주가|호재|악재|계약금액|최근|(?:20\d{2})", query):
         return []
     found = referenced_terms(query)
     if len(found) >= 2 and _COMPARE.search(query):
