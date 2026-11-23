@@ -21,7 +21,7 @@ import parsed_evidence as parsed_source
 import plain_answer
 from answer import Answer
 from consumer_terms import definitions, examples
-from final_data import AS_OF, WINDOWS, Dataset, FinalDataError, load
+from final_data import AS_OF, DEFAULT_WINDOW, WINDOWS, Dataset, FinalDataError, load
 from fetch_final_data import COMMAND, FOLDER_URL
 
 # 엑셀 ③·④의 그룹 코드. 제목 필터는 질문과 공시명 모두에서 확인 가능한 세부 조건에만 쓴다.
@@ -59,7 +59,6 @@ MIN_CASES = 30
 # 기본 창 = CAR(0,+1) 공시 당일~다음 날(CLAUDE.md 표준 사건창의 주 결과). 2026-11-23까지는 [-1,+1]이 기본이라
 # "공시 뒤"라고 하면서 공시 **전날** 움직임까지 담았다 — '가장 크게 움직인 공시' 1위가 전날 +30% 오른 사례였다.
 # [-1,+1]은 선행연구 비교용으로 질문에 적으면 그대로 쓴다.
-DEFAULT_WINDOW = "[0,+1]"
 METHOD_NOTE = ("시장모형 CAR는 공시 전 거래로 추정한 주가 움직임과 실제 움직임의 차이를 더한 값이에요. "
                "같은 종목의 사건일이 겹칠 수 있어 공시 자체의 효과를 뜻하지는 않아요.")
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={}"
