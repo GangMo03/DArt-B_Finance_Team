@@ -152,6 +152,25 @@ class AgentPage(unittest.TestCase):
             self.assertEqual(as_of_later["year"], 2024)
             self.assertEqual(as_of_later["source"]["rcept_no"], SELECTED)
 
+    def test_재무이력은_공개한_뒤부터_쓰고_이전_분기_정정으로_되돌리지_않는다(self):
+        finance = A.final_financials
+        rows = [
+            ("20221114001832", "2022-11-14", "2022-09-30", "분기보고서 (2022.09)", "분기", 300),
+            ("20230307000542", "2023-03-07", "2022-12-31", "사업보고서 (2022.12)", "사업", 400),
+            ("20230401000001", "2023-04-01", "2022-09-30", "[기재정정]분기보고서 (2022.09)", "분기", 500),
+        ]
+        history = pd.DataFrame(rows, columns=["receipt", "published", "period_end", "title", "form", "total_liabilities"])
+        history = history.assign(corp_code="00126380", stock="005930", total_assets=1000, basis="CFS")
+        catalog = history[["receipt", "corp_code", "stock", "title"]].assign(date=pd.to_datetime(history["published"]))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / finance.HISTORY_FILE
+            history.to_csv(path, index=False)
+            before = finance.snapshot(catalog, "005930", pd.Timestamp("2023-03-07"), history_path=path)
+            after = finance.snapshot(catalog, "005930", pd.Timestamp("2023-04-03"), history_path=path)
+            self.assertEqual(before["ratios"], {"부채/총자산": 30})
+            self.assertEqual(after["ratios"], {"부채/총자산": 40})
+            self.assertEqual(after["source"]["rcept_no"], "20230307000542")
+
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
         at = self.page(Q_TYPE, Q_TYPE)
         text = self.text(at)

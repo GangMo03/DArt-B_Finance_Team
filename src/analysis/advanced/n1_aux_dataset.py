@@ -46,6 +46,8 @@ sys.path.insert(0, str(REPO / "src" / "agent"))
 sys.path.insert(0, str(REPO / "src" / "analysis"))
 
 import datasets_200 as D2  # noqa: E402
+import final_data  # noqa: E402
+from final_financials import HISTORY_FILE, history_asof, load_history  # noqa: E402
 
 AS_OF = "2026-10-30"
 RATIO_COLS = ("영업이익률", "매출성장률", "부채/총자산", "유동비율", "영업현금흐름/총자산", "현금성자산/총자산")
@@ -126,6 +128,19 @@ def financial_asof(ev: pd.DataFrame) -> pd.DataFrame:
     scores = scores.dropna(subset=["위험점수사용시작"]).drop(columns="분석연도").sort_values("위험점수사용시작")
     joined = pd.merge_asof(joined, scores, left_on="event_date", right_on="위험점수사용시작",
                            by="corp_code", direction="backward")
+    history_path = final_data.DATA_DIR / HISTORY_FILE
+    if history_path.is_file():
+        history = load_history(final_data.load().catalog, history_path)
+        missing = joined[joined["부채/총자산"].isna() & joined["event_date"].dt.year.eq(2023)]
+        keys = ["corp_code", "event_date"]
+        candidates = ev.rename(columns={"stock_code": "stock"}).merge(missing[keys], on=keys, how="inner")
+        older = history_asof(candidates, history)
+        if not older.empty:
+            older = older.rename(columns={"receipt": "부채_보고서접수번호", "date": "부채_공개일",
+                                          "period_end": "부채_보고기간말", "basis": "부채_재무제표기준"})
+            fields = ["부채_보고서접수번호", "부채_공개일", "부채_보고기간말", "부채_재무제표기준"]
+            joined = joined.merge(older[keys + fields + ["debt_assets_pct"]], on=keys, how="left", validate="one_to_one")
+            joined["부채/총자산"] = joined["부채/총자산"].fillna(joined.pop("debt_assets_pct"))
     return joined.rename(columns={"분석연도": "재무연도"})
 
 
@@ -183,7 +198,8 @@ def build(historical_cap: pd.DataFrame | None = None) -> pd.DataFrame:
     keep = ["stock_code", "corp_code", "firm", "event_date", "연도", "cell", "base", "유형명", "대분류", "업종2",
             "rcept_no", "기간", "겹침", "CAR", "깨끗한CAR",
             "사전CAR_5_1", "log_거래대금20", "코스피_σ20", "log_직전시총",
-            "재무연도", "재무사용시작", "위험점수사용시작", *RATIO_COLS, "재무위험상대점수", *SIZE_VARS]
+            "재무연도", "재무사용시작", "위험점수사용시작", *RATIO_COLS, "재무위험상대점수", *SIZE_VARS,
+            "부채_보고서접수번호", "부채_공개일", "부채_보고기간말", "부채_재무제표기준"]
     return ev[[c for c in keep if c in ev]]
 
 
@@ -196,7 +212,8 @@ def coverage(ev: pd.DataFrame) -> str:
              f"- 생성: `python src/analysis/advanced/n1_aux_dataset.py` · 기준일 {AS_OF}",
              f"- 사건(기업×공시일×세부유형, 결과 대상 유형): 전체 {len(ev):,} · 2022 참고 {int(ev["연도"].eq(2022).sum()):,} · 학습(2023~2025) {len(train):,} · "
              f"2026 {int(ev["연도"].eq(2026).sum()):,}",
-             "- 연간 개별 재무비율은 해당 기업의 보고서 공개 다음 거래일부터 사용한다. 상대점수는 비교표본 공개 기준을 적용한다.", "",
+             "- 개별 재무비율은 해당 기업의 보고서 공개 다음 거래일부터 사용한다. 상대점수는 비교표본 공개 기준을 적용한다.",
+             "- 2023년의 부채/총자산 결측은 자료가 있으면 원문에서 추출한 시점 일치 비율로 채운다.", "",
              "## 1. 공통 변수 채움률 (전체 사건)", "", "| 변수 | 채움 | 비율 |", "|---|---:|---:|"]
     for c in ["사전CAR_5_1", "log_거래대금20", "코스피_σ20", "log_직전시총", *RATIO_COLS, "재무위험상대점수"]:
         n = int(ev[c].notna().sum())

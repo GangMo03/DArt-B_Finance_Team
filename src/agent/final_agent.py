@@ -36,6 +36,7 @@ GROUPS = {
     "R05": r"공급\s*계약|공급·서비스|단일\s*판매", "R06": r"수주|우선\s*협상",
     "R07": r"기술\s*계약|기술료|기술\s*이전", "R08": r"타법인|지분\s*(?:거래|취득|처분)",
     "R09": r"시설\s*투자|유형\s*자산", "R10": r"합병|회사\s*분할|영업\s*양수",
+    "R43": r"피보증.{0,15}(?:부도|부실|해산)",
     "R11": r"채무\s*보증|담보", "R12": r"차입|금전\s*대여", "R13": r"선급금",
     "R14": r"유상\s*증자", "R15": r"채무\s*증권|사채\s*발행|전환\s*사채|교환\s*사채|\b(?:cb|eb)\b",
     "R18": r"(?<!주식)배당(?:\s*결정|금|을|이|은|이후|하면|\s|$)", "R19": r"배당\s*기준일",
@@ -49,6 +50,7 @@ GROUPS = {
     "R35": r"파생상품\s*손실", "R36": r"풍문|조회\s*공시|보도\s*해명",
     "R37": r"임상|연구\s*개발", "R38": r"인허가|인증", "R39": r"특허|지식\s*재산",
     "R40": r"상장\s*폐지|해외\s*상장", "R41": r"출연|기부",
+    "R44": r"(?:대표\s*이사|대표집행임원).{0,16}(?:변경|교체|선임|사임)",
 }
 RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
 FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}(?!\d)")
@@ -593,7 +595,8 @@ def _add_event_context(result: Answer, data: Dataset, question: str) -> None:
         return
     receipt = result.evidence[0]["rcept_no"]
     filing = next(data.catalog[data.catalog["receipt"].eq(receipt)].itertuples(index=False))
-    if finance := final_financials.snapshot(data.catalog, filing.stock, filing.date):
+    if finance := final_financials.snapshot(data.catalog, filing.stock, filing.date,
+                                            history_path=data.root / final_financials.HISTORY_FILE):
         stats["financial_context"] = finance
     if (parsed := parsed_source.load()) is not None:
         if contract := parsed_source.contract_context(parsed, filing, data.catalog):
@@ -666,10 +669,10 @@ def _event_finance(data: Dataset, catalog: pd.DataFrame, stock: str | None, peri
         before = pd.Timestamp(period.start)
     else:
         return Answer("되묻기", "당시 재무상태를 찾을 수 있도록 기업명과 날짜 또는 공시 접수번호를 알려 주세요.")
-    finance = final_financials.snapshot(data.catalog, stock, before)
+    finance = final_financials.snapshot(data.catalog, stock, before, history_path=data.root / final_financials.HISTORY_FILE)
     if finance is None:
         return Answer("확인불가", f"{before.date()}보다 먼저 공개된 재무비율을 확인하지 못했어요.",
-                      note="최종 엑셀은 2023년 회계연도부터 제공해요.")
+                      note="2023년 이전 재무이력은 원문에서 확인된 보고서가 있을 때 제공해요.")
     name = label_of(data, stock)
     source = finance["source"]
     ratios = " · ".join(f"{key} {value:.2f}%" for key, value in finance["ratios"].items())

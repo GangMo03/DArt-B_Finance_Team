@@ -1,0 +1,10 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+review_local/
+results_local/
+raw/
+*.zip

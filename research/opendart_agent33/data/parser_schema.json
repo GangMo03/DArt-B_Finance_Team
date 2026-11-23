@@ -1,0 +1,652 @@
+{
+  "version": "1.0",
+  "grain": "접수번호당 한 행. 제목이 같아도 접수번호가 다르면 보존",
+  "labels": {
+    "PERFORMANCE": {
+      "name": "실적·손익",
+      "variants": [
+        "earnings_change",
+        "preliminary",
+        "reported",
+        "unspecified"
+      ],
+      "fields": {
+        "period": "보고기간",
+        "reporting_basis": "연결·별도",
+        "metric": "지표",
+        "period_value": "당기값",
+        "previous_value": "비교기간 값",
+        "change_pct": "증감률",
+        "change_reason": "변동 사유"
+      }
+    },
+    "OUTLOOK": {
+      "name": "실적 전망",
+      "variants": [
+        "forecast",
+        "unspecified"
+      ],
+      "fields": {
+        "target_period": "전망기간",
+        "reporting_basis": "연결·별도",
+        "metric": "전망지표",
+        "forecast_value": "전망치",
+        "basis": "전망 전제"
+      }
+    },
+    "BUSINESS_PLAN": {
+      "name": "사업·기업가치 제고 계획",
+      "variants": [
+        "plan",
+        "preview",
+        "progress",
+        "unspecified"
+      ],
+      "fields": {
+        "plan_title": "계획명",
+        "metric": "목표지표",
+        "base_value": "기준값",
+        "target_value": "목표값",
+        "actual_value": "이행값",
+        "target_period": "목표기간",
+        "planned_amount": "계획금액",
+        "milestone": "주요 일정"
+      }
+    },
+    "COMMERCIAL_CONTRACT": {
+      "name": "공급·용역·수주·기술 계약",
+      "variants": [
+        "agreement",
+        "licensing",
+        "milestone",
+        "preliminary_agreement",
+        "selection",
+        "terminate",
+        "unspecified"
+      ],
+      "fields": {
+        "project": "계약·사업명",
+        "counterparty": "상대방",
+        "amount": "금액",
+        "amount_kind": "확정·예정·선급·마일스톤·해지 구분",
+        "revenue_ratio_pct": "매출 대비 비율",
+        "decision_date": "결정·선정일",
+        "start_date": "시작일",
+        "end_date": "종료일",
+        "terms": "조건·사유"
+      }
+    },
+    "CAPITAL_CHANGE": {
+      "name": "주식 수·자본 변경",
+      "variants": [
+        "bonus_issue",
+        "cancellation",
+        "consolidation",
+        "mixed",
+        "paid_issue",
+        "reduction",
+        "split",
+        "unspecified"
+      ],
+      "fields": {
+        "security_class": "주식 종류",
+        "shares_before": "변경 전 주식 수",
+        "shares_after": "변경 후 주식 수",
+        "shares_changed": "변경 주식 수",
+        "capital_before": "변경 전 자본금",
+        "capital_after": "변경 후 자본금",
+        "ratio_pct": "변경 비율",
+        "record_date": "기준일",
+        "effective_date": "효력일",
+        "price": "발행가",
+        "purpose_amounts": "자금용도별 금액",
+        "method": "변경 방식"
+      }
+    },
+    "STAKE_DEAL": {
+      "name": "타법인 지분 거래",
+      "variants": [
+        "acquire",
+        "dispose",
+        "unspecified",
+        "mixed"
+      ],
+      "fields": {
+        "issuer": "대상 법인",
+        "security_class": "증권 종류",
+        "shares_changed": "거래 주식 수",
+        "transaction_amount": "거래금액",
+        "shares_after": "거래 후 보유수량",
+        "holding_pct": "거래 후 지분율",
+        "equity_ratio_pct": "자기자본 대비 비율",
+        "closing_date": "거래일",
+        "purpose": "목적",
+        "counterparty": "상대방"
+      }
+    },
+    "ASSET_PROJECT": {
+      "name": "시설투자·유형자산 거래",
+      "variants": [
+        "acquire",
+        "dispose",
+        "invest",
+        "unspecified",
+        "mixed"
+      ],
+      "fields": {
+        "asset_or_project": "자산·시설명",
+        "transaction_amount": "투자·거래금액",
+        "equity_ratio_pct": "자기자본 대비 비율",
+        "purpose": "목적",
+        "counterparty": "상대방",
+        "start_date": "시작일",
+        "end_date": "종료일",
+        "closing_date": "거래일"
+      }
+    },
+    "SHARE_TRADE": {
+      "name": "자기주식·주요주주 주식 거래",
+      "variants": [
+        "acquire",
+        "dispose",
+        "insider_plan",
+        "trust_end",
+        "trust_start",
+        "unspecified",
+        "trust_extend"
+      ],
+      "fields": {
+        "actor": "거래 주체",
+        "actor_role": "회사·임원·주요주주 구분",
+        "security_class": "증권 종류",
+        "shares": "거래 주식 수",
+        "price": "주당 가격",
+        "trade_amount": "거래금액",
+        "method": "거래 방식",
+        "purpose": "목적",
+        "start_date": "시작일",
+        "end_date": "종료일"
+      }
+    },
+    "OWNERSHIP": {
+      "name": "최대주주·주요 보유 변동",
+      "variants": [
+        "controller",
+        "holdings_report",
+        "unspecified",
+        "controller_pending"
+      ],
+      "fields": {
+        "holder_before": "변경 전 보유자",
+        "holder_after": "변경 후 보유자",
+        "shares_before": "변경 전 수량",
+        "shares_after": "변경 후 수량",
+        "holding_before_pct": "변경 전 지분율",
+        "holding_after_pct": "변경 후 지분율",
+        "effective_date": "변경일",
+        "cause": "변경 사유"
+      }
+    },
+    "DISCLOSURE_RESPONSE": {
+      "name": "풍문·조회·보도 해명",
+      "variants": [
+        "clarification",
+        "unspecified"
+      ],
+      "fields": {
+        "issue": "조회·보도 사안",
+        "source": "보도처·조회기관",
+        "source_date": "보도·조회일",
+        "answer": "공식 답변",
+        "reply_status": "확정 여부",
+        "next_update_date": "재공시 예정일"
+      }
+    },
+    "DIVIDEND": {
+      "name": "배당 결정·기준일",
+      "variants": [
+        "decision",
+        "record_notice",
+        "unspecified"
+      ],
+      "fields": {
+        "dividend_type": "배당 구분",
+        "share_class": "주식 종류",
+        "dividend_per_share": "주당 배당액",
+        "total_amount": "총배당액",
+        "dividend_yield_pct": "배당수익률",
+        "record_date": "기준일",
+        "payment_date": "지급일",
+        "board_date": "결정일"
+      }
+    },
+    "CREDIT_SUPPORT": {
+      "name": "채무보증·담보·채무 인수",
+      "variants": [
+        "assumption",
+        "collateral",
+        "guarantee",
+        "support_commitment",
+        "unspecified"
+      ],
+      "fields": {
+        "debtor": "채무자",
+        "creditor": "채권자",
+        "beneficiary": "지원대상",
+        "amount": "채무액·보증액·담보액",
+        "amount_kind": "금액 구분",
+        "equity_ratio_pct": "자기자본 대비 비율",
+        "start_date": "시작일",
+        "end_date": "종료일",
+        "collateral": "담보 내용"
+      }
+    },
+    "LOAN": {
+      "name": "차입·금전 대여",
+      "variants": [
+        "balance_decrease",
+        "borrow",
+        "lend",
+        "unspecified"
+      ],
+      "fields": {
+        "counterparty": "차입처·대여 상대",
+        "amount": "차입·대여금액",
+        "interest_pct": "금리",
+        "previous_balance": "기존 잔액",
+        "updated_balance": "변경 후 잔액",
+        "start_date": "시작일",
+        "end_date": "만기일",
+        "purpose": "용도"
+      }
+    },
+    "PREPAYMENT": {
+      "name": "선급금 지급",
+      "variants": [
+        "pay",
+        "unspecified"
+      ],
+      "fields": {
+        "payee": "수취인",
+        "amount": "선급금",
+        "contract": "관련 계약",
+        "equity_ratio_pct": "자기자본 대비 비율",
+        "payment_date": "지급일",
+        "reason": "사유"
+      }
+    },
+    "BOND": {
+      "name": "사채 발행·취득·상환",
+      "variants": [
+        "issue",
+        "reacquire",
+        "repay",
+        "unspecified"
+      ],
+      "fields": {
+        "security_type": "채무증권 종류",
+        "tranche": "회차",
+        "issuer": "발행인",
+        "counterparty": "인수인·거래상대",
+        "face_amount": "권면금액",
+        "transaction_amount": "발행·취득·상환금액",
+        "coupon_pct": "표면금리",
+        "yield_pct": "만기금리",
+        "conversion_price": "전환·교환 가격",
+        "payment_date": "납입·거래일",
+        "maturity_date": "만기일",
+        "purpose": "용도"
+      }
+    },
+    "RIGHT_EXERCISE": {
+      "name": "전환·교환·신주인수권 행사",
+      "variants": [
+        "exercise",
+        "unspecified"
+      ],
+      "fields": {
+        "right_type": "권리 종류",
+        "tranche": "회차",
+        "amount": "행사금액",
+        "price": "행사가",
+        "shares": "행사 주식 수",
+        "remaining_amount": "미행사 잔액",
+        "exercise_date": "행사일",
+        "listing_date": "상장 예정일"
+      }
+    },
+    "REORGANIZATION": {
+      "name": "합병·분할·영업양수도·주식교환",
+      "variants": [
+        "business_acquire",
+        "business_dispose",
+        "merge",
+        "share_exchange",
+        "split",
+        "split_merge",
+        "unspecified"
+      ],
+      "fields": {
+        "acquirer": "인수·존속 주체",
+        "counterparty": "상대회사",
+        "target": "이전 사업·분할 대상",
+        "ratio": "거래·합병 비율",
+        "amount": "양수도 대가",
+        "method": "거래 방식",
+        "effective_date": "효력일",
+        "purpose": "목적"
+      }
+    },
+    "GROUP_MEMBERSHIP": {
+      "name": "계열사·자회사 편입·탈퇴",
+      "variants": [
+        "change",
+        "join",
+        "leave",
+        "unspecified"
+      ],
+      "fields": {
+        "parent": "지주·모회사",
+        "subsidiary": "대상 법인",
+        "holding_before_pct": "변경 전 지분율",
+        "holding_after_pct": "변경 후 지분율",
+        "asset_ratio_pct": "자산비중",
+        "effective_date": "변경일",
+        "reason": "사유"
+      }
+    },
+    "STOCK_OPTION": {
+      "name": "주식매수선택권 부여·취소",
+      "variants": [
+        "cancel",
+        "grant",
+        "unspecified"
+      ],
+      "fields": {
+        "beneficiaries": "부여 대상",
+        "shares": "대상 주식 수",
+        "price": "행사가",
+        "decision_date": "결정일",
+        "exercise_start": "행사 시작일",
+        "exercise_end": "행사 종료일",
+        "method": "부여 방식"
+      }
+    },
+    "TENDER": {
+      "name": "공개매수",
+      "variants": [
+        "offer",
+        "opinion",
+        "result",
+        "unspecified"
+      ],
+      "fields": {
+        "offeror": "매수자",
+        "target": "대상·종목",
+        "offer_price": "매수가",
+        "offered_shares": "목표 수량",
+        "accepted_shares": "응모·매수 수량",
+        "start_date": "개시일",
+        "end_date": "종료일",
+        "conditions": "조건"
+      }
+    },
+    "GOVERNANCE": {
+      "name": "이사회·주총·정관 및 의결절차",
+      "variants": [
+        "charter",
+        "committee",
+        "meeting",
+        "unspecified",
+        "voting"
+      ],
+      "fields": {
+        "meeting_body": "의결기구",
+        "agenda": "안건",
+        "decision": "결정·결과",
+        "meeting_date": "개최일",
+        "effective_date": "시행일",
+        "change": "변경 내용"
+      }
+    },
+    "EXECUTIVE": {
+      "name": "대표이사 변경",
+      "variants": [
+        "change",
+        "unspecified"
+      ],
+      "fields": {
+        "executive_before": "변경 전 대표",
+        "executive_after": "변경 후 대표",
+        "effective_date": "변경일",
+        "reason": "변경 사유",
+        "method": "대표 체제"
+      }
+    },
+    "LEGAL": {
+      "name": "소송·가처분·판결",
+      "variants": [
+        "decision",
+        "file",
+        "settle",
+        "unspecified"
+      ],
+      "fields": {
+        "case_number": "사건번호",
+        "court": "법원",
+        "claimant": "신청인·원고",
+        "respondent": "피신청인·피고",
+        "claim_amount": "청구금액",
+        "case_date": "제기·결정일",
+        "case_content": "청구·판결 내용"
+      }
+    },
+    "MARKET_STATUS": {
+      "name": "거래·상장·거래소 조치",
+      "variants": [
+        "delisting",
+        "discipline",
+        "listing",
+        "trading",
+        "unspecified"
+      ],
+      "fields": {
+        "authority": "거래소·기관",
+        "action": "조치 유형",
+        "market": "적용 시장",
+        "affected_security": "대상 증권",
+        "reason": "조치 사유",
+        "notice_date": "통지일",
+        "start_date": "적용 시작",
+        "end_date": "종료·해제일",
+        "penalty": "벌점·제재금"
+      }
+    },
+    "MISCONDUCT": {
+      "name": "횡령·배임·벌금 및 고발",
+      "variants": [
+        "fine",
+        "referral",
+        "suspect",
+        "unspecified"
+      ],
+      "fields": {
+        "actor": "관련자",
+        "authority": "조사·처분 기관",
+        "event": "위반·혐의 내용",
+        "amount": "혐의·벌금 금액",
+        "amount_kind": "금액 종류",
+        "event_date": "발생·확인·처분일",
+        "action": "대응"
+      }
+    },
+    "INSOLVENCY": {
+      "name": "회생·파산·해산",
+      "variants": [
+        "bankruptcy",
+        "dissolution",
+        "rehabilitation",
+        "unspecified"
+      ],
+      "fields": {
+        "company": "대상 법인",
+        "court": "법원",
+        "process": "절차",
+        "decision_date": "신청·결정일",
+        "effective_date": "효력일",
+        "reason": "사유"
+      }
+    },
+    "BUSINESS_STOP": {
+      "name": "생산·영업·거래 중단·재개",
+      "variants": [
+        "resume",
+        "stop",
+        "unspecified"
+      ],
+      "fields": {
+        "affected_segment": "중단 사업·거래처",
+        "revenue": "영향 매출",
+        "revenue_ratio_pct": "매출 대비 비율",
+        "start_date": "중단일",
+        "end_date": "재개일",
+        "reason": "사유",
+        "response": "대응"
+      }
+    },
+    "ACCIDENT": {
+      "name": "재해·산업안전 사고",
+      "variants": [
+        "incident",
+        "unspecified"
+      ],
+      "fields": {
+        "worksite": "사업장",
+        "incident": "사고 종류",
+        "event_date": "발생일",
+        "casualties": "인명 피해",
+        "damage_amount": "재해 피해액",
+        "response": "대응"
+      }
+    },
+    "DERIVATIVE": {
+      "name": "파생상품 거래 손익",
+      "variants": [
+        "loss",
+        "unspecified"
+      ],
+      "fields": {
+        "product_type": "상품",
+        "period": "발생기간",
+        "loss_amount": "평가·거래 손익",
+        "equity_ratio_pct": "자기자본 대비 비율",
+        "reason": "사유"
+      }
+    },
+    "PRODUCT_MILESTONE": {
+      "name": "임상·제품 인허가",
+      "variants": [
+        "approval",
+        "clinical",
+        "unspecified"
+      ],
+      "fields": {
+        "product": "제품·연구대상",
+        "indication": "적응증·대상",
+        "market": "국가·시장",
+        "authority": "규제기관·시험기관",
+        "trial_phase": "임상단계",
+        "status": "신청·승인·중단 등",
+        "result": "시험·허가 결과",
+        "event_date": "확인일"
+      }
+    },
+    "IP": {
+      "name": "특허·상표·무형권리",
+      "variants": [
+        "rights",
+        "unspecified"
+      ],
+      "fields": {
+        "right_title": "권리명",
+        "registration_number": "출원·등록번호",
+        "jurisdiction": "국가",
+        "holder": "권리자",
+        "event_date": "취득·이전일",
+        "amount": "양수도 금액",
+        "application": "활용 계획"
+      }
+    },
+    "DONATION": {
+      "name": "출연·기부",
+      "variants": [
+        "contribute",
+        "unspecified"
+      ],
+      "fields": {
+        "recipient": "수혜기관",
+        "amount": "출연금액",
+        "purpose": "기부 목적",
+        "decision_date": "결정일",
+        "payment_date": "지급일"
+      }
+    },
+    "DR": {
+      "name": "주식예탁증권 발행",
+      "variants": [
+        "issue",
+        "unspecified"
+      ],
+      "fields": {
+        "market": "발행 시장",
+        "depository": "예탁기관",
+        "receipt_count": "DR 수량",
+        "underlying_share_count": "원주 수량",
+        "conversion_ratio": "DR 대 원주 비율",
+        "price": "DR당 발행가",
+        "payment_date": "납입일",
+        "listing_date": "상장일"
+      }
+    }
+  },
+  "workflow_only_label": "REVIEW",
+  "classification_principle": "추출 대상과 데이터 역할이 같으면 같은 유형. 경제 방향과 공시 단계는 별도.",
+  "parse_modes": {
+    "original": "현재값",
+    "correction_before_after": "원문에 명시된 정정 전·후와 변경 항목"
+  },
+  "field_constraints": [
+    "금액·수량·금리·비율의 단위와 시점, 회사 역할을 함께 보관. 모르면 null.",
+    "동일 가족 안에서도 분해가 필요한 금액 종류·계약 단계·종류를 분리.",
+    "정정 원문의 비교표는 전/후 태그를 붙이고 최초 공시 연결은 근거가 있을 때만.",
+    "CAPITAL_CHANGE에서 주식 수 방향을 기록. 유·무상증자·감자·소각·분할 신호는 event_subtype으로 구분.",
+    "SHARE_TRADE는 회사·임원·주요주주 역할과 거래계획 행별 방향을 구분. 순합계로 방향을 덮어쓰지 않음."
+  ],
+  "field_aliases": {
+    "CAPITAL_CHANGE": {
+      "shares_before": [
+        "shares_before_issue",
+        "reduction_shares_before"
+      ],
+      "shares_changed": [
+        "issue_shares",
+        "reduction_shares"
+      ],
+      "shares_after": [
+        "reduction_shares_after"
+      ]
+    },
+    "BOND": {
+      "transaction_amount": [
+        "bond_amount",
+        "issue_amount"
+      ],
+      "coupon_pct": [
+        "coupon_rate_pct"
+      ],
+      "yield_pct": [
+        "yield_to_maturity_pct"
+      ]
+    }
+  }
+}

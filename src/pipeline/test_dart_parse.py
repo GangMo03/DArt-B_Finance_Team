@@ -10,6 +10,8 @@ import sys
 import unittest
 from pathlib import Path
 
+import pandas as pd
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dart_parse import (  # noqa: E402
@@ -465,6 +467,29 @@ class API계정_기준(unittest.TestCase):
         for bad in ("ifrs-full_ProfitLossAttributableToOwnersOfParent",
                     "ifrs-full_ProfitLossAttributableToNoncontrollingInterests"):
             self.assertIn(bad, NET_INCOME_EXCLUDE_IDS)
+
+
+class 과거재무이력(unittest.TestCase):
+    def test_동일한_당기열과_단위로_잔액을_검산한다(self):
+        from extract_financial_history import parse_balance, parse_tree
+
+        html = """<html><body><p>연결 재무상태표</p><p>2022.12.31 현재</p><p>(단위: 백만원)</p>
+        <table><thead><tr><th>항목</th><th>주석</th><th>제 54 기</th><th>제 53 기</th></tr></thead><tbody>
+        <tr><td>자산총계</td><td>3</td><td>1,000</td><td>1,100</td></tr>
+        <tr><td>부채총계</td><td>5</td><td>300</td><td>400</td></tr>
+        <tr><td>자본총계</td><td>7</td><td>700</td><td>700</td></tr>
+        <tr><td>부채와자본총계</td><td>3</td><td>1,000</td><td>1,100</td></tr></tbody></table></body></html>"""
+        current = pd.Timestamp("2022-12-31")
+        root, _ = parse_tree(html.encode(), "balance.html")
+        result = parse_balance(root, current)
+        self.assertEqual(result["total_assets"], 1_000_000_000)
+        self.assertEqual(result["debt_assets_pct"], 30)
+        rounded = html.replace("부채와자본총계</td><td>3</td><td>1,000", "부채와자본총계</td><td>3</td><td>999")
+        rounded_root, _ = parse_tree(rounded.encode(), "balance.html")
+        self.assertEqual(parse_balance(rounded_root, current), result)
+        self.assertIsNone(parse_balance(root, pd.Timestamp("2021-12-31")))
+        inconsistent, _ = parse_tree(html.replace("<td>300</td>", "<td>330</td>").encode(), "balance.html")
+        self.assertIsNone(parse_balance(inconsistent, current))
 
 
 if __name__ == "__main__":
