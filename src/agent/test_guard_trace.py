@@ -94,6 +94,25 @@ class WithData(unittest.TestCase):
         down = A.answer("전체 공시 중 가장 많이 떨어진 공시", use_llm=False)
         self.assertTrue(all(r["당일 기준 CAR (%p)"] < 0 for r in down.stats["final_result"]["rows"]))
 
+    def test_기본_창은_공시_당일부터(self):
+        a = A.answer("공급계약 공시 뒤 주가가 어땠어?", use_llm=False)
+        self.assertEqual(a.stats["final_result"]["window"], A.DEFAULT_WINDOW)
+        self.assertEqual(A.DEFAULT_WINDOW, "[0,+1]")                  # CLAUDE.md 주 결과 창
+        b = A.answer("공급계약 공시 뒤 주가 [-1,+1]", use_llm=False)     # 질문에 적은 창은 그대로
+        self.assertEqual(b.stats["final_result"]["window"], "[-1,+1]")
+
+    def test_순위는_같은_기업_같은_날을_한_줄로(self):
+        rows = A.answer("전체 공시중 가장 CAR이 가장 크게 나온건 뭐야?", use_llm=False).stats["final_result"]["rows"]
+        keys = [(r["기업명"], r["접수일"]) for r in rows]
+        self.assertEqual(len(keys), len(set(keys)))
+
+    def test_엑셀_다음거래일_원본_오류는_쓰지_않는다(self):
+        car = A.load().car
+        wrong = car.next_status.eq("원본 오류: 다음 거래일 사건일이 당일과 같음")
+        self.assertGreater(int(wrong.sum()), 0)
+        self.assertTrue(car.loc[wrong, [f"next_{w}" for w in A.WINDOWS]].isna().all().all())
+        self.assertTrue((car.loc[~wrong & car.next_day.notna(), "next_day"] > car.loc[~wrong & car.next_day.notna(), "same_day"]).all())
+
     def test_기업의_특정_공시가_언제_나왔는지(self):
         for q, word in (("삼성전자 자기주식 공시 언제 나왔어?", "자기주식"), ("삼성전자 반기보고서는?", "반기보고서")):
             a = A.answer(q, use_llm=False)

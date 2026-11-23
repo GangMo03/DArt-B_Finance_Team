@@ -55,6 +55,10 @@ UNAVAILABLE_SPLIT = re.compile(
     r"실적.{0,12}(?:증가|감소|개선|악화|흑자|적자)|(?:승소|패소|피소)|(?:부채|빚).{0,5}(?:많|높)"
 )
 MIN_CASES = 30
+# 기본 창 = CAR(0,+1) 공시 당일~다음 날(CLAUDE.md 표준 사건창의 주 결과). 2026-11-23까지는 [-1,+1]이 기본이라
+# "공시 뒤"라고 하면서 공시 **전날** 움직임까지 담았다 — '가장 크게 움직인 공시' 1위가 전날 +30% 오른 사례였다.
+# [-1,+1]은 선행연구 비교용으로 질문에 적으면 그대로 쓴다.
+DEFAULT_WINDOW = "[0,+1]"
 METHOD_NOTE = ("시장모형 CAR는 공시 전 거래로 추정한 주가 움직임과 실제 움직임의 차이를 더한 값이에요. "
                "같은 종목의 사건일이 겹칠 수 있어 공시 자체의 효과를 뜻하지는 않아요.")
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={}"
@@ -227,6 +231,9 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
     same = f"same_{window}"
     if order != "최근순":
         rows = rows.dropna(subset=[same])
+        # 같은 기업·같은 날 공시는 주가 하나를 같이 쓴다 — 순위에서는 한 줄로(첫 공시를 대표로, 몇 건 더인지 표시)
+        bundle = rows.groupby(["stock", "date"])["receipt"].transform("size")
+        rows = rows.assign(same_day_count=bundle).sort_values(["date", "receipt"]).drop_duplicates(["stock", "date"])
         if order == "반응큰순":
             rows = rows.assign(market_size=rows[same].abs()).sort_values("market_size", ascending=False, kind="stable")
         elif order == "상승큰순":
@@ -250,6 +257,8 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
             out["상태"] = "해당 거래일 구간의 값 없음"
         out["사건 기준 거래일"] = (source["same_day"].date().isoformat()
                              if pd.notna(source.get("same_day")) else "")
+        if getattr(row, "same_day_count", 1) > 1:
+            out["같은 날 묶음"] = f"이 공시 외 {int(row.same_day_count) - 1}건"
     recent = rows.iloc[0]
     others = int((full["stock"].eq(recent["stock"]) & full["date"].eq(recent["date"])
                   & full["receipt"].ne(recent["receipt"])).sum())
@@ -564,7 +573,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         title = catalog.iloc[0]["title"]
     if period:
         title = f"{title} · {period.label}"
-    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), WINDOWS[0])
+    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), DEFAULT_WINDOW)
     if re.search(r"\[[^\]]+,\s*[+-]?\d+\]", q) and not any(w in re.sub(r"\s+", "", q) for w in WINDOWS):
         return Answer("확인불가", f"최종 자료에서 제공하는 구간 중 선택해 주세요. {' · '.join(WINDOWS)}")
 

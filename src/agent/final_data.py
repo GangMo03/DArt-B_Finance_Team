@@ -67,6 +67,13 @@ def _workbook(path: Path) -> pd.DataFrame:
         frame[f"{mode}_day"] = pd.to_datetime(frame[f"{mode}_day"])
         for window in WINDOWS:
             frame[f"{mode}_{window}"] = pd.to_numeric(frame[f"{mode}_{window}"], errors="raise")
+    # 엑셀 원본 오류 보정(원본 파일은 건드리지 않는다 — 철칙 5): 연말 휴장 전후 접수 28건에서 '다음 거래일 기준'
+    # 사건일이 당일 기준과 같은 날로 들어가 있다(2026-11-23 점검, docs/analysis/최종자료-점검-20261123.md).
+    # 다음 거래일 기준이 아니므로 그 값들을 쓰지 않고 상태에 이유를 남긴다. 당일 기준 값은 정상이다.
+    wrong = frame["next_day"].notna() & frame["same_day"].notna() & frame["next_day"].le(frame["same_day"])
+    if wrong.any():
+        frame.loc[wrong, [f"next_{w}" for w in WINDOWS]] = float("nan")
+        frame.loc[wrong, "next_status"] = "원본 오류: 다음 거래일 사건일이 당일과 같음"
     return frame[frame["date"].le(AS_OF)].copy()
 
 

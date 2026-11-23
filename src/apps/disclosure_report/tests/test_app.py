@@ -81,12 +81,12 @@ class AgentPage(unittest.TestCase):
     def test_공시는_엑셀_수치와_사건일_기준을_함께_보여준다(self):
         at = self.page(f"{SELECTED} 공시 뒤 주가 반응")
         text = self.text(at)
-        self.assertIn("+1.00%p", text)
-        self.assertIn("[-1,+1]", text)
+        self.assertIn("+3.00%p", text)                 # 기본 창 = [0,+1] 공시 당일~다음 날(2026-11-23부터)
+        self.assertIn("[0,+1]", text)
         self.assertIn("다른 공시도 1건", text)
         self.assertEqual([chart.key for chart in at.get("plotly_chart")], ["windows_1"])
-        a = A.answer(f"{SELECTED} 공시 뒤 주가 [0,+1]", use_llm=False, root=self.root)
-        self.assertIn("+3.00%p", a.text)
+        a = A.answer(f"{SELECTED} 공시 뒤 주가 [-1,+1]", use_llm=False, root=self.root)   # 질문에 적은 창은 그대로
+        self.assertIn("+1.00%p", a.text)
         self.assertEqual(a.citations(), [SELECTED])
 
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
@@ -120,7 +120,7 @@ class AgentPage(unittest.TestCase):
         with patch.object(A.parsed_source, "load", return_value=parsed):
             at = self.page(f"{SELECTED} 공급계약 금액과 주가 반응", "그 공시 언제 끝나?")
             text = self.text(at)
-            for wanted in ("91,975,189,750 원", "+1.00%p", "2028-11-30"):
+            for wanted in ("91,975,189,750 원", "+3.00%p", "2028-11-30"):
                 self.assertIn(wanted, text)
             self.assertIn("같은 공시의 시장 반응", [e.label for e in at.expander])
             self.assertIn("항목별 원문 위치", [e.label for e in at.expander])
