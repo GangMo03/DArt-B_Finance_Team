@@ -1,11 +1,12 @@
 """
-찐최종 4가설 검정 — 새 공시 목록(공시유형_주가반응분리_찐최종)으로 가설 1~4를 다시 검정한다
+최종200 4가설 검정 — 교체된 200개 기업·최종 공시 목록(공시유형_주가반응분리_최종200)으로 가설 1~4를 다시 검정한다
 
 이 스크립트가 답하는 질문
   - 찐최종 공시 목록에서도 "공시마다 반응 크기·방향·지속시간이 다르다", "같은 유형이라도 재무상태에 따라 다르다"가 성립하나?
 
 방법: 직전 판(가설검정_최종_4가설)과 똑같다. 주제 1·2·3·최종 4가설 코드의 함수를 그대로 불러 쓰고,
-      데이터 경로만 새 폴더(공시유형_주가반응분리_찐최종)로 바꾼다. 규칙: 00_사전고정_찐최종.md
+      데이터 경로만 새 폴더(공시유형_주가반응분리_최종200)로 바꾼다. 규칙: 00_사전고정_최종200.md
+      불러 쓰는 코드는 이 폴더 재현코드/에 사본으로 둔다(직전 판과 같은 파일).
 """
 from __future__ import annotations
 
@@ -18,7 +19,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 DESK = HERE.parent
-NEWSEP = DESK / "공시유형_주가반응분리_찐최종"
+NEWSEP = DESK / "공시유형_주가반응분리_최종200"
+NEWPANEL = NEWSEP / "기업_주가패널_최종200"
+RATIO = DESK / "195개기업_재무비율.xlsx"
+CODE = HERE / "재현코드"
 PIPE = NEWSEP / "공시겹침분리_200기업_최종"
 OUT = HERE / "결과"
 (OUT / "재무").mkdir(parents=True, exist_ok=True)
@@ -38,11 +42,17 @@ def _imp(name, path):
     return m
 
 
-v1 = _imp("v1", DESK / "가설검정_주제1_공시영향크기" / "검정_주제1.py")
-v1.SEP, v1.TYPES = NEWSEP, PIPE / "유형분류"          # ← 새 공시 분류로 바꾸는 유일한 지점
-t2 = _imp("t2", DESK / "가설검정_주제2_영향지속기간" / "검정_주제2.py")
-t3 = _imp("t3", DESK / "가설검정_주제3_재무비율" / "검정_주제3.py")
-f4 = _imp("f4", DESK / "가설검정_최종_4가설" / "검정_4가설.py")
+v1 = _imp("v1", CODE / "검정_주제1.py")
+v1.SEP, v1.TYPES, v1.PANEL, v1.OUT = NEWSEP, PIPE / "유형분류", NEWPANEL, OUT   # ← 데이터 경로를 바꾸는 지점
+t2 = _imp("t2", CODE / "검정_주제2.py"); t2.OUT = OUT
+t3 = _imp("t3", CODE / "검정_주제3.py")
+t3.RATIO, t3.PANEL = RATIO, NEWPANEL
+f4 = _imp("f4", CODE / "검정_4가설.py"); f4.OUT = OUT
+# 모듈끼리 서로 불러 쓴 주제1 모듈을 새 경로가 들어간 v1 하나로 통일한다(옛 경로를 읽는 일이 없도록)
+for _m in (t2, f4):
+    _m.v1 = v1
+    if hasattr(_m, "v2"):
+        _m.v2.v1 = v1
 
 
 def main():

@@ -2,24 +2,24 @@
     CAPRED                    1
     CAPRED     CAPRED_LOSS   10
     CAPRED   CAPRED_RETURN   48
-       CON                   75
-       CON           CON_L  819
-       CON           CON_S  824
-       DIV          DIV_DN  122
-       DIV        DIV_INIT  251
+       CON                   76
+       CON           CON_L  821
+       CON           CON_S  826
+       DIV          DIV_DN  125
+       DIV        DIV_INIT  256
        DIV          DIV_NA    2
-       DIV        DIV_SAME  283
+       DIV        DIV_SAME  290
        DIV          DIV_UP  344
-      EARN         EARN_DN 1120
+      EARN         EARN_DN 1141
       EARN  EARN_MSALES_DN   33
       EARN  EARN_MSALES_UP   65
-      EARN         EARN_NA  504
-      EARN         EARN_UP 1834
-        EB        EB_OTHER   14
+      EARN         EARN_NA  501
+      EARN         EARN_UP 1849
+        EB        EB_OTHER   15
         EB     EB_TREASURY   13
-      GUAR        GUAR_EXT  288
-      GUAR      GUAR_INTRA  491
-     GUIDE       GUIDE_NEW  205
+      GUAR        GUAR_EXT  284
+      GUAR      GUAR_INTRA  501
+     GUIDE       GUIDE_NEW  207
      GUIDE        GUIDE_UP    4
    INQUIRY      CTL_FOLLOW   60
    INQUIRY    INQUIRY_DENY    8
@@ -29,24 +29,24 @@
 LIT_RULING        LIT_LOSE    3
 LIT_RULING       LIT_MIXED   60
 LIT_RULING         LIT_WIN   11
-      LOAN        LOAN_EXT   24
-      LOAN      LOAN_INTRA  100
-    MERGER    MERGER_OTHER   53
-    MERGER    MERGER_SMALL   47
-      PL30         PL30_DN  322
-      PL30         PL30_UP  515
-     RUMOR      CTL_FOLLOW  425
+      LOAN        LOAN_EXT   21
+      LOAN      LOAN_INTRA  102
+    MERGER    MERGER_OTHER   52
+    MERGER    MERGER_SMALL   45
+      PL30         PL30_DN  329
+      PL30         PL30_UP  517
+     RUMOR      CTL_FOLLOW  427
      RUMOR      RUMOR_DENY   18
-     RUMOR   RUMOR_PENDING  287
-      SELL       SELL_COMP  237
-      SELL       SELL_FUND   40
-      SELL      SELL_STRAT   81
+     RUMOR   RUMOR_PENDING  288
+      SELL       SELL_COMP  245
+      SELL       SELL_FUND   39
+      SELL      SELL_STRAT   83
        SEO                    6
-       SEO        SEO_PRIV   89
-       SEO      SEO_PUBLIC   10
-       SEO      SEO_RIGHTS  209
-      SPIN       SPIN_PERS   17
+       SEO        SEO_PRIV   90
+       SEO      SEO_PUBLIC   11
+       SEO      SEO_RIGHTS  214
+      SPIN       SPIN_PERS   15
       SPIN       SPIN_PHYS   16
- STAKE_BUY   STAKE_BUY_EXT  177
- STAKE_BUY STAKE_BUY_INTRA  278
-원문 미수집: 0 / 10530
+ STAKE_BUY   STAKE_BUY_EXT  173
+ STAKE_BUY STAKE_BUY_INTRA  283
+원문 미수집: 0 / 10615
