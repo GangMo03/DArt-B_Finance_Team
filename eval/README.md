@@ -13,9 +13,22 @@
 | `scoring_rules.json` | 문항별 채점 규칙 |
 | `score.py` | 규칙 채점기. 정확도·근거·숫자·거절·응답시간 + 직전 대비 변화표 |
 | `validate_golden.py` | 골든셋 스키마·유형 배분·홀드아웃 분리 점검. **채점 전 필수** |
+| `run_agent200_predictions.py` | 공시그널 최종 에이전트의 답변·근거·수치를 채점 파일로 내보냄 |
 | `leakage_check.py` | 미래 정보 누수·분석 설계 점검. FAIL이면 종료코드 1 |
 | `key_check.py` | 테이블 간 조인 키 정합성 점검 (ADR-013) |
 | `data_paths.py` | 기록된 옛 경로 → 현재 경로 변환. 아래 "옮길 때 주의" 참고 |
+
+### 공시그널 평가 실행
+
+[공시그널 실행 안내](../src/apps/disclosure_report/README.md)의 의존성과 최종 Drive 파일을 준비한 뒤 실행합니다. 평가와 화면은 동일한 에이전트 함수와 GitHub 11개 유형 파싱값을 사용합니다.
+
+```bash
+python eval/validate_golden.py
+python eval/run_agent200_predictions.py --out eval/predictions.jsonl
+python eval/score.py --pred eval/predictions.jsonl --scope verified
+```
+
+이전 ADR-031 평가를 재현할 때는 예측 명령에 `--agent adr031`을 지정합니다.
 
 ## 2. 테스트
 

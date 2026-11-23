@@ -1,32 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""골든셋 50문항을 **200개 기업판 에이전트(`agent200.py`)** 에 넣어 예측 파일을 만든다. 채점은 `score.py`.
+"""화면과 같은 공시그널 에이전트로 골든셋 예측 파일을 만든다. 채점은 `score.py`.
 
-이 스크립트가 답하는 질문: 기존 골든셋으로 200개판 에이전트를 평가하면 무엇이 되고 무엇이 안 되는가?
+    python src/pipeline/fetch_final_data.py
+    python eval/run_agent200_predictions.py --out eval/predictions.jsonl
+    python eval/score.py --pred eval/predictions.jsonl --scope verified
 
-    python eval/run_agent200_predictions.py --out eval/results/agent200_predictions.jsonl \
-        --detail eval/results/agent200_detail.jsonl
-    python eval/score.py --pred eval/results/agent200_predictions.jsonl --scope all --include-unverified \
-        --out eval/results/agent200_골든셋.md --json-out eval/results/agent200_골든셋.json
-
-왜 따로 두나: `run_agent_predictions.py`는 50개판(`answer.py`)과 `parsed/chunks.jsonl`을 전제로 한다.
-골든셋 문항의 공시는 50개 기업 공시라 200개 데이터(`data_parsed/`)에 전부 들어 있으므로
-**같은 골든셋을 그대로 쓴다.** 예측 형식은 같다(answer·citations·refused·numbers·latency_s).
-
-- `answer`는 `Answer.text`(핵심 진술)만. 화면용 전체는 `--detail`
-- `numbers`는 에이전트가 공시 표에서 읽은 값(`stats["observed"]`)을 골든셋 지표 이름(METRIC)으로만 옮긴다
-- 골든셋 파일은 읽기만 한다(해시 보호 대상과 무관하게 수정하지 않는다)
+`--agent adr031`을 지정하면 이전 연구 평가를 재현한다. 수치는 답변에서 확인한 값과
+근거 접수번호를 사용한다. 골든셋 정답은 수치 변환에 사용하지 않는다.
 """
 from __future__ import annotations
 
 import argparse
-import io
 import json
 import sys
 import time
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "agent"))
 sys.path.insert(0, str(ROOT / "src" / "analysis"))
@@ -50,8 +40,40 @@ METRIC = {
 UNIT = {"KRW": "원", "KRW/share": "원/주", "shares": "주", "%": "%", "pct": "%"}
 
 
+def parsed_numbers_of(answer, case: dict) -> dict:
+    """답변 수치에서 공시일·종목·단위가 확인된 채점 키를 만든다."""
+    filings = {row["rcept_no"]: row for row in answer.evidence}
+    grouped: dict[str, set[tuple[int | float, str]]] = {}
+    for entry in answer.values:
+        filing = filings.get(entry.get("rcept_no"))
+        if not filing or not filing.get("stock_code") or entry.get("종속") or entry["항목"] == "해지금액":
+            continue
+        fid, role = entry["field_id"], entry["role"]
+        metric = METRIC.get(fid) if role in {"current", "after"} else None
+        if fid == "issue_price_estimated":
+            stage = case.get("stage") or ""
+            if role == "before" and "정정" in stage:
+                metric = "issue_price_prior"
+            elif role in {"current", "after"} and stage in {"일반", "최초 제출"}:
+                metric = "issue_price_planned"
+        unit = UNIT.get(entry["unit"])
+        if metric and unit:
+            key = f"{metric}|{filing['stock_code']}|{filing['rcept_dt']}"
+            grouped.setdefault(key, set()).add((entry["값"], unit))
+    # 같은 키에 다른 맥락의 숫자가 충돌하면 어느 쪽도 확정해 내보내지 않는다.
+    out = {}
+    for key, values in grouped.items():
+        if len(values) == 1:
+            value, unit = next(iter(values))
+            out[key] = {"value": value, "unit": unit}
+    return out
+
+
 def numbers_of(r) -> dict:
-    """지표|종목코드|공시일 → {value, unit}. 정정 공시는 정정 후(after)·현재(current) 값만 낸다."""
+    """지표|종목코드|공시일 → {value, unit}."""
+    result = (r.stats or {}).get("final_result") or {}
+    if result.get("kind") == "parsed":
+        return parsed_numbers_of(r, result["case"])
     out = {}
     for o in (r.stats or {}).get("observed", []) or []:
         if o.get("role") not in ("current", "after") or not o.get("stock_code"):
@@ -66,21 +88,31 @@ def numbers_of(r) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="골든셋 → agent200 예측")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="골든셋 → 공시그널 예측")
     ap.add_argument("--golden", default=str(GOLDEN))
     ap.add_argument("--out", required=True)
     ap.add_argument("--detail")
-    ap.add_argument("--with-llm", action="store_true", help="설정된 API로 보충 설명을 만들고 detail에 별도 출력")
+    ap.add_argument("--agent", choices=("gongsignal", "adr031"), default="gongsignal", help="평가할 에이전트")
+    ap.add_argument("--with-llm", action="store_true", help="에이전트에 설정된 API 사용")
     a = ap.parse_args(argv)
 
-    import agent200 as A2
+    if a.agent == "adr031":
+        from agent200 import answer
+    else:
+        from final_agent import answer, readiness, COMMAND, parsed_source
+        if error := readiness():
+            ap.error(f"{error} 먼저 `{COMMAND}`를 실행해 주세요.")
+        if parsed_source.load() is None:
+            ap.error("GitHub의 opendart_11groups/results 파싱 자료가 필요합니다.")
 
     golden = [json.loads(x) for x in Path(a.golden).read_text(encoding="utf-8").splitlines() if x.strip()]
     rows, details = [], []
     for i, g in enumerate(golden, 1):
         t0 = time.time()
         try:
-            r = A2.answer(g["question"], use_llm=None if a.with_llm else False)
+            r = answer(g["question"], use_llm=None if a.with_llm else False)
             body, kind, cites = r.text, r.kind, r.citations()
             nums = numbers_of(r)
             det = {"route": kind, "stage": r.stage, "full_text": str(r),

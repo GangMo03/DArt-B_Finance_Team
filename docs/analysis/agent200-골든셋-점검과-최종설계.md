@@ -4,7 +4,7 @@
 
 - 작성 2026-11-22. 흐름은 경모 정리(11-22) 그대로, 점검은 Claude가 실제로 돌린 결과
 - 선행: [ADR-031](../decisions/ADR-031-에이전트-200개-전환.md) · [구조-점검-20261122.md](../구조-점검-20261122.md)
-- 재현: `python eval/run_agent200_predictions.py …` → `python eval/score.py …` → `python eval/check_golden_vs_200.py` (명령은 각 파일 머리말)
+- 재현: `python eval/run_agent200_predictions.py --agent adr031 …` → `python eval/score.py …` → `python eval/check_golden_vs_200.py` (명령은 각 파일 머리말)
 
 ---
 
