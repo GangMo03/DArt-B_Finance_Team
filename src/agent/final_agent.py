@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -9,6 +10,7 @@ import pandas as pd
 import agent200 as language
 import aliases
 import interpret
+import parsed_evidence as parsed_source
 import plain_answer
 from answer import Answer
 from consumer_terms import definitions, examples
@@ -39,6 +41,7 @@ GROUPS = {
 }
 RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
 TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
+CONTRACT_COMPARISON = re.compile(r"규모|매출.{0,3}대비|대형|소형|(?:큰|작은)\s*(?:공급\s*)?계약")
 UNAVAILABLE_SPLIT = re.compile(
     r"대형|소형|대규모|소규모|규모.{0,10}(?:다르|따라|비교|별)|(?:큰|작은)\s*(?:공급\s*)?계약|매출\s*대비|주주\s*배정|제\s*3자|"
     r"실적.{0,12}(?:증가|감소|개선|악화|흑자|적자)|(?:승소|패소|피소)|(?:부채|빚).{0,5}(?:많|높)"
@@ -189,6 +192,138 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
                   stats={"corp_name": recent["name"], "final_result": result})
 
 
+def _matched_records(parsed: parsed_source.Parsed, rows: pd.DataFrame, groups: set[str]) -> pd.DataFrame:
+    ids = []
+    for filing in rows.itertuples():
+        record = parsed.records.get(filing.receipt)
+        if parsed_source.matches(record, filing) and (not groups or record["group_code"] in groups):
+            ids.append(filing.receipt)
+    return rows[rows["receipt"].isin(ids)]
+
+
+def _parsing_coverage(rows: pd.DataFrame, group: str | None) -> Answer:
+    parsed = parsed_source.load()
+    if parsed is None:
+        return Answer("확인불가", "11개 유형 파싱 자료를 열 수 없어요.")
+    matched = _matched_records(parsed, rows, {group} if group else set())
+    coverage = [{"유형": spec["name"], "대상 공시": 0, "핵심 항목 확인": 0, "일부 항목 확인": 0, "항목 미확인": 0}
+                for code, spec in parsed.definitions.items() if group is None or code == group]
+    counts = {row["유형"]: row for row in coverage}
+    for receipt in matched["receipt"]:
+        record = parsed.records[receipt]
+        row = counts[record["group_name"]]
+        row["대상 공시"] += 1
+        key = {"structured": "핵심 항목 확인", "partial": "일부 항목 확인"}.get(record["parse_status"], "항목 미확인")
+        row[key] += 1
+    msg = f"조회 범위에서 11개 유형 파싱 자료와 연결된 공시는 {len(matched):,}건이에요."
+    return Answer("사실조회", msg, summary=msg, stats={"table": coverage},
+                  note="핵심 항목 확인은 공시별 핵심 항목을 하나 이상 읽었다는 뜻이에요.")
+
+
+def _contract_comparison(catalog: pd.DataFrame, car: pd.DataFrame, window: str) -> Answer:
+    parsed = parsed_source.load()
+    if parsed is None:
+        return Answer("확인불가", "공급계약 파싱 자료를 열 수 없어요.")
+    matched = _matched_records(parsed, catalog, {"H04"})
+    rows = car[car["receipt"].isin(matched["receipt"])]
+    feature = parsed.contracts
+    feature = feature[~feature["is_termination"].astype(str).str.lower().eq("true")].copy()
+    feature["ratio"] = pd.to_numeric(feature["reported_sales_ratio_pct"], errors="coerce")
+    feature = feature[feature["ratio"].ge(0) & feature["ratio"].lt(float("inf"))]
+    ratio = rows.set_index("receipt")[[f"same_{window}"]].join(feature[["ratio"]])
+    observed = ratio.dropna()
+    if len(observed) < MIN_CASES * 2:
+        return Answer("확인불가", f"계약금액의 매출 대비 비율과 CAR가 함께 있는 사례는 {len(observed):,}건이에요.",
+                      note="규모 구간마다 30건 이상일 때 분포를 비교해요.")
+    boundary = observed["ratio"].median()
+    splits = [observed[observed["ratio"].lt(boundary)], observed[observed["ratio"].ge(boundary)]]
+    groups = [_metrics(split[f"same_{window}"]) for split in splits]
+    if min(g["n"] for g in groups) < MIN_CASES:
+        return Answer("확인불가", "매출 대비 비율의 두 구간을 비교할 만큼 사례가 충분하지 않아요.")
+    msg = f"공시된 매출 대비 비율과 CAR를 함께 확인한 공급계약은 {len(observed):,}건이에요."
+    table = [{"매출 대비 비율 구간": name, "유효 공시": g["n"],
+              "CAR 가운데 값 (%p)": round(g["median"] * 100, 2),
+              "CAR 크기 가운데 값 (%p)": round(g["magnitude"] * 100, 2),
+              "플러스 비율 (%)": round(g["positive"] * 100, 1)}
+             for name, g in zip((f"{boundary:g}% 미만", f"{boundary:g}% 이상"), groups)]
+    result = {"kind": "contract_comparison", "table": table, "window": window,
+              "base_count": len(rows)}
+    return Answer("이벤트반응", msg, summary=msg, stats={"final_result": result},
+                  note="해지 공시를 제외하고 유효 표본의 매출 대비 비율 중앙값으로 나눴어요. 이 표는 과거 사례를 비교하며, "
+                       "계약 규모만으로 주가 차이의 원인을 판단하기는 어려워요.")
+
+
+def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fields: set[str], *,
+                   group: str | None, window: str, exact: bool, report_period: str | None = None) -> Answer:
+    parsed = parsed_source.load()
+    candidates = catalog.sort_values(["date", "receipt"], ascending=False)
+    if parsed is None:
+        return Answer("확인불가", "11개 유형 파싱 자료를 찾을 수 없어요.", _evidence(candidates.head(3)))
+    groups = {group} if group else parsed_source.eligible_groups(parsed, fields) if not exact else set()
+    if fields and not groups and not exact and not report_period:
+        return Answer("확인불가", "요청한 항목은 공시 유형과 접수번호를 지정해 주세요.", _evidence(candidates.head(3)))
+    if not group and not fields and re.search(r"최근|최신", question):
+        candidates = candidates.head(1)
+    matched = _matched_records(parsed, candidates, groups)
+    condition = re.search(r"해지|체결", question)
+    if condition and (group == "H04" or "contract_amount" in fields):
+        terminations = parsed.contracts.index[parsed.contracts["is_termination"].astype(str).str.lower().eq("true")]
+        is_termination = matched["receipt"].isin(terminations)
+        matched = matched[is_termination.eq(condition[0] == "해지")]
+    if report_period:
+        receipts = [r for r in matched["receipt"] if any(f.get("report_period") == report_period
+                    and (not fields or f["field_id"] in fields) for f in parsed.records[r]["fields"])]
+        matched = matched[matched["receipt"].isin(receipts)]
+    if matched.empty:
+        return Answer("확인불가", "해당 공시의 요청 항목은 11개 유형 파싱 자료에서 확인할 수 없어요.",
+                      _evidence(candidates.head(3)))
+    has_recent = bool(re.search(r"최근|최신|가장\s*새", question))
+    if len(matched) > 1 and not has_recent and (exact or report_period or not groups):
+        sample = matched.head(5)
+        return Answer("되묻기", f"조건에 맞는 공시가 {len(matched):,}건 있어요. 접수번호나 날짜로 한 건을 골라 주세요.",
+                      _evidence(sample), stats={"final_result": {"kind": "list", "label": "해당 공시 목록",
+                                                                "rows": _display_rows(sample)}})
+    picked = matched.head(1)
+    filing = next(picked.itertuples())
+    case = parsed_source.evidence_case(parsed, filing, question, fields, report_period=report_period)
+    fallback_note = ""
+    if not case["rows"] and fields and not (exact or has_recent or report_period):
+        for earlier in matched.iloc[1:].itertuples():
+            earlier_case = parsed_source.evidence_case(parsed, earlier, question, fields)
+            if earlier_case["rows"]:
+                fallback_note = f"가장 최근 대상 공시({case['date']})에서는 이 값을 확인할 수 없어, 값이 확인된 최근 공시를 보여드려요."
+                filing, case = earlier, earlier_case
+                picked = matched[matched["receipt"].eq(filing.receipt)]
+                break
+    items = case["rows"]
+    if not items:
+        return Answer("확인불가", "해당 공시에서 요청한 항목이나 비교 기준의 값을 확인할 수 없어요.", _evidence(picked),
+                      stats={"corp_name": filing.name})
+
+    # 동일 항목에 기간·범위가 여러 개면 어느 하나를 확정값처럼 말하지 않는다.
+    headline = items if fields else case["core"]
+    by_field = Counter(row["field_id"] for row in headline)
+    simple = [r for r in headline if by_field[r["field_id"]] == 1]
+    short = [f"{r['항목']} {r['값']}" for r in simple if len(r["값"]) <= 45][:3]
+    desc = f"{filing.name} {case['date']} 공시"
+    msg = f"{desc}에서 {', '.join(short)}을 확인했어요." if short else f"{desc}의 항목을 범위별로 정리했어요."
+    joined = car[car["receipt"].eq(filing.receipt) & car["stock"].eq(filing.stock) & car["date"].eq(filing.date)]
+    reaction = None
+    if not joined.empty:
+        row = joined.iloc[0]
+        reaction = {"window": window, **{mode: float(row[f"{mode}_{window}"]) if pd.notna(row[f"{mode}_{window}"])
+                                        else None for mode in ("same", "next")}}
+    if reaction and reaction["same"] is not None and language.PRICE_REACTION.search(question):
+        msg += f" 같은 공시의 {window} 구간 CAR는 {reaction['same'] * 100:+.2f}%p였어요."
+    result = {"kind": "parsed", "case": case, "reaction": reaction}
+    review = ("일부 항목은 자료의 검토 목록에도 올라 있어요. 표에 표시된 범위와 DART 원문을 확인해 주세요."
+              if case["review"] or case["label_review"] else "")
+    return Answer("사실조회", msg, _evidence(picked), summary=msg, stats={"corp_name": filing.name, "final_result": result},
+                  values=[r for r in items if r["unit"] and r["unit"] != "date"],
+                  fields=[r for r in items if not r["unit"] or r["unit"] == "date"],
+                  note=" ".join(filter(None, (fallback_note, review))))
+
+
 def answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
     q = question.strip()
     lookup = definitions(q)
@@ -219,6 +354,8 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     if stock is None and language.OUT_OF_SCOPE.search(q):
         return Answer("거절", "최종 자료에 포함된 코스피 기업의 공시만 조회해요.")
     group = _group(q)
+    parsed_group = parsed_source.group_for(q)
+    requested_fields = parsed_source.requested_fields(q)
     receipts = list(dict.fromkeys(RECEIPT.findall(q)))
     if len(receipts) > 1:
         return Answer("되묻기", "한 번에 공시 접수번호 한 건을 지정해 주세요.")
@@ -237,6 +374,9 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     intent = plan["intent"] if plan else None
     if group is None and plan and plan["type"]:
         group = _group(plan["type"])
+        parsed_group = parsed_group or parsed_source.group_for(plan["type"])
+    if not requested_fields and intent == "항목조회" and plan.get("field"):
+        requested_fields = parsed_source.requested_fields(plan["field"])
     leading_entity = re.match(r"^([가-힣A-Za-z0-9&]+?)(?:의|에서)\s", q)
     if not (stock or receipts) and (plan and plan.get("company_raw") or leading_entity and
                                   not _group(leading_entity[1]) and leading_entity[1] not in {"전체", "기업", "공시"}):
@@ -245,12 +385,14 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     if stock:
         catalog = catalog[catalog["stock"].eq(stock)]
         selected = selected[selected["stock"].eq(stock)]
+    stock_catalog = catalog
     if period:
         catalog = catalog[period.contains(catalog["date"])]
         selected = selected[period.contains(selected["date"])]
     if receipts:
         catalog = catalog[catalog["receipt"].eq(receipts[0])]
         selected = selected[selected["receipt"].eq(receipts[0])]
+    fact_catalog = catalog
     label = data.companies.loc[data.companies["stock"].eq(stock), "name"].iloc[0] if stock else None
     subtype = _subtype(q, group)
     if group and not receipts:
@@ -266,6 +408,9 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
         filer = "본인" if "본인" in q else "자회사·종속회사"
         selected = selected[selected["filer"].eq(filer)]
         catalog = catalog[catalog["receipt"].isin(selected["receipt"])]
+        filer_ids = data.car.loc[data.car["filer"].eq(filer), "receipt"]
+        fact_catalog = fact_catalog[fact_catalog["receipt"].isin(filer_ids)]
+        stock_catalog = stock_catalog[stock_catalog["receipt"].isin(filer_ids)]
     title = label or "최종 공시 목록"
     if receipts and not catalog.empty:
         title = catalog.iloc[0]["title"]
@@ -277,6 +422,8 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 
     is_price = bool(language.PRICE_REACTION.search(q) or re.search(r"반응|움직|영향|올랐|내렸|지속", q))
     is_count = language.COUNT_Q.search(q) and not re.search(r"최근\s*[1-9]\d?\s*(?:개|건)", q)
+    if not is_price and re.search(r"파싱\s*(?:현황|범위|건수|커버리지)|구조화\s*(?:현황|건수)", q):
+        return _parsing_coverage(fact_catalog, parsed_group)
     if "공시" in q and (is_count or intent == "데이터현황") and not is_price:
         return _frequency(catalog, title, selected=bool(group))
     limit_match = re.search(r"(?<!\d)([1-9]\d?)\s*(?:건|개)(?!월)", q)
@@ -284,6 +431,28 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     if language.RATIO_Q.search(q) or intent == "재무위험":
         return Answer("확인불가", "최종 자료에는 기업별 재무제표나 재무비율 표가 없어요.",
                       stats={"corp_name": label})
+    if (is_price and (group == "R05" or parsed_group == "H04") and not receipts
+            and not (period and period.start == period.end) and CONTRACT_COMPARISON.search(q)
+            and not re.search(r"특정|최근.*(?:공시|계약)", q)):
+        return _contract_comparison(fact_catalog, data.car, window)
+    if (stock or receipts) and not review and (requested_fields or TITLE_FIELDS.search(q) or intent in {"본문조회", "항목조회"}):
+        is_filing_fact = not is_price or (requested_fields and (receipts or period or re.search(r"내용|얼마|금액", q)))
+        only_link = re.search(r"원문\s*(?:링크|보여|열어)", q) and not requested_fields
+        names_report = "사업보고서" in q or "감사보고서" in q
+        if is_filing_fact and not only_link and not names_report:
+            # H 유형은 CAR 엑셀의 R 유형과 경계가 다르므로 항목 조회는 H 라벨로 좁힌다.
+            source = fact_catalog if parsed_group or receipts or not group else catalog
+            report_quarter = re.search(r"(20\d{2})\s*년\s*([1-4])\s*분기", q)
+            report_period = None
+            if (report_quarter and not receipts and not re.search(r"접수|공시일", q)
+                    and (parsed_group in {"H01", "H02"} or requested_fields.intersection({
+                        "sales", "operating_profit", "profit_before_tax", "net_income", "parent_net_income"
+                    }))):
+                report_period = f"{report_quarter[1]}Q{report_quarter[2]}"
+                source = stock_catalog
+            exact = bool(receipts or period and (period.start == period.end or re.search(r"부터|~|사이", q)))
+            return _parsed_answer(source, data.car, q, requested_fields, group=parsed_group, window=window,
+                                  exact=exact, report_period=report_period)
     if is_price and (UNAVAILABLE_SPLIT.search(q) or language.FIN_COND.search(q)):
         return Answer("확인불가", "요청한 조건별 CAR를 집계할 근거가 최종 자료에 없어요.",
                       note="공시 그룹 전체의 반응이나 특정 접수번호의 반응은 볼 수 있어요.")
@@ -308,6 +477,11 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
         if exact or review or ranking != "최근순" or group is None or language.RECENT_REACTION_Q.search(q):
             result = _filing_reactions(selected, catalog, data.catalog, title, window, order=ranking,
                                        limit=1 if receipts else limit, exact=exact)
+            stats = result.stats or {}
+            focus = stats.get("final_result", {}).get("focus_source")
+            if focus and (parsed := parsed_source.load()) is not None:
+                filing = next(data.catalog[data.catalog["receipt"].eq(focus["rcept_no"])].itertuples())
+                stats["parsed_case"] = parsed_source.evidence_case(parsed, filing)
             if review and result.kind == "기업공시반응":
                 result.note = "공시의 긍정·부정 여부와 기록된 주가 반응은 별개예요. " + result.note
             return result

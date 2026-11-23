@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from unittest.mock import patch
 
+import pandas as pd
 from openpyxl import Workbook
 from streamlit.testing.v1 import AppTest
 
@@ -103,6 +104,44 @@ class AgentPage(unittest.TestCase):
         self.assertEqual(respond(f"{CATALOG_ONLY} 공시 원문 보여줘").citations(), [CATALOG_ONLY])
         self.assertFalse(respond(f"{FUTURE} 공시 원문 보여줘").citations())
         self.assertEqual(respond("큰 공급계약, 작은 공급계약은 주가 반응이 달라?").kind, "확인불가")
+
+    def test_파싱값과_car는_같은_접수번호를_쓰고_후속질문도_연결한다(self):
+        fields = [
+            {"field_id": "contract_amount", "value": "91975189750", "unit": "KRW", "snapshot_role": "current",
+             "context": {}, "evidence": {"field_key": "first", "table": "2", "row": "6", "column": "3"}},
+            {"field_id": "contract_end", "value": "2028-11-30", "unit": "date", "snapshot_role": "current",
+             "context": {}, "evidence": {"field_key": "second", "table": "2", "row": "8", "column": "3"}},
+        ]
+        record = {"rcept_no": SELECTED, "corp_code": "00126380", "stock_code": "005930", "rcept_date": "2025-04-01",
+                  "group_code": "H04", "group_name": "공급계약", "parse_status": "structured", "fields": fields}
+        parsed = A.parsed_source.Parsed({SELECTED: record}, {"H04": {"core": ["contract_amount"]}}, pd.DataFrame())
+        with patch.object(A.parsed_source, "load", return_value=parsed):
+            at = self.page(f"{SELECTED} 공급계약 금액과 주가 반응", "그 공시 언제 끝나?")
+            text = self.text(at)
+            for wanted in ("91,975,189,750 원", "+1.00%p", "2028-11-30"):
+                self.assertIn(wanted, text)
+            self.assertIn("같은 공시의 시장 반응", [e.label for e in at.expander])
+            self.assertIn("항목별 원문 위치", [e.label for e in at.expander])
+            self.assertIn(SELECTED, text)
+            answer = A.answer(f"{SELECTED} 공급계약 금액과 종료일", use_llm=False, root=self.root)
+            self.assertEqual([v["value"] for v in answer.values], ["91975189750"])
+            self.assertEqual([f["value"] for f in answer.fields], ["2028-11-30"])
+            self.assertEqual(answer.citations(), [SELECTED])
+            record["stock_code"] = "000660"
+            mismatch = A.answer(f"{SELECTED} 계약금액", use_llm=False, root=self.root)
+            self.assertEqual(mismatch.kind, "확인불가")
+            self.assertFalse(mismatch.values)
+
+    def test_깃허브_파싱파일의_기간과_정정_맥락을_보존한다(self):
+        parsed = A.parsed_source.load()
+        self.assertEqual({r["group_code"] for r in parsed.records.values()}, set(parsed.definitions))
+        record = parsed.records["20251030800331"]
+        result = A.parsed_source.select_fields(record, "전년 동기 분기 영업이익", {"operating_profit"}, report_period="2025Q3")
+        self.assertEqual({f["context"]["comparison"] for f in result}, {"prior_year"})
+        self.assertTrue(any(f["value"] == "3580900000000" and f["unit"] == "KRW" for f in result))
+        amend = {"fields": [{"snapshot_role": role, "field_id": "contract_amount", "context": {}}
+                             for role in ("before", "current")]}
+        self.assertEqual(len(A.parsed_source.select_fields(amend, "정정 전후 계약금액", {"contract_amount"})), 2)
 
     def test_누락_자료에는_새_다운로드_안내가_뜬다(self):
         with patch.object(A, "load", side_effect=FinalDataError("최종 자료 없음")):
