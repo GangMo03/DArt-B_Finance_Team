@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """공시그널 화면(앱의 유일한 진입점) 테스트 — 200개 기업판(ADR-031).
-실행: python src/apps/disclosure_report/tests/test_agent_page.py
+실행: python src/apps/disclosure_report/tests/test_app.py
 
 **드라이브 데이터 없이 돈다.** 화면이 쓰는 `agent200.py`는 리포의 `research/datasets_200/`
 (유형별 반응·사례·재무비율)만으로 이벤트반응·재무위험·거절 답을 만든다. 50개 기업 데이터를
@@ -221,7 +221,8 @@ class AgentPage(unittest.TestCase):
         self.assertTrue(any(x.value == "유상증자와 무상증자" for x in at.subheader))
         self.assertIn("쉽게 읽는 법", self.text_of(at))
         self.assertIn(result.text, self.text_of(at))
-        call.assert_called_once()
+        # 질문 해석(interpret.py, 모델이 먼저 읽는다) 1번 + 쉬운 말 해설 1번. 마지막 호출이 해설이다
+        self.assertEqual(call.call_count, 2)
         self.assertEqual(call.call_args.kwargs["timeout"], P.TIMEOUT)
         self.assertNotIn("삼성전자", call.call_args.args[0])
 
