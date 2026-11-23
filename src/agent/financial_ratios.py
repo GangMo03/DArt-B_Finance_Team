@@ -9,8 +9,9 @@
   - 2023~2025 연간 + 2026 상반기, 6개 비율(영업이익률·매출성장률·부채/총자산·유동비율·영업현금흐름/총자산·현금성자산/총자산)
   - 위험백분위(0~100, 높을수록 표본 안 상대 위험 신호가 큼) · 재무위험상대점수(6개 평균) · 위험순위(1위 = 점수 최고)
   - 계산은 엑셀이 정본이다. 여기서는 읽어서 보여 주기만 한다(철칙 2).
-언제부터 쓸 수 있나: 연간 Y = 그 회사의 '사업보고서 (Y.MM)' 최초 접수일, 2026 상반기 = '반기보고서 (2026.MM)' 최초 접수일.
-  목록에서 못 찾으면 늦게 잡는다(연간 Y+1-04-01, 상반기 Y-09-01) — 빨리 잡아 누수가 생기는 쪽을 피한다.
+언제부터 쓸 수 있나: 엑셀 '원문링크'가 가리키는 보고서의 접수일 다음 날부터(같은 날은 접수 시각이 없어 뺀다 —
+  final_financials.snapshot과 같은 규칙). 목록에 그 보고서가 없으면 같은 기간 사업·반기보고서 제목으로 찾고,
+  그래도 없으면 늦게 잡는다(연간 Y+1-04-01, 상반기 Y-09-01) — 빨리 잡아 누수가 생기는 쪽을 피한다.
 """
 from __future__ import annotations
 
@@ -115,9 +116,15 @@ def available() -> bool:
         return False
 
 
-def _available_date(catalog: pd.DataFrame | None, stock: str, year: int, period: str) -> str:
-    """이 기간 재무비율을 쓸 수 있게 된 날 — 보고서 최초 접수일. 못 찾으면 늦게 잡는다."""
+def _available_date(catalog: pd.DataFrame | None, stock: str, year: int, period: str, link: str = "") -> str:
+    """이 기간 재무비율을 쓸 수 있게 된 날. final_financials.snapshot(경모)과 같은 규칙:
+    엑셀 '원문링크'가 가리키는 보고서의 접수일. 그 보고서가 목록에 없으면 같은 기간 보고서 제목으로, 그래도 없으면 늦게 잡는다."""
     if catalog is not None and not catalog.empty:
+        receipt = re.search(r"rcpNo=(\d{14})", link or "")
+        if receipt and "receipt" in catalog.columns:
+            hit = catalog[catalog["receipt"].eq(receipt[1])]
+            if not hit.empty:
+                return pd.Timestamp(hit["date"].iloc[0]).date().isoformat()
         mine = catalog[catalog["stock"].eq(stock)]
         form = "반기보고서" if period == "상반기" else "사업보고서"
         hit = mine[mine["title"].fillna("").str.contains(rf"{form}\s*\({year}\.\d{{2}}\)", regex=True)]
@@ -135,7 +142,7 @@ def _snapshot(row, catalog) -> Snapshot:
         score=_num(row["재무위험상대점수"]),
         rank=int(_num(row["위험순위"])) if _num(row["위험순위"]) is not None else None,
         peers=int(_num(row["비교표본수"])) if _num(row["비교표본수"]) is not None else None,
-        available=_available_date(catalog, row["종목코드"], int(row["분석연도"]), str(row["기간"])),
+        available=_available_date(catalog, row["종목코드"], int(row["분석연도"]), str(row["기간"]), str(row.get("원문링크") or "")),
         link=str(row.get("원문링크") or ""))
 
 
@@ -147,9 +154,10 @@ def history(stock: str, catalog: pd.DataFrame | None = None) -> list[Snapshot]:
 
 
 def as_of(stock: str, date, catalog: pd.DataFrame | None = None) -> Snapshot | None:
-    """그날까지 공개된 가장 최근 재무비율(보고서 접수일 ≤ date). 없으면 None — 나중 보고서는 쓰지 않는다."""
+    """그날 전에 공개된 가장 최근 재무비율(보고서 접수일 < date). 같은 날 보고서는 접수 시각이 없어 뺀다
+    (final_financials.snapshot과 같은 규칙). 없으면 None — 나중 보고서는 쓰지 않는다."""
     day = pd.Timestamp(date).date().isoformat()
-    ready = [s for s in history(stock, catalog) if s.available <= day]
+    ready = [s for s in history(stock, catalog) if s.available < day]
     return ready[-1] if ready else None
 
 

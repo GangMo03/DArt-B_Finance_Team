@@ -28,14 +28,15 @@ class Ratios(unittest.TestCase):
     def test_엑셀_값_그대로(self):
         d = F.table()
         row = d[d["종목코드"].eq("005930") & d["분석연도"].eq(2025)].iloc[0]
-        snap = F.as_of("005930", "2026-03-10", CATALOG)
+        snap = F.as_of("005930", "2026-03-11", CATALOG)
         self.assertEqual(snap.label, "2025년 연간")
         self.assertAlmostEqual(snap.values["영업이익률"], float(row["영업이익률"]))
         self.assertAlmostEqual(snap.score, float(row["재무위험상대점수"]))
 
     def test_공시일_뒤에_나온_보고서는_쓰지_않는다(self):
-        self.assertEqual(F.as_of("005930", "2026-03-09", CATALOG).label, "2024년 연간")   # 2025 사업보고서 하루 전
-        self.assertEqual(F.as_of("005930", "2026-08-13", CATALOG).label, "2025년 연간")   # 반기보고서 하루 전
+        self.assertEqual(F.as_of("005930", "2026-03-10", CATALOG).label, "2024년 연간")   # 2025 사업보고서 접수 당일은 아직 아님
+        self.assertEqual(F.as_of("005930", "2026-03-11", CATALOG).label, "2025년 연간")
+        self.assertEqual(F.as_of("005930", "2026-08-14", CATALOG).label, "2025년 연간")   # 반기보고서 접수 당일
         self.assertEqual(F.as_of("005930", "2026-10-29", CATALOG).label, "2026년 상반기")
         self.assertIsNone(F.as_of("005930", "2023-01-02", CATALOG.iloc[0:0]))           # 목록 없으면 늦게 잡음
 
