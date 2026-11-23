@@ -169,3 +169,14 @@ a { color: var(--brand) !important; }
 .gs-sum-raw { margin-top: .5rem; font-size: .86rem; color: var(--sub); }
 .gs-sum-raw summary { cursor: pointer; color: var(--muted); font-size: .8rem; }
 .gs-sum-block li b { color: var(--ink); font-weight: 700; margin-right: .2rem; }
+
+/* 요약 카드 네 칸 */
+.gs-sec { margin-top: .75rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.gs-sec-h { display: flex; align-items: center; gap: .45rem; font-weight: 750; font-size: .95rem; color: var(--ink); margin-bottom: .35rem; }
+.gs-sec-h span { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: .74rem; font-weight: 800; }
+.gs-sec-h em { font-style: normal; font-weight: 500; font-size: .74rem; color: var(--muted); }
+.gs-sec > ul { margin: .1rem 0 .1rem 1.1rem; }
+.gs-sec > ul li { font-size: .92rem; color: var(--ink); line-height: 1.6; }
+.gs-sum-stats { margin: .2rem 0 .4rem; }
+.gs-sum-caution li { color: var(--sub) !important; font-size: .87rem !important; }

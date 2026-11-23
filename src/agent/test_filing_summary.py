@@ -99,6 +99,30 @@ class Summary(unittest.TestCase):
         with patch.object(PA, "enabled", return_value=True), patch.object(PA.LLM, "generate", return_value=good):
             self.assertEqual(S.explain(summ)["items"][0]["title"], "투자")
 
+    def test_네_칸_배경_영향_유의사항(self):
+        summ = {"lead": "POSCO홀딩스가 앞으로의 사업·경영 계획을 밝힌 공시예요.", "words": [], "why": [], "reply": [], "note": ""}
+        impact = {"label": "사업·경영계획", "window": "[0,+1]", "own": {"[0,+1]": .0367, "[0,+5]": .0484, "[0,+20]": .1937},
+                  "peers": {"n": 110, "median": .003, "lo": -.053, "hi": .070, "positive": .56}, "above": .77,
+                  "same_day_others": 2, "next_error": False, "history": {"nth": 2, "last": "2025-01-10"}, "sector": "철강 지주"}
+        out = S.sections(summ, impact, group="실적전망·사업계획")
+        self.assertIn("앞으로 무엇에 투자하고", out["background"][0])                 # 유형 뜻
+        self.assertIn("2번째예요 (바로 전은 2025-01-10)", " ".join(out["background"]))
+        lines = " ".join(out["impact_lines"])
+        self.assertIn("코스피보다 3.7% 앞섰어요", lines)
+        self.assertIn("110건", lines)
+        self.assertIn("상위 23%", lines)
+        self.assertEqual([x["value"] for x in out["impact_stats"]], [.0367, .0484, .1937])   # 값은 받은 그대로
+        caution = " ".join(out["cautions"])
+        self.assertIn("2건 더", caution)
+        self.assertIn("계획·목표", caution)
+        self.assertIn("앞으로 주가가 어떻게 될지는 알려 주지 않아요", caution)
+        self.assertNotRegex(lines + " ".join(out["background"]), BANNED)
+
+    def test_주가_자료가_없어도_유의사항은_나온다(self):
+        out = S.sections({"lead": "", "words": [], "why": [], "reply": [], "note": ""}, None)
+        self.assertEqual(out["impact_lines"], [])
+        self.assertTrue(any("투자 판단" in x for x in out["cautions"]))
+
     def test_원문_항목_쪼개기와_상투문구_제외(self):
         got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
                         "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")

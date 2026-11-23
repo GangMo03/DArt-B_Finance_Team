@@ -467,6 +467,31 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
 
 
+def _impact(receipt: str) -> dict | None:
+    """주가 영향 분석 재료 — 이 공시의 과거 반응(엑셀 CAR 그대로)과 같은 유형 공시 전체의 분포. 계산은 여기(파이썬)서만.
+    같은 유형 = 엑셀 group 코드가 같은 선별 공시, 당일 기준 '계산 완료'만, 이 공시 자신은 뺀다."""
+    if not receipt:
+        return None
+    d = load()
+    own = d.car[d.car.receipt.eq(str(receipt))]
+    if own.empty:
+        return None
+    r = own.iloc[0]
+    win = DEFAULT_WINDOW
+    peers = d.car[d.car.group.eq(r.group) & d.car.same_status.eq("계산 완료") & d.car.receipt.ne(r.receipt)]
+    vals = peers[f"same_{win}"].dropna()
+    mine = r[f"same_{win}"]
+    same_day = int((d.catalog.stock.eq(r.stock) & d.catalog.date.eq(r.date)).sum()) - 1
+    mine_all = d.car[d.car.stock.eq(r.stock) & d.car.label.eq(r.label) & d.car.date.le(r.date)].sort_values("date")
+    before = mine_all[mine_all.receipt.ne(r.receipt)]
+    history = {"nth": len(before) + 1, "last": before.date.iloc[-1].date().isoformat() if len(before) else None}
+    return {"label": r.label, "family": r.family, "window": win, "status": r.same_status,
+            "own": {w: (None if pd.isna(r[f"same_{w}"]) else float(r[f"same_{w}"])) for w in ("[0,+1]", "[0,+5]", "[0,+20]")},
+            "peers": _metrics(vals), "above": None if pd.isna(mine) or vals.empty else float(vals.lt(mine).mean()),
+            "same_day_others": max(same_day, 0), "next_error": str(r.next_status).startswith("원본 오류"),
+            "history": history, "sector": "" if pd.isna(r.sector) else str(r.sector)}
+
+
 def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
     """답의 대표 공시 하나에 쉬운 요약(filing_summary)을 붙인다 — 원문 표에서 읽은 값만, 규칙 문장.
     질문이 요약·내용을 물으면 AI 해설로 한 문단 다듬고(숫자 대조 통과분만), 아니면 규칙 문장만."""
@@ -481,6 +506,8 @@ def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
     else:
         return
     summary = filing_summary.summarize(case, title=str(title).strip(), corp=corp)
+    receipt = (case or {}).get("receipt") or (res.get("focus_source") or {}).get("rcept_no")
+    summary.update(filing_summary.sections(summary, _impact(receipt), group=(case or {}).get("group") or ""))
     on = use_llm if use_llm is not None else plain_answer.enabled()
     if on and SUMMARY_Q.search(question) and summary.get("lead"):
         summary["explained"] = filing_summary.explain(summary)           # 한 줄 결론 + 핵심 정리(숫자 대조 통과분만)
