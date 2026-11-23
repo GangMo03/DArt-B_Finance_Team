@@ -284,26 +284,54 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_fi
                                 **{c: st.column_config.NumberColumn(format="%+.2f") for c in nums}})
 
 
+def _labeled(x: str) -> str:
+    """'산업자원 : 해외 성장투자…'처럼 앞에 짧은 이름이 붙은 원문 항목은 이름을 굵게."""
+    m = re.match(r"^([^:：]{2,14})\s*[:：]\s*(.+)$", x)
+    return f"<b>{escape(m[1].strip())}</b> {escape(m[2])}" if m and not re.search(r"\d$", m[1].strip()) else escape(x)
+
+
 def summary_card(stats: dict) -> None:
-    """이 공시는 무슨 내용인가요? — filing_summary(원문 표에서 읽은 값으로 만든 규칙 문장, AI가 다듬었으면 그 문단)."""
+    """이 공시는 무슨 내용인가요? — 나열이 아니라 '정리': 한 줄 결론 → 핵심 숫자 → 내용 묶음(원문 소제목별) → 왜 → 회사 답변.
+    AI 정리(explained)가 있으면 결론·핵심을 그것으로, 없으면 원문 구조로. 원문 문장은 맨 아래 접어 둔다."""
     s = stats.get("filing_summary")
     if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note")):
         return
-    body = ""
-    if s.get("polished"):
-        body = f'<p class="gs-sum-p">{escape(s["polished"])}</p><span class="gs-badge">AI가 쉬운 말로 다듬음 · 숫자는 원문과 대조 통과</span>'
-    elif s.get("lead"):
-        body = f'<p class="gs-sum-p">{escape(s["lead"])}</p>'
-    if s.get("points"):
-        body += "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in s["points"]) + "</ul>"
-    if s.get("details"):
-        body += ('<div class="gs-sum-sub">공시에 적힌 내용 <span>원문 문장 그대로</span></div><ul class="gs-sum-detail">'
-                 + "".join(f"<li>{escape(x)}</li>" for x in s["details"]) + "</ul>")
+    ex = s.get("explained") or {}
+    one = ex.get("one") or s.get("polished") or s.get("lead") or ""
+    body = f'<div class="gs-sum-one">{escape(one)}</div>' if one else ""
+    if ex or s.get("polished"):
+        body += '<span class="gs-badge">AI가 원문을 쉬운 말로 정리 · 숫자는 원문과 대조 통과</span>'
+    facts = s.get("facts") or [{"label": "", "value": x} for x in s.get("points") or []]
+    if facts:
+        body += '<div class="gs-sum-facts">' + "".join(
+            f'<div class="gs-fact"><span>{escape(f["label"] or "내용")}</span><b>{escape(f["value"])}</b></div>'
+            for f in facts) + "</div>"
+    if ex.get("items"):
+        body += '<div class="gs-sum-sub">핵심 정리</div><div class="gs-sum-grid">' + "".join(
+            f'<div class="gs-sum-block"><div class="gs-sum-bt">{i + 1}. {escape(x["title"])}</div>'
+            f'<div class="gs-sum-bx">{escape(x["text"])}</div></div>' for i, x in enumerate(ex["items"])) + "</div>"
+    groups = s.get("groups") or []
+    if groups:
+        label = "원문에 적힌 계획 · 내용" if ex.get("items") else "핵심 내용"
+        body += f'<div class="gs-sum-sub">{label} <span>원문 소제목대로 묶음</span></div><div class="gs-sum-grid">'
+        for g in groups:
+            head = f'<div class="gs-sum-bt">{escape(g["title"])}</div>' if g["title"] else ""
+            rest = g["items"]
+            body += (f'<div class="gs-sum-block">{head}'
+                     + ("<ul>" + "".join(f"<li>{_labeled(x)}</li>" for x in rest) + "</ul>" if rest else "") + "</div>")
+        body += "</div>"
+    for key, label in (("why", "왜 하나요?"), ("reply", "회사의 답변")):
+        if s.get(key):
+            body += (f'<div class="gs-sum-why"><b>{label}</b>' + " ".join(escape(x) for x in s[key]) + "</div>")
     if s.get("note"):
         body += f'<div class="gs-sum-note">{escape(s["note"])}</div>'
     if s.get("words"):
-        body += "".join(f'<div class="gs-sum-word"><b>{escape(w)}</b> {escape(m)}</div>' for w, m in s["words"])
-    src = "공시 원문의 표에서 읽은 값으로 정리했어요." if s.get("source") == "원문 표에서 읽은 값" else ""
+        body += ('<div class="gs-sum-words">' + "".join(f'<div class="gs-sum-word"><b>{escape(w)}</b> {escape(m)}</div>'
+                                                        for w, m in s["words"]) + "</div>")
+    if s.get("details") and not groups:
+        body += ('<details class="gs-sum-raw"><summary>공시 원문 문장 보기</summary><ul>'
+                 + "".join(f"<li>{escape(x)}</li>" for x in s["details"]) + "</ul></details>")
+    src = "공시 원문의 표·본문에서 읽은 값으로 정리했어요. 숫자는 원문 그대로예요." if s.get("source") == "원문 표에서 읽은 값" else ""
     html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시는 무슨 내용인가요?</div>{body}'
          + (f'<div class="gs-sum-src">{src}</div>' if src else "") + "</div>")
 

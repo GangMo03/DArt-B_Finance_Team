@@ -71,6 +71,34 @@ class Summary(unittest.TestCase):
         self.assertEqual(s["details"], ["AI D/C 서버용 패키지 기판/MLCC 투자(부산)",
                                         "고성능 패키지 기판, 고부가 MLCC 마더라인 핵심기지로 육성", "핵심 R&D 투자 거점으로 운영"])
 
+    def test_원문_소제목별로_묶는다(self):
+        g = S.tree("1. 주요 사업계획 - 해외 공장 증설 - 리튬 생산 확대 2. 재무전략 - 배당 35~40% 3. 재무목표 - 매출 87.9조원")
+        self.assertEqual([x["title"] for x in g], ["주요 사업계획", "재무전략", "재무목표"])
+        self.assertEqual(g[0]["items"], ["해외 공장 증설", "리튬 생산 확대"])
+        g = S.tree("AI 기판 투자(부산) - 핵심기지로 육성 - R&D 거점으로 운영")
+        self.assertEqual(g, [{"title": "AI 기판 투자(부산)", "items": ["핵심기지로 육성", "R&D 거점으로 운영"]}])
+        flat = S.tree("■ A사 지분 매입 ■ B사 합작 ■ C 공장 매각")       # 세부 항목 없는 나열은 한 묶음
+        self.assertEqual(flat, [{"title": None, "items": ["A사 지분 매입", "B사 합작", "C 공장 매각"]}])
+
+    def test_숫자_칩과_목적은_따로(self):
+        case = {"group": "공급계약", "rows": [
+            row("contract_amount", "91975189750", "91,975,189,750 원", "KRW"), row("revenue_ratio_pct", "2.51", "2.51%", "%"),
+            row("counterparty", "방위사업청", "방위사업청"), row("purpose", "- 군 통신체계 성능개량", "…")]}
+        s = S.summarize(case, title="단일판매ㆍ공급계약체결", corp="한화시스템")
+        self.assertTrue(all(f["value"] for f in s["facts"]))
+        self.assertIn("군 통신체계 성능개량", s["why"])
+
+    def test_AI_정리는_원문에_없는_숫자면_버린다(self):
+        import plain_answer as PA
+        from unittest.mock import patch
+        summ = {"lead": "포스코홀딩스가 2028년까지 29.1조원 투자 계획을 밝혔어요.", "points": [], "groups": [], "why": [], "reply": []}
+        bad = type("R", (), {"text": '{"한줄": "50조원을 투자해요", "핵심": [{"제목": "투자", "설명": "50조원"}]}'})()
+        good = type("R", (), {"text": '{"한줄": "2028년까지 29.1조원 투자", "핵심": [{"제목": "투자", "설명": "29.1조원을 써요"}]}'})()
+        with patch.object(PA, "enabled", return_value=True), patch.object(PA.LLM, "generate", return_value=bad):
+            self.assertIsNone(S.explain(summ))
+        with patch.object(PA, "enabled", return_value=True), patch.object(PA.LLM, "generate", return_value=good):
+            self.assertEqual(S.explain(summ)["items"][0]["title"], "투자")
+
     def test_원문_항목_쪼개기와_상투문구_제외(self):
         got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
                         "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")

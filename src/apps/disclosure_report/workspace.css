@@ -150,3 +150,22 @@ a { color: var(--brand) !important; }
 .gs-sum-sub { font-size: .84rem; font-weight: 700; color: var(--ink); margin: .55rem 0 .15rem; }
 .gs-sum-sub span { font-weight: 500; color: var(--muted); font-size: .74rem; margin-left: .35rem; }
 .gs-sum-detail li { color: var(--sub); font-size: .9rem; }
+
+/* 공시 요약 — 정리형 카드 */
+.gs-sum-one { font-size: 1.04rem; font-weight: 700; line-height: 1.6; color: var(--ink); word-break: keep-all; margin: .1rem 0 .45rem; }
+.gs-sum-facts { display: flex; flex-wrap: wrap; gap: .5rem; margin: .45rem 0 .2rem; }
+.gs-fact { flex: 1 1 180px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: .5rem .75rem; }
+.gs-fact span { display: block; font-size: .74rem; color: var(--muted); margin-bottom: .1rem; }
+.gs-fact b { font-size: .95rem; color: var(--ink); word-break: keep-all; line-height: 1.45; }
+.gs-sum-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .55rem; margin: .2rem 0 .3rem; }
+.gs-sum-block { background: var(--surface2); border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 12px; padding: .6rem .8rem; }
+.gs-sum-bt { font-weight: 700; font-size: .92rem; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+.gs-sum-bx { font-size: .9rem; color: var(--sub); line-height: 1.6; margin-top: .25rem; word-break: keep-all; }
+.gs-sum-block ul { margin: .3rem 0 0 1rem; }
+.gs-sum-block li { font-size: .86rem; color: var(--sub); }
+.gs-sum-why { font-size: .9rem; color: var(--ink); line-height: 1.6; margin-top: .5rem; padding: .5rem .75rem; border-left: 3px solid var(--brand); background: var(--surface2); border-radius: 0 10px 10px 0; }
+.gs-sum-why b { display: block; font-size: .78rem; color: var(--brand); margin-bottom: .1rem; }
+.gs-sum-words { border-top: 1px dashed var(--line); margin-top: .55rem; padding-top: .2rem; }
+.gs-sum-raw { margin-top: .5rem; font-size: .86rem; color: var(--sub); }
+.gs-sum-raw summary { cursor: pointer; color: var(--muted); font-size: .8rem; }
+.gs-sum-block li b { color: var(--ink); font-weight: 700; margin-right: .2rem; }

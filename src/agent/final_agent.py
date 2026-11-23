@@ -483,9 +483,11 @@ def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
     summary = filing_summary.summarize(case, title=str(title).strip(), corp=corp)
     on = use_llm if use_llm is not None else plain_answer.enabled()
     if on and SUMMARY_Q.search(question) and summary.get("lead"):
-        summary["polished"] = filing_summary.polish(summary, question)
-    _t("공시 요약", f"{summary['source']} · 문장 {len(summary['points'])}개"
-       + (" · AI로 다듬음(숫자 대조 통과)" if summary.get("polished") else ""))
+        summary["explained"] = filing_summary.explain(summary)           # 한 줄 결론 + 핵심 정리(숫자 대조 통과분만)
+        if not summary["explained"]:
+            summary["polished"] = filing_summary.polish(summary, question)
+    _t("공시 요약", f"{summary['source']} · 숫자 {len(summary['facts'])}개 · 내용 묶음 {len(summary['groups'])}개"
+       + (" · AI가 정리(숫자 대조 통과)" if summary.get("explained") or summary.get("polished") else ""))
     a.stats = {**stats, "filing_summary": summary}
 
 
