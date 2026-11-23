@@ -249,6 +249,33 @@ class WithData(unittest.TestCase):
         s = A.answer("삼성전자 2026년 10월 29일 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
         self.assertTrue(any("이 공시 전에 나온" in x for x in s["impact_lines"]))
 
+    def test_권고안_반영_2026_11_24(self):
+        """ADR-033 — 단독 공시 기준 · 연구 결론 연결 · 이어지는 대화 · 연도 나누기 · 'A 말고 B'."""
+        r = A.answer("자사주 매입 공시 나오면 주가 어떻게 돼?", use_llm=False).stats["final_result"]
+        self.assertEqual(r["basis"], "단독")                                    # 단독 30건 이상이면 주 값
+        self.assertGreater(r["all_stat"]["n"], r["stat"]["n"])
+        self.assertTrue(any("자기주식 취득(직접)" in x["name"] for x in r["research"]["significant"]))
+        small = A.answer("최대주주 변경 공시 뒤 주가", use_llm=False).stats["final_result"]
+        self.assertEqual(small["basis"], "전체")                                # 단독이 적으면 전체로
+        div = A.answer("배당 공시 뒤 주가 반응은?", use_llm=False).stats["final_result"]["research"]
+        self.assertEqual(div["significant"], [])                                # 연구에서 유의하지 않음 → 그렇게 표시
+        self.assertEqual(A.continue_query("삼성전자 배당 공시 반응은?", None, "그럼 SK하이닉스는?"), "SK하이닉스 배당 공시 반응은?")
+        self.assertEqual(A.continue_query("현대차 최근 공시 뒤 주가", None, "1달 기준으로는?"), "현대차 최근 공시 뒤 주가 1달 기준으로")
+        self.assertEqual(A.continue_query("SK하이닉스 2026-10-30 재무비율 현금은 얼마야", None, "부채비율은?"),
+                         "SK하이닉스 2026-10-30 재무비율 부채비율")
+        self.assertIsNone(A.continue_query("현대차 최근 공시 뒤 주가", None, "2025년 공시 몇 건이야?"))   # 새 질문은 그대로
+        self.assertEqual(A.split_asks("2023년이랑 2025년 자사주 반응 비교"), ["2023년 자사주 반응", "2025년 자사주 반응"])
+        self.assertIn("무상증자", A.answer("배당 말고 무상증자 공시 반응", use_llm=False).text)
+        worst = A.answer("유상증자 아닌 공시 중 가장 많이 떨어진 거", use_llm=False).stats["final_result"]["rows"]
+        self.assertTrue(worst and all("유상증자" not in r["공시"] for r in worst))
+        seo = A.answer("주주배정 유상증자 반응", use_llm=False)
+        self.assertEqual(seo.kind, "이벤트반응")                                 # 조건별 값은 없지만 연구 결과로 안내
+        self.assertIn("연구", seo.note)
+
+    def test_자료_버전_고정(self):
+        import fetch_final_data as F
+        self.assertTrue(all(state == "일치" for _, state in F.verify()), F.verify())
+
     def test_기업_이어_쓰기_판정(self):
         self.assertTrue(A.needs_company("반기보고서는?"))
         self.assertTrue(A.needs_company("배당 공시 언제 나왔어?"))

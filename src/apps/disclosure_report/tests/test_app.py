@@ -218,8 +218,10 @@ class AgentPage(unittest.TestCase):
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
         at = self.page(Q_TYPE, Q_TYPE)
         text = self.text(at)
-        self.assertIn("31건 중 31건의 CAR", text)
-        self.assertIn("같은 공시 31건", text)
+        # ADR-033: 같은 날 다른 공시가 없던 단독 공시가 30건 이상이면 그것이 주 값, 전체 값은 함께 적는다
+        self.assertIn("31건 중 같은 날 다른 공시가 없던 30건", text)
+        self.assertIn("전체 31건", text)
+        self.assertIn("같은 공시 30건", text)                    # 사건일 기준 비교도 단독 공시로
         self.assertIn("플러스였던 공시", text)
         self.assertEqual([chart.key for chart in at.get("plotly_chart")], ["hist_1", "hist_3"])
 
