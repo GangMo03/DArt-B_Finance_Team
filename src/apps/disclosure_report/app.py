@@ -241,6 +241,8 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
     if s["n"] < A.MIN_CASES:
         headline(f"'{label}' 공시는 비교할 과거 사례가 {s['n']}건뿐이라, 보통 어땠다고 말하기 어려워요.")
         note(f"사례가 {A.MIN_CASES}건 이상일 때만 경향을 보여 드려요.")
+        if (result.get("overall") or {}).get("text"):
+            note(result["overall"]["text"])      # 대신 전체 기업의 같은 유형 반응
     else:
         flat = abs(s["median"]) < FLAT
         trend = ("보통은 코스피와 비슷하게 움직였어요" if flat else
@@ -485,6 +487,8 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         headline(f"{corp}의 {date} '{title}' 공시 뒤, {win_word(main['window'])} 주가는 {versus(main['same'])}")
     else:
         headline(f"{corp}의 공시 {len(rows)}건을 찾았어요." if rows else (a.summary or a.text))
+    if (result.get("overall") or {}).get("text"):
+        note(result["overall"]["text"])          # 그 기업 사례가 적을 때 — 전체 기업의 같은 유형 반응
     if focus:
         subject(f"{corp} · {title}", date)
         summary_card(stats)
@@ -809,14 +813,18 @@ def run() -> None:
             if ref or ("계약" in title and contract_end):
                 context = title or receipt
         messages.append({"role": "user", "content": prompt})
+        # 요구가 둘 이상이면 나눠서 각각 답한다(뒤 요구에 기업이 없으면 앞 기업을 붙임) — "하나만 답했어요"로 끝내지 않는다
+        parts = A.split_asks(query)
         with st.spinner("공시를 찾고 주가와 비교하고 있어요…"):
-            try:
-                answer = A.answer(query)
-            except Exception:
-                LOG.exception("공시 에이전트 답변 실패")
-                answer = None
-        messages.append({"role": "assistant", "answer": answer, "context": context, "prompt": prompt})
-        if named := A.company_in(query):
+            for i, part in enumerate(parts):
+                try:
+                    answer = A.answer(part)
+                except Exception:
+                    LOG.exception("공시 에이전트 답변 실패")
+                    answer = None
+                messages.append({"role": "assistant", "answer": answer, "context": context if i == 0 else None,
+                                 "prompt": prompt, "part": f"{i + 1}/{len(parts)} · {part}" if len(parts) > 1 else ""})
+        if named := A.company_in(parts[-1]) or A.company_in(query):
             st.session_state.active_corp = named
         if first_screen:
             st.rerun()                           # 첫 화면 배너를 걷고 대화 화면으로
@@ -845,6 +853,8 @@ def run() -> None:
             if message["answer"] is None:
                 st.error("지금은 답변을 불러오기 어려워요. 질문을 조금 바꿔 보거나 잠시 후 다시 시도해 주세요.")
             else:
+                if message.get("part"):
+                    html(f'<div class="gs-part">질문 {escape(message["part"])}</div>')
                 if message["context"]:
                     note(f"앞 질문의 {message['context']} 기준으로 확인했어요.")
                     if message.get("prompt") and message["context"] == st.session_state.get("active_corp"):

@@ -76,6 +76,11 @@ class Snapshot:
     link: str
 
     @property
+    def period_end(self) -> str:
+        """재무상태표 기준일 — 연간은 12월 말, 상반기는 6월 말(12월 결산 기준)."""
+        return f"{self.year}-06-30" if self.period == "상반기" else f"{self.year}-12-31"
+
+    @property
     def label(self) -> str:
         return f"{self.year}년 {'상반기' if self.period == '상반기' else '연간'}"
 
@@ -200,3 +205,48 @@ def ranking(year: int | None = None, period: str | None = None, *, top: int = 10
     rows = rows.dropna(subset=["score"]).sort_values("score", ascending=ascending).head(top)
     label = f"{year}년 {'상반기' if period == '상반기' else '연간'}"
     return label, rows
+
+
+# 금액(원) — '산식 검증' 시트의 분자·분모. 비율을 만들 때 쓴 원문 금액 그대로(계산하지 않는다).
+# (지표, '분자'|'분모') → 계정 이름. 영업현금흐름은 2026 상반기 분자가 연환산(×2)이라 금액으로는 내지 않는다.
+ACCOUNTS = {
+    "현금및현금성자산": ("현금성자산/총자산", "계산용 분자"),
+    "자산총계": ("현금성자산/총자산", "계산용 분모"),
+    "부채총계": ("부채/총자산", "계산용 분자"),
+    "유동자산": ("유동비율", "계산용 분자"),
+    "유동부채": ("유동비율", "계산용 분모"),
+    "영업이익": ("영업이익률", "계산용 분자"),
+    "매출액": ("영업이익률", "계산용 분모"),
+}
+ACCOUNT_Q = {
+    "현금및현금성자산": r"현금\s*(?:및|과|,)?\s*현금\s*성\s*자산|현금성\s*자산|보유\s*현금|현금\s*(?:얼마|은|이|을|보유)",
+    "자산총계": r"자산\s*총계|총\s*자산(?!\s*대비)",
+    "부채총계": r"부채\s*총계|총\s*부채|빚(?:이|은)?\s*얼마",
+    "유동자산": r"유동\s*자산", "유동부채": r"유동\s*부채",
+}
+
+
+def asked_accounts(question: str) -> list[str]:
+    """질문이 비율이 아니라 금액(현금·부채총계 등)을 물으면 그 계정 이름들."""
+    return [name for name, pattern in ACCOUNT_Q.items() if re.search(pattern, question)]
+
+
+@lru_cache(maxsize=2)
+def _amount_sheet(path: Path, mtime: int) -> pd.DataFrame:
+    d = pd.read_excel(path, sheet_name="산식 검증", header=5, dtype=str)
+    d.columns = [str(c).split("\n")[0] for c in d.columns]
+    return d
+
+
+def amounts(s: Snapshot) -> dict[str, int]:
+    path = source()
+    if path is None:
+        return {}
+    d = _amount_sheet(path, path.stat().st_mtime_ns)
+    mine = d[d["기업명"].eq(s.name) & d["분석연도"].astype(str).eq(str(s.year))]
+    out = {}
+    for name, (metric, col) in ACCOUNTS.items():
+        row = mine[mine["지표"].eq(metric)]
+        if not row.empty and _num(row.iloc[0][col]) is not None:
+            out[name] = int(float(row.iloc[0][col]))
+    return out

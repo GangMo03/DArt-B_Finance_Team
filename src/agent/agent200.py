@@ -362,7 +362,7 @@ def question_period(q: str) -> Period | None:
 
 def _company_hint(q: str) -> str | None:
     """전체 유형 질문과 기업명으로 시작한 질문을 구분하기 위한 보수적 확인."""
-    q = re.sub(r"^(?:과거|최근|예전|보통|이번|지난|올해|작년|지난해|20\d{2}\s*년)\s+", "", q)
+    q = re.sub(r"^(?:과거|최근|예전|보통|이번|지난|올해|작년|지난해|현재|지금|오늘|요즘|20\d{2}\s*년)\s+", "", q)
     guess = re.match(r"^([가-힣A-Za-z][가-힣A-Za-z0-9&.-]{1,24}?)(?:의|에서|은|는|이|가)?\s+(.+)$", q)
     if not guess:
         return None
