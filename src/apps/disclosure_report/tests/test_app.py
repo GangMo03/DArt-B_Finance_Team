@@ -132,6 +132,26 @@ class AgentPage(unittest.TestCase):
         table.loc[rows[-2].receipt, "is_termination"] = True
         self.assertIsNone(A.parsed_source.contract_context(parsed, rows[-2], catalog))
 
+    def test_재무비율은_같은_날과_다른_기업의_보고서를_제외한다(self):
+        finance = A.final_financials
+        catalog = self.data.catalog.copy()
+        older = catalog.loc[catalog["receipt"].eq(SELECTED)].copy()
+        older["receipt"] = "20250331000001"
+        older["date"] = pd.Timestamp("2025-03-31")
+        catalog = pd.concat([catalog, older], ignore_index=True)
+        detail = pd.DataFrame({"receipt": [older.iloc[0]["receipt"], SELECTED, CATALOG_ONLY],
+                               "corp_code": ["00126380", "00126380", "00000000"], "stock": "005930",
+                               "year": [2023, 2024, 2025], "period": "연간", "basis": "CFS",
+                               **{name: [1., 2., 3.] for name in finance.RATIOS}})
+        with patch.object(finance, "_load", return_value=detail):
+            data = A.Dataset(catalog, self.data.car, self.data.companies)
+            at = self.page(f"{SELECTED} 공시 당시 재무상태", data=data)
+            self.assertIn("2023년 연간", self.text(at))
+            self.assertIn("20250331000001", self.text(at))
+            as_of_later = finance.snapshot(catalog, "005930", pd.Timestamp("2025-04-02"))
+            self.assertEqual(as_of_later["year"], 2024)
+            self.assertEqual(as_of_later["source"]["rcept_no"], SELECTED)
+
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
         at = self.page(Q_TYPE, Q_TYPE)
         text = self.text(at)

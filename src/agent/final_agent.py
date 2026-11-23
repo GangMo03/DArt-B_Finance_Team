@@ -15,6 +15,7 @@ import pandas as pd
 import agent200 as language
 import aliases
 import filing_summary
+import final_financials
 import guard
 import interpret
 import parsed_evidence as parsed_source
@@ -57,6 +58,7 @@ RECOVERY_Q = re.compile(r"정상화|복귀|진정|안정\s*(?:됐|되었|되기)
                         r"|얼마나\s*(?:오래\s*)?(?:갔|이어)|얼마\s*동안.{0,12}(?:이어|지속|갔)")
 CONTRACT_CONTEXT_Q = re.compile(r"매출\s*(?:대비|에\s*비해).{0,16}(?:큰|컸|작|규모|순위|수준|비교)"
                                 r"|(?:이|그)\s*계약.{0,12}(?:큰|컸|규모)")
+EVENT_FINANCE_Q = re.compile(r"(?:당시|그때|공시\s*전|기준).{0,12}재무\s*(?:상태|비율)|재무\s*(?:상태|비율).{0,12}(?:당시|그때)")
 UNAVAILABLE_SPLIT = re.compile(
     r"대형|소형|대규모|소규모|규모.{0,10}(?:다르|따라|비교|별)|(?:큰|작은)\s*(?:공급\s*)?계약|매출\s*대비|주주\s*배정|제\s*3자|"
     r"실적.{0,12}(?:증가|감소|개선|악화|흑자|적자)|(?:승소|패소|피소)|(?:부채|빚).{0,5}(?:많|높)"
@@ -494,6 +496,8 @@ def _add_event_context(result: Answer, data: Dataset, question: str) -> None:
         return
     receipt = result.evidence[0]["rcept_no"]
     filing = next(data.catalog[data.catalog["receipt"].eq(receipt)].itertuples(index=False))
+    if finance := final_financials.snapshot(data.catalog, filing.stock, filing.date):
+        stats["financial_context"] = finance
     if (parsed := parsed_source.load()) is not None:
         if contract := parsed_source.contract_context(parsed, filing, data.catalog):
             stats["contract_context"] = contract
@@ -554,6 +558,27 @@ def _type_recovery(data: Dataset, selected: pd.DataFrame, title: str) -> Answer:
     result = {"kind": "recovery", "label": title, **estimate}
     return Answer("이벤트반응", msg, _evidence(sample), summary=msg,
                   stats={"final_result": result})
+
+
+def _event_finance(data: Dataset, catalog: pd.DataFrame, stock: str | None, period, receipts: list[str]) -> Answer:
+    if receipts:
+        if catalog.empty:
+            return Answer("확인불가", "지정한 공시를 최종 목록에서 찾지 못했어요.")
+        stock, before = catalog.iloc[0][["stock", "date"]]
+    elif stock and period and period.start == period.end:
+        before = pd.Timestamp(period.start)
+    else:
+        return Answer("되묻기", "당시 재무상태를 찾을 수 있도록 기업명과 날짜 또는 공시 접수번호를 알려 주세요.")
+    finance = final_financials.snapshot(data.catalog, stock, before)
+    if finance is None:
+        return Answer("확인불가", f"{before.date()}보다 먼저 공개된 재무비율을 확인하지 못했어요.",
+                      note="최종 엑셀은 2023년 회계연도부터 제공해요.")
+    name = label_of(data, stock)
+    source = finance["source"]
+    ratios = " · ".join(f"{key} {value:.2f}%" for key, value in finance["ratios"].items())
+    msg = f"{name}의 당시 공개 자료는 {finance['year']}년 {finance['period']} {finance['basis']} 기준이에요."
+    return Answer("사실조회", f"{msg} {ratios}", [source], summary=msg,
+                  stats={"corp_name": name, "final_result": {"kind": "financial_context", "financial_context": finance}})
 
 
 # ── 판단 과정 기록(think_trace) ──────────────────────────────────────────────────
@@ -790,9 +815,12 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return _frequency(catalog, title, selected=bool(group))
     limit_match = re.search(r"(?<!\d)([1-9]\d?)\s*(?:건|개)(?!월)", q)
     limit = min(20, int(limit_match[1])) if limit_match else (plan.get("n") if plan else None) or 5
-    if language.RATIO_Q.search(q) or intent == "재무위험":
-        return Answer("확인불가", "최종 자료에는 기업별 재무제표나 재무비율 표가 없어요.",
-                      stats={"corp_name": label})
+    if EVENT_FINANCE_Q.search(q) and not is_price:
+        return _event_finance(data, fact_catalog, stock, period, receipts)
+    if (language.RATIO_Q.search(q) or intent == "재무위험") and not EVENT_FINANCE_Q.search(q):
+        msg = ("재무상태별 주가 반응을 비교할 검증 결과가 아직 없어요." if is_price else
+               "특정 시점에 공개된 재무비율을 보려면 ‘기업명과 기준일 당시 재무상태’로 물어봐 주세요.")
+        return Answer("확인불가", msg, stats={"corp_name": label})
     if ((stock or receipts) and CONTRACT_CONTEXT_Q.search(q)
             and (group == "R05" or parsed_group == "H04" or receipts)
             and (exact or recent or not is_price)):

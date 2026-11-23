@@ -433,6 +433,13 @@ def _event_context(result: dict, slot: int) -> None:
                 style_fig(fig, height=335 if show_volume else 235, showlegend=False)
                 st.plotly_chart(fig, width="stretch", key=f"recovery_path_{slot}",
                                 alt="공시 후 일별 코스피 대비 움직임과 평소 범위" + ("와 상대 거래량" if show_volume else ""))
+    if finance := result.get("financial_context"):
+        with st.expander("공시 전에 공개된 재무비율", expanded=result["kind"] == "financial_context"):
+            source = finance["source"]
+            st.caption(f"{finance['year']}년 {finance['period']} · {finance['basis']} 기준 · {source['rcept_dt']} 공개")
+            st.dataframe([{"항목": name, "비율 (%)": f"{value:,.2f}"} for name, value in finance["ratios"].items()],
+                         hide_index=True, width="stretch", key=f"finance_{slot}")
+            dart_link(source["rcept_no"], source["report_nm"], source["rcept_dt"])
 
 
 def _type_recovery(a, result: dict) -> None:
@@ -602,6 +609,9 @@ def render(a, slot: int, *, detailed: bool) -> None:
         _distribution(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "recovery":
         _type_recovery(a, result)
+    elif result and result["kind"] == "financial_context":
+        headline(a.summary or a.text)
+        _event_context(result, slot)
     elif result and result["kind"] == "contract_comparison":
         _contract_comparison(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "parsed":
