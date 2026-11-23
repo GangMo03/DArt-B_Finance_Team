@@ -61,6 +61,21 @@ class Summary(unittest.TestCase):
         self.assertIn("매출: 6,553억 원 (1년 전 같은 기간보다 42.9% 늘었어요)", s["points"])
         self.assertIn("영업이익: 863억 원 (1년 전 같은 기간보다 12.5% 줄었어요)", s["points"])
 
+    def test_계획은_원문_내용을_항목으로(self):
+        case = {"group": "실적전망·사업계획", "rows": [
+            row("plan_title", "중장기 투자 전략", "중장기 투자 전략"),
+            row("plan_content", "AI D/C 서버용 패키지 기판/MLCC 투자(부산) - 고성능 패키지 기판, 고부가 MLCC 마더라인 "
+                "핵심기지로 육성 - 핵심 R&D 투자 거점으로 운영", "…")]}
+        s = S.summarize(case, title="장래사업ㆍ경영계획(공정공시)", corp="삼성전기")
+        self.assertIn("‘중장기 투자 전략’에 관한 앞으로의 사업·경영 계획", s["lead"])
+        self.assertEqual(s["details"], ["AI D/C 서버용 패키지 기판/MLCC 투자(부산)",
+                                        "고성능 패키지 기판, 고부가 MLCC 마더라인 핵심기지로 육성", "핵심 R&D 투자 거점으로 운영"])
+
+    def test_원문_항목_쪼개기와_상투문구_제외(self):
+        got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
+                        "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")
+        self.assertEqual(got, ["사업 현황", "2024년 목표 매출: 3.5조원", "대주주 : A사", "투자자 : B사"])
+
     def test_파싱_안_된_공시는_지어내지_않는다(self):
         s = S.summarize(None, title="유상증자결정", corp="삼성전자")
         self.assertEqual((s["lead"], s["points"]), ("", []))

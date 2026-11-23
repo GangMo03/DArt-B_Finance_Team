@@ -287,7 +287,7 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_fi
 def summary_card(stats: dict) -> None:
     """이 공시는 무슨 내용인가요? — filing_summary(원문 표에서 읽은 값으로 만든 규칙 문장, AI가 다듬었으면 그 문단)."""
     s = stats.get("filing_summary")
-    if not s or not (s.get("lead") or s.get("words") or s.get("note")):
+    if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note")):
         return
     body = ""
     if s.get("polished"):
@@ -296,6 +296,9 @@ def summary_card(stats: dict) -> None:
         body = f'<p class="gs-sum-p">{escape(s["lead"])}</p>'
     if s.get("points"):
         body += "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in s["points"]) + "</ul>"
+    if s.get("details"):
+        body += ('<div class="gs-sum-sub">공시에 적힌 내용 <span>원문 문장 그대로</span></div><ul class="gs-sum-detail">'
+                 + "".join(f"<li>{escape(x)}</li>" for x in s["details"]) + "</ul>")
     if s.get("note"):
         body += f'<div class="gs-sum-note">{escape(s["note"])}</div>'
     if s.get("words"):
