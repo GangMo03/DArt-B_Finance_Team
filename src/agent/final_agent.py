@@ -5,6 +5,8 @@ import argparse
 import json
 import re
 import sys
+import time
+from contextvars import ContextVar
 from collections import Counter
 from pathlib import Path
 
@@ -12,6 +14,7 @@ import pandas as pd
 
 import agent200 as language
 import aliases
+import guard
 import interpret
 import parsed_evidence as parsed_source
 import plain_answer
@@ -55,6 +58,13 @@ MIN_CASES = 30
 METHOD_NOTE = ("시장모형 CAR는 공시 전 거래로 추정한 주가 움직임과 실제 움직임의 차이를 더한 값이에요. "
                "같은 종목의 사건일이 겹칠 수 있어 공시 자체의 효과를 뜻하지는 않아요.")
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={}"
+
+
+def label_of(data, stock) -> str | None:
+    if not stock:
+        return None
+    hit = data.companies.loc[data.companies["stock"].eq(stock), "name"]
+    return hit.iloc[0] if len(hit) else None
 
 
 def readiness() -> str | None:
@@ -333,24 +343,74 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
                   note=" ".join(filter(None, (fallback_note, review))))
 
 
+# ── 판단 과정 기록(think_trace) ──────────────────────────────────────────────────
+# 답 하나가 만들어지는 동안 어떤 규칙·해석·자료를 거쳤는지 순서대로 남긴다. 화면의 '어떻게 답을 만들었나요?'와
+# 평가 로그가 읽는다. 모델이 쓴 문장이 아니라 코드가 남긴 기록이라 같은 질문이면 같은 기록이 나온다.
+_TRACE: ContextVar[list | None] = ContextVar("think_trace", default=None)
+
+
+def _t(step: str, detail: str = "") -> None:
+    trace = _TRACE.get()
+    if trace is not None:
+        trace.append({"단계": step, "내용": detail})
+
+
+# 한 질문에 요구가 둘 이상인지(완결성 검사, 제안서 L3). 이 화면은 한 번에 한 가지를 답하므로 남은 요구를 알려 준다.
+MULTI_ASK = re.compile(r"[?？]\s*\S.*[?？]|(?:그리고|또한|또|아울러|추가로)\s.*(?:몇|어땠|알려|뭐|어떻|얼마)")
+
+
 def answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
+    """입력 방어 → 규칙·해석·계산(_answer) → 완결성 검사. 모든 단계를 think_trace에 남긴다."""
+    trace: list = []
+    token = _TRACE.set(trace)
+    started = time.perf_counter()
+    try:
+        g = guard.check(question)
+        if g.injection:
+            _t("입력 방어", "질문 속 지시문(프롬프트 공격) 감지 → 해설 모델을 부르지 않고 거절")
+            a = Answer("거절", guard.INJECTION_REPLY, note="공시 이름이나 기업 이름으로 다시 물어봐 주세요.")
+        else:
+            if g.pii:
+                _t("입력 방어", f"개인정보({', '.join(g.pii)})를 가리고 계속")
+            else:
+                _t("입력 방어", "통과")
+            a = _answer(g.question, use_llm=use_llm, root=root)
+            if g.pii:
+                a.note = guard.PII_NOTE + (f" {a.note}" if a.note else "")
+            if MULTI_ASK.search(g.question) and a.kind not in ("거절", "되묻기"):
+                _t("완결성 검사", "질문에 요구가 둘 이상 → 첫 요구만 답했다고 알림")
+                a.note = ((a.note + " ") if a.note else "") + \
+                    "질문에 궁금한 점이 두 가지 이상 있어 하나만 답했어요. 나머지는 따로 물어봐 주세요."
+        _t("답 종류", f"{a.kind} · 근거 공시 {len(a.citations())}건")
+        _t("완료", f"{time.perf_counter() - started:.2f}초")
+        a.stats = {**(a.stats or {}), "think_trace": list(trace)}
+        return a
+    finally:
+        _TRACE.reset(token)
+
+
+def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
     q = question.strip()
-    lookup = definitions(q)
-    if lookup:
-        if re.search(r"\bcar\b|시장\s*대비\s*반응", q, re.I):
-            lookup = [(term, METHOD_NOTE if term == "시장 대비 반응" else text) for term, text in lookup]
-        msg = "\n".join(text for _, text in lookup)
-        return Answer("용어설명", msg, summary=msg, stats={"term": " · ".join(term for term, _ in lookup),
-                      "glossary_examples": [(t, example) for t, _ in lookup
-                                            if t != "시장 대비 반응" and (example := examples(t))]})
+    # 거절·기능 밖 판정을 용어 사전보다 먼저 — '앞으로 … 공시 … 미칠 소식'이 용어 '공시' 설명으로 새던 문제(route_set R026)
     review = language.RECENT_REVIEW.search(q)
     if language.FUTURE_Q.search(q) or language.ADVICE.search(q) or (not review and language.JUDGMENT.search(q)):
+        _t("규칙", "투자 판단·미래 예측·호재악재 판단 질문 → 모델 호출 없이 거절")
         return Answer("거절", "투자 판단과 미래 주가는 답변하지 않아요.",
                       note="공시 뒤 시장과 비교한 과거 주가 움직임을 물어볼 수 있어요.")
     if language.GUESS.search(q):
         return Answer("거절", "공시에 근거가 있는 금액과 범위만 답할 수 있어요.")
-    if language.UNSUPPORTED_Q.search(q) or re.search(r"오늘\s*종가|현재\s*(?:주가|시세)|실시간", q):
+    if language.UNSUPPORTED_Q.search(q) or re.search(
+            r"오늘\s*종가|현재\s*(?:주가|시세)|실시간|(?:주가|시세|주식)\s*(?:가\s*)?지금\s*(?:얼마|몇)|지금\s*(?:주가|시세)", q):
         return Answer("확인불가", "실시간 시세나 공시 알림은 이 화면에서 조회할 수 없어요.")
+    lookup = definitions(q)
+    if lookup:
+        if re.search(r"\bcar\b|시장\s*대비\s*반응", q, re.I):
+            lookup = [(term, METHOD_NOTE if term == "시장 대비 반응" else text) for term, text in lookup]
+        _t("규칙", "용어 사전에 있는 말 → 용어 설명")
+        msg = "\n".join(text for _, text in lookup)
+        return Answer("용어설명", msg, summary=msg, stats={"term": " · ".join(term for term, _ in lookup),
+                      "glossary_examples": [(t, example) for t, _ in lookup
+                                            if t != "시장 대비 반응" and (example := examples(t))]})
     if FULL_DATE.search(q) and SHORT_DATE.search(FULL_DATE.sub(" ", q)):
         return Answer("되묻기", "연도가 생략된 공시 날짜가 있어요. 각 날짜의 연도를 포함해서 알려 주세요.")
     try:
@@ -361,9 +421,15 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     except (ValueError, OverflowError):
         return Answer("되묻기", "조회할 날짜나 기간을 다시 확인해 주세요.")
     firms = _company_names(data, q)
+    _t("자료", f"최종 자료 적재 · 기업 {', '.join(label_of(data, f) or f for f in firms) or '지정 없음'} · "
+              f"기간 {period.label if period else '전체'}")
     if len(firms) > 1:
         return Answer("되묻기", "한 번에 기업 한 곳을 지정해 주세요.")
     stock = firms[0] if firms else None
+    if stock is None and not RECEIPT.search(q) and (hint := language._company_hint(q)):
+        _t("규칙", f"'{hint}'는 200개 기업 목록에 없음 → 전체 사례로 바꿔 답하지 않고 되묻기")
+        return Answer("되묻기", f"‘{hint}’에 해당하는 기업을 최종 목록(코스피 200개, 금융사 제외)에서 찾지 못했어요.",
+                      note="기업의 정식 이름을 알려 주세요. 전체 사례를 보려면 기업 이름 없이 공시 종류만 물어보세요.")
     if stock is None and language.OUT_OF_SCOPE.search(q):
         return Answer("거절", "최종 자료에 포함된 코스피 기업의 공시만 조회해요.")
     group = _group(q)
@@ -383,7 +449,14 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
             return hits[0] if len(hits) == 1 else None
         plan = interpret.interpret(q, resolve_company=resolve)
         if plan and (plan.get("corp") != stock or plan["intent"] in {"예측요구", "지원안함"}):
+            _t("질문 해석(AI)", f"해석 결과를 버림 — 규칙이 찾은 기업과 다름 또는 {plan['intent']}")
             plan = None
+        elif plan:
+            _t("질문 해석(AI)", interpret.describe(plan, label_of(data, stock)))
+        else:
+            _t("질문 해석(AI)", "응답 없음·형식 오류 → 규칙만으로")
+    else:
+        _t("질문 해석", "규칙만 사용" + (" (해설 모델 꺼짐)" if not on else " (접수번호·최근 공시 검토 질문)"))
     intent = plan["intent"] if plan else None
     if group is None and plan and plan["type"]:
         group = _group(plan["type"])

@@ -522,6 +522,12 @@ def run() -> None:
                 if message["context"]:
                     note(f"앞 질문의 {message['context']} 기준으로 확인했어요.")
                 render(message["answer"], slot, detailed=detailed)
+                trace = (message["answer"].stats or {}).get("think_trace")
+                if trace:
+                    with st.expander("어떻게 답을 만들었나요?", icon=":material/route:", expanded=False):
+                        html('<div class="gs-trace">' + "".join(
+                            f'<div><b>{escape(t["단계"])}</b>{escape(t["내용"])}</div>' for t in trace) + "</div>")
+                        st.caption("규칙·자료·검사 단계가 남긴 기록이에요. AI가 쓴 문장이 아니라 같은 질문이면 같은 기록이 나와요.")
 
 
 # 명시적 페이지 등록으로 이전 체크아웃에 남은 pages/도 메뉴에 추가되지 않는다.

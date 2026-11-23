@@ -67,6 +67,10 @@ html, body, .stApp, button, input, textarea {
 .gs-refuse b { display: block; margin-bottom: .2rem; }
 .gs-foot { font-size: .72rem; color: var(--muted); text-align: center; margin: .3rem 0; }
 
+.gs-trace div { font-size: .82rem; color: var(--sub); padding: .3rem 0; border-bottom: 1px dashed var(--line); }
+.gs-trace div:last-child { border-bottom: 0; }
+.gs-trace b { display: inline-block; min-width: 9ch; color: var(--ink); margin-right: .5rem; }
+
 /* 버튼·펼침 */
 [data-testid='stButton'] button { justify-content: flex-start; padding: .6rem .85rem; min-height: 2.6rem; border-radius: 12px;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
