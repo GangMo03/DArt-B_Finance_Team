@@ -150,6 +150,15 @@ class AgentPage(unittest.TestCase):
                              for role in ("before", "current")]}
         self.assertEqual(len(A.parsed_source.select_fields(amend, "정정 전후 계약금액", {"contract_amount"})), 2)
 
+    def test_같은_대화에서는_기업_이름을_이어_쓴다(self):
+        at = self.page("삼성전자 공급계약 공시 뒤 주가가 어땠어?", "최근 공시 알려줘")
+        last = at.session_state["final_messages"][-1]
+        self.assertEqual(last["context"], "삼성전자")
+        self.assertIn("삼성전자", last["answer"].summary or last["answer"].text)
+        self.assertIn("전체 기업 기준으로 다시 보기", [b.label for b in at.button])
+        at.chat_input[0].set_value("전체 공시 건수 알려줘").run()             # '전체'가 있으면 이어 쓰지 않는다
+        self.assertIsNone(at.session_state["final_messages"][-1]["context"])
+
     def test_누락_자료에는_새_다운로드_안내가_뜬다(self):
         with patch.object(A, "load", side_effect=FinalDataError("최종 자료 없음")):
             at = AppTest.from_file(str(PAGE), default_timeout=45).run()

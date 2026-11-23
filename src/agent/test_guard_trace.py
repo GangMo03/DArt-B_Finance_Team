@@ -83,6 +83,30 @@ class WithData(unittest.TestCase):
         self.assertIn("하나만 답했어요", a.note)
         self.assertIn("완결성 검사", [t["단계"] for t in a.stats["think_trace"]])
 
+    def test_기업_없는_순위_질문은_전체에서(self):
+        a = A.answer("전체 공시중 가장 CAR이 가장 크게 나온건 뭐야?", use_llm=False)
+        self.assertEqual(a.kind, "기업공시반응")
+        self.assertIsNone(a.stats["corp_name"])                    # 순위 1위 기업을 대화의 기업으로 잡지 않는다
+        rows = a.stats["final_result"]["rows"]
+        vals = [abs(r["당일 기준 CAR (%p)"]) for r in rows]
+        self.assertEqual(vals, sorted(vals, reverse=True))
+        self.assertGreater(len({r["기업명"] for r in rows}), 1)
+        down = A.answer("전체 공시 중 가장 많이 떨어진 공시", use_llm=False)
+        self.assertTrue(all(r["당일 기준 CAR (%p)"] < 0 for r in down.stats["final_result"]["rows"]))
+
+    def test_기업의_특정_공시가_언제_나왔는지(self):
+        for q, word in (("삼성전자 자기주식 공시 언제 나왔어?", "자기주식"), ("삼성전자 반기보고서는?", "반기보고서")):
+            a = A.answer(q, use_llm=False)
+            self.assertEqual(a.kind, "사실조회", q)
+            self.assertIn(word, a.text)
+            self.assertTrue(all(word in e["report_nm"] or word == "자기주식" for e in a.evidence), q)
+
+    def test_기업_이어_쓰기_판정(self):
+        self.assertTrue(A.needs_company("반기보고서는?"))
+        self.assertTrue(A.needs_company("배당 공시 언제 나왔어?"))
+        for q in ("전체 공시중 가장 큰 건?", "자사주가 뭐예요?", "현대차 실적은?", "다른 기업은 어때?", "테슬라 공급계약은?"):
+            self.assertFalse(A.needs_company(q), q)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
