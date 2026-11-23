@@ -19,6 +19,7 @@ import guard
 import interpret
 import parsed_evidence as parsed_source
 import plain_answer
+import reaction_context
 from answer import Answer
 from consumer_terms import definitions, examples
 from final_data import AS_OF, DEFAULT_WINDOW, WINDOWS, Dataset, FinalDataError, load
@@ -51,6 +52,11 @@ FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2
 SHORT_DATE = re.compile(r"(?<![\d./-])(?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\d|3[01])(?![\d./-])")
 TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
 CONTRACT_COMPARISON = re.compile(r"규모|매출.{0,3}대비|대형|소형|(?:큰|작은)\s*(?:공급\s*)?계약")
+BASELINE_Q = re.compile(r"평소.{0,10}(?:대비|보다|비교|움직|변동|컸)|이례|공시\s*없는\s*날")
+RECOVERY_Q = re.compile(r"정상화|복귀|진정|안정\s*(?:됐|되었|되기)|평소.{0,12}돌아|(?:주가|반응|영향|변동|여파).{0,16}(?:며칠|얼마나\s*오래|지속)"
+                        r"|얼마나\s*(?:오래\s*)?(?:갔|이어)|얼마\s*동안.{0,12}(?:이어|지속|갔)")
+CONTRACT_CONTEXT_Q = re.compile(r"매출\s*(?:대비|에\s*비해).{0,16}(?:큰|컸|작|규모|순위|수준|비교)"
+                                r"|(?:이|그)\s*계약.{0,12}(?:큰|컸|규모)")
 UNAVAILABLE_SPLIT = re.compile(
     r"대형|소형|대규모|소규모|규모.{0,10}(?:다르|따라|비교|별)|(?:큰|작은)\s*(?:공급\s*)?계약|매출\s*대비|주주\s*배정|제\s*3자|"
     r"실적.{0,12}(?:증가|감소|개선|악화|흑자|적자)|(?:승소|패소|피소)|(?:부채|빚).{0,5}(?:많|높)"
@@ -272,24 +278,30 @@ def _distribution(rows: pd.DataFrame, title: str, window: str) -> Answer:
 
 
 def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.DataFrame, title: str,
-                      window: str, *, order: str, limit: int, exact: bool) -> Answer:
+                      window: str, *, order: str, limit: int, exact: bool, scaled: pd.Series | None = None) -> Answer:
     if catalog.empty:
         return Answer("확인불가", "조건에 맞는 공시를 최종 목록에서 찾지 못했어요.")
     rows = (catalog if exact and order == "최근순" else selected).sort_values(["date", "receipt"], ascending=False)
     same = f"same_{window}"
     if order != "최근순":
-        rows = rows.dropna(subset=[same])
+        basis = same
+        day_key = "date"
+        if scaled is not None:
+            basis, day_key = "scaled_movement", "same_day"
+            rows = rows.assign(scaled_movement=rows["receipt"].map(scaled))
+        rows = rows.dropna(subset=[basis])
         # 같은 기업·같은 날 공시는 주가 하나를 같이 쓴다 — 순위에서는 한 줄로(첫 공시를 대표로, 몇 건 더인지 표시)
-        bundle = rows.groupby(["stock", "date"])["receipt"].transform("size")
-        rows = rows.assign(same_day_count=bundle).sort_values(["date", "receipt"]).drop_duplicates(["stock", "date"])
+        bundle = rows.groupby(["stock", day_key])["receipt"].transform("size")
+        rows = rows.assign(same_day_count=bundle).sort_values(["date", "receipt"]).drop_duplicates(["stock", day_key])
         if order == "반응큰순":
-            rows = rows.assign(market_size=rows[same].abs()).sort_values("market_size", ascending=False, kind="stable")
+            rows = rows.assign(market_size=rows[basis].abs()).sort_values("market_size", ascending=False, kind="stable")
         elif order == "상승큰순":
-            rows = rows[rows[same].gt(0)].sort_values(same, ascending=False, kind="stable")
+            rows = rows[rows[basis].gt(0)].sort_values(basis, ascending=False, kind="stable")
         else:
-            rows = rows[rows[same].lt(0)].sort_values(same, kind="stable")
+            rows = rows[rows[basis].lt(0)].sort_values(basis, kind="stable")
         if rows.empty:
-            return Answer("확인불가", "해당 조건에서 계산된 CAR를 찾지 못했어요.")
+            return Answer("확인불가", "해당 조건에서 평소 대비 이틀 반응을 계산한 공시가 없어요." if scaled is not None else
+                          "해당 조건에서 계산된 CAR를 찾지 못했어요.")
     if rows.empty:
         return Answer("확인불가", "해당 조건의 선별 공시가 없어요.", _evidence(catalog.head(3)))
     rows = rows.head(limit)
@@ -307,6 +319,8 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
                              if pd.notna(source.get("same_day")) else "")
         if getattr(row, "same_day_count", 1) > 1:
             out["같은 날 묶음"] = f"이 공시 외 {int(row.same_day_count) - 1}건"
+        if scaled is not None:
+            out["평소 대비 반응 (배)"] = round(float(row.scaled_movement), 2)
     recent = rows.iloc[0]
     others = int((full["stock"].eq(recent["stock"]) & full["date"].eq(recent["date"])
                   & full["receipt"].ne(recent["receipt"])).sum())
@@ -324,6 +338,8 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
                                   "next": float(next_value) if pd.notna(next_value) else None})
     result = {"kind": "filings", "window": window, "label": title, "rows": display, "focus": focus_windows,
               "focus_source": _evidence(rows.head(1))[0], "order": order}
+    if scaled is not None:
+        result["normalized_rank"] = True
     extra = (f"첫 공시의 접수일에 이 종목의 다른 공시도 {others}건 있었어요. " if others else "")
     return Answer("기업공시반응", msg, _evidence(rows), summary=msg, note=extra + METHOD_NOTE,
                   stats={"corp_name": recent["name"], "final_result": result})
@@ -464,6 +480,82 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
                   note=" ".join(filter(None, (fallback_note, review))))
 
 
+def _market_context() -> reaction_context.Market | None:
+    try:
+        return reaction_context.load_market()
+    except (OSError, ValueError, KeyError):
+        return None
+
+
+def _add_event_context(result: Answer, data: Dataset, question: str) -> None:
+    stats = (result.stats or {}).get("final_result", {})
+    kind = stats.get("kind")
+    if kind not in {"filings", "parsed"} or not result.evidence:
+        return
+    receipt = result.evidence[0]["rcept_no"]
+    filing = next(data.catalog[data.catalog["receipt"].eq(receipt)].itertuples(index=False))
+    if (parsed := parsed_source.load()) is not None:
+        if contract := parsed_source.contract_context(parsed, filing, data.catalog):
+            stats["contract_context"] = contract
+            if CONTRACT_CONTEXT_Q.search(question) and "at_least" in contract:
+                result.text += (f" 앞선 계약 공시 {contract['n']:,}건 중 {contract['at_least']:,}건이 "
+                                f"이 공시에 기재된 {contract['ratio']:g}% 이상이었어요.")
+    related = bool(kind == "filings" or language.PRICE_REACTION.search(question) or BASELINE_Q.search(question)
+                   or RECOVERY_Q.search(question))
+    if not related:
+        return
+    rows = data.car[data.car["receipt"].eq(receipt)]
+    if rows.empty:
+        comparison = {"reason": "이 공시의 사건 거래일이 선별 자료에 없어요."}
+    elif (market := _market_context()) is None:
+        comparison = {"reason": "최종 200개 기업의 주가·지수 자료를 읽을 수 없어요."}
+    else:
+        event_day = rows.iloc[0]["same_day"]
+        pos = market.calendar.searchsorted(filing.date, side="left")
+        if pos == len(market.calendar) or event_day != market.calendar[pos]:
+            comparison = {"reason": "공시 접수일과 사건 거래일을 같은 기준으로 연결하지 못했어요."}
+        else:
+            comparison = reaction_context.episode(market, data.catalog, filing.stock, event_day)
+    stats["reaction_context"] = comparison
+    if "impact" in comparison:
+        _t("주가 비교", "최종200 수정주가 · 해당 공시의 사건 거래일 · 공시 전 변동성")
+    if BASELINE_Q.search(question):
+        impact = comparison.get("impact", comparison)
+        if "multiple" in impact:
+            result.text += f" 이틀 움직임은 그 기업의 공시 전 변동성 기준 {impact['multiple']:.2f}배였어요."
+        if "at_least" in impact:
+            result.text += f" 공시 없던 비교 구간 {impact['n']}개 중 {impact['at_least']}개가 이만큼 이상 움직였어요."
+        elif impact.get("reason"):
+            result.text += f" {impact['reason']}"
+    if RECOVERY_Q.search(question):
+        recovery = comparison.get("recovery", comparison)
+        day = recovery.get("recovered")
+        if day is not None:
+            result.text += f" 공시 후 {day}거래일째에 평소 범위 안 움직임이 3거래일 연속 확인됐어요."
+        elif "observed" in recovery:
+            result.text += f" 공시 후 {recovery['observed']}거래일까지 기준 충족을 확인하지 못했어요."
+        elif recovery.get("reason"):
+            result.text += f" {recovery['reason']}"
+
+
+def _type_recovery(data: Dataset, selected: pd.DataFrame, title: str) -> Answer:
+    market = _market_context()
+    if market is None:
+        return Answer("확인불가", "최종 200개 기업의 주가·지수 자료를 읽을 수 없어요.")
+    estimate = reaction_context.recovery_summary(market, data.catalog, selected)
+    if not estimate["eligible"]:
+        return Answer("확인불가", "유형별 복귀 비교는 2023~2025년 선별 공시 중 조건이 맞는 사례로 제공해요.",
+                      note="2026년 공시 한 건의 움직임을 보려면 기업명과 공시일 또는 접수번호를 알려 주세요.")
+    points = [f"{p['day']}거래일 이내 {p['rate']:.1%}" for p in estimate["milestones"] if p["rate"] is not None]
+    msg = (f"{title}의 2023~2025년 반응 추적은 {estimate['n']:,}건을 썼어요. "
+           + (f"평소 범위 복귀 추정 비율은 {' · '.join(points)}였어요." if points else
+              "추적 가능한 표본이 부족해 복귀 비율을 제시하기 어려워요."))
+    sample = selected[selected["receipt"].isin(estimate["examples"])].sort_values(["date", "receipt"], ascending=False)
+    result = {"kind": "recovery", "label": title, **estimate}
+    return Answer("이벤트반응", msg, _evidence(sample), summary=msg,
+                  stats={"final_result": result})
+
+
 # ── 판단 과정 기록(think_trace) ──────────────────────────────────────────────────
 # 답 하나가 만들어지는 동안 어떤 규칙·해석·자료를 거쳤는지 순서대로 남긴다. 화면의 '어떻게 답을 만들었나요?'와
 # 평가 로그가 읽는다. 모델이 쓴 문장이 아니라 코드가 남긴 기록이라 같은 질문이면 같은 기록이 나온다.
@@ -572,7 +664,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     q = question.strip()
     # 거절·기능 밖 판정을 용어 사전보다 먼저 — '앞으로 … 공시 … 미칠 소식'이 용어 '공시' 설명으로 새던 문제(route_set R026)
     review = language.RECENT_REVIEW.search(q)
-    if language.FUTURE_Q.search(q) or language.ADVICE.search(q) or (not review and language.JUDGMENT.search(q)):
+    advice_query = re.sub(r"며칠\s*안", "", q) if re.search(r"(?:복귀|정상화|진정)\s*(?:됐|되었)", q) else q
+    if language.FUTURE_Q.search(q) or language.ADVICE.search(advice_query) or (not review and language.JUDGMENT.search(q)):
         _t("규칙", "투자 판단·미래 예측·호재악재 판단 질문 → 모델 호출 없이 거절")
         return Answer("거절", "투자 판단과 미래 주가는 답변하지 않아요.",
                       note="공시 뒤 시장과 비교한 과거 주가 움직임을 물어볼 수 있어요.")
@@ -685,7 +778,11 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if re.search(r"\[[^\]]+,\s*[+-]?\d+\]", q) and not any(w in re.sub(r"\s+", "", q) for w in WINDOWS):
         return Answer("확인불가", f"최종 자료에서 제공하는 구간 중 선택해 주세요. {' · '.join(WINDOWS)}")
 
-    is_price = bool(language.PRICE_REACTION.search(q) or re.search(r"반응|움직|영향|올랐|내렸|지속", q))
+    single_date = bool(period and period.start == period.end)
+    exact = bool(receipts or single_date)
+    recent = bool(language.RECENT_Q.search(q))
+    is_price = bool(language.PRICE_REACTION.search(q) or re.search(r"반응|움직|영향|올랐|내렸|지속", q)
+                    or BASELINE_Q.search(q) or RECOVERY_Q.search(q))
     is_count = language.COUNT_Q.search(q) and not re.search(r"최근\s*[1-9]\d?\s*(?:개|건)", q)
     if not is_price and re.search(r"파싱\s*(?:현황|범위|건수|커버리지)|구조화\s*(?:현황|건수)", q):
         return _parsing_coverage(fact_catalog, parsed_group)
@@ -696,9 +793,16 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if language.RATIO_Q.search(q) or intent == "재무위험":
         return Answer("확인불가", "최종 자료에는 기업별 재무제표나 재무비율 표가 없어요.",
                       stats={"corp_name": label})
+    if ((stock or receipts) and CONTRACT_CONTEXT_Q.search(q)
+            and (group == "R05" or parsed_group == "H04" or receipts)
+            and (exact or recent or not is_price)):
+        result = _parsed_answer(fact_catalog, data.car, q, requested_fields | {"revenue_ratio_pct"}, group="H04",
+                                window=window, exact=exact)
+        _add_event_context(result, data, q)
+        return result
     if (is_price and (group == "R05" or parsed_group == "H04") and not receipts
-            and not (period and period.start == period.end) and CONTRACT_COMPARISON.search(q)
-            and not re.search(r"특정|최근.*(?:공시|계약)", q)):
+            and not single_date and CONTRACT_COMPARISON.search(q)
+            and not re.search(r"특정|최근.*(?:공시|계약)", q) and not RECOVERY_Q.search(q)):
         return _contract_comparison(fact_catalog, data.car, window)
     if (stock or receipts) and not review and (requested_fields or TITLE_FIELDS.search(q) or intent in {"본문조회", "항목조회"}):
         is_filing_fact = not is_price or (requested_fields and (receipts or period or re.search(r"내용|얼마|금액", q)))
@@ -715,9 +819,11 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                     }))):
                 report_period = f"{report_quarter[1]}Q{report_quarter[2]}"
                 source = stock_catalog
-            exact = bool(receipts or period and (period.start == period.end or re.search(r"부터|~|사이", q)))
-            return _parsed_answer(source, data.car, q, requested_fields, group=parsed_group, window=window,
-                                  exact=exact, report_period=report_period)
+            exact_facts = exact or bool(period and re.search(r"부터|~|사이", q))
+            result = _parsed_answer(source, data.car, q, requested_fields, group=parsed_group, window=window,
+                                    exact=exact_facts, report_period=report_period)
+            _add_event_context(result, data, q)
+            return result
     if is_price and (UNAVAILABLE_SPLIT.search(q) or language.FIN_COND.search(q)):
         return Answer("확인불가", "요청한 조건별 CAR를 집계할 근거가 최종 자료에 없어요.",
                       note="공시 그룹 전체의 반응이나 특정 접수번호의 반응은 볼 수 있어요.")
@@ -734,12 +840,29 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return Answer("확인불가", "최종 자료의 공시 목록에는 본문이나 표의 값이 없어요.",
                       _evidence(candidates.head(3)) if stock or receipts else [],
                       note="해당 공시의 내용은 아래 DART 원문에서 확인할 수 있어요." if (stock or receipts) and not candidates.empty else "")
+    if RECOVERY_Q.search(q) and exact and not receipts and len(catalog) != 1:
+        return Answer("되묻기", "복귀를 확인할 공시 한 건의 접수번호를 알려 주세요.",
+                      _evidence(catalog.sort_values("receipt", ascending=False).head(5)))
+    if RECOVERY_Q.search(q) and not (exact or recent) and (group or stock):
+        return _type_recovery(data, selected, title)
+    if BASELINE_Q.search(q) and language.RANK_Q.search(q) and not receipts and not review:
+        market = _market_context()
+        if market is None:
+            return Answer("확인불가", "최종 200개 기업의 주가·지수 자료를 읽을 수 없어요.")
+        scope = title if label else "전체 선별 공시"
+        result = _filing_reactions(selected, catalog, data.catalog, scope, window, order=language._rank_order(q),
+                                   limit=limit, exact=False, scaled=reaction_context.standardized_reactions(market, selected))
+        if result.kind == "기업공시반응":
+            result.stats["ranked_scope"] = scope
+            result.summary = result.text = f"{scope}에서 공시 후 이틀 반응을 기업별 평소 변동성에 견준 순위예요."
+        _add_event_context(result, data, q)
+        return result
     if (stock or receipts) and (is_price or review or intent in {"기업공시반응", "특정공시반응"}):
         ranking = language._rank_order(q) if language.RANK_Q.search(q) and not review else "최근순"
         if plan and plan.get("order") != "최근순" and ranking == "최근순":
             ranking = plan["order"]
-        exact = bool(receipts or (period and period.start == period.end))
-        if exact or review or ranking != "최근순" or group is None or language.RECENT_REACTION_Q.search(q):
+        if exact or review or ranking != "최근순" or group is None or language.RECENT_REACTION_Q.search(q) or (
+                recent and (RECOVERY_Q.search(q) or BASELINE_Q.search(q))):
             result = _filing_reactions(selected, catalog, data.catalog, title, window, order=ranking,
                                        limit=1 if receipts else limit, exact=exact)
             stats = result.stats or {}
@@ -749,6 +872,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                 stats["parsed_case"] = parsed_source.evidence_case(parsed, filing)
             if review and result.kind == "기업공시반응":
                 result.note = "공시의 긍정·부정 여부와 기록된 주가 반응은 별개예요. " + result.note
+            _add_event_context(result, data, q)
             return result
     # 전체(또는 유형 전체)에서 반응 순위 — "전체 공시 중 CAR이 가장 크게 나온 건?" (기업을 지정하지 않은 순위 질문)
     moved = is_price or bool(re.search(r"오른|올랐|떨어|내린|하락|상승", q))
@@ -767,6 +891,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
             word = {"반응큰순": "주가가 가장 크게 움직인", "상승큰순": "코스피보다 가장 많이 앞선",
                     "하락큰순": "코스피보다 가장 많이 뒤처진"}[ranking]
             result.summary = result.text = f"{scope} 중 {word} 공시 {len(result.evidence)}건이에요."
+        _add_event_context(result, data, q)
         return result
     if group and (is_price or intent == "이벤트반응" or not stock):
         return _distribution(selected, title, window)

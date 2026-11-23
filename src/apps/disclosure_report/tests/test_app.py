@@ -89,6 +89,49 @@ class AgentPage(unittest.TestCase):
         self.assertIn("+1.00%p", a.text)
         self.assertEqual(a.citations(), [SELECTED])
 
+    def test_평소_대비_순위와_복귀_그래프는_같은_사건을_본다(self):
+        calendar = pd.date_range("2024-01-01", "2025-05-20", freq="D")
+        stock = "005930"
+        ar = pd.DataFrame(.002, columns=[stock], index=calendar)
+        ar.loc["2025-05-01", stock] = .04
+        ar.loc["2025-05-02", stock] = .003
+        vol = pd.DataFrame(.01, columns=[stock], index=calendar)
+        volume = pd.DataFrame(100, columns=[stock], index=calendar)
+        market = A.reaction_context.Market(ar, vol, pd.Series(.01, index=calendar), volume)
+        query = "삼성전자 2025년 공시 중 평소보다 가장 크게 움직인 공시 1건"
+        with patch.object(A.reaction_context, "load_market", return_value=market):
+            ranked = self.page(query)
+            ranked_text = self.text(ranked)
+            self.assertIn("평소 변동성 대비 3.04배", ranked_text)
+            self.assertIn("2025-05-01", ranked_text)
+            self.assertEqual(A.answer(query, use_llm=False, root=self.root).citations(), ["20250501000002"])
+            # 전 거래일 공시가 있어 순위 수치와 별개로 복귀를 유보한다.
+            self.assertIn("직전 거래일에도 다른 공시", ranked_text)
+            single = self.data.catalog[self.data.catalog["receipt"].eq("20250501000002")].copy()
+            same_car = self.data.car[self.data.car["receipt"].isin(single["receipt"])]
+            focused = self.page("20250501000002 공시 뒤 주가가 언제 정상화됐어?",
+                                data=A.Dataset(single, same_car, self.data.companies))
+            self.assertIn("4거래일째", self.text(focused))
+            self.assertIn("거래량은 공시 전 평소 거래량을 1배", self.text(focused))
+            self.assertIn("recovery_path_1", [chart.key for chart in focused.get("plotly_chart")])
+
+    def test_계약규모_비교는_앞서_공개된_같은_근거만_포함한다(self):
+        date = pd.Timestamp("2025-04-01")
+        dates = list(pd.date_range(end=date, periods=32)) + [date + pd.Timedelta(days=1)]
+        catalog = pd.DataFrame({"date": dates, "receipt": [f"{d:%Y%m%d}000001" for d in dates],
+                                "corp_code": "00126380", "stock": "005930"})
+        rows = list(catalog.itertuples(index=False))
+        records = {row.receipt: {"rcept_no": row.receipt, "corp_code": row.corp_code, "stock_code": row.stock,
+                                 "rcept_date": row.date.date().isoformat(), "group_code": "H04"} for row in rows}
+        records[rows[0].receipt]["corp_code"] = "00000000"
+        table = pd.DataFrame({"reported_sales_ratio_pct": ["9"] * 31 + ["2.5", "1"],
+                              "is_termination": False}, index=catalog["receipt"])
+        parsed = A.parsed_source.Parsed(records, {}, table)
+        result = A.parsed_source.contract_context(parsed, rows[-2], catalog)
+        self.assertEqual((result["ratio"], result["n"], result["at_least"]), (2.5, 30, 30))
+        table.loc[rows[-2].receipt, "is_termination"] = True
+        self.assertIsNone(A.parsed_source.contract_context(parsed, rows[-2], catalog))
+
     def test_유형_통계는_선별_표본에만_그리고_반복_질문도_동작한다(self):
         at = self.page(Q_TYPE, Q_TYPE)
         text = self.text(at)

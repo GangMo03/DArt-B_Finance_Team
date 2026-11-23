@@ -45,9 +45,9 @@ DISCLAIMER = "지난 사례를 정리한 것이에요 · 앞으로의 주가를 
 # 첫 화면 — 할 수 있는 일 3가지와 예시. 판단(호재·악재)을 묻는 예시는 두지 않는다
 STARTERS = (
     ("📈", "공시 뒤 주가", "같은 종류 공시가 나온 뒤 주가가 어땠는지",
-     ("공급계약 공시 뒤 주가가 어땠어?", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?")),
+     ("공급계약 공시 뒤 주가가 어땠어?", "공급계약 뒤 주가 반응은 얼마나 오래 갔어?")),
     ("📄", "한 기업의 공시", "공시에 적힌 금액·날짜와 그 뒤 주가",
-     ("한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘", "삼성전자 최근 공시 뒤 주가는 어땠어?")),
+     ("한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘", "삼성전자 최근 공시 뒤 평소보다 크게 움직였어?")),
     ("💬", "어려운 말", "공시·주식 용어를 쉬운 말로",
      ("자사주가 뭐예요?", "유상증자가 뭐예요?")),
 )
@@ -275,7 +275,7 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_fi
     frame = pd.DataFrame(rows)
     if simple and not frame.empty:
         keep = {"접수일": "날짜", **({"기업명": "기업"} if with_firm else {}), "공시": "공시",
-                "당일 기준 CAR (%p)": "코스피 대비 (%)", "원문": "원문"}
+                "평소 대비 반응 (배)": "평소 대비 (배)", "당일 기준 CAR (%p)": "코스피 대비 (%)", "원문": "원문"}
         frame = frame[[c for c in keep if c in frame]].rename(columns=keep)
     nums = [c for c in frame if c.endswith("(%p)") or c.endswith("(%)")]
     styled = color_pct(frame, nums) if nums else frame
@@ -374,6 +374,81 @@ def summary_card(stats: dict) -> None:
          f'<div class="gs-sum-src">숫자는 공시 원문과 주가 자료 값 그대로예요.</div></div>')
 
 
+def _event_context(result: dict, slot: int) -> None:
+    comparison = result.get("reaction_context", {})
+    impact = comparison.get("impact", {})
+    if comparison:
+        html('<div class="gs-h4">평소보다 크게 움직였나요?</div>')
+        if "multiple" in impact:
+            stats_row(stat("이틀 움직임 크기", f"{impact['multiple']:.2f}배", "공시 전 이 기업의 평소 변동성 기준"))
+            if "at_least" in impact:
+                note(f"이전의 비슷한 장세에서 공시가 없던 이틀 구간 {impact['n']}개 중 "
+                     f"{impact['at_least']}개가 평소 대비 이만큼 이상 움직였어요. ({' ~ '.join(impact['dates'])})")
+            if impact["other_filings"] > 0:
+                note(f"이 거래일 전후 비교 구간에 같은 기업의 다른 공시가 {impact['other_filings']}건 있었어요.")
+            st.caption("이 비교는 종목 수익률에서 코스피 수익률을 뺀 값으로 계산했어요.")
+        note(impact.get("reason") or comparison.get("reason", ""))
+    if contract := result.get("contract_context"):
+        html('<div class="gs-h4">회사 매출에 견주면 어느 정도인가요?</div>')
+        stats_row(stat("공시에 적힌 계약금액 / 최근 매출", f"{contract['ratio']:g}%", "공급계약에 기재된 값"))
+        if "at_least" in contract:
+            note(f"{contract['before']} 전 공개된 공급계약 {contract['n']:,}건 중 "
+                 f"{contract['at_least']:,}건이 이 비율 이상이었어요. 가운데 값은 {contract['median']:g}%였어요.")
+        else:
+            note(f"비교할 수 있는 앞선 공급계약은 {contract['n']:,}건이에요. 30건부터 분포를 비교해요.")
+    if recovery := comparison.get("recovery"):
+        with st.expander("평소 범위로 돌아오기까지", icon=":material/timeline:"):
+            if "observed" not in recovery:
+                st.caption(recovery["reason"])
+            else:
+                if recovery["recovered"] is not None:
+                    st.markdown(f"공시 후 **{recovery['recovered']}거래일째**에 평소 범위가 3거래일 연속 확인됐어요.")
+                else:
+                    st.markdown(f"공시 후 **{recovery['observed']}거래일까지** 복귀 기준 충족을 확인하지 못했어요.")
+                st.caption(f"추적 기록 · {recovery['reason']}. 공시 후 2거래일부터 복귀 기준을 확인했어요.")
+            if len(recovery.get("path", [])) > 1:
+                import plotly.graph_objects as go
+                from plotly.subplots import make_subplots
+
+                path = recovery["path"]
+                sigma = recovery["sigma"] * 100
+                volume = [p.get("volume_multiple") for p in path]
+                show_volume = any(v is not None for v in volume)
+                panels = 2 if show_volume else 1
+                fig = make_subplots(rows=panels, shared_xaxes=True, row_heights=[.68, .32] if show_volume else [1])
+                days = [p["day"] for p in path]
+                fig.add_bar(x=days, y=[p["ar"] * 100 for p in path],
+                            marker_color=[P("up" if p["ar"] > 0 else "down") for p in path],
+                            hovertemplate="공시 후 %{x}거래일 · %{y:+.2f}%p<extra></extra>", row=1, col=1)
+                fig.add_hrect(y0=-sigma, y1=sigma, fillcolor=P("muted"), opacity=.22, line_width=0,
+                              layer="below", row=1, col=1)
+                fig.update_yaxes(title_text="일별 코스피 대비 (%p)", row=1, col=1)
+                if show_volume:
+                    fig.add_bar(x=days, y=volume, marker_color=P("muted"),
+                                hovertemplate="공시 후 %{x}거래일 · 거래량 평소 대비 %{y:.2f}배<extra></extra>", row=2, col=1)
+                    fig.add_hline(y=1, line_dash="dot", line_color=P("ink"), row=2, col=1)
+                    fig.update_yaxes(title_text="거래량 (배)", row=2, col=1)
+                    st.caption("거래량은 공시 전 평소 거래량을 1배로 두고 비교했어요.")
+                fig.update_xaxes(title_text="공시 후 거래일", dtick=1, row=panels, col=1)
+                style_fig(fig, height=335 if show_volume else 235, showlegend=False)
+                st.plotly_chart(fig, width="stretch", key=f"recovery_path_{slot}",
+                                alt="공시 후 일별 코스피 대비 움직임과 평소 범위" + ("와 상대 거래량" if show_volume else ""))
+
+
+def _type_recovery(a, result: dict) -> None:
+    headline(a.summary or a.text)
+    items = [stat(f"{p['day']}거래일 내 복귀", f"{p['rate']:.1%}" if p["rate"] is not None else "자료 부족",
+                  f"복귀 확인 {p['confirmed']:,}건 · 그날 추적 중 {p['at_risk']:,}건") for p in result["milestones"]]
+    stats_row(*items)
+    note(f"2023~2025년 선별 공시 {result['eligible']:,}건 중 추적 시작 조건을 충족한 {result['n']:,}건을 봤어요. "
+         f"복귀를 확인하기 전에 추적이 끝난 사례는 {result['unconfirmed']:,}건이에요.")
+    st.caption("첫 이틀에 평소 범위를 벗어난 공시가 이후 3거래일 연속으로 범위 안에 들어왔는지 확인해요. "
+               "새 공시가 나오면 그 전 거래일까지 추적해요. "
+               "새 공시로 추적이 일찍 끝나는 사례가 많으면 추정 비율을 해석할 때 주의가 필요해요.")
+    for source in a.evidence:
+        dart_link(source["rcept_no"], source["report_nm"], source["rcept_dt"])
+
+
 def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None:
     rows, focus = result.get("rows") or [], result.get("focus") or []
     first = rows[0] if rows else {}
@@ -382,7 +457,12 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
     main = next((r for r in focus if r["window"] == win), None) or next((r for r in focus if r["window"] == MAIN_WINDOW), None)
     title, date = first.get("공시", ""), first.get("접수일", "")
     order = result.get("order") or "최근순"
-    if stats.get("ranked_scope") and main and main.get("same") is not None:
+    if result.get("normalized_rank"):
+        value = first["평소 대비 반응 (배)"]
+        headline(f"조회 범위에서 첫 번째는 {corp}의 {date} '{title}'이에요. "
+                 f"공시 뒤 이틀 반응은 평소 변동성 대비 {abs(value):.2f}배였어요.")
+        note("순위는 공시 당일과 다음 거래일의 코스피 대비 움직임을 기업별 평소 변동성으로 나눠 정했어요.")
+    elif stats.get("ranked_scope") and main and main.get("same") is not None:
         word = {"반응큰순": "주가가 가장 크게 움직인", "상승큰순": "코스피보다 가장 많이 앞선",
                 "하락큰순": "코스피보다 가장 많이 뒤처진"}.get(order, "")
         corp = first.get("기업명", corp)
@@ -403,9 +483,15 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         others = re.search(r"다른 공시도 (\d+)건", a.note or "")
         if others and not card:
             note(f"그날 {corp}는 공시를 {others[1]}건 더 냈어요. 그래서 이 움직임이 이 공시 하나 때문이라고 보기는 어려워요.")
+        if main and main["same"] is not None and main["next"] is not None and main["same"] * main["next"] < 0:
+            note("다음 거래일부터 세면 움직임의 방향이 달라졌어요.")
         src = result.get("focus_source") or {}
         if src.get("rcept_no"):
             dart_link(src["rcept_no"], src.get("report_nm") or title, str(src.get("rcept_dt") or date)[:10])
+    if rows and (result.get("reaction_context") or result.get("contract_context")):
+        if not focus:
+            subject(f"{corp} · {title}", date)
+        _event_context(result, slot)
     if rows:
         ranked = bool(stats.get("ranked_scope"))
         html(f'<div class="gs-h4">{escape(stats["ranked_scope"] + f" 순위 {len(rows)}건" if ranked else corp + "의 다른 공시")}</div>')
@@ -514,6 +600,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
         html(f'<div class="gs-term-title">{escape(stats["term"])}</div>')
     if result and result["kind"] == "distribution":
         _distribution(a, result, slot, detailed=detailed)
+    elif result and result["kind"] == "recovery":
+        _type_recovery(a, result)
     elif result and result["kind"] == "contract_comparison":
         _contract_comparison(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "parsed":
@@ -531,6 +619,7 @@ def render(a, slot: int, *, detailed: bool) -> None:
                 st.caption("연구용: " + " · ".join(f"{lab} {reaction[m] * 100:+.2f}%p" for lab, m in
                                                   (("당일 기준", "same"), ("다음 거래일 기준", "next")) if reaction[m] is not None)
                            + f" (시장모형 CAR {reaction['window']}). " + A.METHOD_NOTE)
+        _event_context(result, slot)
     elif result and result.get("kind") == "filings":
         _filings(a, result, stats, slot, detailed=detailed)
     elif result:
@@ -641,7 +730,7 @@ def run() -> None:
         active = st.session_state.get("active_corp")
         if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
             query, context = f"{active} {prompt}", active
-        ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
+        ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|계약|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
         sources = last_answer.evidence if last_answer else []
         if len(sources) == 1:
             source = sources[0]
@@ -651,7 +740,7 @@ def run() -> None:
             if "계약" in title and contract_end:
                 query = f"{receipt} 계약 종료일 알려줘"
             elif ref:
-                tail = f"건 {ref[1]}" if "계약" in title else ref[1]
+                tail = f"이 계약 {ref[1]}" if "계약" in title else ref[1]
                 query = f"{receipt} {tail}"
             if ref or ("계약" in title and contract_end):
                 context = title or receipt
