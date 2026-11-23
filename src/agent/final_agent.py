@@ -88,12 +88,59 @@ def needs_company(question: str) -> bool:
     return True
 
 
+def _month_period(year: int, month: int, end_month: int | None = None):
+    if not 1 <= month <= 12 or not 1 <= (end_month or month) <= 12:
+        raise ValueError("월을 확인해 주세요.")
+    start = pd.Timestamp(year=year, month=month, day=1)
+    end = pd.Timestamp(year=year, month=end_month or month, day=1) + pd.offsets.MonthEnd()
+    label = f"{year}년 {month}월" + (f"~{end_month}월" if end_month and end_month != month else "")
+    return language.Period(start.date().isoformat(), end.date().isoformat(), label)
+
+
+def question_period(q: str):
+    """기간 읽기 — 연구용 규칙(agent200.question_period)에 소비자 말투를 더한다.
+    '10월'(연도 없음 → 기준일 {AS_OF} 기준 가장 가까운 지난 10월), '26년 10월', '2026.10', '이번 달', '지난달', '8월~10월'.
+    연도 없는 날짜를 못 읽으면 최근 공시로 바꿔 답하던 문제(10월을 물었는데 7월 공시가 나옴)를 막는다."""
+    span = re.search(r"(20\d{2}|(?<!\d)\d{2})\s*년\s*(\d{1,2})\s*월\s*(?:~|부터|-)\s*(\d{1,2})\s*월", q)
+    if span:
+        y = int(span[1]) + (2000 if len(span[1]) == 2 else 0)
+        if int(span[2]) > int(span[3]):
+            raise ValueError("시작 월과 끝 월을 확인해 주세요.")
+        return _month_period(y, int(span[2]), int(span[3]))
+    found = language.question_period(q)
+    month_only = re.search(r"(?<![\d년.\-/])(\d{1,2})\s*월\s*(?:~|부터|-)\s*(\d{1,2})\s*월", q)
+    if found is not None and not (month_only and re.fullmatch(r"\d{4}년", found.label)):
+        return found
+    base = pd.Timestamp(AS_OF)
+    m = re.search(r"(?<!\d)(\d{2})\s*년\s*(\d{1,2})\s*월", q)
+    if m:
+        return _month_period(2000 + int(m[1]), int(m[2]))
+    m = re.search(r"(?<!\d)(20\d{2})\s*[.\-/]\s*(\d{1,2})(?!\s*[.\-/]?\s*\d)", q)
+    if m:
+        return _month_period(int(m[1]), int(m[2]))
+    if re.search(r"이번\s*달|이달", q):
+        return _month_period(base.year, base.month)
+    if re.search(r"지난\s*달|저번\s*달|전\s*달", q):
+        prev = base - pd.offsets.MonthBegin(2)
+        return _month_period(prev.year, prev.month)
+    year = int(found.label[:4]) if found is not None else None
+    if month_only:
+        a, b = int(month_only[1]), int(month_only[2])
+        y = year or (base.year if b <= base.month else base.year - 1)
+        return _month_period(y, a, b)
+    m = re.search(r"(?<![\d.\-/])(\d{1,2})\s*월(?!\s*결산)", q)
+    if m:
+        month = int(m[1])
+        return _month_period(year or (base.year if month <= base.month else base.year - 1), month)
+    return found
+
+
 WHEN_Q = re.compile(r"언제|날짜|며칠|나왔|냈|목록|있었|있어|알려|보여|찾아")
 _STOP = {"공시", "언제", "나왔어", "나왔나요", "나왔지", "알려줘", "알려", "보여줘", "목록", "최근", "있어", "있었어",
          "날짜", "며칠", "찾아줘", "냈어", "관련", "내용"}
 
 
-def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str | None) -> Answer | None:
+def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str | None, period=None) -> Answer | None:
     """질문 속 공시 이름(유형 말 또는 제목 단어)으로 기업의 전체 공시 목록을 거른다. 찾을 말이 없으면 None."""
     titles = catalog["title"].fillna("")
     keyword, hit = None, None
@@ -118,8 +165,9 @@ def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str 
     rows = hit.sort_values(["date", "receipt"], ascending=False)
     first = rows.iloc[0]
     when = pd.Timestamp(first["date"]).date().isoformat()
-    msg = (f"{name}의 '{keyword}' 공시는 가장 최근 {when}에 나왔어요"
-           + (f"(2022년 이후 모두 {len(rows)}건)." if len(rows) > 1 else "."))
+    scope = period.label if period else "2022년 이후"
+    msg = (f"{name}의 '{keyword}' 공시는 {scope + ' 중 ' if period else ''}가장 최근 {when}에 나왔어요"
+           + (f"({scope} 모두 {len(rows)}건)." if len(rows) > 1 else "."))
     _t("규칙", f"기업의 특정 공시 시점 → 제목에 '{keyword}'가 든 공시 {len(rows)}건")
     shown = rows.head(10)
     return Answer("사실조회", msg, _evidence(shown), summary=msg,
@@ -449,7 +497,7 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
             else:
                 _t("입력 방어", "통과")
             a = _answer(g.question, use_llm=use_llm, root=root)
-            _attach_summary(a, g.question, use_llm)
+            _attach_summary(a, g.question, use_llm, root)
             if g.pii:
                 a.note = guard.PII_NOTE + (f" {a.note}" if a.note else "")
             if MULTI_ASK.search(g.question) and a.kind not in ("거절", "되묻기"):
@@ -467,7 +515,35 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
 
 
-def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
+def _impact(receipt: str, root: Path | None = None) -> dict | None:
+    """주가 영향 분석 재료 — 이 공시의 과거 반응(엑셀 CAR 그대로)과 같은 유형 공시 전체의 분포. 계산은 여기(파이썬)서만.
+    같은 유형 = 엑셀 group 코드가 같은 선별 공시, 당일 기준 '계산 완료'만, 이 공시 자신은 뺀다."""
+    if not receipt:
+        return None
+    try:
+        d = load(root) if root is not None else load()
+    except FinalDataError:
+        return None
+    own = d.car[d.car.receipt.eq(str(receipt))]
+    if own.empty:
+        return None
+    r = own.iloc[0]
+    win = DEFAULT_WINDOW
+    peers = d.car[d.car.group.eq(r.group) & d.car.same_status.eq("계산 완료") & d.car.receipt.ne(r.receipt)]
+    vals = peers[f"same_{win}"].dropna()
+    mine = r[f"same_{win}"]
+    same_day = int((d.catalog.stock.eq(r.stock) & d.catalog.date.eq(r.date)).sum()) - 1
+    mine_all = d.car[d.car.stock.eq(r.stock) & d.car.label.eq(r.label) & d.car.date.le(r.date)].sort_values("date")
+    before = mine_all[mine_all.receipt.ne(r.receipt)]
+    history = {"nth": len(before) + 1, "last": before.date.iloc[-1].date().isoformat() if len(before) else None}
+    return {"label": r.label, "family": r.family, "window": win, "status": r.same_status,
+            "own": {w: (None if pd.isna(r[f"same_{w}"]) else float(r[f"same_{w}"])) for w in ("[0,+1]", "[0,+5]", "[0,+20]")},
+            "peers": _metrics(vals), "above": None if pd.isna(mine) or vals.empty else float(vals.lt(mine).mean()),
+            "same_day_others": max(same_day, 0), "next_error": str(r.next_status).startswith("원본 오류"),
+            "history": history, "sector": "" if pd.isna(r.sector) else str(r.sector)}
+
+
+def _attach_summary(a: Answer, question: str, use_llm: bool | None, root: Path | None = None) -> None:
     """답의 대표 공시 하나에 쉬운 요약(filing_summary)을 붙인다 — 원문 표에서 읽은 값만, 규칙 문장.
     질문이 요약·내용을 물으면 AI 해설로 한 문단 다듬고(숫자 대조 통과분만), 아니면 규칙 문장만."""
     stats = a.stats or {}
@@ -481,11 +557,15 @@ def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
     else:
         return
     summary = filing_summary.summarize(case, title=str(title).strip(), corp=corp)
+    receipt = (case or {}).get("receipt") or (res.get("focus_source") or {}).get("rcept_no")
+    summary.update(filing_summary.sections(summary, _impact(receipt, root), group=(case or {}).get("group") or ""))
     on = use_llm if use_llm is not None else plain_answer.enabled()
     if on and SUMMARY_Q.search(question) and summary.get("lead"):
-        summary["polished"] = filing_summary.polish(summary, question)
-    _t("공시 요약", f"{summary['source']} · 문장 {len(summary['points'])}개"
-       + (" · AI로 다듬음(숫자 대조 통과)" if summary.get("polished") else ""))
+        summary["explained"] = filing_summary.explain(summary)           # 한 줄 결론 + 핵심 정리(숫자 대조 통과분만)
+        if not summary["explained"]:
+            summary["polished"] = filing_summary.polish(summary, question)
+    _t("공시 요약", f"{summary['source']} · 숫자 {len(summary['facts'])}개 · 내용 묶음 {len(summary['groups'])}개"
+       + (" · AI가 정리(숫자 대조 통과)" if summary.get("explained") or summary.get("polished") else ""))
     a.stats = {**stats, "filing_summary": summary}
 
 
@@ -515,7 +595,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return Answer("되묻기", "연도가 생략된 공시 날짜가 있어요. 각 날짜의 연도를 포함해서 알려 주세요.")
     try:
         data = load(root) if root is not None else load()
-        period = language.question_period(q)
+        period = question_period(q)
     except FinalDataError as exc:
         return Answer("확인불가", str(exc), stats={"setup_required": True}, note=f"터미널에서 `{COMMAND}`를 실행해 주세요.")
     except (ValueError, OverflowError):
@@ -693,16 +773,26 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return _distribution(selected, title, window)
     # "삼성전자 자기주식 공시 언제 나왔어?", "삼성전자 반기보고서는?" — 기업의 특정 공시가 언제 나왔는지(전체 목록에서)
     if stock and not receipts and not is_price and (WHEN_Q.search(q) or re.search(r"[은는]\s*[?？]?\s*$", q)):
-        found = _titled_filings(fact_catalog, q, group, label_of(data, stock))
+        found = _titled_filings(fact_catalog, q, group, label_of(data, stock), period)
         if found is not None:
             return found
-    if receipts or (stock and (language.RECENT_Q.search(q) or intent == "최근공시")):
-        rows = catalog.sort_values(["date", "receipt"], ascending=False).head(limit)
+    if receipts or (stock and (language.RECENT_Q.search(q) or intent == "최근공시" or period)):
+        # 기간을 물었으면 그 기간 안에서만 — 비어 있으면 다른 달로 바꿔 보여 주지 않고 없다고 말한다
+        rows = catalog.sort_values(["date", "receipt"], ascending=False).head(max(limit, 10) if period else limit)
         if rows.empty:
-            return Answer("확인불가", "조건에 맞는 공시를 최종 목록에서 찾지 못했어요.")
+            return Answer("확인불가", f"{title}에 해당하는 공시를 최종 목록에서 찾지 못했어요."
+                          if period else "조건에 맞는 공시를 최종 목록에서 찾지 못했어요.",
+                          note=f"최종 자료의 공시 접수일은 {AS_OF}까지예요." if period else "")
+        if period:
+            msg = f"{title}에 나온 공시는 모두 {len(catalog):,}건이에요" + (f". 최근 {len(rows)}건을 보여드려요." if len(catalog) > len(rows) else ".")
+            return Answer("사실조회", msg, _evidence(rows), summary=msg,
+                          stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
+                                                                      "rows": _display_rows(rows)}})
         return Answer("사실조회", f"{title}에서 공시 {len(rows)}건을 찾았어요.", _evidence(rows),
                       stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
                                                                   "rows": _display_rows(rows)}})
+    if period and not stock and not receipts and "공시" in q:
+        return _frequency(catalog, title, selected=bool(group))
     return Answer("되묻기", "기업명이나 공시 유형을 조금 더 구체적으로 알려 주세요.",
                   note="예를 들어 ‘삼성전자 최근 공시 반응’이나 ‘공급계약 공시 뒤 주가가 어땠어?’를 물어볼 수 있어요.")
 

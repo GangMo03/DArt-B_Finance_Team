@@ -61,6 +61,84 @@ class Summary(unittest.TestCase):
         self.assertIn("매출: 6,553억 원 (1년 전 같은 기간보다 42.9% 늘었어요)", s["points"])
         self.assertIn("영업이익: 863억 원 (1년 전 같은 기간보다 12.5% 줄었어요)", s["points"])
 
+    def test_계획은_원문_내용을_항목으로(self):
+        case = {"group": "실적전망·사업계획", "rows": [
+            row("plan_title", "중장기 투자 전략", "중장기 투자 전략"),
+            row("plan_content", "AI D/C 서버용 패키지 기판/MLCC 투자(부산) - 고성능 패키지 기판, 고부가 MLCC 마더라인 "
+                "핵심기지로 육성 - 핵심 R&D 투자 거점으로 운영", "…")]}
+        s = S.summarize(case, title="장래사업ㆍ경영계획(공정공시)", corp="삼성전기")
+        self.assertIn("‘중장기 투자 전략’에 관한 앞으로의 사업·경영 계획", s["lead"])
+        self.assertEqual(s["details"], ["AI D/C 서버용 패키지 기판/MLCC 투자(부산)",
+                                        "고성능 패키지 기판, 고부가 MLCC 마더라인 핵심기지로 육성", "핵심 R&D 투자 거점으로 운영"])
+
+    def test_원문_소제목별로_묶는다(self):
+        g = S.tree("1. 주요 사업계획 - 해외 공장 증설 - 리튬 생산 확대 2. 재무전략 - 배당 35~40% 3. 재무목표 - 매출 87.9조원")
+        self.assertEqual([x["title"] for x in g], ["주요 사업계획", "재무전략", "재무목표"])
+        self.assertEqual(g[0]["items"], ["해외 공장 증설", "리튬 생산 확대"])
+        g = S.tree("AI 기판 투자(부산) - 핵심기지로 육성 - R&D 거점으로 운영")
+        self.assertEqual(g, [{"title": "AI 기판 투자(부산)", "items": ["핵심기지로 육성", "R&D 거점으로 운영"]}])
+        flat = S.tree("■ A사 지분 매입 ■ B사 합작 ■ C 공장 매각")       # 세부 항목 없는 나열은 한 묶음
+        self.assertEqual(flat, [{"title": None, "items": ["A사 지분 매입", "B사 합작", "C 공장 매각"]}])
+
+    def test_숫자_칩과_목적은_따로(self):
+        case = {"group": "공급계약", "rows": [
+            row("contract_amount", "91975189750", "91,975,189,750 원", "KRW"), row("revenue_ratio_pct", "2.51", "2.51%", "%"),
+            row("counterparty", "방위사업청", "방위사업청"), row("purpose", "- 군 통신체계 성능개량", "…")]}
+        s = S.summarize(case, title="단일판매ㆍ공급계약체결", corp="한화시스템")
+        self.assertTrue(all(f["value"] for f in s["facts"]))
+        self.assertIn("군 통신체계 성능개량", s["why"])
+
+    def test_AI_정리는_원문에_없는_숫자면_버린다(self):
+        import plain_answer as PA
+        from unittest.mock import patch
+        summ = {"lead": "포스코홀딩스가 2028년까지 29.1조원 투자 계획을 밝혔어요.", "points": [], "groups": [], "why": [], "reply": []}
+        bad = type("R", (), {"text": '{"한줄": "50조원을 투자해요", "핵심": [{"제목": "투자", "설명": "50조원"}]}'})()
+        good = type("R", (), {"text": '{"한줄": "2028년까지 29.1조원 투자", "핵심": [{"제목": "투자", "설명": "29.1조원을 써요"}]}'})()
+        with patch.object(PA, "enabled", return_value=True), patch.object(PA.LLM, "generate", return_value=bad):
+            self.assertIsNone(S.explain(summ))
+        with patch.object(PA, "enabled", return_value=True), patch.object(PA.LLM, "generate", return_value=good):
+            self.assertEqual(S.explain(summ)["items"][0]["title"], "투자")
+
+    def test_네_칸_배경_영향_유의사항(self):
+        summ = {"lead": "POSCO홀딩스가 앞으로의 사업·경영 계획을 밝힌 공시예요.", "words": [], "why": [], "reply": [], "note": ""}
+        impact = {"label": "사업·경영계획", "window": "[0,+1]", "own": {"[0,+1]": .0367, "[0,+5]": .0484, "[0,+20]": .1937},
+                  "peers": {"n": 110, "median": .003, "lo": -.053, "hi": .070, "positive": .56}, "above": .77,
+                  "same_day_others": 2, "next_error": False, "history": {"nth": 2, "last": "2025-01-10"}, "sector": "철강 지주"}
+        out = S.sections(summ, impact, group="실적전망·사업계획")
+        self.assertEqual(out["background"][0], "회사가 앞으로 무엇에 투자하고 어떤 목표를 세웠는지 시장에 미리 알리는 공시예요.")
+        self.assertIn("공정공시", out["background_more"][0])                        # 둘째 문장부터는 펼쳐 보기
+        self.assertIn("이번이 2번째예요 (직전 2025-01-10)", " ".join(out["background"]))
+        self.assertEqual(out["impact_lines"], ["공시 뒤 이틀, 코스피보다 3.7% 더 올랐어요.",
+                                               "비슷한 공시 110건과 비교하면 많이 더 오른 편이에요 (상위 23%)."])
+        self.assertIn("10건 중 8건이 -5.3% ~ +7.0%", " ".join(out["impact_more"]))
+        self.assertEqual([x["value"] for x in out["impact_stats"]], [.0367, .0484, .1937])   # 값은 받은 그대로
+        self.assertTrue(all(len(x) <= 45 for x in out["cautions"]), out["cautions"])     # 바로 보이는 줄은 짧게
+        caution = " ".join(out["cautions"])
+        self.assertIn("2건 더", caution)
+        self.assertIn("계획이에요", caution)
+        self.assertIn("앞으로의 주가는 알려 주지 않아요", caution)
+        self.assertNotRegex(" ".join(out["impact_lines"] + out["background"]), BANNED)
+
+    def test_주가_자료가_없어도_유의사항은_나온다(self):
+        out = S.sections({"lead": "", "words": [], "why": [], "reply": [], "note": ""}, None)
+        self.assertEqual(out["impact_lines"], [])
+        self.assertTrue(any("투자 판단" in x for x in out["cautions_more"]))
+        self.assertIn("지난 기록이에요. 앞으로의 주가는 알려 주지 않아요.", out["cautions"])
+
+    def test_문장은_말줄임표로_끊지_않는다(self):
+        long = "국가대표 핵심자원 공급자로서 산업자원, 전략자원, 에너지자원 'Triple-Core' 체제 구축으로 안정성과 성장성을 확보 " * 3
+        g = S.tree("□ 사업계획 - " + long + " - 짧은 항목")
+        self.assertEqual(g[0]["items"][0], long.strip())                         # 원문 항목은 끝까지
+        self.assertFalse(any(x.endswith("…") for x in g[0]["items"]))
+        self.assertEqual(S.finish("첫 문장이에요. 둘째 문장은 아주 길어서 잘려야 하는 문장이에요.", 20), "첫 문장이에요.")
+        self.assertEqual(S.finish("끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속", 10),
+                         "끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속")           # 끝이 없으면 자르지 않음
+
+    def test_원문_항목_쪼개기와_상투문구_제외(self):
+        got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
+                        "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")
+        self.assertEqual(got, ["사업 현황", "2024년 목표 매출: 3.5조원", "대주주 : A사", "투자자 : B사"])
+
     def test_파싱_안_된_공시는_지어내지_않는다(self):
         s = S.summarize(None, title="유상증자결정", corp="삼성전자")
         self.assertEqual((s["lead"], s["points"]), ("", []))

@@ -284,25 +284,94 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_fi
                                 **{c: st.column_config.NumberColumn(format="%+.2f") for c in nums}})
 
 
+def _labeled(x: str) -> str:
+    """'산업자원 : 해외 성장투자…'처럼 앞에 짧은 이름이 붙은 원문 항목은 이름을 굵게."""
+    m = re.match(r"^([^:：]{2,14})\s*[:：]\s*(.+)$", x)
+    return f"<b>{escape(m[1].strip())}</b> {escape(m[2])}" if m and not re.search(r"\d$", m[1].strip()) else escape(x)
+
+
+def _sec(no: str, title: str, plain: str, inner: str) -> str:
+    """칸 제목 + 쉬운 말 질문(예: '배경 및 맥락 · 어떤 공시예요?')."""
+    return (f'<div class="gs-sec"><div class="gs-sec-h"><span>{no}</span>{title}<em>{plain}</em></div>{inner}</div>'
+            if inner else "")
+
+
+def _bullets(xs, cls: str = "") -> str:
+    return (f'<ul class="{cls}">' if cls else "<ul>") + "".join(f"<li>{_labeled(x)}</li>" for x in xs) + "</ul>" if xs else ""
+
+
+def _more(xs, label: str = "자세히 보기") -> str:
+    return f'<details class="gs-sum-raw"><summary>{label}</summary>{_bullets(xs)}</details>' if xs else ""
+
+
+SHOW = 2   # 원문 카드마다 바로 보이는 항목 수 — 문장은 자르지 않고(끝까지 보여 줌) 개수로 줄인다
+
+
+def _first_sentence(x: str) -> str:
+    m = re.search(r"^.+?요\.", x or "")
+    return m.group(0) if m else (x or "")
+
+
 def summary_card(stats: dict) -> None:
-    """이 공시는 무슨 내용인가요? — filing_summary(원문 표에서 읽은 값으로 만든 규칙 문장, AI가 다듬었으면 그 문단)."""
+    """이 공시는 무슨 내용인가요? — 네 칸, 칸마다 바로 보이는 건 2~3줄, 나머지는 '자세히 보기'로 접는다.
+    ① 배경 및 맥락 ② 핵심 의미 ③ 주가 영향 분석(지난 기록만) ④ 투자자 유의사항. 숫자는 원문·자료 값 그대로."""
     s = stats.get("filing_summary")
-    if not s or not (s.get("lead") or s.get("words") or s.get("note")):
+    if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note") or s.get("impact_lines")):
         return
-    body = ""
-    if s.get("polished"):
-        body = f'<p class="gs-sum-p">{escape(s["polished"])}</p><span class="gs-badge">AI가 쉬운 말로 다듬음 · 숫자는 원문과 대조 통과</span>'
-    elif s.get("lead"):
-        body = f'<p class="gs-sum-p">{escape(s["lead"])}</p>'
-    if s.get("points"):
-        body += "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in s["points"]) + "</ul>"
-    if s.get("note"):
-        body += f'<div class="gs-sum-note">{escape(s["note"])}</div>'
-    if s.get("words"):
-        body += "".join(f'<div class="gs-sum-word"><b>{escape(w)}</b> {escape(m)}</div>' for w, m in s["words"])
-    src = "공시 원문의 표에서 읽은 값으로 정리했어요." if s.get("source") == "원문 표에서 읽은 값" else ""
-    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시는 무슨 내용인가요?</div>{body}'
-         + (f'<div class="gs-sum-src">{src}</div>' if src else "") + "</div>")
+    ex = s.get("explained") or {}
+    one = ex.get("one") or s.get("polished") or _first_sentence(s.get("lead") or "")
+    top = f'<div class="gs-sum-one">{escape(one)}</div>' if one else ""
+    if ex or s.get("polished"):
+        top += '<span class="gs-badge">AI가 원문을 쉬운 말로 정리 · 숫자는 원문과 대조 통과</span>'
+
+    # ① 배경 및 맥락
+    background = _bullets(s.get("background") or []) + _more(s.get("background_more") or [])
+
+    # ② 핵심 의미 — 숫자 칩 · (AI 핵심) · 원문 소제목별 카드(카드마다 3줄, 한 줄 60자까지) · 원문 전체는 접기
+    meaning = ""
+    facts = s.get("facts") or [{"label": "", "value": x} for x in s.get("points") or []]
+    if facts:
+        meaning += '<div class="gs-sum-facts">' + "".join(
+            f'<div class="gs-fact"><span>{escape(f["label"] or "내용")}</span><b>{escape(f["value"])}</b></div>'
+            for f in facts[:3]) + "</div>"
+    groups = s.get("groups") or []
+    if ex.get("items"):
+        meaning += '<div class="gs-sum-grid">' + "".join(
+            f'<div class="gs-sum-block"><div class="gs-sum-bt">{escape(x["title"])}</div>'
+            f'<div class="gs-sum-bx">{escape(x["text"])}</div></div>' for x in ex["items"]) + "</div>"
+    elif groups:
+        meaning += '<div class="gs-sum-grid">'
+        for g in groups[:3]:
+            head = f'<div class="gs-sum-bt">{escape(g["title"])}</div>' if g["title"] else ""
+            meaning += f'<div class="gs-sum-block">{head}{_bullets(g["items"][:SHOW])}</div>'
+        meaning += "</div>"
+    elif s.get("details"):
+        meaning += _bullets(s["details"][:SHOW])
+    full = []
+    for g in groups:
+        full += ([f"[{g['title']}]"] if g["title"] else []) + g["items"]
+    full = full or (s.get("details") or [])
+    hidden = (len(groups) > 3 or any(len(g["items"]) > SHOW for g in groups[:3])
+              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items")))
+    if hidden:
+        meaning += _more(full, "원문 내용 전체 보기")
+
+    # ③ 주가 영향 분석 — 숫자 칸 3개 + 두 줄, 나머지는 접기
+    impact = ""
+    if s.get("impact_stats"):
+        impact += '<div class="gs-stats gs-sum-stats">' + "".join(
+            stat(x["label"], pct(x["value"]), "코스피 대비", tone_of(x["value"])) for x in s["impact_stats"]) + "</div>"
+    impact += _bullets(s.get("impact_lines") or []) + _more(s.get("impact_more") or [], "숫자 자세히 보기")
+
+    # ④ 투자자 유의사항
+    cautions = _bullets(s.get("cautions") or [], "gs-sum-caution") + _more(s.get("cautions_more") or [])
+
+    body = (top + _sec("1", "배경 및 맥락", "어떤 공시예요?", background)
+            + _sec("2", "핵심 의미", "무슨 내용이에요?", meaning)
+            + _sec("3", "주가 영향 분석", "그때 주가는 어땠어요?", impact)
+            + _sec("4", "투자자 유의사항", "꼭 알아둘 점", cautions))
+    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시, 쉽게 정리하면</div>{body}'
+         f'<div class="gs-sum-src">숫자는 공시 원문과 주가 자료 값 그대로예요.</div></div>')
 
 
 def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None:
@@ -328,9 +397,11 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         summary_card(stats)
         order = [w for w in ("[-1,+1]", "[0,+1]", "[0,+5]", "[-5,+5]") if any(r["window"] == w for r in focus)]
         by = {r["window"]: r for r in focus}
-        stats_row(*(stat(win_word(w), pct(by[w]["same"]), "코스피 대비", tone_of(by[w]["same"])) for w in order))
+        card = (stats.get("filing_summary") or {}).get("impact_stats")
+        if not card:
+            stats_row(*(stat(win_word(w), pct(by[w]["same"]), "코스피 대비", tone_of(by[w]["same"])) for w in order))
         others = re.search(r"다른 공시도 (\d+)건", a.note or "")
-        if others:
+        if others and not card:
             note(f"그날 {corp}는 공시를 {others[1]}건 더 냈어요. 그래서 이 움직임이 이 공시 하나 때문이라고 보기는 어려워요.")
         src = result.get("focus_source") or {}
         if src.get("rcept_no"):
@@ -450,7 +521,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
         summary_card(stats)
         _parsed_case(result["case"], slot, detailed=detailed, selected=True)
         if reaction := result["reaction"]:
-            with st.expander("같은 공시의 시장 반응", expanded=True, icon=":material/show_chart:"):
+            card = bool((stats.get("filing_summary") or {}).get("impact_stats"))
+            with st.expander("같은 공시의 시장 반응", expanded=not card, icon=":material/show_chart:"):
                 main = reaction.get("same")
                 html(f'<div class="gs-h4">이 공시 뒤 주가: {escape(versus(main))}</div>')
                 stats_row(*(stat(lab, pct(reaction[m]) if reaction[m] is not None else "자료 없음",
