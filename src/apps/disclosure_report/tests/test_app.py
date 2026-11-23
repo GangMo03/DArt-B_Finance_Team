@@ -126,11 +126,28 @@ class AgentPage(unittest.TestCase):
     def test_단일_사례에는_분포_그래프를_그리지_않는다(self):
         at = self.ask("현대차 2025-10-30 잠정실적 공시 주가 반응")
         self.assertIn("코스피와 비교한 주가 움직임", self.html_of(at))
-        self.assertFalse(at.get("plotly_chart"))
+        self.assertEqual([c.key for c in at.get("plotly_chart")], ["context_path_1"])
+        self.assertIn("이 움직임은 평소보다 컸나요?", self.text_of(at))
+        self.assertIn("이전 단독 공시와 비교", self.text_of(at))
 
     @staticmethod
     def html_of(at) -> str:
         return "\n".join(str(m.value) for m in at.markdown)
+
+    def test_최근_공시_해석은_시장과_동시_공시를_보여준다(self):
+        at = self.ask("삼성전자 최근 공시는 긍정적이야?")
+        text = self.text_of(at)
+        self.assertIn("이틀 동안의 실제 등락", text)
+        self.assertIn("공시 내용의 의미와 발표 뒤 시장 반응을 따로", text)
+        self.assertIn("같은 접수일에 이 회사의 다른 공시가", text)
+        self.assertIn("조회된 공시 목록과 원문", [e.label for e in at.expander])
+
+    def test_공급계약은_반응_크기와_방향을_비교한다(self):
+        at = self.ask("공급계약 공시가 나오면 주가 반응이 어땠어?")
+        charts = [x.key for x in at.get("plotly_chart")]
+        self.assertIn("study_magnitude_pp_1", charts)
+        self.assertIn("study_positive_1", charts)
+        self.assertIn("겹치지 않은 같은 유형 공시", self.text_of(at))
 
     def test_기업_질문은_기업_사례가_먼저_전부_나온다(self):
         import agent200 as A                          # noqa: PLC0415

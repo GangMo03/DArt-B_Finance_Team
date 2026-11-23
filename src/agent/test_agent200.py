@@ -157,6 +157,11 @@ assert A.answer("삼성전자 20251030800331 공시 뒤 주가 반응", use_llm=
 by_receipt = A.answer("20251030800331 공시 뒤 주가 반응", use_llm=False)
 assert by_receipt.kind == "이벤트반응" and by_receipt.citations() == ["20251030800331"]
 assert "관측 기간 2025-10-30~2025-10-31" in by_receipt.note
+context = by_receipt.stats["case_context"]
+assert context["path"][-1]["date"] == "2025-10-31"
+assert context["history"]["to"] < "2025-10-29" and context["same_type"]["to"] < "2025-10-29"
+assert context["overlap"] and context["same_type"]["percentile"] is None
+assert context["other_count"] > 0
 assert A._money_for_reader("91975189750", "KRW") == "919억 7,518만 9,750원"
 print("소비자 질문 범위·용어·컷오프 OK")
 

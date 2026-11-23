@@ -46,6 +46,7 @@ import aliases as AL  # noqa: E402
 import datasets_200 as D2  # noqa: E402
 import question_intent as QI  # noqa: E402
 import filing_text_200 as FT  # noqa: E402
+from event_context import event_context  # noqa: E402
 from consumer_terms import definitions, examples, term_for  # noqa: E402
 from answer import Answer  # noqa: E402  — 화면·채점이 읽는 모양을 그대로 쓴다
 
@@ -543,6 +544,7 @@ def _firm_cases(firm_ev: pd.DataFrame) -> list[dict]:
             filled = False
         out.append({"event_date": f"{r['event_date']:%Y-%m-%d}",
                     "filing_date": "" if pd.isna(r.get("rcept_dt")) else r["rcept_dt"].date().isoformat(), "title": _title_short(r.get("title") or r["cell"]),
+                    "stock_code": r["stock_code"], "cell": r["cell"],
                     "earn_label": lab, "earn_change": chg, "earn_text": _earn_text(lab, chg) if lab else "",
                     "earn_short": _earn_short(lab, chg) if lab else "",
                     "earn_filled": bool(filled),
@@ -724,6 +726,70 @@ def _case_dates(events: pd.DataFrame) -> str:
     return first if first == last else f"{first} ~ {last}"
 
 
+@lru_cache(maxsize=1)
+def _stock_and_index():
+    return D2.load_prices(), D2.load_index("KOSPI"), D2.load_calendar()
+
+
+CASE_FIELDS = {
+    "CON": {"contract_name": "계약명", "contract_amount": "계약금액", "revenue_ratio_pct": "매출액 대비"},
+    "BUY": {"treasury_shares": "취득 예정 주식", "treasury_budget": "취득 예정 금액", "purpose": "목적"},
+    "SELL": {"treasury_shares": "처분 예정 주식", "treasury_budget": "처분 예정 금액", "purpose": "목적"},
+    "DIV": {"dividend_per_share": "주당 배당금", "dividend_yield_pct": "시가배당률"},
+    "EARN": {"sales": "잠정 매출액", "operating_profit": "잠정 영업이익"},
+    "SEO": {"issue_shares": "발행 예정 신주", "offering_method": "배정 방식"},
+}
+
+
+@lru_cache(maxsize=128)
+def _case_facts(receipt: str, filed: str, base: str, snapshot: tuple) -> list[tuple[str, str]]:
+    labels = CASE_FIELDS[base]
+    try:
+        values = D2.load_observations(fields=list(labels), rcept_nos=[receipt], end=filed)
+    except FileNotFoundError:
+        return []
+    values = values[values["snapshot_role"].isin(["current", "after"]) & values["value"].notna()]
+    out = []
+    for k, label in labels.items():
+        rows = values[values["field_id"].eq(k)]
+        if rows["snapshot_role"].eq("after").any():
+            rows = rows[rows["snapshot_role"].eq("after")]
+        rows = rows[["value", "unit"]].drop_duplicates()
+        if len(rows) == 1:
+            value = rows.iloc[0]
+            formatted = _money_for_reader(value["value"], value["unit"])
+            if formatted:
+                out.append((label, formatted))
+    return out
+
+
+def _case_context(case: dict, corp: str) -> dict:
+    if case.get("car_obs") is None or not case.get("stock_code"):
+        return {}
+    try:
+        prices, index, calendar = _stock_and_index()
+    except FileNotFoundError:
+        return {}
+    findings = event_context(prices, index, calendar, events(), ticker=case["stock_code"], cell=case["cell"],
+                             date=case["event_date"], observed=case["car_obs"], overlap=case["overlap"])
+    if findings:
+        same_day = disclosures()
+        same_day = same_day[same_day["corp_code"].eq(corp) & same_day["rcept_dt"].eq(case["filing_date"])]
+        other = same_day[~same_day["rcept_no"].eq(case["rcept_no"])]
+        facts = []
+        base = case["cell"].split("_", 1)[0]
+        if base in CASE_FIELDS and case["rcept_no"] and case["filing_date"]:
+            try:
+                source = D2.data_root_200() / "data_parsed" / "observations.csv"
+                stamp = source.stat()
+                facts = _case_facts(case["rcept_no"], case["filing_date"], base, (source, stamp.st_size, stamp.st_mtime_ns))
+            except OSError:
+                pass
+        findings.update(case=case, facts=facts, other_count=len(other), other_filings=[
+            {"receipt": r.rcept_no, "title": r.title} for r in other.head(6).itertuples()])
+    return findings
+
+
 def _exact_reaction(corp: str | None, period: Period | None, cells: list[str], receipt: str | None) -> Answer:
     """공시 접수번호에서 사건을 찾는다. 근처 날짜의 다른 사건으로 대체하지 않는다."""
     filings = disclosures()
@@ -773,7 +839,30 @@ def _exact_reaction(corp: str | None, period: Period | None, cells: list[str], r
     return Answer(kind="이벤트반응", text=f"{text} {note}", summary=summary, note=note,
                   evidence=evidence, summary_source="규칙", stats={"corp_name": name, "event_case": case,
                   "firm_cases": [case], "period_label": source["rcept_dt"], "effect_period": "",
-                  "observed_pp": obs, "adjusted_pp": adjusted})
+                  "observed_pp": obs, "adjusted_pp": adjusted, "case_context": _case_context(case, source.get("corp_code", event["corp_code"]))})
+
+
+@lru_cache(maxsize=1)
+def _standalone_type_study() -> pd.DataFrame:
+    folder = D2.ROOT / "가설검정_4가설" / "결과"
+    magnitude = pd.read_csv(folder / "가설1_유형별_절대CAR.csv", encoding="utf-8-sig")
+    magnitude = magnitude[["셀코드", "사건", "중앙값"]].rename(columns={"중앙값": "magnitude_pp"})
+    direction = pd.read_csv(folder / "가설2_유형별_상승비율.csv", encoding="utf-8-sig")
+    direction = direction[["셀코드", "사건", "평균"]].rename(columns={"평균": "positive"})
+    return magnitude.merge(direction, on=["셀코드", "사건"], validate="one_to_one")
+
+
+def _type_context(cells: list[str], rows: list[dict]) -> list[dict]:
+    """같은 표본의 관측 반응 크기와 방향을 분리해 보여 준다."""
+    try:
+        study = _standalone_type_study()
+    except FileNotFoundError:
+        return []
+    reportable = {r["cell"] for r in rows if r.get("level") == 1}
+    data = study[study["셀코드"].isin(set(cells) & reportable) & study["사건"].ge(30)]
+    return [{"label": CELL_PLAIN.get(r["셀코드"], "") or _short(type_table().set_index("셀코드").loc[r["셀코드"], "셀설명"]),
+             "n": int(r["사건"]), "magnitude_pp": float(r["magnitude_pp"]), "positive": float(r["positive"])}
+            for _, r in data.sort_values("사건", ascending=False).iterrows()]
 
 
 def _reaction(label: str, cells: list[str], corp: str | None, period: Period | None = None,
@@ -882,7 +971,8 @@ def _reaction(label: str, cells: list[str], corp: str | None, period: Period | N
              "case_dates": _case_dates(ev), "firm_dates": _case_dates(firm_ev),
              "effect_period": "2022년 1월~2026년 8월" if usable else "",
              "has_significant": any(r["sig"] == "유의" for r in usable), "earnings_review": earnings_review,
-             "plain_label": plain_label(label), "term_note": term_for(label)}
+             "plain_label": plain_label(label), "term_note": term_for(label),
+             "type_context": _type_context(cells, rows) if not (period or corp or refused or earnings_review) else []}
     if fs:
         stats["firm_n"] = fs["n"]
     return Answer(kind="거절" if refused else "이벤트반응", text=text, evidence=evid, stats=stats,
@@ -1374,6 +1464,7 @@ FUTURE_Q = re.compile(r"앞으로|미칠|미치게|(?:될|나올|생길)\s*(?:�
 UNSUPPORTED_Q = re.compile(r"알림|구독|자동으로|푸시|모니터링|실시간\s*요약")
 COUNT_Q = re.compile(r"몇\s*(?:개|건)|건수|개수|얼마나\s*많")
 RANK_Q = re.compile(r"가장|제일|많이\s*(?:오른|올랐|내린|내렸|떨어)|컸던|큰\s*순|순위|중요한|영향\s*(?:줄|준|을\s*준|이\s*컸)")
+RECENT_REVIEW = re.compile(r"최근.{0,16}공시.{0,16}(?:긍정적|부정적|좋은\s*소식|나쁜\s*소식|해석)")
 RECENT_REACTION_Q = re.compile(r"최근.*(?:car|반응|주가)|(?:car|반응|주가).*최근", re.I)
 UNSUPPORTED = ("그 기능은 아직 없어요. 이 화면은 2026-10-30까지 공개된 공시로 공시 유형별 과거 주가 반응, 기업의 "
                "공시별 주가 반응, 재무비율, 공시에 적힌 값, 공시 건수를 답해요. 새 공시 알림이나 실시간 요약은 하지 않아요.")
@@ -1465,7 +1556,7 @@ def _firm_reactions(corp: str, *, n: int = 5, order: str = "최근순", cells: l
              "  접수번호: " + ", ".join(c["rcept_no"] for c in cases if c["rcept_no"]))
     return Answer(kind="사실조회", text=head, evidence=evid, scope={"corp_code": corp}, summary=head,
                   summary_source="규칙", firm_block="\n".join(lines), basis_block=basis,
-                  stats={"corp_name": name, "firm_reactions": cases, "order": order})
+                  stats={"corp_name": name, "firm_reactions": cases, "order": order, "case_context": _case_context(c0, corp)})
 
 
 def _count_answer(*, corp: str | None = None, label: str | None = None, cells: list[str] | None = None,
@@ -1596,7 +1687,7 @@ def cells_for(type_name: str, detail: str = "") -> tuple[str | None, list[str]]:
 def _hard_blocked(q: str) -> bool:
     """거절은 모델 해석보다 먼저 규칙으로 정한다 — 모델이 거절을 풀 수 없게(철칙 4)."""
     firms = _firms(q)
-    return bool(UNSUPPORTED_Q.search(q) or FUTURE_Q.search(q) or ADVICE.search(q) or JUDGMENT.search(q) or GUESS.search(q)
+    return bool(RECENT_REVIEW.search(q) or UNSUPPORTED_Q.search(q) or FUTURE_Q.search(q) or ADVICE.search(q) or JUDGMENT.search(q) or GUESS.search(q)
                 or (OUT_OF_SCOPE.search(q) and len(firms) != 1))
 
 
@@ -1762,6 +1853,22 @@ def _answer_rules(question: str) -> Answer:
     if hint:
         return Answer(kind="되묻기", text=f"‘{hint}’에 해당하는 기업을 찾지 못했어요.",
                       note="기업의 정식 이름을 알려 주세요. 전체 사례를 보려면 기업 이름 없이 공시 유형을 물어보세요.")
+    if corp and not receipts and RECENT_REVIEW.search(q) and not (FUTURE_Q.search(q) or ADVICE.search(q)):
+        try:
+            period = question_period(q)
+        except (ValueError, OverflowError):
+            period = None
+            if re.search(r"20[0-9]{2}", q):
+                return Answer(kind="되묻기", text="비교할 공시 기간을 한 번 더 알려 주세요.")
+        reviewed = _firm_reactions(corp, period=period)
+        context = (reviewed.stats or {}).get("case_context")
+        if context:
+            name = corp_names()[corp]
+            reviewed.summary = f"{name}의 최근 공시 뒤 이틀간 코스피 대비 관측 반응은 {_pp(context['observed'])}였어요."
+            if context["other_count"]:
+                reviewed.summary += f" 같은 날 다른 공시도 {context['other_count']}건 접수됐어요."
+        reviewed.note = "공시 내용의 의미와 발표 뒤 시장 반응을 따로 보세요. 아래에서 당시 움직임과 비교 근거를 확인할 수 있어요."
+        return reviewed
     if JUDGMENT.search(q):
         label, cells = find_cells(q)
         company = corp_names().get(corp)
