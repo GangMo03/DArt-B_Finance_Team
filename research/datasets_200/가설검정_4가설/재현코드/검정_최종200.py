@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -18,14 +19,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DESK = HERE.parent
-NEWSEP = DESK / "공시유형_주가반응분리_최종200"
-NEWPANEL = NEWSEP / "기업_주가패널_최종200"
-RATIO = DESK / "195개기업_재무비율.xlsx"
-CODE = HERE / "재현코드"
-PIPE = NEWSEP / "공시겹침분리_200기업_최종"
-OUT = HERE / "결과"
-(OUT / "재무").mkdir(parents=True, exist_ok=True)
+DATASETS = HERE.parents[1]
+SEPARATION = DATASETS / "공시유형_주가반응분리"
+PANEL = DATASETS / "기업_주가패널"
 LOG = []
 
 
@@ -42,22 +38,24 @@ def _imp(name, path):
     return m
 
 
-v1 = _imp("v1", CODE / "검정_주제1.py")
-v1.SEP, v1.TYPES, v1.PANEL, v1.OUT = NEWSEP, PIPE / "유형분류", NEWPANEL, OUT   # ← 데이터 경로를 바꾸는 지점
-t2 = _imp("t2", CODE / "검정_주제2.py"); t2.OUT = OUT
-t3 = _imp("t3", CODE / "검정_주제3.py")
-t3.RATIO, t3.PANEL = RATIO, NEWPANEL
-f4 = _imp("f4", CODE / "검정_4가설.py"); f4.OUT = OUT
-# 모듈끼리 서로 불러 쓴 주제1 모듈을 새 경로가 들어간 v1 하나로 통일한다(옛 경로를 읽는 일이 없도록)
-for _m in (t2, f4):
-    _m.v1 = v1
-    if hasattr(_m, "v2"):
-        _m.v2.v1 = v1
+def main(ratios: Path, OUT: Path):
+    (OUT / "재무").mkdir(parents=True, exist_ok=True)
+    v1 = _imp("v1", HERE / "검정_주제1.py")
+    t2 = _imp("t2", HERE / "검정_주제2.py")
+    t3 = _imp("t3", HERE / "검정_주제3.py")
+    f4 = _imp("f4", HERE / "검정_4가설.py")
+    v1.SEP, v1.TYPES, v1.PANEL = SEPARATION, SEPARATION / "유형분류", PANEL
+    t3.RATIO, t3.PANEL, t3.LIST = ratios, PANEL, SEPARATION / "공시목록_200.csv"
+    v1.OUT = OUT
+    # 모듈이 별도로 불러온 주제1 모듈도 같은 입력을 사용한다.
+    for module in (t2, f4):
+        module.OUT = OUT
+        module.v1 = v1
+        if hasattr(module, "v2"):
+            module.v2.v1 = v1
 
-
-def main():
     # 1) 사건 + 겹침 판정 (주제 1 코드)
-    D = v1.load()
+    D = v1.load(index_path=PANEL / "indices.csv")
     ev = v1.build_events(D)
     ev.to_csv(OUT / "사건_전체.csv", index=False, encoding="utf-8-sig")
     inper = ev["event_date"].between(v1.START, v1.END)
@@ -70,7 +68,6 @@ def main():
 
     # 3) 재무 (주제 3 코드 — 경로만 바꿔 main 그대로 실행)
     t3.T1, t3.T2 = OUT / "사건_전체.csv", OUT / "사건별_시간경로.csv"
-    t3.LIST = PIPE / "입력" / "공시목록_200.csv"
     t3.OUT = OUT / "재무"
     t3.LOG.clear()
     t3.main()
@@ -160,4 +157,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="최종200 연구의 4가설을 재현합니다.")
+    parser.add_argument("--ratios", required=True, type=Path, help="195개기업_재무비율.xlsx 경로")
+    parser.add_argument("--out", required=True, type=Path, help="결과를 저장할 새 폴더")
+    args = parser.parse_args()
+    if not args.ratios.is_file():
+        parser.error("--ratios에 재무비율 엑셀을 지정해 주세요.")
+    if args.out.exists() and (not args.out.is_dir() or any(args.out.iterdir())):
+        parser.error("--out에 새 폴더나 빈 폴더를 지정해 주세요.")
+    main(args.ratios, args.out)

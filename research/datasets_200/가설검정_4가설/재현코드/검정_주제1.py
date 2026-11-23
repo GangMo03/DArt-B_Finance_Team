@@ -49,10 +49,12 @@ def log(*a):
 # ---------------------------------------------------------------------------
 # 1. 데이터
 # ---------------------------------------------------------------------------
-def load():
+def load(index_path: Path | None = None):
     px = pd.read_csv(PANEL / "prices_krx_200.csv", dtype={"stock_code": str})
     px["date"] = pd.to_datetime(px["date"])
-    ix = pd.read_csv(SEP / "공시겹침분리_200기업_최종" / "market" / "indices.csv")
+    if index_path is None:
+        index_path = SEP / "공시겹침분리_200기업_최종" / "market" / "indices.csv"
+    ix = pd.read_csv(index_path)
     ix = ix[ix["index_code"] == "KOSPI"].assign(date=lambda d: pd.to_datetime(d["date"])).set_index("date")["close"].sort_index()
     uni = pd.read_csv(PANEL / "universe_200.csv", dtype=str)
     uni["rank_200"] = uni["no"].astype(int)

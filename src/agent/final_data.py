@@ -18,6 +18,7 @@ from fetch_final_data import DATA_DIR, FULL_REPORT, WORKBOOK
 
 AS_OF = "2026-10-30"  # 엑셀과 Real_Final의 공통 접수 상한
 WINDOWS = ("[-1,+1]", "[0,+1]", "[-5,+5]", "[0,+5]", "[0,+20]")
+DEFAULT_WINDOW = "[0,+1]"
 CATALOG_COLUMNS = ("receipt", "date", "corp_code", "stock", "name", "sector", "title")
 CAR_COLUMNS = ("receipt", "date", "stock", "name", "group", "family", "label", "filer", "title",
                *(f"{mode}_{key}" for mode in ("same", "next")

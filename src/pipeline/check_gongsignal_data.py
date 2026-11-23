@@ -74,13 +74,14 @@ def check() -> dict:
         with path.open("rb") as handle:
             hashes[path.name] = hashlib.file_digest(handle, "sha256").hexdigest()
 
-    default = f"same_{final_data.WINDOWS[0]}"
+    default = f"same_{final_data.DEFAULT_WINDOW}"
     valid = data.car[data.car[default].notna()]
     return {
         "as_of": final_data.AS_OF,
         "catalog_filings": len(data.catalog),
         "stocks": int(data.catalog["stock"].nunique()),
         "selected_filings": len(data.car),
+        "default_car_window": final_data.DEFAULT_WINDOW,
         "valid_default_car": len(valid),
         "valid_default_car_by_year": {int(k): int(v) for k, v in valid["date"].dt.year.value_counts().sort_index().items()},
         "valid_default_car_unique_stock_days": len(valid[["stock", "same_day"]].drop_duplicates()),
