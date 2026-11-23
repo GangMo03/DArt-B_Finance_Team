@@ -199,15 +199,18 @@ with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text='{"option
     assert interpreted.kind == "재무위험" and interpreted.citations(), interpreted
     assert interpreted.stats["ratio_year"] == "2025" and interpreted.stats["selected_ratio"] == "유동비율"
     assert interpreted.stats["interpreted_question"] == "아시아나항공 2025년 유동비율"
-    classifier.assert_called_once()
+    # 질문 해석(interpret.py)이 먼저 불리고, 이 응답은 해석 형식이 아니라 실패 → 규칙 + 후보 고르기(QI)로 넘어간다
+    assert classifier.call_count == 2, classifier.call_count
 for response in ('{"option":"short_term","company":"삼성전자"}', '{"option":"nonexistent"}', '', '{"option":null}'):
     with patch.object(P.LLM, "generate", return_value=SimpleNamespace(text=response)):
         invalid = A.answer(q_intent, use_llm=True)
         assert (invalid.kind, invalid.text, invalid.citations()) == (raw.kind, raw.text, raw.citations())
 with patch.object(P.LLM, "generate") as classifier:
     assert A.answer("삼성전자 지금 담아도 돼?", use_llm=True).kind == "거절"
-    assert A.answer("테슬라 급전이 필요할 때 버틸 여력이 있어?", use_llm=True).kind == "되묻기"
-    classifier.assert_not_called()
+    classifier.assert_not_called()                           # 투자 판단은 모델을 부르기 전에 규칙으로 거절
+with patch.object(P.LLM, "generate", return_value=SimpleNamespace(
+        text='{"intent": "재무위험", "company": "테슬라"}')):
+    assert A.answer("테슬라 급전이 필요할 때 버틸 여력이 있어?", use_llm=True).kind == "되묻기"   # 200개 밖 → 규칙
 assert "접수일 기준" in A._intent_options("아시아나항공 2025년 기준 사업보고서에 뭐가 있어?")["business"].question
 print("해설 모델 검사 OK")
 

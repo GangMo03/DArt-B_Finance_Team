@@ -1467,7 +1467,7 @@ def _firm_reactions(corp: str, *, n: int = 5, order: str = "최근순", cells: l
 
 
 def _count_answer(*, corp: str | None = None, label: str | None = None, cells: list[str] | None = None,
-                  sector: str | None = None, year: int | None = None) -> Answer:
+                  sector: str | None = None, year: int | None = None, period: "Period | None" = None) -> Answer:
     """공시 건수 — 수집 공시 / 반응 분석 대상 / 반응이 계산된 사건. 세기만 한다(철칙 2)."""
     d, ev, comp = disclosures(), events(), companies()
     scope = []
@@ -1488,14 +1488,18 @@ def _count_answer(*, corp: str | None = None, label: str | None = None, cells: l
         d = d[d["rcept_dt"].astype(str).str.startswith(str(year))]
         ev = ev[ev["event_date"].dt.year == int(year)]
         scope.append(f"{year}년")
+    if period:
+        d = d[d["rcept_dt"].astype(str).between(period.start, period.end)]
+        ev = ev[ev["event_date"].between(pd.Timestamp(period.start), pd.Timestamp(period.end))]
+        scope.append(period.label)
     # 분석 대상 = 역할 '분석' 공시 + 반응이 계산된 사건의 공시(방향 미정 '?' 셀은 공시표 역할이 비어 있다).
     # 이렇게 세야 '분석 대상 < 반응 계산 사건'처럼 앞뒤가 안 맞는 숫자가 나오지 않는다.
     ev_rcepts = {x for xs in ev["rcept_no_list"] for x in xs if re.fullmatch(r"\d{14}", str(x))}
     n_all, n_ev = len(d), len(ev)
     n_target = len(set(d.loc[d["역할"] == "분석", "rcept_no"]) | (ev_rcepts & set(d["rcept_no"])))
     where = " · ".join(scope) if scope else "200개 기업 전체"
-    period = f"{year}년" if year else f"2022-01~{AS_OF}"
-    text = (f"{where} 기준({period}) 모은 공시는 {n_all:,}건이에요. 그중 주가 반응을 분석하는 종류의 공시는 "
+    span = f"{year}년" if year else (period.label if period else f"2022-01~{AS_OF}")
+    text = (f"{where} 기준({span}) 모은 공시는 {n_all:,}건이에요. 그중 주가 반응을 분석하는 종류의 공시는 "
             f"{n_target:,}건이고, 실제로 반응(코스피 대비)을 계산한 사건은 {n_ev:,}건이에요.")
     if sector:
         text += " 업종은 한국표준산업분류(KSIC) 기준이라 일상에서 부르는 업종과 다를 수 있어요."
@@ -1568,30 +1572,127 @@ def _intent_options(question: str) -> dict[str, QI.Option]:
     return options
 
 
+def cells_for(type_name: str, detail: str = "") -> tuple[str | None, list[str]]:
+    """유형명(TYPE_RULES 목록 안) + 세부 말 → (유형 이름, 셀코드). 질문 대신 세부 말로 좁힌다.
+
+    같은 유형명이 여러 규칙에 나온다(잠정실적: 월간 판매실적 / 분기 실적, 분할: 물적·인적·일반).
+    '세부 + 유형명' 글자에 규칙 패턴이 맞는 것을 먼저 고르고, 없으면 하위 하나로 못 박지 않는 규칙."""
+    tt = type_table()
+    text = f"{detail or ''} {type_name}".strip()
+    hits = [r for r in TYPE_RULES if type_name in r[1]]
+    hits = ([r for r in hits if re.search(r[0], text, re.I)] or [r for r in hits if "" not in r[2]] or hits)
+    for _pat, names, narrow in hits[:1]:
+        cells = tt.loc[tt["유형명"].isin(names) & (tt["역할"] == "분석"), "셀코드"].tolist()
+        for npat, ncells in narrow.items():
+            if npat == "" or re.search(npat, detail or "", re.I):
+                cells = [c for c in ncells if c in set(tt["셀코드"])]
+                break
+        return (names[0] if len(names) == 1 else " · ".join(names)), cells
+    return None, []
+
+
+def _hard_blocked(q: str) -> bool:
+    """거절은 모델 해석보다 먼저 규칙으로 정한다 — 모델이 거절을 풀 수 없게(철칙 4)."""
+    firms = _firms(q)
+    return bool(FUTURE_Q.search(q) or ADVICE.search(q) or JUDGMENT.search(q) or GUESS.search(q)
+                or (OUT_OF_SCOPE.search(q) and len(firms) != 1))
+
+
+def _answer_plan(question: str, p: dict) -> Answer | None:
+    """검증된 해석(interpret.validate) → 기존 계산 경로. 날짜·기간·접수번호는 원래 질문에서 규칙으로 읽는다.
+    경로에 필요한 칸이 비거나 결과가 '되묻기'면 None → 규칙 경로로."""
+    corp, intent = p.get("corp"), p["intent"]
+    if p.get("company_raw") and not corp:
+        return None                                      # 200개 밖·모르는 기업 → 규칙(되묻기·거절)
+    try:
+        period = question_period(question)
+    except (ValueError, OverflowError):
+        period = None
+    if period and period.start > AS_OF:
+        return None
+    receipts = tuple(dict.fromkeys(FT.RECEIPT.findall(question)))
+    label, cells = cells_for(p["type"], p.get("detail", "")) if p.get("type") else (None, [])
+    name = corp_names().get(corp, "") if corp else ""
+    a = None
+    if intent == "이벤트반응" and cells:
+        if label == "잠정실적" and len(cells) == 1 and cells[0] in ("EARN_UP", "EARN_DN"):
+            return None                                  # 증감별 반응은 규칙 경로의 안내(원문 검증 필요)를 따른다
+        a = _reaction(label, cells, corp, period)
+    elif intent == "기업공시반응" and corp:
+        a = _firm_reactions(corp, n=p.get("n") or 5, order=p.get("order") or "최근순", cells=cells or None, label=label)
+    elif intent == "특정공시반응":
+        if len(receipts) == 1:
+            a = _exact_reaction(corp, period, [], receipts[0])
+        elif corp and period and period.start == period.end:
+            a = _exact_reaction(corp, period, cells, None)
+    elif intent == "재무위험" and corp:
+        a = _ratio_answer(corp, question, period)
+    elif intent == "항목조회" and corp and p.get("field"):
+        if period and period.start == period.end:
+            a = _filing_answer(f"{name} {p['field']}", [(corp, period.start)], cells)
+        else:
+            a = _fact_answer(corp, f"{name} {p['field']} {label or ''}".strip(), period)
+    elif intent == "본문조회" and (corp or receipts):
+        a = _body_answer(corp, f"{name} {p.get('topic') or ''} 공시 본문 알려줘".strip(), period,
+                         receipts=receipts, cells=cells or None)
+    elif intent == "최근공시" and corp:
+        a = _fact_answer(corp, f"{name} 최근 공시", period)
+    elif intent == "데이터현황":
+        a = _count_answer(corp=corp, label=label, cells=cells, sector=None if corp else p.get("sector"), period=period)
+    elif intent == "예측요구":
+        a = Answer(kind="거절", text="앞으로 나올 공시나 주가 영향은 예측하지 않아요.",
+                   note="과거에 어떤 공시 뒤 주가가 많이 올랐는지·내렸는지는 볼 수 있어요.")
+    elif intent == "지원안함":
+        a = Answer(kind="확인불가", text=UNSUPPORTED, stage="지원하지 않는 기능")
+    if a is None or a.kind == "되묻기":
+        return None
+    return a
+
+
 def answer(question: str, use_llm: bool | None = None, **_ignored) -> Answer:
     """질문 하나 → `Answer`. 50개 기업 데이터는 읽지 않는다.
 
-    use_llm: None이면 키가 있을 때만(`plain_answer.enabled`) 해설 모델이 기본 답변에 보충 설명을 덧붙인다.
-    `text`(채점 대상 핵심 진술)는 언제나 규칙 문장이다 — 모델 응답에 채점이 흔들리지 않게.
+    use_llm: None이면 키가 있을 때만(`plain_answer.enabled`) 해설 모델을 쓴다.
+      1) **질문 해석을 먼저**(interpret.py): 모델이 의도·기업·유형 등을 목록 안에서 고르고, 이 모듈의 계산 경로로 보낸다.
+         거절(예측·투자 판단·범위 밖)은 그 전에 규칙으로 정한다. 해석이 실패하면 아래 규칙 경로.
+      2) 규칙 경로(_answer_rules) + 규칙이 막힐 때 후보 고르기(question_intent, main #72).
+      3) 쉬운 말 보충 설명(plain_answer) — 숫자 대조를 통과한 문장만.
+    `text`의 숫자는 어느 경로든 이 모듈이 이미 계산된 산출물에서 고른다(철칙 2).
     """
+    if use_llm is False:
+        return _answer_rules(question)
+    import plain_answer as PA
+    on = bool(use_llm) or PA.enabled()
+    if on and not _hard_blocked(question):
+        try:
+            import interpret as IP                       # noqa: PLC0415
+            plan = IP.interpret(question)
+            a = _answer_plan(question, plan) if plan else None
+        except Exception:                                # noqa: BLE001 — 해석이 깨져도 규칙 답은 나간다
+            a = None
+        if a is not None:
+            a.stats = {**(a.stats or {}), "interpreted_question": IP.describe(plan, corp_names().get(plan.get("corp"))),
+                       "interpreted_by": "model"}
+            return _explain(a, question, PA)
     a = _answer_rules(question)
     stats = a.stats or {}
-    if use_llm is False:
+    if on and stats.get("needs_intent"):
+        option = QI.select(question, _intent_options(question))
+        if option:
+            resolved = _answer_rules(option.question)
+            if resolved.kind in ("이벤트반응", "재무위험", "사실조회") and resolved.citations():
+                resolved.stats = {**(resolved.stats or {}), "interpreted_question": option.question}
+                return resolved
         return a
-    if stats.get("needs_intent") or a.kind in ("이벤트반응", "재무위험", "사실조회", "용어설명"):
-        import plain_answer as PA
-        if use_llm or PA.enabled():
-            if stats.get("needs_intent"):
-                option = QI.select(question, _intent_options(question))
-                if option:
-                    resolved = _answer_rules(option.question)
-                    if resolved.kind in ("이벤트반응", "재무위험", "사실조회") and resolved.citations():
-                        resolved.stats = {**(resolved.stats or {}), "interpreted_question": option.question}
-                        return resolved
-            else:
-                r = PA.compose(a, question)
-                if r and r.get("text"):
-                    a.stats = {**stats, "plain_explanation": r["text"]}
+    return _explain(a, question, PA) if on else a
+
+
+def _explain(a: Answer, question: str, PA) -> Answer:
+    """쉬운 말 보충 설명 — main의 방식 그대로(text는 바꾸지 않고 stats에 붙인다)."""
+    if a.kind in ("이벤트반응", "재무위험", "사실조회", "용어설명"):
+        r = PA.compose(a, question)
+        if r and r.get("text"):
+            a.stats = {**(a.stats or {}), "plain_explanation": r["text"]}
     return a
 
 

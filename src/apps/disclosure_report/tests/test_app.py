@@ -222,7 +222,8 @@ class AgentPage(unittest.TestCase):
         self.assertTrue(any(x.value == "유상증자와 무상증자" for x in at.subheader))
         self.assertIn("쉽게 읽는 법", self.text_of(at))
         self.assertIn(result.text, self.text_of(at))
-        call.assert_called_once()
+        # 질문 해석(interpret.py, 모델이 먼저 읽는다) 1번 + 쉬운 말 해설 1번. 마지막 호출이 해설이다
+        self.assertEqual(call.call_count, 2)
         self.assertEqual(call.call_args.kwargs["timeout"], P.TIMEOUT)
         self.assertNotIn("삼성전자", call.call_args.args[0])
 
