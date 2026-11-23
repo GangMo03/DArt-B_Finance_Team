@@ -176,9 +176,13 @@ def queue_question(question: str) -> None:
     st.session_state.pending = question
 
 
+GLOBAL_PREFIX = "전체 기업 기준"
+
+
 def clear_chat() -> None:
     st.session_state.final_messages = []
     st.session_state.pending = None
+    st.session_state.active_corp = None
 
 
 # ── 그림 ──────────────────────────────────────────────────────────────────────
@@ -265,12 +269,13 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
         _filings_table(result["rows"], slot)
 
 
-def _filings_table(rows: list[dict], slot: int, *, simple: bool = False) -> None:
+def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_firm: bool = False) -> None:
     import pandas as pd
 
     frame = pd.DataFrame(rows)
     if simple and not frame.empty:
-        keep = {"접수일": "날짜", "공시": "공시", "당일 기준 CAR (%p)": "코스피 대비 (%)", "원문": "원문"}
+        keep = {"접수일": "날짜", **({"기업명": "기업"} if with_firm else {}), "공시": "공시",
+                "당일 기준 CAR (%p)": "코스피 대비 (%)", "원문": "원문"}
         frame = frame[[c for c in keep if c in frame]].rename(columns=keep)
     nums = [c for c in frame if c.endswith("(%p)") or c.endswith("(%)")]
     styled = color_pct(frame, nums) if nums else frame
@@ -279,18 +284,48 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False) -> None
                                 **{c: st.column_config.NumberColumn(format="%+.2f") for c in nums}})
 
 
+def summary_card(stats: dict) -> None:
+    """이 공시는 무슨 내용인가요? — filing_summary(원문 표에서 읽은 값으로 만든 규칙 문장, AI가 다듬었으면 그 문단)."""
+    s = stats.get("filing_summary")
+    if not s or not (s.get("lead") or s.get("words") or s.get("note")):
+        return
+    body = ""
+    if s.get("polished"):
+        body = f'<p class="gs-sum-p">{escape(s["polished"])}</p><span class="gs-badge">AI가 쉬운 말로 다듬음 · 숫자는 원문과 대조 통과</span>'
+    elif s.get("lead"):
+        body = f'<p class="gs-sum-p">{escape(s["lead"])}</p>'
+    if s.get("points"):
+        body += "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in s["points"]) + "</ul>"
+    if s.get("note"):
+        body += f'<div class="gs-sum-note">{escape(s["note"])}</div>'
+    if s.get("words"):
+        body += "".join(f'<div class="gs-sum-word"><b>{escape(w)}</b> {escape(m)}</div>' for w, m in s["words"])
+    src = "공시 원문의 표에서 읽은 값으로 정리했어요." if s.get("source") == "원문 표에서 읽은 값" else ""
+    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시는 무슨 내용인가요?</div>{body}'
+         + (f'<div class="gs-sum-src">{src}</div>' if src else "") + "</div>")
+
+
 def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None:
     rows, focus = result.get("rows") or [], result.get("focus") or []
     first = rows[0] if rows else {}
     corp = stats.get("corp_name") or first.get("기업명") or ""
-    main = next((r for r in focus if r["window"] == MAIN_WINDOW), None)
+    win = result.get("window") or MAIN_WINDOW
+    main = next((r for r in focus if r["window"] == win), None) or next((r for r in focus if r["window"] == MAIN_WINDOW), None)
     title, date = first.get("공시", ""), first.get("접수일", "")
-    if main and main.get("same") is not None:
-        headline(f"{corp}의 {date} '{title}' 공시 뒤, {win_word(MAIN_WINDOW)} 주가는 {versus(main['same'])}")
+    order = result.get("order") or "최근순"
+    if stats.get("ranked_scope") and main and main.get("same") is not None:
+        word = {"반응큰순": "주가가 가장 크게 움직인", "상승큰순": "코스피보다 가장 많이 앞선",
+                "하락큰순": "코스피보다 가장 많이 뒤처진"}.get(order, "")
+        corp = first.get("기업명", corp)
+        headline(f"{stats['ranked_scope']} 중 {word} 공시는 {corp}의 {date} '{title}'이에요. "
+                 f"{win_word(main['window'])} 주가는 {versus(main['same'])}")
+    elif main and main.get("same") is not None:
+        headline(f"{corp}의 {date} '{title}' 공시 뒤, {win_word(main['window'])} 주가는 {versus(main['same'])}")
     else:
         headline(f"{corp}의 공시 {len(rows)}건을 찾았어요." if rows else (a.summary or a.text))
     if focus:
         subject(f"{corp} · {title}", date)
+        summary_card(stats)
         order = [w for w in ("[-1,+1]", "[0,+1]", "[0,+5]", "[-5,+5]") if any(r["window"] == w for r in focus)]
         by = {r["window"]: r for r in focus}
         stats_row(*(stat(win_word(w), pct(by[w]["same"]), "코스피 대비", tone_of(by[w]["same"])) for w in order))
@@ -301,8 +336,9 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         if src.get("rcept_no"):
             dart_link(src["rcept_no"], src.get("report_nm") or title, str(src.get("rcept_dt") or date)[:10])
     if rows:
-        html(f'<div class="gs-h4">{escape(corp)}의 다른 공시</div>')
-        _filings_table(rows, slot, simple=True)
+        ranked = bool(stats.get("ranked_scope"))
+        html(f'<div class="gs-h4">{escape(stats["ranked_scope"] + f" 순위 {len(rows)}건" if ranked else corp + "의 다른 공시")}</div>')
+        _filings_table(rows, slot, simple=True, with_firm=ranked)
 
     def extra():
         if focus:
@@ -411,6 +447,7 @@ def render(a, slot: int, *, detailed: bool) -> None:
         _contract_comparison(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "parsed":
         headline(a.summary or a.text)
+        summary_card(stats)
         _parsed_case(result["case"], slot, detailed=detailed, selected=True)
         if reaction := result["reaction"]:
             with st.expander("같은 공시의 시장 반응", expanded=True, icon=":material/show_chart:"):
@@ -527,6 +564,11 @@ def run() -> None:
             target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
         query = f"{previous} {target[1]}" if previous and target else prompt
         context = previous if query != prompt else None
+        # 같은 대화의 기업 이어 쓰기 — "삼성전자 자기주식 공시 언제 나왔어?" 다음 "반기보고서는?"이면 삼성전자로 답한다.
+        # 기업이 적힌 질문을 하면 그 기업으로 바뀐다. '전체·모든·업종' 같은 말이 있으면 이어 쓰지 않는다
+        active = st.session_state.get("active_corp")
+        if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
+            query, context = f"{active} {prompt}", active
         ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
         sources = last_answer.evidence if last_answer else []
         if len(sources) == 1:
@@ -548,7 +590,9 @@ def run() -> None:
             except Exception:
                 LOG.exception("공시 에이전트 답변 실패")
                 answer = None
-        messages.append({"role": "assistant", "answer": answer, "context": context})
+        messages.append({"role": "assistant", "answer": answer, "context": context, "prompt": prompt})
+        if named := A.company_in(query):
+            st.session_state.active_corp = named
         if first_screen:
             st.rerun()                           # 첫 화면 배너를 걷고 대화 화면으로
 
@@ -578,6 +622,9 @@ def run() -> None:
             else:
                 if message["context"]:
                     note(f"앞 질문의 {message['context']} 기준으로 확인했어요.")
+                    if message.get("prompt") and message["context"] == st.session_state.get("active_corp"):
+                        st.button("전체 기업 기준으로 다시 보기", key=f"global_{slot}", icon=":material/public:",
+                                  on_click=queue_question, args=(f"{GLOBAL_PREFIX} {message['prompt']}",))
                 render(message["answer"], slot, detailed=detailed)
                 trace = (message["answer"].stats or {}).get("think_trace")
                 if trace:

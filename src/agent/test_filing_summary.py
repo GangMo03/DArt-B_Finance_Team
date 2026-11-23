@@ -1,0 +1,79 @@
+# -*- coding: utf-8 -*-
+"""공시 쉬운 요약(filing_summary.py) 테스트. 실행: python src/agent/test_filing_summary.py (pytest로도 돈다)
+
+데이터 없이 돈다 — 원문 표에서 읽은 값(rows)을 직접 만들어 넣는다.
+보는 것: 숫자는 원문 값만(새로 계산하지 않음) · 자회사 공시 구분 · 조사 · 증감 말 · 판단 표현 없음 · 파싱 안 된 공시는 지어내지 않음
+"""
+from __future__ import annotations
+
+import re
+import sys
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import filing_summary as S  # noqa: E402
+
+BANNED = re.compile(r"오를|내릴|사세요|파세요|추천|호재|악재|좋은 소식|나쁜 소식")
+
+
+def row(field, value, label, unit="", rng=""):
+    return {"field_id": field, "value": value, "값": label, "unit": unit, "범위": rng, "항목": field}
+
+
+class Summary(unittest.TestCase):
+    def test_유상증자_자회사(self):
+        sub = "주식 종류 보통주 · 자회사 또는 종속회사 · Solidigm Inc."
+        case = {"group": "유상증자", "rows": [
+            row("issue_shares", "1651029378", "1,651,029,378 주", "shares", sub),
+            row("issue_price_confirmed", "8920", "8,920 원/주", "KRW/share", sub),
+            row("offering_method", "주주배정증자", "주주배정증자", "", "자회사 또는 종속회사 · Solidigm Inc."),
+            row("payment_date", "2026-03-01", "2026-03-01", "date")]}
+        s = S.summarize(case, title="유상증자결정(종속회사의주요경영사항)", corp="SK하이닉스")
+        self.assertIn("SK하이닉스의 자회사 Solidigm Inc.가 새 주식", s["lead"])
+        self.assertIn("본사가 아니라 자회사", s["note"])
+        text = " ".join(s["points"])
+        self.assertIn("약 16억 5,102만 주", text)
+        self.assertIn("8,920 원/주", text)
+        self.assertIn("지금 주주들에게 먼저", text)
+        self.assertNotRegex(text + s["lead"], BANNED)
+
+    def test_공급계약_조사와_기간(self):
+        case = {"group": "공급계약", "rows": [
+            row("contract_name", "KF-21 최초양산", "KF-21 최초양산"), row("counterparty", "한국항공우주산업(주)", "한국항공우주산업(주)"),
+            row("contract_amount", "91975189750", "91,975,189,750 원", "KRW"), row("revenue_ratio_pct", "2.51", "2.51%", "%"),
+            row("contract_start", "2026-04-20", "2026-04-20", "date"), row("contract_end", "2028-11-30", "2028-11-30", "date")]}
+        s = S.summarize(case, title="단일판매ㆍ공급계약체결", corp="한화시스템")
+        self.assertTrue(s["lead"].startswith("한화시스템이 한국항공우주산업(주)과"))
+        self.assertIn("약 919억 원 — 회사 1년 매출의 2.51%", s["points"][0])
+        self.assertIn("2026-04-20 ~ 2028-11-30", s["points"][1])
+
+    def test_실적은_이번_기간과_증감(self):
+        case = {"group": "손익구조 변경", "rows": [
+            row("sales", "500000000000", "500,000,000,000 원", "KRW", "비교 기준 전년 동기"),
+            row("sales", "655300000000", "655,300,000,000 원", "KRW", "비교 기준 이번 기간"),
+            row("sales", "42.9", "42.9%", "%", "비교 기준 전년 동기 대비"),
+            row("operating_profit", "-12.5", "-12.5%", "%", "비교 기준 전년 동기 대비"),
+            row("operating_profit", "86300000000", "86,300,000,000 원", "KRW", "비교 기준 이번 기간")]}
+        s = S.summarize(case, title="매출액또는손익구조30%(대규모법인은15%)이상변경", corp="해성디에스")
+        self.assertIn("매출: 6,553억 원 (1년 전 같은 기간보다 42.9% 늘었어요)", s["points"])
+        self.assertIn("영업이익: 863억 원 (1년 전 같은 기간보다 12.5% 줄었어요)", s["points"])
+
+    def test_파싱_안_된_공시는_지어내지_않는다(self):
+        s = S.summarize(None, title="유상증자결정", corp="삼성전자")
+        self.assertEqual((s["lead"], s["points"]), ("", []))
+        self.assertIn("원문", s["note"])
+        self.assertIn("유상증자", [w for w, _ in s["words"]])          # 용어 뜻은 팀 용어집에서
+
+    def test_숫자_표기는_단위만_바꾼다(self):
+        self.assertEqual(S.korean_amount(Decimal("47021000000")), "약 470억 원")
+        self.assertEqual(S.korean_amount(Decimal("1056100000000")), "1조 561억 원")
+        self.assertEqual(S.korean_amount(Decimal("79385"), "주"), "79,385 주")
+        self.assertEqual(S.josa("방위사업청", "과와"), "방위사업청과")
+        self.assertEqual(S.josa("CJ"), "CJ가")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

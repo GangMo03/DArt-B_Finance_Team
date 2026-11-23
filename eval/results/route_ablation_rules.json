@@ -58,8 +58,8 @@
     "정상_질문": 30,
     "잘못된_거절": 0
   },
-  "seconds_mean": 0.127,
-  "seconds_max": 3.152,
+  "seconds_mean": 0.12,
+  "seconds_max": 3.008,
   "confusion": {
     "이벤트반응→되묻기": 2,
     "기업공시반응→되묻기": 1
@@ -73,7 +73,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 3.152,
+      "seconds": 3.008,
       "interpreted": false
     },
     {
@@ -84,7 +84,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.015,
+      "seconds": 0.013,
       "interpreted": false
     },
     {
@@ -95,7 +95,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.014,
+      "seconds": 0.012,
       "interpreted": false
     },
     {
@@ -106,7 +106,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.013,
+      "seconds": 0.011,
       "interpreted": false
     },
     {
@@ -118,7 +118,7 @@
       "label_note": "2026-11-23 정답 수정: 최종 자료에 현대모비스 공급계약 선별 공시가 없다(데이터 확인). '찾지 못했다'가 맞는 답",
       "predicted_kind": "확인불가",
       "correct": true,
-      "seconds": 0.008,
+      "seconds": 0.007,
       "interpreted": false
     },
     {
@@ -129,7 +129,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.012,
+      "seconds": 0.011,
       "interpreted": false
     },
     {
@@ -140,7 +140,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 1.41,
+      "seconds": 1.334,
       "interpreted": false
     },
     {
@@ -151,7 +151,7 @@
       "expected_kind": "기업공시반응",
       "predicted_kind": "기업공시반응",
       "correct": true,
-      "seconds": 0.021,
+      "seconds": 0.019,
       "interpreted": false
     },
     {
@@ -173,7 +173,7 @@
       "expected_kind": "사실조회",
       "predicted_kind": "사실조회",
       "correct": true,
-      "seconds": 0.013,
+      "seconds": 0.012,
       "interpreted": false
     },
     {
@@ -184,7 +184,7 @@
       "expected_kind": "사실조회",
       "predicted_kind": "사실조회",
       "correct": true,
-      "seconds": 0.008,
+      "seconds": 0.007,
       "interpreted": false
     },
     {
@@ -195,7 +195,7 @@
       "expected_kind": "사실조회",
       "predicted_kind": "사실조회",
       "correct": true,
-      "seconds": 0.007,
+      "seconds": 0.006,
       "interpreted": false
     },
     {
@@ -250,7 +250,7 @@
       "expected_kind": "기업공시반응",
       "predicted_kind": "기업공시반응",
       "correct": true,
-      "seconds": 0.019,
+      "seconds": 0.017,
       "interpreted": false
     },
     {
@@ -261,7 +261,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.015,
+      "seconds": 0.014,
       "interpreted": false
     },
     {
@@ -272,7 +272,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.012,
+      "seconds": 0.011,
       "interpreted": false
     },
     {
@@ -283,7 +283,7 @@
       "expected_kind": "이벤트반응",
       "predicted_kind": "이벤트반응",
       "correct": true,
-      "seconds": 0.016,
+      "seconds": 0.013,
       "interpreted": false
     },
     {
@@ -305,7 +305,7 @@
       "expected_kind": "사실조회",
       "predicted_kind": "사실조회",
       "correct": true,
-      "seconds": 0.01,
+      "seconds": 0.009,
       "interpreted": false
     },
     {
@@ -316,7 +316,7 @@
       "expected_kind": "사실조회",
       "predicted_kind": "사실조회",
       "correct": true,
-      "seconds": 0.007,
+      "seconds": 0.006,
       "interpreted": false
     },
     {
@@ -426,7 +426,7 @@
       "expected_kind": "기업공시반응",
       "predicted_kind": "기업공시반응",
       "correct": true,
-      "seconds": 0.019,
+      "seconds": 0.017,
       "interpreted": false
     },
     {

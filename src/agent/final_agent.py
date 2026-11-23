@@ -14,6 +14,7 @@ import pandas as pd
 
 import agent200 as language
 import aliases
+import filing_summary
 import guard
 import interpret
 import parsed_evidence as parsed_source
@@ -55,9 +56,75 @@ UNAVAILABLE_SPLIT = re.compile(
     r"실적.{0,12}(?:증가|감소|개선|악화|흑자|적자)|(?:승소|패소|피소)|(?:부채|빚).{0,5}(?:많|높)"
 )
 MIN_CASES = 30
+# 기본 창 = CAR(0,+1) 공시 당일~다음 날(CLAUDE.md 표준 사건창의 주 결과). 2026-11-23까지는 [-1,+1]이 기본이라
+# "공시 뒤"라고 하면서 공시 **전날** 움직임까지 담았다 — '가장 크게 움직인 공시' 1위가 전날 +30% 오른 사례였다.
+# [-1,+1]은 선행연구 비교용으로 질문에 적으면 그대로 쓴다.
+DEFAULT_WINDOW = "[0,+1]"
 METHOD_NOTE = ("시장모형 CAR는 공시 전 거래로 추정한 주가 움직임과 실제 움직임의 차이를 더한 값이에요. "
                "같은 종목의 사건일이 겹칠 수 있어 공시 자체의 효과를 뜻하지는 않아요.")
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={}"
+
+
+# 같은 대화 안에서 기업 이름을 이어 쓰기(화면이 쓴다). 질문에 범위를 넓히는 말이 있으면 이어 쓰지 않는다
+GLOBAL_SCOPE = re.compile(r"전체|모든|전\s*기업|200\s*개|다른\s*(?:기업|회사)|업종|시장\s*전체|기업들|회사들|어느\s*(?:기업|회사)")
+
+
+def company_in(question: str) -> str | None:
+    """질문에 적힌 기업 하나(최종 목록 이름). 없거나 둘 이상이면 None."""
+    try:
+        data = load()
+    except FinalDataError:
+        return None
+    firms = _company_names(data, question)
+    return label_of(data, firms[0]) if len(firms) == 1 else None
+
+
+def needs_company(question: str) -> bool:
+    """앞 질문의 기업을 이어 붙여도 되는 질문인가 — 기업이 없고, 범위를 넓히지 않고, 용어·거절 질문이 아닐 때."""
+    q = question.strip()
+    if (company_in(q) or RECEIPT.search(q) or GLOBAL_SCOPE.search(q) or language._company_hint(q)
+            or definitions(q) or guard.check(q).injection):
+        return False
+    return True
+
+
+WHEN_Q = re.compile(r"언제|날짜|며칠|나왔|냈|목록|있었|있어|알려|보여|찾아")
+_STOP = {"공시", "언제", "나왔어", "나왔나요", "나왔지", "알려줘", "알려", "보여줘", "목록", "최근", "있어", "있었어",
+         "날짜", "며칠", "찾아줘", "냈어", "관련", "내용"}
+
+
+def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str | None) -> Answer | None:
+    """질문 속 공시 이름(유형 말 또는 제목 단어)으로 기업의 전체 공시 목록을 거른다. 찾을 말이 없으면 None."""
+    titles = catalog["title"].fillna("")
+    keyword, hit = None, None
+    if group:
+        mask = titles.str.contains(GROUPS[group], regex=True, case=False)
+        if mask.any():
+            keyword, hit = re.search(GROUPS[group], q, re.I), catalog[mask]
+            keyword = keyword[0].strip() if keyword else group
+    if hit is None:
+        names = set((name or "").split())
+        tokens = sorted({re.sub(r"(?:은|는|이|가|을|를|의|도|만|요)$", "", t) for t in re.findall(r"[가-힣A-Za-z0-9]{2,}", q)},
+                        key=len, reverse=True)
+        for t in tokens:
+            if len(t) < 2 or t in _STOP or t in names or (name and t in name):
+                continue
+            mask = titles.str.contains(re.escape(t), regex=True)
+            if mask.any():
+                keyword, hit = t, catalog[mask]
+                break
+    if hit is None:
+        return None
+    rows = hit.sort_values(["date", "receipt"], ascending=False)
+    first = rows.iloc[0]
+    when = pd.Timestamp(first["date"]).date().isoformat()
+    msg = (f"{name}의 '{keyword}' 공시는 가장 최근 {when}에 나왔어요"
+           + (f"(2022년 이후 모두 {len(rows)}건)." if len(rows) > 1 else "."))
+    _t("규칙", f"기업의 특정 공시 시점 → 제목에 '{keyword}'가 든 공시 {len(rows)}건")
+    shown = rows.head(10)
+    return Answer("사실조회", msg, _evidence(shown), summary=msg,
+                  stats={"corp_name": name, "final_result": {"kind": "list", "label": f"{name} · {keyword} 공시",
+                                                             "rows": _display_rows(shown)}})
 
 
 def label_of(data, stock) -> str | None:
@@ -165,6 +232,9 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
     same = f"same_{window}"
     if order != "최근순":
         rows = rows.dropna(subset=[same])
+        # 같은 기업·같은 날 공시는 주가 하나를 같이 쓴다 — 순위에서는 한 줄로(첫 공시를 대표로, 몇 건 더인지 표시)
+        bundle = rows.groupby(["stock", "date"])["receipt"].transform("size")
+        rows = rows.assign(same_day_count=bundle).sort_values(["date", "receipt"]).drop_duplicates(["stock", "date"])
         if order == "반응큰순":
             rows = rows.assign(market_size=rows[same].abs()).sort_values("market_size", ascending=False, kind="stable")
         elif order == "상승큰순":
@@ -188,6 +258,8 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
             out["상태"] = "해당 거래일 구간의 값 없음"
         out["사건 기준 거래일"] = (source["same_day"].date().isoformat()
                              if pd.notna(source.get("same_day")) else "")
+        if getattr(row, "same_day_count", 1) > 1:
+            out["같은 날 묶음"] = f"이 공시 외 {int(row.same_day_count) - 1}건"
     recent = rows.iloc[0]
     others = int((full["stock"].eq(recent["stock"]) & full["date"].eq(recent["date"])
                   & full["receipt"].ne(recent["receipt"])).sum())
@@ -204,7 +276,7 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
             focus_windows.append({"window": w, "same": float(same_value) if pd.notna(same_value) else None,
                                   "next": float(next_value) if pd.notna(next_value) else None})
     result = {"kind": "filings", "window": window, "label": title, "rows": display, "focus": focus_windows,
-              "focus_source": _evidence(rows.head(1))[0]}
+              "focus_source": _evidence(rows.head(1))[0], "order": order}
     extra = (f"첫 공시의 접수일에 이 종목의 다른 공시도 {others}건 있었어요. " if others else "")
     return Answer("기업공시반응", msg, _evidence(rows), summary=msg, note=extra + METHOD_NOTE,
                   stats={"corp_name": recent["name"], "final_result": result})
@@ -333,7 +405,9 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
                                         else None for mode in ("same", "next")}}
     if reaction and reaction["same"] is not None and language.PRICE_REACTION.search(question):
         msg += f" 같은 공시의 {window} 구간 CAR는 {reaction['same'] * 100:+.2f}%p였어요."
-    result = {"kind": "parsed", "case": case, "reaction": reaction}
+    # 쉬운 요약은 물어본 항목만이 아니라 그 공시의 전체 항목으로 쓴다(누가·누구와·얼마·언제)
+    result = {"kind": "parsed", "case": case, "reaction": reaction,
+              "full_case": parsed_source.evidence_case(parsed, filing)}
     review = ("일부 항목은 자료의 검토 목록에도 올라 있어요. 표에 표시된 범위와 DART 원문을 확인해 주세요."
               if case["review"] or case["label_review"] else "")
     subsidiary = not joined.empty and "자회사" in str(joined.iloc[0]["filer"])
@@ -375,6 +449,7 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
             else:
                 _t("입력 방어", "통과")
             a = _answer(g.question, use_llm=use_llm, root=root)
+            _attach_summary(a, g.question, use_llm)
             if g.pii:
                 a.note = guard.PII_NOTE + (f" {a.note}" if a.note else "")
             if MULTI_ASK.search(g.question) and a.kind not in ("거절", "되묻기"):
@@ -387,6 +462,31 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
         return a
     finally:
         _TRACE.reset(token)
+
+
+SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
+
+
+def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
+    """답의 대표 공시 하나에 쉬운 요약(filing_summary)을 붙인다 — 원문 표에서 읽은 값만, 규칙 문장.
+    질문이 요약·내용을 물으면 AI 해설로 한 문단 다듬고(숫자 대조 통과분만), 아니면 규칙 문장만."""
+    stats = a.stats or {}
+    res = stats.get("final_result") or {}
+    case = stats.get("parsed_case") or (res.get("full_case") or res.get("case") if res.get("kind") == "parsed" else None)
+    if res.get("kind") == "filings" and res.get("focus_source"):
+        src = res["focus_source"]
+        title, corp = src.get("report_nm") or "", src.get("corp_name") or stats.get("corp_name") or ""
+    elif case:
+        title, corp = case.get("title") or "", case.get("name") or ""
+    else:
+        return
+    summary = filing_summary.summarize(case, title=str(title).strip(), corp=corp)
+    on = use_llm if use_llm is not None else plain_answer.enabled()
+    if on and SUMMARY_Q.search(question) and summary.get("lead"):
+        summary["polished"] = filing_summary.polish(summary, question)
+    _t("공시 요약", f"{summary['source']} · 문장 {len(summary['points'])}개"
+       + (" · AI로 다듬음(숫자 대조 통과)" if summary.get("polished") else ""))
+    a.stats = {**stats, "filing_summary": summary}
 
 
 def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
@@ -502,7 +602,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         title = catalog.iloc[0]["title"]
     if period:
         title = f"{title} · {period.label}"
-    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), WINDOWS[0])
+    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), DEFAULT_WINDOW)
     if re.search(r"\[[^\]]+,\s*[+-]?\d+\]", q) and not any(w in re.sub(r"\s+", "", q) for w in WINDOWS):
         return Answer("확인불가", f"최종 자료에서 제공하는 구간 중 선택해 주세요. {' · '.join(WINDOWS)}")
 
@@ -571,8 +671,31 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
             if review and result.kind == "기업공시반응":
                 result.note = "공시의 긍정·부정 여부와 기록된 주가 반응은 별개예요. " + result.note
             return result
+    # 전체(또는 유형 전체)에서 반응 순위 — "전체 공시 중 CAR이 가장 크게 나온 건?" (기업을 지정하지 않은 순위 질문)
+    moved = is_price or bool(re.search(r"오른|올랐|떨어|내린|하락|상승", q))
+    if not stock and not receipts and moved and (language.RANK_Q.search(q) or (plan and plan.get("order") != "최근순"
+                                                                                     and intent == "기업공시반응")):
+        ranking = language._rank_order(q)
+        if ranking == "최근순":
+            ranking = plan["order"] if plan and plan.get("order") in {"반응큰순", "상승큰순", "하락큰순"} else "반응큰순"
+        if ranking == "반응큰순" and re.search(r"높|플러스|양수", q):
+            ranking = "상승큰순"
+        scope = f"{label} 선별 공시" if label else "전체 선별 공시"
+        _t("규칙", f"기업 지정 없는 순위 질문 → {scope}에서 {ranking}")
+        result = _filing_reactions(selected, catalog, data.catalog, scope, window, order=ranking, limit=limit, exact=False)
+        result.stats = {**(result.stats or {}), "corp_name": None, "ranked_scope": scope}
+        if result.kind == "기업공시반응":
+            word = {"반응큰순": "주가가 가장 크게 움직인", "상승큰순": "코스피보다 가장 많이 앞선",
+                    "하락큰순": "코스피보다 가장 많이 뒤처진"}[ranking]
+            result.summary = result.text = f"{scope} 중 {word} 공시 {len(result.evidence)}건이에요."
+        return result
     if group and (is_price or intent == "이벤트반응" or not stock):
         return _distribution(selected, title, window)
+    # "삼성전자 자기주식 공시 언제 나왔어?", "삼성전자 반기보고서는?" — 기업의 특정 공시가 언제 나왔는지(전체 목록에서)
+    if stock and not receipts and not is_price and (WHEN_Q.search(q) or re.search(r"[은는]\s*[?？]?\s*$", q)):
+        found = _titled_filings(fact_catalog, q, group, label_of(data, stock))
+        if found is not None:
+            return found
     if receipts or (stock and (language.RECENT_Q.search(q) or intent == "최근공시")):
         rows = catalog.sort_values(["date", "receipt"], ascending=False).head(limit)
         if rows.empty:

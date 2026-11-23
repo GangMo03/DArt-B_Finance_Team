@@ -134,3 +134,16 @@ a { color: var(--brand) !important; }
   color: var(--sub) !important; }
 [data-testid='stWidgetLabel'] p { color: var(--ink) !important; }
 [data-testid='stSidebar'] [data-testid='stMarkdownContainer'] p, [data-testid='stSidebar'] li { color: var(--ink) !important; }
+
+/* 이 공시는 무슨 내용인가요? (filing_summary) */
+.gs-sum { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 14px; background: var(--surface);
+  padding: .85rem 1rem; margin: .6rem 0 .7rem; color: var(--ink); }
+.gs-sum-h { font-weight: 750; font-size: .95rem; margin-bottom: .35rem; color: var(--ink); }
+.gs-sum-p { margin: 0 0 .35rem; line-height: 1.65; word-break: keep-all; color: var(--ink); }
+.gs-sum ul { margin: .2rem 0 .3rem 1.1rem; padding: 0; }
+.gs-sum li { margin: .15rem 0; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.gs-sum-note { font-size: .84rem; color: var(--sub); background: var(--surface2); border-radius: 10px; padding: .45rem .7rem; margin-top: .4rem; }
+.gs-sum-word { font-size: .82rem; color: var(--sub); margin-top: .35rem; line-height: 1.5; }
+.gs-sum-word b { color: var(--brand); margin-right: .35rem; }
+.gs-sum-src { font-size: .74rem; color: var(--muted); margin-top: .45rem; }
+.gs-badge { display: inline-block; font-size: .72rem; color: var(--brand); background: var(--brand-soft); border-radius: 999px; padding: .1rem .55rem; margin-bottom: .3rem; }

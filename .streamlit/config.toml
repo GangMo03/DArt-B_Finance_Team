@@ -3,14 +3,12 @@
 # 표·입력창 같은 Streamlit 기본 부품은 아래 두 테마가 맡는다. 처음 모드는 브라우저(시스템) 설정을 따른다.
 # 강조색은 초록 — 빨강(코스피보다 앞섬)·파랑(뒤처짐)과 겹치지 않는 색이어야 한다.
 [theme.light]
-base = "light"
 primaryColor = "#2F9E6E"
 backgroundColor = "#F7F8FA"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#111827"
 
 [theme.dark]
-base = "dark"
 primaryColor = "#3DBE85"
 backgroundColor = "#0B1120"
 secondaryBackgroundColor = "#111A2B"
