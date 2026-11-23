@@ -184,3 +184,19 @@ a { color: var(--brand) !important; }
 .gs-sum-raw ul { margin: .3rem 0 0 1.1rem; }
 .gs-sum-raw li { font-size: .85rem; color: var(--sub); line-height: 1.55; }
 .gs-sum-raw summary { margin-top: .15rem; }
+.gs-ratio-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .25rem .9rem; margin: .4rem 0 .5rem;
+  font-size: .82rem; color: var(--sub); line-height: 1.5; }
+.gs-ratio-help b { color: var(--ink); margin-right: .25rem; }
+.gs-ratio-help span { color: var(--muted); font-size: .74rem; }
+.gs-ratio-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .gs-ratio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gs-ratio-table { overflow-x: auto; margin: .2rem 0 .3rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.gs-ratio-table table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.gs-ratio-table th { text-align: left; font-weight: 700; color: var(--ink); background: var(--surface2); padding: .55rem .7rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.gs-ratio-table td { padding: .5rem .7rem; border-bottom: 1px solid var(--line); color: var(--sub); line-height: 1.5; vertical-align: top; word-break: keep-all; }
+.gs-ratio-table tr:last-child td { border-bottom: none; }
+.gs-ratio-table td:first-child { color: var(--ink); font-weight: 650; white-space: nowrap; }
+.gs-ratio-table .gs-formula { font-size: .8rem; color: var(--muted); }
+.gs-dir { font-weight: 700; white-space: nowrap; }
+.gs-dir.up { color: var(--up); }
+.gs-dir.down { color: var(--down); }

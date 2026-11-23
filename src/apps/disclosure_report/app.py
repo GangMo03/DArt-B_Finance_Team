@@ -122,7 +122,11 @@ def win_word(w: str | None) -> str:
 
 # ── 화면 조각 ──────────────────────────────────────────────────────────────────
 def html(s: str) -> None:
-    st.markdown(s, unsafe_allow_html=True)
+    # translate="no" — 브라우저 자동 번역이 한국어 문장을 망가뜨리지 않게(예: '나온 뒤 주가가' → '고장난 뒤에가')
+    if s.lstrip().startswith("<style"):
+        st.markdown(s, unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div translate="no" class="notranslate">{s}</div>', unsafe_allow_html=True)
 
 
 def headline(text: str) -> None:
@@ -319,7 +323,7 @@ def summary_card(stats: dict) -> None:
     if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note") or s.get("impact_lines")):
         return
     ex = s.get("explained") or {}
-    one = ex.get("one") or s.get("polished") or _first_sentence(s.get("lead") or "")
+    one = ex.get("one") or s.get("polished") or " ".join(filter(None, (_first_sentence(s.get("lead") or ""), s.get("key_line"))))
     top = f'<div class="gs-sum-one">{escape(one)}</div>' if one else ""
     if ex or s.get("polished"):
         top += '<span class="gs-badge">AI가 원문을 쉬운 말로 정리 · 숫자는 원문과 대조 통과</span>'
@@ -333,7 +337,7 @@ def summary_card(stats: dict) -> None:
     if facts:
         meaning += '<div class="gs-sum-facts">' + "".join(
             f'<div class="gs-fact"><span>{escape(f["label"] or "내용")}</span><b>{escape(f["value"])}</b></div>'
-            for f in facts[:3]) + "</div>"
+            for f in facts[:4]) + "</div>"
     groups = s.get("groups") or []
     if ex.get("items"):
         meaning += '<div class="gs-sum-grid">' + "".join(
@@ -351,8 +355,10 @@ def summary_card(stats: dict) -> None:
     for g in groups:
         full += ([f"[{g['title']}]"] if g["title"] else []) + g["items"]
     full = full or (s.get("details") or [])
+    full = list((s.get("key_result") or {}).get("rest") or []) + full
     hidden = (len(groups) > 3 or any(len(g["items"]) > SHOW for g in groups[:3])
-              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items")))
+              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items"))
+              or bool((s.get("key_result") or {}).get("rest")))
     if hidden:
         meaning += _more(full, "원문 내용 전체 보기")
 
@@ -582,6 +588,45 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
               extra=lambda: st.dataframe(table, hide_index=True, width="stretch", key=f"counts_{slot}"))
 
 
+def _direction(better: str, suffix: str = " 좋음") -> str:
+    """좋은 방향 표시 — 높을수록 ▲ 빨강, 낮을수록 ▼ 파랑(사용자 요청)."""
+    up = better == "높을수록"
+    return f'<b class="gs-dir {"up" if up else "down"}">{"▲" if up else "▼"} {escape(better)}{suffix}</b>'
+
+
+def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
+    """재무비율 — 6칸(원래 비율 이름 · 값 · 200개 기업 안 위치) · 상대점수 · 기간별 표. 값은 재무비율 엑셀 그대로.
+    좋은 방향은 높을수록=빨강 ▲, 낮을수록=파랑 ▼(2026-11-23 사용자 요청)."""
+    headline(a.summary or a.text)
+    if result["kind"] == "ratio_rank":
+        subject(result.get("label", ""))
+        st.dataframe(result["rows"], hide_index=True, width="stretch", key=f"ratio_rank_{slot}")
+        note(a.note)
+        return
+    subject(result.get("label", ""), f"{result.get('period', '')} 기준")
+    html('<div class="gs-stats gs-ratio-stats">' + "".join(
+        f'<div class="gs-stat"><div class="lab">{escape(x["name"])}</div>'
+        f'<div class="val">{"—" if x["value"] is None else f"{x['value']:,.1f}%"}</div>'
+        f'<div class="sub">{_direction(x["better"])} · {escape(x["level"])}</div></div>'
+        for x in result["latest"]) + "</div>")
+    # 재무비율 읽는 법 — 좋은 방향 · 뜻 · 산식(재무비율 엑셀 '읽는 방법과 산식' 시트)
+    html('<div class="gs-h4">재무비율 읽는 법</div><div class="gs-ratio-table"><table><thead><tr>'
+         '<th>재무비율</th><th>일반적으로 좋은 방향</th><th>의미</th><th>어떻게 계산했나요?</th></tr></thead><tbody>'
+         + "".join(f'<tr><td>{escape(x["name"])}</td><td>{_direction(x["better"], suffix="")}</td>'
+                   f'<td>{escape(x["meaning"])}</td><td class="gs-formula">{escape(x["formula"])}</td></tr>'
+                   for x in result["latest"])
+         + "</tbody></table></div>")
+    if result.get("formula_note"):
+        st.caption(result["formula_note"])
+    if result.get("score") is not None:
+        note(f"재무위험 상대점수 {result['score']:.1f}점 · 위험 높은 순 {result['rank']}위/{result.get('peers') or 200}곳. "
+             + (a.note or ""))
+    html('<div class="gs-h4">기간별로 보면</div>')
+    st.dataframe(result["rows"], hide_index=True, width="stretch", key=f"ratios_{slot}")
+    for e in a.evidence[:1]:
+        dart_link(e["rcept_no"], e.get("report_nm") or "근거 보고서", str(e.get("rcept_dt") or "")[:10])
+
+
 def _refusal(a, stats: dict, slot: int) -> None:
     html('<div class="gs-refuse"><b>이 질문에는 답하지 않아요</b>'
          f'<div>{escape(a.text or "주가를 예측하거나 사고팔 시점을 말하지 않아요.")}</div></div>')
@@ -630,6 +675,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
                                                   (("당일 기준", "same"), ("다음 거래일 기준", "next")) if reaction[m] is not None)
                            + f" (시장모형 CAR {reaction['window']}). " + A.METHOD_NOTE)
         _event_context(result, slot)
+    elif result and result.get("kind") in ("ratios", "ratio_rank"):
+        _ratios(a, result, slot, detailed=detailed)
     elif result and result.get("kind") == "filings":
         _filings(a, result, stats, slot, detailed=detailed)
     elif result:
@@ -708,8 +755,13 @@ def run() -> None:
     flip = "" if native == m else "[data-testid='stDataFrame']{filter:invert(1) hue-rotate(180deg);}"
     html(f"<style>{theme_vars(m)}{CSS}{flip}</style>")
     # 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
+    # 첫 HTML이 lang="en"이라 '항상 번역' 설정이면 화면이 그려지기 전에 번역이 걸린다 — 문서·head·body 모두에 번역 금지 표시
     st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
-            "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
+            "d.classList.add('notranslate');document.body.setAttribute('translate','no');"
+            "document.body.classList.add('notranslate');"
+            "if(!document.querySelector('meta[name=google]')){const m=document.createElement('meta');"
+            "m.name='google';m.content='notranslate';document.head.appendChild(m);}</script>",
+            unsafe_allow_javascript=True)
     messages = st.session_state.setdefault("final_messages", [])
     st.session_state.setdefault("pending", None)
     with st.sidebar:
@@ -737,6 +789,8 @@ def run() -> None:
         context = previous if query != prompt else None
         # 같은 대화의 기업 이어 쓰기 — "삼성전자 자기주식 공시 언제 나왔어?" 다음 "반기보고서는?"이면 삼성전자로 답한다.
         # 기업이 적힌 질문을 하면 그 기업으로 바뀐다. '전체·모든·업종' 같은 말이 있으면 이어 쓰지 않는다
+        if query == prompt and (ratio_q := A.follow_up(last_answer, prompt)):   # '어느 날짜 기준?' → 날짜만 답한 경우
+            query, context = ratio_q, A.company_in(ratio_q)
         active = st.session_state.get("active_corp")
         if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
             query, context = f"{active} {prompt}", active

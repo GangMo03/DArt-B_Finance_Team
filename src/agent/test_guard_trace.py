@@ -143,6 +143,30 @@ class WithData(unittest.TestCase):
         a = A.answer("삼성전자 2026년 10월 자기주식 공시 언제 나왔어?", use_llm=False)
         self.assertIn("2026년 10월 모두", a.text)
 
+    def test_재무비율_질문과_요약_카드(self):
+        ask = A.answer("삼성전자 재무비율 알려줘", use_llm=False)                       # 기준일 없으면 먼저 되묻기
+        self.assertEqual(ask.kind, "되묻기")
+        self.assertIn("어느 날짜 기준", ask.text)
+        self.assertEqual(A.follow_up(ask, "2026-10-30"), "삼성전자 2026-10-30 재무비율")   # 날짜만 답해도 이어서
+        self.assertIsNone(A.follow_up(ask, "반기보고서는?"))
+        a = A.answer(A.follow_up(ask, "2026-10-30"), use_llm=False)
+        self.assertEqual(a.stats["final_result"]["kind"], "ratios")
+        self.assertIn("2026-10-30 기준", a.text)
+        self.assertIn("2026년 상반기예요", a.text)
+        self.assertEqual(a.evidence[0]["report_nm"].strip(), "반기보고서 (2026.06)")     # 근거는 그 보고서
+        early = A.answer("삼성전자 2026-03-10 기준 재무비율", use_llm=False).stats["final_result"]   # 2025 사업보고서 접수 당일
+        self.assertEqual([r["기간"] for r in early["rows"]], ["2024년 연간", "2023년 연간"])    # 그날 이후 값은 표에도 없음
+        month = A.answer("삼성전자 2026년 3월 재무비율", use_llm=False).stats["final_result"]     # 기간이면 그 달 말까지 포함
+        self.assertEqual(month["rows"][0]["기간"], "2025년 연간")
+        self.assertEqual(A.answer("삼성전자 2023년 재무비율", use_llm=False).kind, "확인불가")
+        rank = A.answer("재무위험 높은 기업은?", use_llm=False).stats["final_result"]
+        self.assertEqual(rank["kind"], "ratio_rank")
+        s = A.answer("삼성전자 2026-10-29 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
+        self.assertIn("2026년 상반기 기준", " ".join(s["background"]))                    # 공시일(10/29)까지 나온 반기보고서
+        self.assertEqual(s["key_line"], "2026년 시설투자 예상 금액은 약 84.4조원이에요.")
+        old = A.answer("삼성전자 2025-10-30 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
+        self.assertIn("2024년 연간 기준", " ".join(old["background"]))                    # 2025-10-30엔 2025 연간 보고서가 아직 없음(엑셀에 2025 반기는 없음)
+
     def test_기업_이어_쓰기_판정(self):
         self.assertTrue(A.needs_company("반기보고서는?"))
         self.assertTrue(A.needs_company("배당 공시 언제 나왔어?"))

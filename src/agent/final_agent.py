@@ -16,6 +16,7 @@ import agent200 as language
 import aliases
 import filing_summary
 import final_financials
+import financial_ratios
 import guard
 import interpret
 import parsed_evidence as parsed_source
@@ -631,6 +632,100 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
 SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
 
 
+def _ratio_source(catalog: pd.DataFrame, snap) -> pd.DataFrame:
+    """재무비율의 근거 보고서(사업보고서·반기보고서) 행 — 답의 근거 공시로 붙인다."""
+    form = "반기보고서" if snap.period == "상반기" else "사업보고서"
+    mine = catalog[catalog["stock"].eq(snap.stock) & catalog["title"].fillna("").str.contains(
+        rf"{form}\s*\({snap.year}\.\d{{2}}\)", regex=True)]
+    return mine.sort_values("date").head(1)
+
+
+RATIO_PENDING = "재무비율"
+
+
+def follow_up(previous, prompt: str) -> str | None:
+    """앞 답이 '어느 날짜 기준으로 볼까요?'(재무비율 되묻기)였고 이번 말이 날짜뿐이면 재무비율 질문으로 이어 붙인다.
+    예: '2025-06-30' → '삼성전자 2025-06-30 재무비율'. 이어 붙일 게 아니면 None."""
+    stats = getattr(previous, "stats", None) or {}
+    if stats.get("pending") != RATIO_PENDING or not stats.get("corp_name"):
+        return None
+    try:
+        period = question_period(prompt)
+    except (ValueError, OverflowError):
+        return None
+    if period is None or language.RATIO_Q.search(prompt):
+        return None
+    return f"{stats['corp_name']} {prompt.strip()} 재무비율"
+
+
+def _ratio_base(period) -> str:
+    """기준일 — 날짜 하나면 그날(그날 접수 보고서는 제외), 기간(월·연도)이면 그 기간 마지막 날까지 포함."""
+    if period.start == period.end:
+        return period.start
+    return (pd.Timestamp(period.end) + pd.Timedelta(days=1)).date().isoformat()
+
+
+def _ratio_answer(data, stock: str | None, label: str | None, q: str, period=None) -> Answer:
+    """재무비율 질문 — 기업이면 기준일 전에 공개된 가장 최근 값과 그때까지의 기간별 추이, 기업이 없으면 상대점수 순위.
+    값은 재무비율 엑셀(김기열 정리) 그대로. 계산하지 않는다."""
+    try:
+        if stock is None:
+            low = bool(re.search(r"낮|안전|건전|튼튼", q))
+            period, rows = financial_ratios.ranking(ascending=low)
+            word = "낮은" if low else "높은"
+            _t("규칙", f"기업 없는 재무 질문 → {period} 재무위험 상대점수 {word} 순")
+            out = [{"순위": int(float(r["위험순위"])), "기업명": r["기업명"],
+                    "재무위험 상대점수": round(float(r["재무위험상대점수"]), 1),
+                    **{x.col: round(float(r[x.col]), 1) if pd.notna(pd.to_numeric(r[x.col], errors="coerce")) else None
+                       for x in financial_ratios.RATIOS}} for _, r in rows.iterrows()]
+            msg = f"{period} 기준, 200개 기업 중 재무위험 상대점수가 가장 {word} 곳은 {out[0]['기업명']}이에요."
+            return Answer("사실조회", msg, summary=msg, note=financial_ratios.SCORE_NOTE,
+                          stats={"corp_name": None, "final_result": {"kind": "ratio_rank", "label": f"{period} 재무위험 상대점수 {word} 순",
+                                                                    "rows": out}})
+        base = _ratio_base(period)
+        snaps = [s for s in financial_ratios.history(stock, data.catalog) if s.available < base]
+    except financial_ratios.RatioDataError as exc:
+        return Answer("확인불가", str(exc), stats={"corp_name": label})
+    when = period.label if period.start != period.end else period.start
+    if not snaps:
+        until = f"{when} 전에" if period.start == period.end else f"{when}까지"
+        return Answer("확인불가", f"{until} 공개된 {label}의 재무비율이 없어요.",
+                      note="재무비율 자료는 2023년 연간(2024년 3월쯤 공개)부터 있어요.", stats={"corp_name": label})
+    latest = snaps[-1]
+    _t("자료", f"재무비율 엑셀 · {label} 기준 {when} · {len(snaps)}개 기간 · 최신 {latest.label}(공개 {latest.available})")
+    copula = "이에요" if filing_summary.josa(latest.label, "이가").endswith("이") else "예요"
+    msg = (f"{when} 기준으로 {label}의 가장 최근 재무비율은 {latest.label}{copula}({latest.available} 공개 보고서). "
+           + (f"200개 기업 중 재무위험 신호가 {financial_ratios.level(latest.score).replace('위험 신호 ', '')}이에요 "
+              f"(상대점수 {latest.score:.0f}점)." if latest.score is not None else "6개 비율이 다 계산되지 않아 점수는 없어요."))
+    table = [{"기간": s.label, **{x.col: None if s.values[x.col] is None else round(s.values[x.col], 1)
+                                  for x in financial_ratios.RATIOS},
+              "재무위험 상대점수": None if s.score is None else round(s.score, 1),
+              "위험 높은 순": None if s.rank is None else f"{s.rank}위/{s.peers or 200}",
+              "공개일": s.available} for s in reversed(snaps)]
+    latest_view = [{"col": x.col, "name": x.col, "meaning": x.meaning, "formula": x.formula, "better": x.better,
+                    "value": latest.values[x.col], "level": financial_ratios.level(latest.risk[x.col])}
+                   for x in financial_ratios.RATIOS]
+    return Answer("사실조회", msg, _evidence(_ratio_source(data.catalog, latest)), summary=msg,
+                  note=financial_ratios.SCORE_NOTE,
+                  stats={"corp_name": label, "final_result": {"kind": "ratios", "label": f"{label} 재무비율 · {when} 기준",
+                                                              "period": latest.label, "score": latest.score,
+                                                              "rank": latest.rank, "peers": latest.peers,
+                                                              "formula_note": financial_ratios.FORMULA_NOTE
+                                                              if any(x.period == "상반기" for x in snaps) else "",
+                                                              "latest": latest_view, "rows": table}})
+
+
+def _finance_at(catalog: pd.DataFrame, stock: str, date) -> dict | None:
+    """공시 당일까지 공개된 재무비율 — 요약 카드 ① 배경용. 자료가 없으면 None."""
+    try:
+        snap = financial_ratios.as_of(stock, date, catalog)
+    except (financial_ratios.RatioDataError, OSError, ValueError, KeyError):
+        return None
+    if snap is None:
+        return None
+    return {"line": financial_ratios.one_line(snap), "more": financial_ratios.lines(snap), "period": snap.label}
+
+
 def _impact(receipt: str, root: Path | None = None) -> dict | None:
     """주가 영향 분석 재료 — 이 공시의 과거 반응(엑셀 CAR 그대로)과 같은 유형 공시 전체의 분포. 계산은 여기(파이썬)서만.
     같은 유형 = 엑셀 group 코드가 같은 선별 공시, 당일 기준 '계산 완료'만, 이 공시 자신은 뺀다."""
@@ -656,7 +751,8 @@ def _impact(receipt: str, root: Path | None = None) -> dict | None:
             "own": {w: (None if pd.isna(r[f"same_{w}"]) else float(r[f"same_{w}"])) for w in ("[0,+1]", "[0,+5]", "[0,+20]")},
             "peers": _metrics(vals), "above": None if pd.isna(mine) or vals.empty else float(vals.lt(mine).mean()),
             "same_day_others": max(same_day, 0), "next_error": str(r.next_status).startswith("원본 오류"),
-            "history": history, "sector": "" if pd.isna(r.sector) else str(r.sector)}
+            "history": history, "sector": "" if pd.isna(r.sector) else str(r.sector),
+            "finance": _finance_at(d.catalog, r.stock, r.date)}
 
 
 def _attach_summary(a: Answer, question: str, use_llm: bool | None, root: Path | None = None) -> None:
@@ -815,12 +911,23 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return _frequency(catalog, title, selected=bool(group))
     limit_match = re.search(r"(?<!\d)([1-9]\d?)\s*(?:건|개)(?!월)", q)
     limit = min(20, int(limit_match[1])) if limit_match else (plan.get("n") if plan else None) or 5
-    if EVENT_FINANCE_Q.search(q) and not is_price:
+    # 재무: '그 공시 당시 재무상태'(기준일 전 공개 보고서)는 경모의 _event_finance, 주가 반응을 재무상태별로 비교하는 건
+    # 검증 결과가 없어 확인불가, 그냥 '재무비율 알려줘'는 기준일({AS_OF})까지 공개된 최신값과 기간별 추이(_ratio_answer)
+    # 재무비율(2026-11-23 결정): 기업 + 기준일이면 그날 전에 공개된 최신값과 그때까지의 기간별 추이,
+    # 기준일이 없으면 먼저 되묻는다. '○○ 공시 당시 재무상태'(접수번호로 콕 집은 공시)는 경모의 _event_finance 그대로
+    asks_finance = bool(language.RATIO_Q.search(q) or intent == "재무위험" or EVENT_FINANCE_Q.search(q))
+    if asks_finance and is_price:
+        return Answer("확인불가", "재무상태별 주가 반응을 비교할 검증 결과가 아직 없어요.", stats={"corp_name": label})
+    if EVENT_FINANCE_Q.search(q) and (receipts or not (stock and period)):
         return _event_finance(data, fact_catalog, stock, period, receipts)
-    if (language.RATIO_Q.search(q) or intent == "재무위험") and not EVENT_FINANCE_Q.search(q):
-        msg = ("재무상태별 주가 반응을 비교할 검증 결과가 아직 없어요." if is_price else
-               "특정 시점에 공개된 재무비율을 보려면 ‘기업명과 기준일 당시 재무상태’로 물어봐 주세요.")
-        return Answer("확인불가", msg, stats={"corp_name": label})
+    if asks_finance and stock and not period:
+        _t("규칙", "기업 재무비율 질문에 기준일 없음 → 되묻기")
+        return Answer("되묻기", f"{label}의 재무비율을 어느 날짜 기준으로 볼까요?",
+                      note=f"날짜를 알려 주시면 그날 전에 공개된 최신 재무비율과 그때까지의 기간별 추이를 보여 드려요. "
+                           f"예: ‘{label} 2026-10-30 기준 재무비율’, ‘{label} 2025년 6월 재무비율’",
+                      stats={"corp_name": label, "pending": RATIO_PENDING})
+    if asks_finance:
+        return _ratio_answer(data, stock, label, q, period)
     if ((stock or receipts) and CONTRACT_CONTEXT_Q.search(q)
             and (group == "R05" or parsed_group == "H04" or receipts)
             and (exact or recent or not is_price)):
