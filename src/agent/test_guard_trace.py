@@ -272,6 +272,30 @@ class WithData(unittest.TestCase):
         self.assertEqual(seo.kind, "이벤트반응")                                 # 조건별 값은 없지만 연구 결과로 안내
         self.assertIn("연구", seo.note)
 
+    def test_생성_질문_점검_회귀(self):
+        """2026-11-24 생성 질문 750여 개 점검에서 나온 오답 — eval/consumer_sweep/generate.py"""
+        def ask(q):
+            return A.answer(q, use_llm=False)
+        self.assertIn("2024년 7월~12월", ask("한샘 2024년 하반기 공시 목록").text)          # 반기를 연도 전체로 읽던 문제
+        self.assertEqual(ask("대량보유가 뭐야?").kind, "용어설명")                       # '보유가'의 '유가'를 범위 밖으로
+        self.assertNotEqual(ask("하이브계열사편입공시주가영향").kind, "용어설명")           # '하이브'의 '하이'를 인사로
+        self.assertEqual(ask("주식 소각 공시 뒤 주가는?").kind, "이벤트반응")               # '주식'을 모르는 기업으로
+        self.assertEqual(ask("분기 실적 공시 반응").kind, "이벤트반응")
+        self.assertEqual(ask("현대차 손절해야 돼?").kind, "거절")
+        self.assertIn("배당", ask("예전에종근당이배당했을때시장반응").text)
+        self.assertNotEqual(ask("반도체 기업 수주 공시 반응").kind, "용어설명")             # '기업 수주'를 '기업 수'로
+        self.assertEqual(ask("신주가 뭐야?").kind, "용어설명")
+        self.assertIn("공시 후 한 달", ask("배당 결정 공시 한 달 동안 주가").text)         # 기본 창이 아니면 문장에 밝힌다
+        self.assertIn("뒤처진", ask("공급계약 공시 중 코스피보다 제일 많이 뒤처진 건").text)  # '크게 움직인' 순서로 나오던 문제
+        self.assertIn("2023년", ask("2023년 유증 공시 중 가장 많이 떨어진 것").text)
+        self.assertIn("앞선", ask("KT 공시 중 가장 많이 오른 건?").text)
+        self.assertEqual(A.split_asks("CJ제일제당 vs 두산밥캣 실적 발표"), ["CJ제일제당 실적 발표", "두산밥캣 실적 발표"])
+        self.assertIn("없어요", ask("LG에너지솔루션 자사주 매입 반응").text.split(".")[0])  # 다른 기업 숫자를 그 기업 것처럼
+        self.assertNotIn("'2026'", ask("NHN 2026.08 공시 보여줘").text)
+        self.assertIn("한국가스공사를", ask("두산 공급계약 상대방 누구야").text)
+        self.assertIn("약 2조", ask("한국가스공사 최근 공급계약 금액").text)
+        self.assertEqual(ask("넷마블 시설투자 계획").kind, "사실조회")
+
     def test_자료_버전_고정(self):
         import fetch_final_data as F
         self.assertTrue(all(state == "일치" for _, state in F.verify()), F.verify())
