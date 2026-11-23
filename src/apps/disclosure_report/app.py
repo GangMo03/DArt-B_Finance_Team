@@ -772,6 +772,8 @@ def run() -> None:
         context = previous if query != prompt else None
         # 같은 대화의 기업 이어 쓰기 — "삼성전자 자기주식 공시 언제 나왔어?" 다음 "반기보고서는?"이면 삼성전자로 답한다.
         # 기업이 적힌 질문을 하면 그 기업으로 바뀐다. '전체·모든·업종' 같은 말이 있으면 이어 쓰지 않는다
+        if query == prompt and (ratio_q := A.follow_up(last_answer, prompt)):   # '어느 날짜 기준?' → 날짜만 답한 경우
+            query, context = ratio_q, A.company_in(ratio_q)
         active = st.session_state.get("active_corp")
         if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
             query, context = f"{active} {prompt}", active
