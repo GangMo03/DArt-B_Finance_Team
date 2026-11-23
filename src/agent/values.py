@@ -500,6 +500,10 @@ def format_values(values: list[dict]) -> str:
         return ""
     lines = []
     for v in values:
+        if display := v.get("표시값"):
+            context = f" ({v['소제목']})" if v.get("소제목") else ""
+            lines.append(f"  - {v['항목']}{context}: {display}  (접수번호 {v['rcept_no']})")
+            continue
         num = f"{v['값']:,}" if isinstance(v["값"], int) else f"{v['값']:,.4g}"
         src = v.get("원문표기") or ""
         lines.append(f"  - {v['항목']}: {num} {v['단위']}".rstrip()

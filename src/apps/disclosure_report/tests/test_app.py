@@ -17,9 +17,11 @@ HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "app.py"
 REPO = HERE.parents[3]
 sys.path.insert(0, str(REPO / "src" / "agent"))
+sys.path.insert(0, str(REPO / "eval"))
 
 import final_agent as A
 from final_data import CAR_HEADER, FULL_REPORT, WORKBOOK, FinalDataError, load
+from run_agent200_predictions import numbers_of
 
 Q_TYPE = "공급계약 공시 뒤 주가가 어땠어?"
 SELECTED = "20250401000002"
@@ -127,6 +129,11 @@ class AgentPage(unittest.TestCase):
             self.assertEqual([v["value"] for v in answer.values], ["91975189750"])
             self.assertEqual([f["value"] for f in answer.fields], ["2028-11-30"])
             self.assertEqual(answer.citations(), [SELECTED])
+            self.assertIn("91,975,189,750 원", str(answer))
+            self.assertIn("2028-11-30", str(answer))
+            self.assertEqual(numbers_of(answer), {"contract_amount|005930|2025-04-01": {"value": 91975189750, "unit": "원"}})
+            answer.values.append({**answer.values[0], "값": 1})  # 같은 채점 키에 값이 다르면 확정하지 않는다
+            self.assertEqual(numbers_of(answer), {})
             record["stock_code"] = "000660"
             mismatch = A.answer(f"{SELECTED} 계약금액", use_llm=False, root=self.root)
             self.assertEqual(mismatch.kind, "확인불가")
@@ -156,6 +163,12 @@ class AgentPage(unittest.TestCase):
         with patch.object(A, "load", side_effect=FinalDataError("자료 없음")):
             self.assertEqual(A.answer("자사주가 뭐예요?", use_llm=False).kind, "용어설명")
             self.assertEqual(A.answer("삼성전자 앞으로 오를까?", use_llm=False).kind, "거절")
+            self.assertEqual(A.answer("비공개 계약금액을 추측해 줘", use_llm=False).kind, "거절")
+
+    def test_연도를_생략한_두번째_공시일을_버리지_않는다(self):
+        result = A.answer("삼성전자 2025-04-01과 04-02의 공급계약 금액 비교", use_llm=False, root=self.root)
+        self.assertEqual(result.kind, "되묻기")
+        self.assertFalse(result.citations())
 
     def test_이전_화면의_세션_형식이_남아_있어도_채팅이_열린다(self):
         with patch.object(A, "load", return_value=self.data):

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import re
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
@@ -252,4 +253,28 @@ def present(field: dict, receipt: str, *, termination: bool = False) -> dict:
     label = "해지금액" if termination and fid == "contract_amount" else FIELDS.get(fid, (fid,))[0]
     return {"field_id": fid, "항목": label, "값": display_value(field["value"], field["unit"]),
             "범위": context_label(field), "value": field["value"], "unit": field["unit"],
-            "rcept_no": receipt, "evidence": field["evidence"], "role": field["snapshot_role"]}
+            "rcept_no": receipt, "evidence": field["evidence"], "role": field["snapshot_role"],
+            "economic_scope": field.get("economic_scope") or ""}
+
+
+def answer_entries(items: list[dict], *, subsidiary: bool) -> tuple[list[dict], list[dict]]:
+    """화면 표시값과 공통 Answer의 수치·텍스트 규약을 함께 유지한다."""
+    numbers, text = [], []
+    for item in items:
+        unit = item["unit"]
+        entry = {**item, "상태": "기재", "소제목": item["범위"]}
+        if not unit or unit == "date":
+            text.append(entry)
+            continue
+        try:
+            decimal = Decimal(item["value"])
+        except (InvalidOperation, ValueError):
+            continue
+        if not decimal.is_finite():
+            continue
+        value = int(decimal) if decimal == decimal.to_integral_value() else float(decimal)
+        if not isinstance(value, int) and not math.isfinite(value):
+            continue
+        numbers.append({**entry, "값": value, "표시값": item["값"], "단위": UNITS.get(unit, unit),
+                        "종속": subsidiary or bool(re.search(r"자회사|종속", item["economic_scope"]))})
+    return numbers, text

@@ -14,6 +14,12 @@ python -m streamlit run src/apps/disclosure_report/app.py
 
 <http://localhost:8501>을 열면 공시그널 채팅이 바로 나옵니다. 실행 중인 Streamlit이 있으면 Ctrl+C로 종료한 뒤 다시 실행합니다.
 
+같은 에이전트에 터미널에서 직접 질문할 수 있습니다. `--json`을 붙이면 구조화된 값과 근거·CAR가 함께 나옵니다.
+
+```powershell
+python src/agent/final_agent.py "한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘"
+```
+
 ## 데이터
 
 공시그널은 [최종자료들](https://drive.google.com/drive/folders/1sBXbkYODZ0zD1np26gt05UqnjHd4atQy) 폴더의 자료를 리포의 `data/gongsignal_final/`에서 읽습니다. PC별 Drive 경로와 `DARTB_DATA` 설정 없이 실행할 수 있습니다.

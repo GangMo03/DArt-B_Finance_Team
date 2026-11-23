@@ -1,7 +1,10 @@
 """공시그널의 최종 자료 질의. 공시별 CAR와 전체 공시 목록은 최종자료들 폴더만 읽는다."""
 from __future__ import annotations
 
+import argparse
+import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -40,6 +43,8 @@ GROUPS = {
     "R40": r"상장\s*폐지|해외\s*상장", "R41": r"출연|기부",
 }
 RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
+FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}(?!\d)")
+SHORT_DATE = re.compile(r"(?<![\d./-])(?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\d|3[01])(?![\d./-])")
 TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
 CONTRACT_COMPARISON = re.compile(r"규모|매출.{0,3}대비|대형|소형|(?:큰|작은)\s*(?:공급\s*)?계약")
 UNAVAILABLE_SPLIT = re.compile(
@@ -70,7 +75,9 @@ def _company_names(data: Dataset, query: str) -> list[str]:
         if left in names:
             names.setdefault(right, names[left])
     pattern = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
-    matched = (m[0] for m in re.finditer(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])", query.casefold()))
+    folded = query.casefold()
+    matched = (match[0] for match in re.finditer(rf"(?<![a-z0-9])(?:{pattern})(?![a-z0-9])", folded)
+               if not language.OUT_OF_SCOPE.match(folded, match.end()))
     return list(dict.fromkeys(names[name] for name in matched))
 
 
@@ -92,7 +99,8 @@ def _subtype(query: str, group: str | None) -> tuple[str, str] | None:
 
 
 def _evidence(rows: pd.DataFrame) -> list[dict]:
-    return [{"rcept_no": row.receipt, "rcept_dt": row.date.date().isoformat(), "report_nm": row.title}
+    return [{"rcept_no": row.receipt, "rcept_dt": row.date.date().isoformat(), "report_nm": row.title,
+             "stock_code": row.stock}
             for row in rows.itertuples()]
 
 
@@ -318,9 +326,10 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
     result = {"kind": "parsed", "case": case, "reaction": reaction}
     review = ("일부 항목은 자료의 검토 목록에도 올라 있어요. 표에 표시된 범위와 DART 원문을 확인해 주세요."
               if case["review"] or case["label_review"] else "")
+    subsidiary = not joined.empty and "자회사" in str(joined.iloc[0]["filer"])
+    values, fields = parsed_source.answer_entries(items, subsidiary=subsidiary)
     return Answer("사실조회", msg, _evidence(picked), summary=msg, stats={"corp_name": filing.name, "final_result": result},
-                  values=[r for r in items if r["unit"] and r["unit"] != "date"],
-                  fields=[r for r in items if not r["unit"] or r["unit"] == "date"],
+                  values=values, fields=fields,
                   note=" ".join(filter(None, (fallback_note, review))))
 
 
@@ -338,8 +347,12 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
     if language.FUTURE_Q.search(q) or language.ADVICE.search(q) or (not review and language.JUDGMENT.search(q)):
         return Answer("거절", "투자 판단과 미래 주가는 답변하지 않아요.",
                       note="공시 뒤 시장과 비교한 과거 주가 움직임을 물어볼 수 있어요.")
+    if language.GUESS.search(q):
+        return Answer("거절", "공시에 근거가 있는 금액과 범위만 답할 수 있어요.")
     if language.UNSUPPORTED_Q.search(q) or re.search(r"오늘\s*종가|현재\s*(?:주가|시세)|실시간", q):
         return Answer("확인불가", "실시간 시세나 공시 알림은 이 화면에서 조회할 수 없어요.")
+    if FULL_DATE.search(q) and SHORT_DATE.search(FULL_DATE.sub(" ", q)):
+        return Answer("되묻기", "연도가 생략된 공시 날짜가 있어요. 각 날짜의 연도를 포함해서 알려 주세요.")
     try:
         data = load(root) if root is not None else load()
         period = language.question_period(q)
@@ -496,3 +509,24 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
                                                                   "rows": _display_rows(rows)}})
     return Answer("되묻기", "기업명이나 공시 유형을 조금 더 구체적으로 알려 주세요.",
                   note="예를 들어 ‘삼성전자 최근 공시 반응’이나 ‘공급계약 공시 뒤 주가가 어땠어?’를 물어볼 수 있어요.")
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="공시그널 최종 에이전트에 질문하기")
+    parser.add_argument("question")
+    parser.add_argument("--json", action="store_true", help="답변과 근거·CAR 표를 JSON으로 출력")
+    parser.add_argument("--with-llm", action="store_true", help="설정된 API로 질문 해석")
+    args = parser.parse_args(argv)
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    result = answer(args.question, use_llm=None if args.with_llm else False)
+    if args.json:
+        print(json.dumps({**result.to_dict(), "evidence": result.evidence, "stats": result.stats},
+                         ensure_ascii=False, allow_nan=False))
+    else:
+        print(result)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
