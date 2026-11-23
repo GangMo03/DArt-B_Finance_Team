@@ -141,6 +141,28 @@ def matches(record: dict | None, filing) -> bool:
                 and record["corp_code"] == filing.corp_code and record["rcept_date"] == filing.date.date().isoformat())
 
 
+def contract_context(parsed: Parsed, filing, catalog: pd.DataFrame) -> dict | None:
+    record = parsed.records.get(filing.receipt)
+    if not matches(record, filing) or record["group_code"] != "H04" or filing.receipt not in parsed.contracts.index:
+        return None
+    table = parsed.contracts
+    ratios = pd.to_numeric(table["reported_sales_ratio_pct"], errors="coerce")
+    valid = ratios.gt(0) & ratios.lt(float("inf")) & table["is_termination"].astype(str).str.lower().eq("false")
+    if not valid[filing.receipt]:
+        return None
+    ratio = float(ratios[filing.receipt])
+    prior = catalog[catalog["date"].lt(filing.date) & catalog["date"].ge("2023-01-01")
+                    & catalog["receipt"].isin(ratios.index[valid])]
+    receipts = [row.receipt for row in prior.itertuples(index=False)
+                if (previous := parsed.records.get(row.receipt)) and previous["group_code"] == "H04"
+                and matches(previous, row)]
+    result = {"ratio": ratio, "n": len(receipts), "before": filing.date.date().isoformat(), "receipt": filing.receipt}
+    if len(receipts) >= 30:
+        past = ratios.loc[receipts]
+        result.update(at_least=int(past.ge(ratio).sum()), median=float(past.median()))
+    return result
+
+
 def compact(query: str) -> str:
     return re.sub(r"\s+", "", query).casefold()
 

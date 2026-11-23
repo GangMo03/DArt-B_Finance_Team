@@ -427,4 +427,34 @@ w_ci = float(b1.loc[b1.rel_day == 5, "hi_cl"].iloc[0] - b1.loc[b1.rel_day == 5, 
 assert w_q > w_ci, (w_q, w_ci)
 print(f"REBASE·QUANTILE BAND TEST PASSED (5일 10~90% 폭 {w_q:.4f} > 95% 구간 폭 {w_ci:.4f})")
 
+import reaction_context as reaction
+
+sessions = pd.date_range("2023-01-02", periods=320, freq="B")
+code, pos = "005930", 280
+values = pd.DataFrame(0.001, index=sessions, columns=[code])
+values.iloc[pos, 0] = .045
+vol = pd.DataFrame(.01, index=sessions, columns=[code])
+market = reaction.Market(values, vol, pd.Series(.01, index=sessions))
+catalog = pd.DataFrame({"date": [sessions[pos]], "stock": [code], "receipt": ["focal"]})
+context = reaction.episode(market, catalog, code, sessions[pos])
+assert context["impact"]["n"] == 60 and context["impact"]["at_least"] == 0
+assert context["impact"]["dates"][1] == sessions[pos - 3].date().isoformat()
+assert context["recovery"]["recovered"] == 4
+scores = reaction.standardized_reactions(market, catalog.assign(same_day=sessions[pos]))
+assert scores.index.tolist() == ["focal"] and scores["focal"] == context["impact"]["multiple"]
+future = pd.concat([catalog, catalog.assign(date=sessions[pos + 4], receipt="new")])
+cut = reaction.episode(market, future, code, sessions[pos])
+assert cut["impact"] == context["impact"], cut["impact"]
+assert cut["recovery"]["recovered"] is None and cut["recovery"]["observed"] == 3
+assert cut["recovery"]["reason"] == "새 공시 접수"
+values.iloc[pos, 0] = .001
+in_band = reaction.episode(market, catalog, code, sessions[pos])["recovery"]
+assert "recovered" not in in_band and "첫 이틀" in in_band["reason"]
+prior = pd.concat([catalog, catalog.assign(date=sessions[pos - 1], receipt="overlap")])
+assert "직전 거래일" in reaction.episode(market, prior, code, sessions[pos])["recovery"]["reason"]
+days = reaction._milestones([(4, True)] * 10 + [(5, False)] * 10 + [(20, False)] * 10)
+assert days[0]["confirmed"] == 10 and days[0]["at_risk"] == 20
+assert np.isclose(days[0]["rate"], 1/3) and np.isclose(days[1]["rate"], 1/3)
+print("REACTION CONTEXT TEST PASSED (과거 비교·순위 일치, 겹침·우측 검열, 복귀 표본)")
+
 print("\n결정 1~3 구현 테스트 전부 통과")
