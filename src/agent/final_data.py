@@ -38,6 +38,7 @@ class Dataset:
     catalog: pd.DataFrame
     car: pd.DataFrame
     companies: pd.DataFrame
+    root: Path = DATA_DIR
 
 
 def _catalog(path: Path) -> pd.DataFrame:
@@ -92,7 +93,7 @@ def _load(catalog_path: Path, car_path: Path, version: tuple) -> Dataset:
     if len(joined) != len(car):
         raise FinalDataError("최종 엑셀과 전체 목록의 공시 키 또는 접수일이 일치하지 않습니다.")
     companies = catalog[["stock", "name"]].drop_duplicates()
-    return Dataset(catalog, joined, companies)
+    return Dataset(catalog, joined, companies, car_path.parent)
 
 
 def load(root: Path = DATA_DIR) -> Dataset:
