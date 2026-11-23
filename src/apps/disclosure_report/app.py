@@ -131,7 +131,7 @@ def queue_question(question: str) -> None:
 
 
 def clear_chat() -> None:
-    st.session_state.messages = []
+    st.session_state.final_messages = []
     st.session_state.pending = None
 
 
@@ -211,8 +211,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
         labels = (f"시장모형 CAR {result['window']} 거래일",) if "window" in result else ()
         section("공시 조회", result["label"], labels)
         if result.get("focus"):
-            source = result["focus_source"]
-            _source_link(source["rcept_no"], source)
+            if source := result.get("focus_source"):
+                _source_link(source["rcept_no"], source)
             _case_windows(result["focus"], slot)
         _filings_table(result["rows"], slot)
         if labels:
@@ -233,7 +233,7 @@ def run() -> None:
     # (2026-11-22 실사용: "앞일은 말하지 않아요" → "앞일은 보호합니다"). 페이지 html에 lang=ko·translate=no를 단다.
     st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
             "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
-    st.session_state.setdefault("messages", [])
+    messages = st.session_state.setdefault("final_messages", [])
     st.session_state.setdefault("pending", None)
     with st.sidebar:
         detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히", key="answer_detail",
@@ -245,12 +245,12 @@ def run() -> None:
 
     prompt = typed or st.session_state.pending
     st.session_state.pending = None
-    if prompt or st.session_state.messages:
+    if prompt or messages:
         st.markdown('<h1 class="gs-brand">공시그널</h1>', unsafe_allow_html=True)
     else:
         st.markdown(HERO, unsafe_allow_html=True)
     if prompt:
-        last = st.session_state.messages[-1] if st.session_state.messages else {}
+        last = messages[-1] if messages else {}
         last_answer = last.get("answer")
         last_stats = (last_answer.stats or {}) if last_answer else {}
         previous = last_stats.get("corp_name")
@@ -273,17 +273,17 @@ def run() -> None:
                 query = f"{receipt} {tail}"
             if ref or ("계약" in title and contract_end):
                 context = title or receipt
-        st.session_state.messages.append({"role": "user", "content": prompt})
+        messages.append({"role": "user", "content": prompt})
         with st.spinner("관련 공시와 분석 결과를 확인하고 있어요."):
             try:
                 answer = A.answer(query)
             except Exception:
                 LOG.exception("공시 에이전트 답변 실패")
                 answer = None
-        st.session_state.messages.append({"role": "assistant", "answer": answer, "context": context})
+        messages.append({"role": "assistant", "answer": answer, "context": context})
 
     with st.sidebar:
-        if st.session_state.messages:
+        if messages:
             st.button("새 대화", width="stretch", on_click=clear_chat)
         with st.expander("데이터 범위"):
             st.markdown("- **2026년 10월 30일**까지 접수된 공시\n"
@@ -291,7 +291,7 @@ def run() -> None:
                         "- 주가 반응은 최종 엑셀 선별 공시 기준\n"
                         f"- [최종자료들 Google Drive]({A.FOLDER_URL})")
 
-    if not st.session_state.messages:
+    if not messages:
         st.subheader("질문으로 시작하기", anchor=False)
         error = A.readiness()
         if error:
@@ -301,7 +301,7 @@ def run() -> None:
                 column.button(question, width="stretch", help=label, key=f"start_{label}",
                               on_click=queue_question, args=(question,))
 
-    for slot, message in enumerate(st.session_state.messages):
+    for slot, message in enumerate(messages):
         with st.chat_message(message["role"]):
             if message["role"] == "user":
                 st.write(message["content"])

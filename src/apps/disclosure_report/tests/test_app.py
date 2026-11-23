@@ -118,6 +118,14 @@ class AgentPage(unittest.TestCase):
             self.assertEqual(A.answer("자사주가 뭐예요?", use_llm=False).kind, "용어설명")
             self.assertEqual(A.answer("삼성전자 앞으로 오를까?", use_llm=False).kind, "거절")
 
+    def test_이전_화면의_세션_형식이_남아_있어도_채팅이_열린다(self):
+        with patch.object(A, "load", return_value=self.data):
+            at = AppTest.from_file(str(PAGE), default_timeout=45)
+            at.session_state["messages"] = [{"role": "assistant", "answer": {"route": "이벤트반응"}}]
+            at.run()
+            self.assertFalse(at.exception)
+            self.assertTrue(at.chat_input)
+
     def test_서로_다른_판본이_섞이면_숫자를_내지_않는다(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
