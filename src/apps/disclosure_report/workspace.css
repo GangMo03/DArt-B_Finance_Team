@@ -242,3 +242,11 @@ a { color: var(--brand) !important; }
   background: var(--brand); border: 3px solid var(--surface); box-shadow: 0 0 0 1px var(--brand); }
 .gs-pos-lv { font-size: .76rem; color: var(--sub); text-align: right; }
 @media (max-width: 640px) { .gs-pos-head, .gs-pos-row { grid-template-columns: 100px 1fr 80px; } .gs-pos-head span:nth-child(2), .gs-pos-head span:nth-child(4) { display: none; } }
+/* 연구 결과 상자 */
+.gs-research { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; background: var(--surface);
+  padding: .6rem .85rem; margin: .5rem 0; font-size: .88rem; color: var(--ink); line-height: 1.55; }
+.gs-research ul { margin: .25rem 0 .2rem 1.1rem; padding: 0; }
+.gs-research .up { color: var(--up); font-weight: 800; } .gs-research .down { color: var(--down); font-weight: 800; }
+.gs-research small { color: var(--muted); font-size: .74rem; }
+.gs-research small.src { display: block; margin-top: .25rem; }
+.gs-research div { color: var(--sub); font-size: .84rem; margin-top: .15rem; }

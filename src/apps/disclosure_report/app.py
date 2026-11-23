@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import base64
+import os
 import logging
 import re
 import sys
@@ -233,6 +234,22 @@ def timeline_chart(points: list[dict], corp: str, key: str) -> None:
     st.plotly_chart(fig, width="stretch", key=key, alt=f"{corp} 공시 뒤 이틀 반응 타임라인")
 
 
+def research_box(r: dict | None) -> None:
+    """연구 결과(승문 겹침 분리 · 시장조정모형 · BH 보정)와 잇기 — 화면 값은 사례 조회, 통계적 결론은 연구 표."""
+    if not r:
+        return
+    if r["significant"]:
+        items = "".join(f'<li><b>{escape(x["name"])}</b> <span class="{"up" if x["effect"] > 0 else "down"}">'
+                        f'{x["effect"] * 100:+.2f}%p</span> <small>(겹치지 않은 사건 {x["n"]:,}건 · BH 보정 q={x["q"]:.3f})</small></li>'
+                        for x in r["significant"])
+        body = f'<b>연구에서 통계적으로 확인된 세부 유형</b><ul>{items}</ul>'
+    else:
+        body = (f'<b>연구에서는 이 종류의 반응이 통계적으로 확인되지 않았어요</b>'
+                f'<div>세부 유형 {r["cells"]}개 모두 여러 번 검정한 것을 보정(BH)하면 유의하지 않았어요. 위 값은 과거 사례의 정리예요.</div>')
+    html(f'<div class="gs-research">{body}<small class="src">연구: 같은 날 겹친 공시를 분리하고 시장조정모형으로 계산 · '
+         '2022-01 ~ 2026-08 · research/datasets_200/공시유형_주가반응분리</small></div>')
+
+
 def range_strip(r: dict) -> str:
     """이번 공시가 비슷한 공시들 사이 어디쯤인지 — 회색 띠 = 10건 중 8건의 범위, 세로 눈금 = 가운데, 점 = 이번 공시.
     범위 밖이면 끝에 붙이고 화살표로 표시한다(값은 글자로 그대로)."""
@@ -254,7 +271,7 @@ def range_strip(r: dict) -> str:
             f'<span class="dot {tone}" style="left:{at(own):.1f}%"></span></div>'
             f'<div class="gs-range-lab"><span>{lo:+.1f}%</span><span class="own {tone}">이번 공시 {own:+.1f}%{clipped}</span>'
             f'<span>{hi:+.1f}%</span></div>'
-            f'<div class="gs-range-cap">회색 띠 = 같은 ‘{escape(r["label"])}’ 공시 {r["n"]:,}건 중 10건 중 8건의 범위 · '
+            f'<div class="gs-range-cap">회색 띠 = 이 공시 전에 나온 같은 ‘{escape(r["label"])}’ 공시 {r["n"]:,}건 중 10건 중 8건의 범위 · '
             f'세로 눈금 = 가운데 값 · 점선 = 코스피와 같음(0)</div></div>')
 
 
@@ -326,6 +343,9 @@ def color_pct(df, cols):
         except TypeError:
             return ""
     return df.style.map(f, subset=cols)
+
+
+AI_LIMIT = int(os.environ.get("GONGSI_AI_LIMIT", "40"))   # 세션당 AI 해석 횟수 한도(배포 Secrets로 바꿀 수 있다)
 
 
 def queue_question(question: str) -> None:
@@ -401,17 +421,29 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
         note(f"사례가 {A.MIN_CASES}건 이상일 때만 경향을 보여 드려요.")
         if (result.get("overall") or {}).get("text"):
             note(result["overall"]["text"])      # 대신 전체 기업의 같은 유형 반응
+        research_box(result.get("research"))
     else:
         flat = abs(s["median"]) < FLAT
         trend = ("보통은 코스피와 비슷하게 움직였어요" if flat else
                  f"보통은 코스피보다 {abs(s['median']) * 100:.1f}% {'앞섰어요' if s['median'] > 0 else '뒤처졌어요'}")
-        headline(f"과거 '{label}' 공시 {s['n']:,}건을 보면, {win_word(w)} 주가는 {trend}.")
+        solo_basis = result.get("basis") == "단독"
+        headline(f"과거 '{label}' 공시 " + (f"중 같은 날 다른 공시가 없던 {s['n']:,}건" if solo_basis else f"{s['n']:,}건")
+                 + f"을 보면, {win_word(w)} 주가는 {trend}.")
         stats_row(stat("코스피보다 앞선 공시", f"{s['positive'] * 100:.0f}%", f"{s['n']:,}건 중", "up"),
                   stat("뒤처진 공시", f"{(1 - s['positive']) * 100:.0f}%", f"{s['n']:,}건 중", "down"),
                   stat("보통(가운데)", pct(s["median"]), "절반은 이보다 높았어요", tone_of(s["median"])))
         waffle(s["positive"], s["n"])
         note(f"10건 중 8건은 코스피 대비 {pct(s['lo'])} ~ {pct(s['hi'])} 사이였어요. "
              "같은 종류의 공시라도 결과가 많이 달라요.")
+        solo, every = result.get("solo") or {}, result.get("all_stat") or {}
+        if solo_basis and every.get("n"):
+            note(f"같은 날 다른 공시와 겹친 날이 {(1 - solo['share']) * 100:.0f}%라, 그날 주가에는 다른 공시의 영향이 섞여요. "
+                 f"그래서 겹치지 않은 공시를 기준으로 보여 드려요. 겹친 날까지 넣은 전체 {every['n']:,}건은 가운데 {pct(every['median'])}, "
+                 f"코스피보다 앞선 공시 {every['positive'] * 100:.0f}%였어요.")
+        elif solo:
+            note(f"같은 날 다른 공시가 없던 경우는 {solo.get('n', 0)}건뿐이라 따로 보기 어려워, 겹친 날까지 넣은 값이에요. "
+                 "다른 공시의 영향이 섞여 있을 수 있어요.")
+        research_box(result.get("research"))
         if len(result.get("path") or []) >= 3:
             html('<div class="gs-h4">시간이 지나면서는 어땠나요?</div>')
             path_chart(result["path"], key=f"path_{slot}")
@@ -1018,6 +1050,8 @@ def run() -> None:
         # 기업이 적힌 질문을 하면 그 기업으로 바뀐다. '전체·모든·업종' 같은 말이 있으면 이어 쓰지 않는다
         if query == prompt and (ratio_q := A.follow_up(last_answer, prompt)):   # '어느 날짜 기준?' → 날짜만 답한 경우
             query, context = ratio_q, A.company_in(ratio_q)
+        if query == prompt and (cont := A.continue_query(last.get("query"), last_answer, prompt)):
+            query, context = cont, "주제"                                 # '그럼 SK하이닉스는?', '1달 기준으로는?'처럼 앞 주제를 이어받음
         active = st.session_state.get("active_corp")
         if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
             query, context = f"{active} {prompt}", active
@@ -1040,13 +1074,18 @@ def run() -> None:
         parts = A.split_asks(query)
         with st.spinner("공시를 찾고 주가와 비교하고 있어요…"):
             for i, part in enumerate(parts):
+                # 공개 배포에서 누구나 AI를 쓰므로 한 화면(세션)당 AI 해석 횟수에 한도를 둔다. 넘으면 규칙만으로 답한다
+                used = st.session_state.get("ai_calls", 0)
+                st.session_state.ai_calls = used + 1
+                use_llm = None if used < AI_LIMIT else False
                 try:
-                    answer = A.answer(part)
+                    answer = A.answer(part, use_llm=use_llm)
                 except Exception:
                     LOG.exception("공시 에이전트 답변 실패")
                     answer = None
                 messages.append({"role": "assistant", "answer": answer, "context": context if i == 0 else None,
-                                 "prompt": prompt, "part": f"{i + 1}/{len(parts)} · {part}" if len(parts) > 1 else ""})
+                                 "prompt": prompt, "query": part,
+                                 "part": f"{i + 1}/{len(parts)} · {part}" if len(parts) > 1 else ""})
         if named := A.company_in(parts[-1]) or A.company_in(query):
             st.session_state.active_corp = named
         if first_screen:

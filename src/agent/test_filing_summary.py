@@ -109,7 +109,7 @@ class Summary(unittest.TestCase):
         self.assertIn("공정공시", out["background_more"][0])                        # 둘째 문장부터는 펼쳐 보기
         self.assertIn("이번이 2번째예요 (직전 2025-01-10)", " ".join(out["background"]))
         self.assertEqual(out["impact_lines"], ["공시 뒤 이틀, 코스피보다 3.7% 더 올랐어요.",
-                                               "비슷한 공시 110건과 비교하면 많이 더 오른 편이에요 (상위 23%)."])
+                                               "이 공시 전에 나온 비슷한 공시 110건과 비교하면 많이 더 오른 편이에요 (상위 23%)."])
         self.assertIn("10건 중 8건이 -5.3% ~ +7.0%", " ".join(out["impact_more"]))
         self.assertEqual([x["value"] for x in out["impact_stats"]], [.0367, .0484, .1937])   # 값은 받은 그대로
         self.assertTrue(all(len(x) <= 45 for x in out["cautions"]), out["cautions"])     # 바로 보이는 줄은 짧게

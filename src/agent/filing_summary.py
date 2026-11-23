@@ -551,13 +551,13 @@ def sections(summary: dict, impact: dict | None, *, group: str = "") -> dict:
             top = 1 - impact["above"]
             size = ("많이 더 오른 편" if top <= .3 else "많이 덜 오른 편" if top >= .7 else "보통 수준")
             rank = (f" (상위 {max(top, .01):.0%})" if top <= .3 else f" (하위 {max(1 - top, .01):.0%})" if top >= .7 else "")
-            impact_lines.append(f"비슷한 공시 {peers['n']:,}건과 비교하면 {size}이에요{rank}.")
+            impact_lines.append(f"이 공시 전에 나온 비슷한 공시 {peers['n']:,}건과 비교하면 {size}이에요{rank}.")
         if own.get("[0,+20]") is not None and main is not None:
             same = (own["[0,+20]"] > 0) == (main > 0)
             impact_more.append(f"1달 뒤까지 보면 {_pp(own['[0,+20]'])}로, 처음 방향이 " + ("이어졌어요." if same else "뒤집혔어요.")
                                + " 다만 한 달 사이에는 다른 일도 많이 섞여요.")
         if peers.get("n", 0):
-            impact_more.append(f"같은 ‘{impact['label']}’ 공시 {peers['n']:,}건: 이틀 반응의 가운데 값 {_pp(peers['median'])}, "
+            impact_more.append(f"이 공시 전에 나온 같은 ‘{impact['label']}’ 공시 {peers['n']:,}건: 이틀 반응의 가운데 값 {_pp(peers['median'])}, "
                                f"10건 중 8건이 {_pp(peers['lo'])} ~ {_pp(peers['hi'])} 사이, 코스피보다 더 오른 경우 {peers['positive']:.0%}.")
             if peers["n"] < 30:
                 cautions.append(f"비교할 공시가 {peers['n']}건뿐이에요.")

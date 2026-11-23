@@ -194,14 +194,29 @@ def lines(s: Snapshot) -> list[str]:
     return out
 
 
-def ranking(year: int | None = None, period: str | None = None, *, top: int = 10, ascending: bool = False) -> tuple[str, pd.DataFrame]:
+RATIO_WORDS = {   # 질문 속 말 → 비율(엑셀 열). '부채비율'은 흔히 부채/자본이지만 이 자료는 부채/총자산이라 그 값으로 답하고 밝힌다
+    "영업이익률": r"영업\s*이익률|이익률|마진",
+    "매출성장률": r"매출\s*성장|성장률",
+    "부채/총자산": r"부채\s*(?:비율|/\s*총자산|비중|많|적|높|낮)|빚",
+    "유동비율": r"유동\s*비율",
+    "영업현금흐름/총자산": r"영업\s*현금\s*흐름|현금\s*창출",
+    "현금성자산/총자산": r"현금성\s*자산\s*(?:비율|비중|/)|현금\s*비중",
+}
+
+
+def asked_ratio(question: str) -> str | None:
+    return next((col for col, pattern in RATIO_WORDS.items() if re.search(pattern, question)), None)
+
+
+def ranking(year: int | None = None, period: str | None = None, *, top: int = 10, ascending: bool = False,
+            metric: str | None = None) -> tuple[str, pd.DataFrame]:
     """재무위험 상대점수 순위 — 기본은 가장 최근 기간(2026 상반기)."""
     d = table()
     if year is None:
         latest = d.sort_values(["분석연도"]).iloc[-1]
         year, period = int(latest["분석연도"]), str(latest["기간"])
     rows = d[d["분석연도"].eq(year) & (d["기간"].eq(period) if period else True)].copy()
-    rows["score"] = pd.to_numeric(rows["재무위험상대점수"], errors="coerce")
+    rows["score"] = pd.to_numeric(rows[metric or "재무위험상대점수"], errors="coerce")
     rows = rows.dropna(subset=["score"]).sort_values("score", ascending=ascending).head(top)
     label = f"{year}년 {'상반기' if period == '상반기' else '연간'}"
     return label, rows
@@ -219,7 +234,7 @@ ACCOUNTS = {
     "매출액": ("영업이익률", "계산용 분모"),
 }
 ACCOUNT_Q = {
-    "현금및현금성자산": r"현금\s*(?:및|과|,)?\s*현금\s*성\s*자산|현금성\s*자산|보유\s*현금|현금\s*(?:얼마|은|이|을|보유)",
+    "현금및현금성자산": r"현금\s*(?:및|과|,)?\s*현금\s*성\s*자산|현금성\s*자산(?!\s*(?:비율|비중|/))|보유\s*현금|현금(?!\s*(?:흐름|배당|ㆍ|·|성|비중|창출))",
     "자산총계": r"자산\s*총계|총\s*자산(?!\s*대비)",
     "부채총계": r"부채\s*총계|총\s*부채|빚(?:이|은)?\s*얼마",
     "유동자산": r"유동\s*자산", "유동부채": r"유동\s*부채",
