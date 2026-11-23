@@ -2,7 +2,7 @@
 
 최신 Real Final의 선별 공시 19,229건에 대해 파싱 유형 33개, 원문 근거가 있는 추출값을 제공합니다. 금액과 주식 수는 문자열로 기록해 정밀도를 유지하고, 단위와 맥락을 같이 제공합니다. 판정이 어려운 값과 누락 필드는 공란으로 두었습니다.
 
-동봉한 실행 결과에 33개 유형 모두 관측값이 있습니다. 15,133건에서 유형에 맞는 필드를 확보했습니다. 67건은 보조 근거만 있고, 3,375건은 원문 확보 또는 추출 규칙 보완이 필요하며, 654건은 유형 검토 대상입니다.
+전체 실행 결과를 팀 공유 자료에서 받습니다. 파서 개발 당시 집계에서 15,133건은 유형에 맞는 필드가 있었고, 67건은 보조 근거가 있었습니다. 3,375건은 원문이나 추출 규칙 보완이 필요했고 654건은 유형 검토 대상이었습니다.
 
 ## 팀에서 바로 사용하는 파일
 
@@ -59,3 +59,19 @@ python .\build_agent.py --zip-root "C:\프로젝트\dart_dataset_final" --seed .
 ```
 
 PowerShell에서 검토 결과를 반영할 때는 위 명령에 `--review`와 CSV 경로를 추가합니다.
+
+## R9 검토 결과 반영
+
+리포 루트에서 실행합니다. `--zip-root`는 접수번호가 파일명에 들어 있는 팀 원문 ZIP을 모은 폴더입니다. 여러 폴더가 있으면 옵션을 반복합니다.
+
+```powershell
+python src/pipeline/fetch_final_data.py
+python -m pip install -r research/opendart_agent33/requirements.txt
+python research/opendart_agent33/apply_review.py --review "review_final.csv" --zip-root "C:\프로젝트\dart_dataset_final"
+```
+
+검토 CSV의 접수번호·기업·공시 제목을 R9 전체 목록과 대조합니다. 채택 행은 선별 19,178건의 33개 유형과 일치해야 하며, 같은 ZIP의 원문 파일 및 인용문을 확인한 뒤 앱으로 전달됩니다. 603건의 인용문이 일치했고, 그중 193건에서 원문 표의 유형별 항목도 추출했습니다. 선별에서 빠진 검토 대기 51건은 전체 공시 목록에서 원문을 조회할 수 있습니다. 이 집계는 검토 CSV에 포함된 654건을 대상으로 합니다.
+
+팀 공유 배포본의 전체 33개 유형 조회 도구와 산출물 명세는 [통합 파싱 자료 안내](../opendart_agent_data/README.md)에 있습니다.
+
+`data/gongsignal_final/opendart_agent33_review/`에 실행 결과가 생깁니다. 다른 PC에서는 `review_agent_input.jsonl.gz`를 같은 위치에 두면 공시 EZ에서도 같은 데이터를 읽습니다. 접수번호별 대조 결과는 `review_verification.csv`에서 볼 수 있습니다.

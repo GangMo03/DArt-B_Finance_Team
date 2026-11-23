@@ -30,7 +30,7 @@ ids = E["rcept_nos"].fillna("").str.split(";")
 has_corr = ids.map(lambda x: any(i in corr for i in x))
 all_old = ids.map(lambda x: not any(i in NEW for i in x))
 rows = []
-for name, sub in [("기본(v2 전체)", E), ("[기재정정] 공시가 든 사건 제외", E[~has_corr]), ("직전 판 공시로만 된 사건", E[all_old])]:
+for name, sub in [("기본(v3 전체)", E), ("[기재정정] 공시가 든 사건 제외", E[~has_corr]), ("최종200판(17,528건) 공시로만 된 사건", E[all_old])]:
     row = {"변형": name, "사건": len(sub)}
     for h, y, tw in (("가설1", "XV", False), ("가설2", "UP", False), ("가설3", "DRIFT", True)):
         r, _ = f4.compare_types(sub, y, two_way_main=tw, binary=(y == "UP"), rank=False)

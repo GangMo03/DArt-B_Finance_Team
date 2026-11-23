@@ -717,6 +717,27 @@ def _contract_comparison(a, result: dict, slot: int, *, detailed: bool) -> None:
               extra=lambda: st.dataframe(rows, hide_index=True, width="stretch", key=f"contract_stats_{slot}"))
 
 
+def _reviewed_filing(a, result: dict, slot: int, *, detailed: bool) -> None:
+    case = result["case"]
+    headline(a.summary or a.text)
+    subject(case["title"], case["date"])
+    if case["quote"]:
+        html('<div class="gs-h4">공시 원문 발췌</div>'
+             f'<blockquote class="gs-excerpt">{escape(case["quote"])}</blockquote>')
+        if case["items"]:
+            with st.expander("원문 표에서 읽은 항목", expanded=detailed):
+                st.dataframe(case["items"], hide_index=True, width="stretch", key=f"reviewed_{slot}")
+    else:
+        note("내용은 아래 DART 원문에서 확인할 수 있어요.")
+    if reaction := result["reaction"]:
+        stats_row(stat(win_word(reaction["window"]), pct(reaction["same"]),
+                       "코스피 대비", tone_of(reaction["same"])))
+        note(A.METHOD_NOTE)
+    elif result["reaction_requested"]:
+        note("이 공시에 연결된 시장 반응 수치는 없어요.")
+    dart_link(case["receipt"], case["title"], case["date"])
+
+
 def _parsed_case(case: dict, slot: int, *, detailed: bool, selected: bool) -> None:
     subject(case["title"], " · ".join(x for x in (case["date"], case["group"]) if x))
     dart_link(case["receipt"], case["title"], case["date"])
@@ -844,6 +865,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
         _event_context(result, slot)
     elif result and result["kind"] == "contract_comparison":
         _contract_comparison(a, result, slot, detailed=detailed)
+    elif result and result["kind"] == "reviewed_filing":
+        _reviewed_filing(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "parsed":
         headline(a.summary or a.text)
         summary_card(stats)
@@ -913,7 +936,7 @@ def _fetch_once() -> str | None:
     받은 뒤에도 없으면 원래 안내 문구를 돌려준다. 서버가 다시 켜지기 전까지 한 번만 돈다."""
     try:
         import fetch_final_data as F
-        for item in F.FILES[:2]:
+        for item in F.REQUIRED_FILES:
             F.fetch_locked(item, F.DATA_DIR)
     except Exception:                                    # noqa: BLE001
         LOG.exception("최종 자료 자동 내려받기 실패")

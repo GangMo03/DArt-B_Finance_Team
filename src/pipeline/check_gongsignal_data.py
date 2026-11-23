@@ -11,7 +11,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from fetch_final_data import DATA_DIR, FULL_REPORT, WORKBOOK
+from fetch_final_data import CLASSIFIED_WORKBOOK, DATA_DIR, FULL_REPORT, WORKBOOK
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent"))
 import final_data
@@ -58,8 +58,8 @@ def check() -> dict:
         record = parsed.records.get(filing.receipt)
         if record is None:
             continue
-        if not parsed_evidence.matches(record, filing) or filing.receipt not in car_receipts:
-            raise ValueError(f"{filing.receipt}: 파싱 공시의 기업·종목·접수일 또는 CAR 표본을 확인해 주세요.")
+        if not parsed_evidence.matches(record, filing):
+            raise ValueError(f"{filing.receipt}: 파싱 공시의 기업·종목·접수일을 확인해 주세요.")
         matched.add(filing.receipt)
     if len(matched) != len(parsed.records):
         raise ValueError(f"전체 공시 목록과 연결되지 않은 파싱 공시 {len(parsed.records) - len(matched):,}건이 있습니다.")
@@ -67,7 +67,7 @@ def check() -> dict:
     package = parsed_evidence.RESULTS
     evidence_table = package / "fields.csv.gz"
     count, populated = evidence_counts(parsed.records, evidence_table)
-    files = [DATA_DIR / FULL_REPORT, DATA_DIR / WORKBOOK, package / "agent_input.jsonl.gz",
+    files = [DATA_DIR / FULL_REPORT, DATA_DIR / CLASSIFIED_WORKBOOK, DATA_DIR / WORKBOOK, package / "agent_input.jsonl.gz",
              evidence_table, package / "h04_contract_features.csv", parsed_evidence.PACKAGE / "config/types.json"]
     hashes = {}
     for path in files:
@@ -81,11 +81,13 @@ def check() -> dict:
         "catalog_filings": len(data.catalog),
         "stocks": int(data.catalog["stock"].nunique()),
         "selected_filings": len(data.car),
+        "selected_types": int(data.car["parser_family"].nunique()),
         "default_car_window": final_data.DEFAULT_WINDOW,
         "valid_default_car": len(valid),
         "valid_default_car_by_year": {int(k): int(v) for k, v in valid["date"].dt.year.value_counts().sort_index().items()},
         "valid_default_car_unique_stock_days": len(valid[["stock", "same_day"]].drop_duplicates()),
         "parsed_filings": len(matched),
+        "parsed_filings_outside_car": len(matched - car_receipts),
         "parsed_filings_with_fields": populated,
         "parsed_status_counts": dict(Counter(row["parse_status"] for row in parsed.records.values())),
         "parsed_groups": len({row["group_code"] for row in parsed.records.values()}),
