@@ -92,7 +92,7 @@ def style_fig(fig, **layout):
 
 # 거래일 구간 → 쉬운 말. 연구용 표기([0,+1] 등)는 '숫자 자세히 보기'에만 둔다
 WIN_WORDS = {"[0,+1]": "공시 당일~다음 날", "[-1,+1]": "공시 전날~다음 날",
-             "[0,+5]": "공시 후 일주일", "[-5,+5]": "공시 앞뒤 일주일"}
+             "[0,+5]": "공시 후 일주일", "[-5,+5]": "공시 앞뒤 일주일", "[0,+20]": "공시 후 한 달"}
 MAIN_WINDOW = "[0,+1]"
 FLAT = 0.005            # 가운데 값이 ±0.5% 안이면 '코스피와 비슷'이라고 말한다(표시 규칙, 계산 아님)
 
@@ -934,6 +934,9 @@ def _landing() -> None:
 def _fetch_once() -> str | None:
     """최종 자료가 없으면 fetch_final_data(공개 드라이브)로 한 번 받는다 — 시연용 공개 서버에서 로컬처럼 쓰려고.
     받은 뒤에도 없으면 원래 안내 문구를 돌려준다. 서버가 다시 켜지기 전까지 한 번만 돈다."""
+    import os
+    if os.environ.get("CI"):                     # GitHub Actions 테스트에서는 내려받지 않는다(테스트는 자체 표본 자료를 쓴다)
+        return A.readiness()
     try:
         import fetch_final_data as F
         for item in F.REQUIRED_FILES:

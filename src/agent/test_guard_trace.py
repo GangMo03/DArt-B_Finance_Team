@@ -210,6 +210,10 @@ class WithData(unittest.TestCase):
         self.assertEqual(A.split_asks("삼성전자와 하이닉스 자사주 매입 반응 비교"),
                          ["삼성전자 자사주 매입 반응 비교", "SK하이닉스 자사주 매입 반응 비교"])
         self.assertEqual(A.split_asks("현대차 실적 발표 뒤 주가 어땠어? 그리고 기아는?")[1], "기아 실적 발표 뒤 주가 어땠어?")
+        for q, w in (("배당 공시 뒤 1달 동안 주가", "[0,+20]"), ("잠정실적 공시 뒤 1주일 동안 주가는?", "[0,+5]"),
+                     ("공급계약 공시 뒤 주가가 어땠어?", A.DEFAULT_WINDOW)):
+            self.assertEqual(A.answer(q, use_llm=False).stats["final_result"]["window"], w, q)   # 말로 적은 기간
+        self.assertIn("영업이익", A.answer("삼성전자 1분기 실적 내용", use_llm=False).text)             # 실적은 첫 줄에 숫자
         lg = A.answer("LG화학 2025년 3분기 실적 공시 내용", use_llm=False)
         self.assertEqual(lg.evidence[0]["rcept_dt"], "2025-10-31")                       # 3분기 '실적', 접수는 10월
 

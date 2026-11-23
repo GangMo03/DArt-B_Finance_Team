@@ -572,7 +572,8 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
     by_field = Counter(row["field_id"] for row in headline)
     simple = [r for r in headline if by_field[r["field_id"]] == 1]
     short = [f"{r['항목']} {r['값']}" for r in simple if len(r["값"]) <= 45][:3]
-    if fields and not short:
+    if not short and (fields or case.get("group") in {"실적", "잠정실적", "손익구조 변경"} or
+                      any(r["field_id"] in {"sales", "operating_profit"} for r in headline)):
         # 실적처럼 한 항목에 기간·비교 기준이 여럿이면 '이번 기간(해당 기간)' 값을 대표로, 전년 동기 대비 증감을 괄호로
         for fid in [f for f in dict.fromkeys(r["field_id"] for r in headline) if by_field[f] > 1][:2]:
             rows_f = [r for r in headline if r["field_id"] == fid]
@@ -1138,7 +1139,17 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         title = catalog.iloc[0]["title"]
     if period:
         title = f"{title} · {period.label}"
-    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), DEFAULT_WINDOW)
+    window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), None)
+    if window is None:                         # '1달 동안', '일주일 뒤'처럼 말로 적은 기간 → 같은 뜻의 사건창
+        for pattern, w in ((r"앞뒤\s*(?:일주일|1\s*주|5\s*(?:거래)?일)", "[-5,+5]"),
+                           (r"1\s*달|한\s*달|1\s*개월|한\s*개월|20\s*거래일", "[0,+20]"),
+                           (r"일주일|1\s*주(?:일)?\s*(?:동안|뒤|후|간)|한\s*주|5\s*거래일", "[0,+5]"),
+                           (r"전날부터|하루\s*전부터", "[-1,+1]")):
+            if w in WINDOWS and re.search(pattern, q):
+                window = w
+                _t("규칙", f"말로 적은 기간 → 사건창 {w}")
+                break
+    window = window or DEFAULT_WINDOW
     if re.search(r"\[[^\]]+,\s*[+-]?\d+\]", q) and not any(w in re.sub(r"\s+", "", q) for w in WINDOWS):
         return Answer("확인불가", f"최종 자료에서 제공하는 구간 중 선택해 주세요. {' · '.join(WINDOWS)}")
 
