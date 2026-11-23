@@ -1,63 +1,136 @@
+/* 화면 — 2026-11-23 시안(라이트 · 다크). 색 변수(--bg·--surface·--ink·--brand·--up·--down …)는 app.py의
+   PALETTES에서 모드별로 :root에 넣는다. 초록(브랜드)은 버튼·로고·강조에만, 빨강(▲)·파랑(▼)은 '코스피 대비' 숫자에만 */
 html, body, .stApp, button, input, textarea {
-  font-family: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  font-family: 'Pretendard', 'Pretendard Variable', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  letter-spacing: -0.01em;
 }
-.stApp { background: #eaf0ef; color: #112826; }
-[data-testid='stHeader'] { background: #eaf0ef; }
-[data-testid='stMainBlockContainer'] { max-width: 1120px; padding: 3.9rem 2.2rem 2rem; }
-[data-testid='stSidebar'] { background: #f6f9f8; }
-[data-testid='stChatMessage'] {
-  border: 1px solid #d5e0dd; border-radius: 18px; padding: 1.1rem 1.2rem;
-  background: #f9fbfa;
+.stApp {
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px),
+    radial-gradient(60% 40% at 12% 0%, var(--brand-soft), transparent 70%);
+  background-size: 22px 22px, 100% 100%;
+  background-attachment: fixed;
 }
-[data-testid='stChatMessageContent'] { min-width: 0; }
-[data-testid='stChatMessage']:has([data-testid='stChatMessageAvatarUser']) {
-  padding: .8rem 1.1rem; background: #dceae5; border-color: #d4e3de;
-}
-[data-testid='stBottomBlockContainer'] { max-width: 1120px; }
-[data-testid='stChatInput'] { border-radius: 16px; box-shadow: 0 5px 18px rgba(25,55,50,.08); }
-.gs-hero {
-  display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 24px; align-items: end;
-  padding: clamp(24px, 4.6vw, 54px); border-radius: 24px; color: #f4fbf8;
-  background-color: #0e2929;
-  background-image: radial-gradient(ellipse at 100% 5%, #256254 0%, transparent 64%),
-    linear-gradient(120deg, #102b2a, #10222e 78%);
-  box-shadow: 0 10px 26px rgba(19, 46, 43, .16);
-}
-.gs-hero h1 { color: #f4fbf8; font-size: clamp(2.2rem, 5vw, 3.9rem); margin: .1rem 0 .45rem; padding: 0; line-height: 1.15; letter-spacing: -.055em; }
-.gs-hero p { color: #d5e7e2; margin: 0; max-width: 36ch; line-height: 1.65; word-break: keep-all; }
-.gs-hero .gs-period { margin-top: .95rem; color: #a8d5c5; font-size: .82rem; }
-.gs-map { border-top: 1px solid #639585; display: grid; gap: 0; }
-.gs-map div { border-bottom: 1px solid #527a70; padding: .58rem 0; color: #eaf4ee; font-size: .92rem; }
-.gs-map div + div::before { content: '↓'; margin-right: .55rem; color: #a9e0c1; }
-.gs-brand { font-size: 1.35rem; font-weight: 850; color: #143d35; letter-spacing: -.045em; margin: 0; padding: 0 0 .15rem; }
-.gs-label { font-size: .78rem; font-weight: 760; color: #286d5c; margin: 10px 0 1px; }
-.gs-title, .stMarkdown h3.gs-title { padding: 0; font-size: 1.24rem; font-weight: 820; color: #112826; margin: 0 0 3px; overflow-wrap: anywhere; }
-.gs-meta { font-size: .8rem; color: #4a625e; margin: 0 0 .3rem; }
-.gs-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; }
-.gs-summary { white-space: pre-line; font-size: 1.02rem; line-height: 1.65; color: #173f34; border-left: 4px solid #3d9174;
-  border-radius: 0 12px 12px 0; background: #e6f2eb; padding: .8rem 1rem; }
-.gs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(148px, 100%), 1fr)); gap: 10px; margin: 3px 0 6px; }
-.gs-card { background: #fff; border: 1px solid #d7e2dd; border-radius: 14px; padding: .8rem .95rem; min-width: 0; }
-.gs-card .lab { font-size: .77rem; font-weight: 660; color: #4a625e; }
-.gs-card .val { overflow-wrap: anywhere; font-size: clamp(1.12rem, 3vw, 1.54rem); font-weight: 850; line-height: 1.25; }
-.gs-card .sub { font-size: .77rem; color: #4a625e; margin-top: .2rem; }
-.gs-bar { position: relative; height: 6px; margin: 9px 0 3px; border-radius: 3px; background: linear-gradient(90deg, #e0e9e3 0 75%, #f5dad5 75%); }
-.gs-bar span { position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 3px; background: #173c32; }
-.gs-bar-lab { display: flex; justify-content: space-between; font-size: .67rem; color: #4a625e; }
-.gs-term { font-size: .9rem; color: #21493c; background: #edf5ef; border-radius: 12px; padding: .7rem .9rem; }
-.gs-foot { font-size: .72rem; color: #4a625e; text-align: center; margin: 2px 0; }
-[data-testid='stButton'] button { justify-content: flex-start; padding: .7rem .85rem; min-height: 2.8rem; border-radius: 12px; }
+.stApp p, .stApp li, .stApp label, [data-testid='stMarkdownContainer'] { color: inherit; }
+[data-testid='stCaptionContainer'], [data-testid='stCaptionContainer'] p { color: var(--sub) !important; }
+[data-testid='stHeader'] { background: transparent; }
+[data-testid='stMainBlockContainer'] { max-width: 960px; padding: 2.2rem 1.4rem 2rem; }
+[data-testid='stBottom'], [data-testid='stBottom'] > div, [data-testid='stBottomBlockContainer'] { background: var(--bg); }
+[data-testid='stBottomBlockContainer'] { max-width: 960px; }
+[data-testid='stSidebar'] { background: var(--surface); border-right: 1px solid var(--line); }
+[data-testid='stSidebar'] p, [data-testid='stSidebar'] li, [data-testid='stSidebar'] label { color: var(--ink); }
+[data-testid='stChatInput'] { border-radius: 18px; border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .08); }
+[data-testid='stChatInput']:focus-within { border-color: var(--brand); }
+[data-testid='stChatInput'] textarea { color: var(--ink); }
+[data-testid='stChatInput'] textarea::placeholder { color: var(--muted); }
+[data-testid='stChatInputSubmitButton'] { background: var(--brand) !important; border-radius: 12px; }
+[data-testid='stChatInputSubmitButton'] svg { color: #fff !important; fill: #fff; }
+[data-testid='stVerticalBlockBorderWrapper'] { background: var(--surface); border-color: var(--line) !important; border-radius: 18px; }
+
+/* 맨 위 막대 */
+.gs-topbrand { display: flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.05rem; color: var(--ink); }
+.gs-logo { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 16px;
+  color: #fff; background: linear-gradient(145deg, #57C493, #2E8B64); box-shadow: 0 6px 18px rgba(47, 158, 110, .28); flex: none; }
+.gs-logo.sm { width: 30px; height: 30px; border-radius: 9px; box-shadow: none; }
+.gs-logo.sm svg { width: 17px; height: 17px; }
+
+/* 첫 화면 */
+.gs-hero { padding: 2.2rem 0 .6rem; }
+.gs-pill { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: .35rem .9rem; font-size: .84rem; color: var(--sub); }
+.gs-pill span { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.gs-titlerow { display: flex; align-items: center; gap: 1rem; margin: 1.1rem 0 .7rem; }
+.gs-titlerow h1 { font-size: clamp(2.2rem, 5vw, 3.1rem); font-weight: 850; letter-spacing: -.045em; margin: 0; padding: 0; color: var(--ink); }
+.gs-subtitle { font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 700; color: var(--brand); letter-spacing: -.02em;
+  margin: -.2rem 0 .55rem; word-break: keep-all; }
+.gs-hero p { color: var(--sub); font-size: 1.08rem; line-height: 1.65; margin: 0 0 1.4rem; word-break: keep-all; }
+.gs-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.gs-stepcard { display: flex; align-items: center; gap: .85rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 1rem 1.1rem; }
+.gs-stepcard i { font-style: normal; font-weight: 800; font-size: .86rem; color: var(--brand); background: var(--brand-soft);
+  width: 2.3rem; height: 2.3rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.gs-stepcard small { display: block; font-size: .78rem; color: var(--muted); }
+.gs-stepcard b { font-size: .98rem; color: var(--ink); word-break: keep-all; }
+.gs-chiphead { display: flex; justify-content: space-between; margin: 1.8rem 0 .5rem; font-size: .88rem; color: var(--sub); }
+.gs-chiphead span:last-child { color: var(--muted); font-size: .8rem; }
+.st-key-chips { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: .6rem !important; }
+.st-key-chips > div { width: auto !important; flex: none !important; }
+.st-key-chips button { border-radius: 999px !important; padding: .55rem 1.05rem !important; min-height: 0 !important; }
+.gs-h4 { font-weight: 750; font-size: 1rem; color: var(--ink); margin: 1.1rem 0 .45rem; }
+
+/* 대화 */
+.gs-q { display: flex; justify-content: flex-end; margin: 1.2rem 0 .5rem; }
+.gs-q span { background: var(--brand); color: #fff; border-radius: 18px 18px 4px 18px; padding: .6rem 1rem;
+  max-width: 80%; line-height: 1.5; word-break: keep-all; }
+.gs-answer { font-size: 1.14rem; font-weight: 700; line-height: 1.6; color: var(--ink); margin: .1rem 0 .8rem; word-break: keep-all; }
+.gs-term-title { font-size: .85rem; font-weight: 700; color: var(--brand); margin-bottom: .2rem; }
+.gs-subject { font-size: 1rem; font-weight: 700; color: var(--ink); margin: .6rem 0 0; overflow-wrap: anywhere; }
+.gs-meta { font-size: .8rem; color: var(--muted); margin: 0 0 .4rem; }
+.gs-note { font-size: .86rem; color: var(--sub); background: var(--surface2); border-radius: 12px; padding: .6rem .85rem;
+  margin: .45rem 0; line-height: 1.55; word-break: keep-all; }
+.gs-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: .55rem; margin: .4rem 0 .6rem; }
+.gs-stat { border: 1px solid var(--line); border-radius: 14px; padding: .75rem .9rem; background: var(--surface); min-width: 0; }
+.gs-stat .lab { font-size: .8rem; color: var(--sub); font-weight: 600; }
+.gs-stat .val { font-size: clamp(1.2rem, 3vw, 1.55rem); font-weight: 800; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.gs-stat .sub { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+.gs-stat.up { background: var(--up-soft); border-color: transparent; } .gs-stat.up .val { color: var(--up); }
+.gs-stat.down { background: var(--down-soft); border-color: transparent; } .gs-stat.down .val { color: var(--down); }
+.gs-split { display: flex; height: 28px; border-radius: 10px; overflow: hidden; margin: .5rem 0 .2rem; font-size: .8rem; font-weight: 700; color: #fff; }
+.gs-split .u { background: var(--up); display: flex; align-items: center; padding-left: .6rem; white-space: nowrap; }
+.gs-split .d { background: var(--down); display: flex; align-items: center; justify-content: flex-end; padding-right: .6rem; white-space: nowrap; }
+.gs-split-lab { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); margin-bottom: .3rem; }
+.gs-facts { border: 1px solid var(--line); border-radius: 14px; padding: .4rem .9rem; margin: .5rem 0; background: var(--surface); }
+.gs-facts div { padding: .45rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; color: var(--ink); }
+.gs-facts div:last-child { border-bottom: 0; }
+.gs-facts b { display: inline-block; min-width: 8ch; color: var(--sub); font-weight: 600; margin-right: .6rem; }
+.gs-facts span { color: var(--muted); font-size: .8rem; }
+.gs-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; color: var(--sub); }
+.gs-refuse { background: var(--warn-bg); border-radius: 14px; padding: .85rem 1rem; color: var(--warn-ink); line-height: 1.55; }
+.gs-refuse b { display: block; margin-bottom: .2rem; }
+.gs-foot { font-size: .72rem; color: var(--muted); text-align: center; margin: .3rem 0; }
+.gs-trace div { font-size: .82rem; color: var(--sub); padding: .3rem 0; border-bottom: 1px dashed var(--line); }
+.gs-trace div:last-child { border-bottom: 0; }
+.gs-trace b { display: inline-block; min-width: 9ch; color: var(--ink); margin-right: .5rem; }
+
+/* 버튼·펼침·모드 전환 */
+[data-testid='stButton'] button { justify-content: flex-start; padding: .6rem .85rem; min-height: 2.6rem; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+[data-testid='stButton'] button:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
+[data-testid='stButton'] button > div { justify-content: flex-start; width: 100%; }
 [data-testid='stButton'] button p { text-align: left; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-[data-testid='stExpander'] { background: #f8fbfa; border-radius: 12px; }
+[data-testid='stExpander'] details { border-radius: 12px; border-color: var(--line); background: var(--surface); }
+[data-testid='stExpander'] summary, [data-testid='stExpander'] summary p { color: var(--sub); font-size: .88rem; }
+[data-testid='stExpander'] summary:hover p { color: var(--brand); }
+.st-key-modebox { display: flex; justify-content: flex-end; }
+.st-key-modebox [data-testid='stButtonGroup'] { justify-content: flex-end; }
+[data-testid='stButtonGroup'] button { background: var(--surface); color: var(--sub); border-color: var(--line); }
+[data-testid='stButtonGroup'] button[aria-checked='true'] { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
+a { color: var(--brand) !important; }
+
 @media (max-width: 680px) {
-  [data-testid='stMainBlockContainer'] { padding: 3.45rem .9rem 1.6rem; }
-  [data-testid='stChatMessage'] { padding: .7rem .55rem; }
-  .gs-hero { grid-template-columns: 1fr; gap: 14px; padding: 1.3rem; border-radius: 17px; }
-  .gs-map { gap: .4rem; grid-template-columns: 1fr 1fr 1fr; padding-top: .48rem; }
-  .gs-map div { border-bottom: 0; padding: 0; font-size: .72rem; }
-  .gs-map div + div::before { content: '›'; margin-right: .2rem; }
-  .gs-card { padding: .65rem .7rem; }
+  [data-testid='stMainBlockContainer'] { padding: 1.6rem .9rem 1.4rem; }
+  .gs-steps { grid-template-columns: 1fr; }
+  .gs-q span { max-width: 92%; }
+  .gs-logo { width: 46px; height: 46px; }
 }
-.gs-facts { background: #eef5f1; border-radius: 10px; padding: .55rem .8rem; }
-.gs-facts div { padding: .15rem 0; overflow-wrap: anywhere; }
-.gs-facts b { display: inline-block; min-width: 6ch; color: #215b4e; margin-right: .4rem; }
+
+/* ── 모드와 Streamlit 기본 테마가 다를 때(예: PC는 다크, 화면은 라이트) 기본 부품 색을 화면 모드에 맞춘다 ──
+   입력창·펼침 제목·알림 상자는 Streamlit 테마 색을 그대로 써서 글자와 바탕이 같은 색이 되는 일이 있었다(2026-11-23) */
+[data-testid='stChatInput'], [data-testid='stChatInput'] > div, [data-testid='stChatInput'] div:not([data-testid='stChatInputSubmitButton']) {
+  background: var(--surface) !important; }
+[data-testid='stChatInput'] textarea { background: transparent !important; color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important; caret-color: var(--ink); }
+[data-testid='stChatInput'] textarea::placeholder { color: var(--muted) !important; -webkit-text-fill-color: var(--muted) !important; }
+[data-testid='stExpander'] details, [data-testid='stExpander'] summary,
+[data-testid='stExpanderDetails'] { background: var(--surface) !important; color: var(--ink); }
+[data-testid='stExpander'] summary svg, [data-testid='stIconMaterial'] { color: var(--sub) !important; }
+[data-testid='stAlert'], [data-testid='stAlertContainer'] { background: var(--surface2) !important; color: var(--ink) !important; }
+[data-testid='stAlert'] p, [data-testid='stAlertContainer'] p { color: var(--ink) !important; }
+[data-testid='stCode'] pre, [data-testid='stCode'] code { background: var(--surface2) !important; color: var(--ink) !important; }
+[data-testid='stSpinner'] p, [data-testid='stSpinner'] { color: var(--sub) !important; }
+[data-testid='stTooltipIcon'] svg, [data-testid='stSidebarCollapseButton'] svg, [data-testid='stExpandSidebarButton'] svg {
+  color: var(--sub) !important; }
+[data-testid='stWidgetLabel'] p { color: var(--ink) !important; }
+[data-testid='stSidebar'] [data-testid='stMarkdownContainer'] p, [data-testid='stSidebar'] li { color: var(--ink) !important; }

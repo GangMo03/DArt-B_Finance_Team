@@ -47,6 +47,7 @@ jobs:
                    src/agent/test_agent.py \
                    src/agent/test_agent200.py \
                    src/agent/test_interpret.py \
+                   src/agent/test_guard_trace.py \
                    src/agent/test_item_distinctions.py \
                    src/agent/test_financial_evidence.py \
                    src/agent/test_regression_filings.py \
