@@ -907,6 +907,20 @@ def _landing() -> None:
          f'<p>{escape(INTRO)}</p><div class="gs-steps">{steps}</div></div>')
 
 
+@st.cache_resource(show_spinner="처음 한 번, 공시 자료를 내려받고 있어요(1분 안팎)…")
+def _fetch_once() -> str | None:
+    """최종 자료가 없으면 fetch_final_data(공개 드라이브)로 한 번 받는다 — 시연용 공개 서버에서 로컬처럼 쓰려고.
+    받은 뒤에도 없으면 원래 안내 문구를 돌려준다. 서버가 다시 켜지기 전까지 한 번만 돈다."""
+    try:
+        import fetch_final_data as F
+        for item in F.FILES[:2]:
+            F.fetch_locked(item, F.DATA_DIR)
+    except Exception:                                    # noqa: BLE001
+        LOG.exception("최종 자료 자동 내려받기 실패")
+    A.load.cache_clear() if hasattr(A.load, "cache_clear") else None
+    return A.readiness()
+
+
 def _starters() -> None:
     html('<div class="gs-chiphead"><span>질문으로 시작하기</span><span>누르면 바로 물어봐요</span></div>')
     with st.container(key="chips"):
@@ -1024,6 +1038,8 @@ def run() -> None:
 
     if not messages:
         error = A.readiness()
+        if error:
+            error = _fetch_once()                # 배포 서버(Streamlit Cloud 등)는 처음 켤 때 드라이브에서 최종 자료를 받는다
         if error:
             st.info(f"{error} 터미널에서 `{A.COMMAND}`를 실행해 주세요.")
         _starters()
