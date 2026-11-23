@@ -77,7 +77,7 @@ jobs:
             PYTHONPATH=src/apps/dart_eda python -u "$t"
             echo "::endgroup::"
           done
-          # 공시그널 화면(200개 기업 에이전트) — 리포의 research/datasets_200/만으로 돌아 드라이브 데이터가 필요 없다
+          # 공시그널은 최종 자료와 같은 열을 가진 테스트 파일로 검증한다.
           echo "::group::src/apps/disclosure_report/tests/test_app.py"
           python -u src/apps/disclosure_report/tests/test_app.py
           echo "::endgroup::"

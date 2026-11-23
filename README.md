@@ -34,11 +34,7 @@
 
 1. 리포 클론 → `pip install -r requirements.txt`
 2. `.env.example`을 복사해 `.env`를 만들고 키를 채운다 (`.env`는 커밋하지 않음)
-3. 데이터는 구글 드라이브 공유 폴더 `DArtB_공시데이터`를 로컬에 동기화하고 `.env`에 `DARTB_DATA=경로`를 적는다 (5분, 한 번만) — **[docs/드라이브-연결.md](docs/드라이브-연결.md)**
-   ```bash
-   python src/pipeline/setup_data.py init --path "G:/공유 드라이브/DArtB_공시데이터"
-   python src/pipeline/setup_data.py doctor   # 내 설정이 맞는지 점검
-   ```
+3. 공시그널은 `python src/pipeline/fetch_final_data.py`로 최종 자료를 받고 [공시그널 실행 안내](src/apps/disclosure_report/README.md)를 따른다. 과거 연구 재현은 [이전 자료 연결 안내](docs/드라이브-연결.md)를 참고한다.
 4. **훅을 켠다 (한 번만)** — `main` 직접 푸시를 막는다
    ```bash
    git config core.hooksPath .githooks

@@ -93,11 +93,12 @@ def looks_html(resp, first: bytes) -> bool:
     return "text/html" in ctype or head.startswith(b"<!doctype html") or head.startswith(b"<html")
 
 
-def remote_size(fid: str) -> int:
-    """Range 0-0 요청으로 전체 크기를 알아낸다 (본문 1바이트만 받음)."""
-    with open_url(fid, 0, 0, timeout=30) as r:
+def remote_size(fid: str, html_title: str | None = None) -> int:
+    """Range로 전체 크기를 확인한다. HTML 보고서는 앞부분에서 제목도 확인한다."""
+    with open_url(fid, 0, 511 if html_title else 0, timeout=30) as r:
         first = r.read(512)
-        if looks_html(r, first):
+        invalid = html_title.encode() not in first if html_title else looks_html(r, first)
+        if invalid:
             raise ShareError("HTML 응답")
         cr = r.headers.get("Content-Range")  # bytes 0-0/12345
         if cr and "/" in cr and cr.rsplit("/", 1)[1].isdigit():
@@ -140,7 +141,8 @@ def fetch_one(item: dict, dest: Path, retries: int = 4, quiet: bool = False) -> 
     path = dest / item["path"]
     fid = item["id"]
     try:
-        size = remote_size(fid)
+        html_title = item.get("html_title")
+        size = remote_size(fid, html_title) if html_title else remote_size(fid)
     except ShareError:
         return "share", f"{item['path']}: 드라이브가 파일 대신 로그인/권한 페이지를 돌려줌"
     except Exception as e:
@@ -165,7 +167,9 @@ def fetch_one(item: dict, dest: Path, retries: int = 4, quiet: bool = False) -> 
         try:
             with open_url(fid, have if have else 0, None, timeout=120) as r:
                 first = r.read(CHUNK)
-                if looks_html(r, first):
+                start = not have or r.status != 206
+                invalid = (start and html_title.encode() not in first[:512]) if html_title else looks_html(r, first)
+                if invalid:
                     return "share", f"{item['path']}: 드라이브가 파일 대신 HTML을 돌려줌"
                 if have and r.status != 206:  # 이어받기를 서버가 무시 → 처음부터
                     have = 0
