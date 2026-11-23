@@ -180,3 +180,7 @@ a { color: var(--brand) !important; }
 .gs-sec > ul li { font-size: .92rem; color: var(--ink); line-height: 1.6; }
 .gs-sum-stats { margin: .2rem 0 .4rem; }
 .gs-sum-caution li { color: var(--sub) !important; font-size: .87rem !important; }
+.gs-sec-h em { margin-left: .2rem; }
+.gs-sum-raw ul { margin: .3rem 0 0 1.1rem; }
+.gs-sum-raw li { font-size: .85rem; color: var(--sub); line-height: 1.55; }
+.gs-sum-raw summary { margin-top: .15rem; }

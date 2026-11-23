@@ -290,71 +290,94 @@ def _labeled(x: str) -> str:
     return f"<b>{escape(m[1].strip())}</b> {escape(m[2])}" if m and not re.search(r"\d$", m[1].strip()) else escape(x)
 
 
-def _sec(no: str, title: str, inner: str) -> str:
-    return f'<div class="gs-sec"><div class="gs-sec-h"><span>{no}</span>{title}</div>{inner}</div>' if inner else ""
+def _sec(no: str, title: str, plain: str, inner: str) -> str:
+    """칸 제목 + 쉬운 말 질문(예: '배경 및 맥락 · 어떤 공시예요?')."""
+    return (f'<div class="gs-sec"><div class="gs-sec-h"><span>{no}</span>{title}<em>{plain}</em></div>{inner}</div>'
+            if inner else "")
 
 
-def _bullets(xs) -> str:
-    return "<ul>" + "".join(f"<li>{_labeled(x)}</li>" for x in xs) + "</ul>" if xs else ""
+def _bullets(xs, cls: str = "") -> str:
+    return (f'<ul class="{cls}">' if cls else "<ul>") + "".join(f"<li>{_labeled(x)}</li>" for x in xs) + "</ul>" if xs else ""
+
+
+def _more(xs, label: str = "자세히 보기") -> str:
+    return f'<details class="gs-sum-raw"><summary>{label}</summary>{_bullets(xs)}</details>' if xs else ""
+
+
+def _short(x: str, n: int = 60) -> str:
+    x = re.sub(r"\s+", " ", x).strip()
+    if len(x) <= n:
+        return x
+    cut = x[:n]
+    return (cut.rsplit(" ", 1)[0] if " " in cut[n // 2:] else cut).rstrip(" ,·") + "…"
+
+
+def _first_sentence(x: str) -> str:
+    m = re.search(r"^.+?요\.", x or "")
+    return m.group(0) if m else (x or "")
 
 
 def summary_card(stats: dict) -> None:
-    """이 공시는 무슨 내용인가요? — 네 칸으로 정리: ① 배경 및 맥락 ② 핵심 의미 ③ 주가 영향 분석(과거 기록만) ④ 투자자 유의사항.
-    AI 정리(explained)가 있으면 결론·핵심을 그것으로, 없으면 원문 구조로. 숫자는 원문·엑셀 값 그대로."""
+    """이 공시는 무슨 내용인가요? — 네 칸, 칸마다 바로 보이는 건 2~3줄, 나머지는 '자세히 보기'로 접는다.
+    ① 배경 및 맥락 ② 핵심 의미 ③ 주가 영향 분석(지난 기록만) ④ 투자자 유의사항. 숫자는 원문·자료 값 그대로."""
     s = stats.get("filing_summary")
     if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note") or s.get("impact_lines")):
         return
     ex = s.get("explained") or {}
-    one = ex.get("one") or s.get("polished") or s.get("lead") or ""
+    one = ex.get("one") or s.get("polished") or _first_sentence(s.get("lead") or "")
     top = f'<div class="gs-sum-one">{escape(one)}</div>' if one else ""
     if ex or s.get("polished"):
         top += '<span class="gs-badge">AI가 원문을 쉬운 말로 정리 · 숫자는 원문과 대조 통과</span>'
 
     # ① 배경 및 맥락
-    background = _bullets(s.get("background") or [])
+    background = _bullets(s.get("background") or []) + _more(s.get("background_more") or [])
 
-    # ② 핵심 의미 — 숫자 칩 · AI 핵심 · 원문 소제목별 묶음
+    # ② 핵심 의미 — 숫자 칩 · (AI 핵심) · 원문 소제목별 카드(카드마다 3줄, 한 줄 60자까지) · 원문 전체는 접기
     meaning = ""
     facts = s.get("facts") or [{"label": "", "value": x} for x in s.get("points") or []]
     if facts:
         meaning += '<div class="gs-sum-facts">' + "".join(
             f'<div class="gs-fact"><span>{escape(f["label"] or "내용")}</span><b>{escape(f["value"])}</b></div>'
-            for f in facts) + "</div>"
+            for f in facts[:3]) + "</div>"
+    groups = s.get("groups") or []
     if ex.get("items"):
         meaning += '<div class="gs-sum-grid">' + "".join(
-            f'<div class="gs-sum-block"><div class="gs-sum-bt">{i + 1}. {escape(x["title"])}</div>'
-            f'<div class="gs-sum-bx">{escape(x["text"])}</div></div>' for i, x in enumerate(ex["items"])) + "</div>"
-    groups = s.get("groups") or []
-    if groups:
-        if ex.get("items"):
-            meaning += '<div class="gs-sum-sub">원문에 적힌 계획·내용 <span>원문 소제목대로 묶음</span></div>'
+            f'<div class="gs-sum-block"><div class="gs-sum-bt">{escape(x["title"])}</div>'
+            f'<div class="gs-sum-bx">{escape(x["text"])}</div></div>' for x in ex["items"]) + "</div>"
+    elif groups:
         meaning += '<div class="gs-sum-grid">'
-        for g in groups:
+        for g in groups[:3]:
             head = f'<div class="gs-sum-bt">{escape(g["title"])}</div>' if g["title"] else ""
-            meaning += f'<div class="gs-sum-block">{head}{_bullets(g["items"])}</div>'
+            meaning += f'<div class="gs-sum-block">{head}{_bullets([_short(x) for x in g["items"][:3]])}</div>'
         meaning += "</div>"
     elif s.get("details"):
-        meaning += _bullets(s["details"])
-    if not (facts or groups or ex.get("items") or s.get("details")) and s.get("lead") and not one:
-        meaning = escape(s["lead"])
+        meaning += _bullets([_short(x) for x in s["details"][:3]])
+    full = []
+    for g in groups:
+        full += ([f"[{g['title']}]"] if g["title"] else []) + g["items"]
+    full = full or (s.get("details") or [])
+    hidden = (len(groups) > 3 or any(len(g["items"]) > 3 or any(_short(x) != x for x in g["items"][:3]) for g in groups[:3])
+              or (not groups and any(_short(x) != x for x in (s.get("details") or [])[:3]))
+              or len(s.get("details") or []) > 3 or bool(ex.get("items")))
+    if hidden:
+        meaning += _more(full, "원문 내용 전체 보기")
 
-    # ③ 주가 영향 분석 — 과거 기록(엑셀 CAR)과 같은 유형 분포. 예측 아님
+    # ③ 주가 영향 분석 — 숫자 칸 3개 + 두 줄, 나머지는 접기
     impact = ""
     if s.get("impact_stats"):
         impact += '<div class="gs-stats gs-sum-stats">' + "".join(
             stat(x["label"], pct(x["value"]), "코스피 대비", tone_of(x["value"])) for x in s["impact_stats"]) + "</div>"
-    impact += _bullets(s.get("impact_lines") or [])
+    impact += _bullets(s.get("impact_lines") or []) + _more(s.get("impact_more") or [], "숫자 자세히 보기")
 
     # ④ 투자자 유의사항
-    cautions = ""
-    if s.get("cautions"):
-        cautions = '<ul class="gs-sum-caution">' + "".join(f"<li>{escape(x)}</li>" for x in s["cautions"]) + "</ul>"
+    cautions = _bullets(s.get("cautions") or [], "gs-sum-caution") + _more(s.get("cautions_more") or [])
 
-    body = (top + _sec("1", "배경 및 맥락", background) + _sec("2", "핵심 의미", meaning)
-            + _sec("3", "주가 영향 분석 <em>지난 기록</em>", impact) + _sec("4", "투자자 유의사항", cautions))
-    src = "공시 원문의 표·본문과 최종 CAR 자료에서 읽은 값으로 정리했어요. 숫자는 원문·자료 그대로예요."
-    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시는 무슨 내용인가요?</div>{body}'
-         f'<div class="gs-sum-src">{src}</div></div>')
+    body = (top + _sec("1", "배경 및 맥락", "어떤 공시예요?", background)
+            + _sec("2", "핵심 의미", "무슨 내용이에요?", meaning)
+            + _sec("3", "주가 영향 분석", "그때 주가는 어땠어요?", impact)
+            + _sec("4", "투자자 유의사항", "꼭 알아둘 점", cautions))
+    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시, 쉽게 정리하면</div>{body}'
+         f'<div class="gs-sum-src">숫자는 공시 원문과 주가 자료 값 그대로예요.</div></div>')
 
 
 def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None:

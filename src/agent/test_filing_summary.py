@@ -105,23 +105,25 @@ class Summary(unittest.TestCase):
                   "peers": {"n": 110, "median": .003, "lo": -.053, "hi": .070, "positive": .56}, "above": .77,
                   "same_day_others": 2, "next_error": False, "history": {"nth": 2, "last": "2025-01-10"}, "sector": "철강 지주"}
         out = S.sections(summ, impact, group="실적전망·사업계획")
-        self.assertIn("앞으로 무엇에 투자하고", out["background"][0])                 # 유형 뜻
-        self.assertIn("2번째예요 (바로 전은 2025-01-10)", " ".join(out["background"]))
-        lines = " ".join(out["impact_lines"])
-        self.assertIn("코스피보다 3.7% 앞섰어요", lines)
-        self.assertIn("110건", lines)
-        self.assertIn("상위 23%", lines)
+        self.assertEqual(out["background"][0], "회사가 앞으로 무엇에 투자하고 어떤 목표를 세웠는지 시장에 미리 알리는 공시예요.")
+        self.assertIn("공정공시", out["background_more"][0])                        # 둘째 문장부터는 펼쳐 보기
+        self.assertIn("이번이 2번째예요 (직전 2025-01-10)", " ".join(out["background"]))
+        self.assertEqual(out["impact_lines"], ["공시 뒤 이틀, 코스피보다 3.7% 더 올랐어요.",
+                                               "비슷한 공시 110건과 비교하면 많이 더 오른 편이에요 (상위 23%)."])
+        self.assertIn("10건 중 8건이 -5.3% ~ +7.0%", " ".join(out["impact_more"]))
         self.assertEqual([x["value"] for x in out["impact_stats"]], [.0367, .0484, .1937])   # 값은 받은 그대로
+        self.assertTrue(all(len(x) <= 45 for x in out["cautions"]), out["cautions"])     # 바로 보이는 줄은 짧게
         caution = " ".join(out["cautions"])
         self.assertIn("2건 더", caution)
-        self.assertIn("계획·목표", caution)
-        self.assertIn("앞으로 주가가 어떻게 될지는 알려 주지 않아요", caution)
-        self.assertNotRegex(lines + " ".join(out["background"]), BANNED)
+        self.assertIn("계획이에요", caution)
+        self.assertIn("앞으로의 주가는 알려 주지 않아요", caution)
+        self.assertNotRegex(" ".join(out["impact_lines"] + out["background"]), BANNED)
 
     def test_주가_자료가_없어도_유의사항은_나온다(self):
         out = S.sections({"lead": "", "words": [], "why": [], "reply": [], "note": ""}, None)
         self.assertEqual(out["impact_lines"], [])
-        self.assertTrue(any("투자 판단" in x for x in out["cautions"]))
+        self.assertTrue(any("투자 판단" in x for x in out["cautions_more"]))
+        self.assertIn("지난 기록이에요. 앞으로의 주가는 알려 주지 않아요.", out["cautions"])
 
     def test_원문_항목_쪼개기와_상투문구_제외(self):
         got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
