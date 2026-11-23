@@ -115,3 +115,22 @@ a { color: var(--brand) !important; }
   .gs-q span { max-width: 92%; }
   .gs-logo { width: 46px; height: 46px; }
 }
+
+/* ── 모드와 Streamlit 기본 테마가 다를 때(예: PC는 다크, 화면은 라이트) 기본 부품 색을 화면 모드에 맞춘다 ──
+   입력창·펼침 제목·알림 상자는 Streamlit 테마 색을 그대로 써서 글자와 바탕이 같은 색이 되는 일이 있었다(2026-11-23) */
+[data-testid='stChatInput'], [data-testid='stChatInput'] > div, [data-testid='stChatInput'] div:not([data-testid='stChatInputSubmitButton']) {
+  background: var(--surface) !important; }
+[data-testid='stChatInput'] textarea { background: transparent !important; color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important; caret-color: var(--ink); }
+[data-testid='stChatInput'] textarea::placeholder { color: var(--muted) !important; -webkit-text-fill-color: var(--muted) !important; }
+[data-testid='stExpander'] details, [data-testid='stExpander'] summary,
+[data-testid='stExpanderDetails'] { background: var(--surface) !important; color: var(--ink); }
+[data-testid='stExpander'] summary svg, [data-testid='stIconMaterial'] { color: var(--sub) !important; }
+[data-testid='stAlert'], [data-testid='stAlertContainer'] { background: var(--surface2) !important; color: var(--ink) !important; }
+[data-testid='stAlert'] p, [data-testid='stAlertContainer'] p { color: var(--ink) !important; }
+[data-testid='stCode'] pre, [data-testid='stCode'] code { background: var(--surface2) !important; color: var(--ink) !important; }
+[data-testid='stSpinner'] p, [data-testid='stSpinner'] { color: var(--sub) !important; }
+[data-testid='stTooltipIcon'] svg, [data-testid='stSidebarCollapseButton'] svg, [data-testid='stExpandSidebarButton'] svg {
+  color: var(--sub) !important; }
+[data-testid='stWidgetLabel'] p { color: var(--ink) !important; }
+[data-testid='stSidebar'] [data-testid='stMarkdownContainer'] p, [data-testid='stSidebar'] li { color: var(--ink) !important; }
