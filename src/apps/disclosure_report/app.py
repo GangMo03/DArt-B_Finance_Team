@@ -63,7 +63,7 @@ PALETTES = {
               "grid": "#EEF0F3", "dot": "#DDE2E8", "warn_bg": "#FFF7E6", "warn_ink": "#7A4B00"},
     "dark": {"bg": "#0B1120", "surface": "#111A2B", "surface2": "#0F1727", "line": "#1F2A3D", "ink": "#E7ECF3",
              "sub": "#A6B1C2", "muted": "#6B778C", "brand": "#3DBE85", "brand_soft": "rgba(61,190,133,.14)",
-             "up": "#FF6370", "up_soft": "rgba(255,99,112,.13)", "down": "#5B9BFF", "down_soft": "rgba(91,155,255,.13)",
+             "up": "#F0525F", "up_soft": "rgba(240,82,95,.14)", "down": "#4A8BF5", "down_soft": "rgba(74,139,245,.14)",
              "grid": "#1C2638", "dot": "#162033", "warn_bg": "rgba(255,183,77,.12)", "warn_ink": "#FFCF8A"},
 }
 CSS = (HERE / "workspace.css").read_text(encoding="utf-8")
@@ -152,6 +152,157 @@ def split_bar(up_share: float) -> None:
     html(f'<div class="gs-split" role="img" aria-label="코스피보다 앞섬 {up}%, 뒤처짐 {100 - up}%">'
          f'<div class="u" style="width:{up}%">{up}%</div><div class="d" style="width:{100 - up}%">{100 - up}%</div></div>'
          '<div class="gs-split-lab"><span>▲ 코스피보다 앞섬</span><span>뒤처짐 ▼</span></div>')
+
+
+# ── 그림(데이터에서 바로) ─────────────────────────────────────────────────────────
+# 색은 두 가지뿐: 빨강 = 코스피보다 앞섬, 파랑 = 뒤처짐(검증: dataviz validate_palette, 라이트·다크 모두 통과).
+# 그 밖의 선·띠는 글자색·회색(중립). 그림마다 무엇을 읽으면 되는지 한 줄을 붙인다.
+def waffle(up_share: float, n: int) -> None:
+    """100칸 점 그림 — '같은 공시 100건이라면 몇 건이 코스피보다 앞섰나'. 비율을 가장 직관적으로."""
+    up = round(up_share * 100)
+    cells = "".join(f'<i class="{"u" if i < up else "d"}"></i>' for i in range(100))
+    html(f'<div class="gs-waffle-wrap"><div class="gs-waffle" role="img" aria-label="100건 중 {up}건 앞섬, {100 - up}건 뒤처짐">'
+         f'{cells}</div><div class="gs-waffle-txt"><b>같은 공시 100건이라면</b>'
+         f'<span class="up">▲ {up}건</span>은 코스피보다 앞섰고<br><span class="down">▼ {100 - up}건</span>은 뒤처졌어요.'
+         f'<small>실제 사례 {n:,}건을 100건으로 맞춘 비율이에요.</small></div></div>')
+
+
+def path_chart(path: list[dict], key: str) -> None:
+    """시간이 지나며 — 가운데 값 선과 절반의 공시가 들어간 범위(25~75%) 띠. 반응이 이어졌는지 사라졌는지를 본다."""
+    import plotly.graph_objects as go
+    x = [p["label"] for p in path]
+    med = [p["median"] * 100 for p in path]
+    fig = go.Figure()
+    fig.add_scatter(x=x, y=[p["q75"] * 100 for p in path], mode="lines", line=dict(width=0), hoverinfo="skip", showlegend=False)
+    fig.add_scatter(x=x, y=[p["q25"] * 100 for p in path], mode="lines", line=dict(width=0), fill="tonexty",
+                    fillcolor=P("grid") if mode() == "light" else "rgba(166,177,194,.16)", hoverinfo="skip",
+                    name="절반의 공시가 들어간 범위")
+    fig.add_scatter(x=x, y=med, mode="lines+markers+text", name="가운데 값",
+                    line=dict(color=P("ink"), width=2),
+                    marker=dict(size=10, color=[P("up") if v > .05 else P("down") if v < -.05 else P("muted") for v in med],
+                                line=dict(color=P("surface"), width=2)),
+                    text=["" if p["n"] is None else f"{v:+.1f}%" for p, v in zip(path, med)], textposition="top center",
+                    textfont=dict(color=P("ink"), size=12),
+                    customdata=[[p["n"] or 0, (p.get("positive") or 0) * 100,
+                                 p["q25"] * 100, p["q75"] * 100] for p in path],
+                    hovertemplate="%{x}<br>가운데 %{y:+.1f}% · 범위 %{customdata[2]:+.1f}~%{customdata[3]:+.1f}%"
+                                  "<br>앞선 비율 %{customdata[1]:.0f}% · %{customdata[0]}건<extra></extra>")
+    fig.add_hline(y=0, line_dash="dot", line_width=1, line_color=P("muted"))
+    style_fig(fig, height=250, showlegend=True, legend=dict(orientation="h", y=1.18, x=0),
+              yaxis_title="코스피 대비 (%)", hovermode="x unified")
+    st.plotly_chart(fig, width="stretch", key=key, alt="공시 뒤 시간이 지나며 코스피 대비 반응의 가운데 값과 범위")
+
+
+def year_chart(by_year: list[dict], key: str) -> None:
+    """연도별 — 막대 대신 점과 막대기(롤리팝): 해마다 가운데 값이 어느 쪽이었는지, 앞선 비율은 몇 %였는지."""
+    import plotly.graph_objects as go
+    years = [str(r["year"]) for r in by_year]
+    vals = [r["median"] * 100 for r in by_year]
+    colors = [P("muted") if abs(v) < .05 else P("up") if v > 0 else P("down") for v in vals]   # ±0.05%p 안은 '거의 0' 회색
+    fig = go.Figure()
+    for y, v, c in zip(years, vals, colors):
+        fig.add_scatter(x=[y, y], y=[0, v], mode="lines", line=dict(color=c, width=3), hoverinfo="skip", showlegend=False)
+    fig.add_scatter(x=years, y=vals, mode="markers+text", showlegend=False,
+                    marker=dict(size=14, color=colors, line=dict(color=P("surface"), width=2)),
+                    text=[f"{(0.0 if abs(v) < .05 else v):+.1f}%<br><span style='font-size:10px'>앞섬 {r['positive'] * 100:.0f}% · {r['n']}건</span>"
+                          for v, r in zip(vals, by_year)],
+                    textposition=["top center" if v >= 0 else "bottom center" for v in vals], textfont=dict(color=P("ink")),
+                    customdata=[[r["n"], r["positive"] * 100] for r in by_year],
+                    hovertemplate="%{x}년 · 가운데 %{y:+.2f}%<br>앞선 비율 %{customdata[1]:.0f}% · %{customdata[0]}건<extra></extra>")
+    fig.add_hline(y=0, line_width=1, line_color=P("muted"))
+    span = max(abs(v) for v in vals) or 1
+    style_fig(fig, height=250, yaxis_title="가운데 값 (%)", yaxis_range=[-span * 1.9, span * 1.9])
+    st.plotly_chart(fig, width="stretch", key=key, alt="연도별 같은 공시의 코스피 대비 가운데 값")
+
+
+def timeline_chart(points: list[dict], corp: str, key: str) -> None:
+    """이 기업 공시 뒤 반응의 타임라인 — 점 하나가 공시 하나. 위(빨강) = 코스피보다 앞섬, 아래(파랑) = 뒤처짐."""
+    import plotly.graph_objects as go
+    ys = [p["car"] * 100 for p in points]
+    fig = go.Figure(go.Scatter(
+        x=[p["date"] for p in points], y=ys, mode="markers",
+        marker=dict(size=[13 if i == len(points) - 1 else 9 for i in range(len(points))],
+                    color=[P("up") if v > 0 else P("down") for v in ys], line=dict(color=P("surface"), width=1.5)),
+        customdata=[[p["title"], p["label"]] for p in points],
+        hovertemplate="%{x}<br>%{customdata[0]}<br>%{customdata[1]} · 코스피 대비 %{y:+.1f}%<extra></extra>"))
+    fig.add_hline(y=0, line_width=1, line_color=P("muted"))
+    last = points[-1]
+    fig.add_annotation(x=last["date"], y=last["car"] * 100, text="가장 최근", showarrow=True, arrowhead=0, ax=0, ay=-28,
+                       font=dict(color=P("ink"), size=11), arrowcolor=P("muted"))
+    style_fig(fig, height=240, yaxis_title="코스피 대비 (%)", showlegend=False)
+    st.plotly_chart(fig, width="stretch", key=key, alt=f"{corp} 공시 뒤 이틀 반응 타임라인")
+
+
+def range_strip(r: dict) -> str:
+    """이번 공시가 비슷한 공시들 사이 어디쯤인지 — 회색 띠 = 10건 중 8건의 범위, 세로 눈금 = 가운데, 점 = 이번 공시.
+    범위 밖이면 끝에 붙이고 화살표로 표시한다(값은 글자로 그대로)."""
+    lo, hi = r["lo"] * 100, r["hi"] * 100
+    span_lo, span_hi = min(lo, r["own"] * 100, 0) - 1, max(hi, r["own"] * 100, 0) + 1
+    span_lo, span_hi = max(span_lo, lo - (hi - lo) * .6), min(span_hi, hi + (hi - lo) * .6)
+    if span_hi - span_lo < 1:                  # 사례 값이 모두 같으면 범위가 0 — 최소 폭 1%p로
+        mid = (span_hi + span_lo) / 2
+        span_lo, span_hi = mid - .5, mid + .5
+
+    def at(v):
+        return max(0.0, min(100.0, (v - span_lo) / (span_hi - span_lo) * 100))
+    own = r["own"] * 100
+    clipped = "◀ " if own < span_lo else " ▶" if own > span_hi else ""
+    tone = "up" if own > 0 else "down"
+    return (f'<div class="gs-range" role="img" aria-label="비슷한 공시 {r["n"]}건 중 이번 공시 위치">'
+            f'<div class="gs-range-track"><span class="band" style="left:{at(lo):.1f}%;width:{at(hi) - at(lo):.1f}%"></span>'
+            f'<span class="zero" style="left:{at(0):.1f}%"></span><span class="med" style="left:{at(r["median"] * 100):.1f}%"></span>'
+            f'<span class="dot {tone}" style="left:{at(own):.1f}%"></span></div>'
+            f'<div class="gs-range-lab"><span>{lo:+.1f}%</span><span class="own {tone}">이번 공시 {own:+.1f}%{clipped}</span>'
+            f'<span>{hi:+.1f}%</span></div>'
+            f'<div class="gs-range-cap">회색 띠 = 같은 ‘{escape(r["label"])}’ 공시 {r["n"]:,}건 중 10건 중 8건의 범위 · '
+            f'세로 눈금 = 가운데 값 · 점선 = 코스피와 같음(0)</div></div>')
+
+
+def position_bars(latest: list[dict]) -> str:
+    """재무비율 6개의 200개 기업 중 위치 — 오른쪽일수록 위험 신호가 낮은 쪽(위험 백분위를 뒤집어 표시)."""
+    rows = []
+    for x in latest:
+        if x.get("risk") is None:
+            continue
+        safe = 100 - x["risk"]
+        rows.append(f'<div class="gs-pos-row"><div class="gs-pos-name">{escape(x["name"])}<small>'
+                    f'{"—" if x["value"] is None else format(x["value"], ",.1f") + "%"}</small></div>'
+                    f'<div class="gs-pos-track"><span class="mid"></span><span class="dot" style="left:{safe:.0f}%"></span></div>'
+                    f'<div class="gs-pos-lv">{escape(x["level"])}</div></div>')
+    if not rows:
+        return ""
+    return ('<div class="gs-pos"><div class="gs-pos-head"><span></span><span>◀ 위험 신호 높은 쪽</span>'
+            '<span>200개 기업 중 위치</span><span>위험 신호 낮은 쪽 ▶</span><span></span></div>' + "".join(rows) + "</div>")
+
+
+def trend_small_multiples(latest: list[dict], key: str) -> None:
+    """비율마다 작은 선 그림 — 기간이 지나며 오르내렸는지. 선은 중립색, 마지막 점만 크게."""
+    import plotly.graph_objects as go
+    from plotly.subplots import make_subplots
+    items = [x for x in latest if len([v for _, v in x.get("trend") or [] if v is not None]) >= 2]
+    if not items:
+        return
+    cols = 3
+    rows_n = (len(items) + cols - 1) // cols
+    fig = make_subplots(rows=rows_n, cols=cols, subplot_titles=[f"{x['name']} ({x['better']} 좋음)" for x in items],
+                        vertical_spacing=.22, horizontal_spacing=.08)
+    for i, x in enumerate(items):
+        labels = [re.sub(r"^20(\d\d)년\s*", r"'\1 ", lab) for lab, _ in x["trend"]]     # '2026년 상반기' → "'26 상반기"
+        vals = [v for _, v in x["trend"]]
+        known = [v for v in vals if v is not None]
+        pad = (max(known) - min(known)) * .25 or 1
+        fig.update_yaxes(range=[min(known) - pad, max(known) + pad * 1.6], row=i // cols + 1, col=i % cols + 1)
+        fig.add_scatter(x=labels, y=vals, mode="lines+markers+text", row=i // cols + 1, col=i % cols + 1,
+                        line=dict(color=P("sub"), width=2), showlegend=False,
+                        marker=dict(size=[6] * (len(vals) - 1) + [11], color=[P("muted")] * (len(vals) - 1) + [P("ink")]),
+                        text=[""] * (len(vals) - 1) + [f"{vals[-1]:,.1f}%"], textposition="top center",
+                        textfont=dict(color=P("ink"), size=11),
+                        hovertemplate="%{x} · %{y:,.1f}%<extra>" + x["name"] + "</extra>")
+    style_fig(fig, height=210 * rows_n)
+    fig.update_annotations(font=dict(size=12, color=P("ink")))
+    fig.update_xaxes(tickfont=dict(size=10), showgrid=False, tickangle=0)
+    fig.update_yaxes(tickfont=dict(size=10), ticksuffix="%")
+    st.plotly_chart(fig, width="stretch", key=key, alt="재무비율 6개의 기간별 추이")
 
 
 def subject(title: str, meta: str = "") -> None:
@@ -258,9 +409,19 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
         stats_row(stat("코스피보다 앞선 공시", f"{s['positive'] * 100:.0f}%", f"{s['n']:,}건 중", "up"),
                   stat("뒤처진 공시", f"{(1 - s['positive']) * 100:.0f}%", f"{s['n']:,}건 중", "down"),
                   stat("보통(가운데)", pct(s["median"]), "절반은 이보다 높았어요", tone_of(s["median"])))
-        split_bar(s["positive"])
+        waffle(s["positive"], s["n"])
         note(f"10건 중 8건은 코스피 대비 {pct(s['lo'])} ~ {pct(s['hi'])} 사이였어요. "
              "같은 종류의 공시라도 결과가 많이 달라요.")
+        if len(result.get("path") or []) >= 3:
+            html('<div class="gs-h4">시간이 지나면서는 어땠나요?</div>')
+            path_chart(result["path"], key=f"path_{slot}")
+            last = result["path"][-1]
+            st.caption(f"선 = 가운데 값, 회색 띠 = 절반의 공시가 들어간 범위. {last['label']}에는 가운데 {pct(last['median'])}, "
+                       f"코스피보다 앞선 공시 {last['positive'] * 100:.0f}%였어요. 시간이 길수록 다른 일도 섞여요.")
+        if result.get("by_year"):
+            html('<div class="gs-h4">해마다 비슷했나요?</div>')
+            year_chart(result["by_year"], key=f"year_{slot}")
+            st.caption("점 = 그해 같은 공시들의 가운데 값(위 빨강 = 코스피보다 앞섬, 아래 파랑 = 뒤처짐). 사례 10건 미만인 해는 뺐어요.")
 
     def extra():
         if s["n"] >= A.MIN_CASES:
@@ -376,6 +537,8 @@ def summary_card(stats: dict) -> None:
     if s.get("impact_stats"):
         impact += '<div class="gs-stats gs-sum-stats">' + "".join(
             stat(x["label"], pct(x["value"]), "코스피 대비", tone_of(x["value"])) for x in s["impact_stats"]) + "</div>"
+    if s.get("impact_range"):
+        impact += range_strip(s["impact_range"])
     impact += _bullets(s.get("impact_lines") or []) + _more(s.get("impact_more") or [], "숫자 자세히 보기")
 
     # ④ 투자자 유의사항
@@ -504,6 +667,12 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         card = (stats.get("filing_summary") or {}).get("impact_stats")
         if not card:
             stats_row(*(stat(win_word(w), pct(by[w]["same"]), "코스피 대비", tone_of(by[w]["same"])) for w in order))
+        if len(result.get("timeline") or []) >= 5:
+            html(f'<div class="gs-h4">{escape(corp)}의 공시 뒤 반응, 한눈에</div>')
+            timeline_chart(result["timeline"], corp, key=f"timeline_{slot}")
+            ups = sum(p["car"] > 0 for p in result["timeline"])
+            st.caption(f"점 하나가 공시 하나(공시 날~다음 날 코스피 대비). {len(result['timeline'])}건 중 {ups}건이 코스피보다 앞섰어요. "
+                       "점에 마우스를 올리면 어떤 공시인지 보여요.")
         others = re.search(r"다른 공시도 (\d+)건", a.note or "")
         if others and not card:
             note(f"그날 {corp}는 공시를 {others[1]}건 더 냈어요. 그래서 이 움직임이 이 공시 하나 때문이라고 보기는 어려워요.")
@@ -620,6 +789,11 @@ def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
         f'<div class="val">{"—" if x["value"] is None else f"{x['value']:,.1f}%"}</div>'
         f'<div class="sub">{_direction(x["better"])} · {escape(x["level"])}</div></div>'
         for x in result["latest"]) + "</div>")
+    if (bars := position_bars(result["latest"])):
+        html('<div class="gs-h4">200개 기업 중 어디쯤인가요?</div>' + bars)
+    if any(len(x.get("trend") or []) >= 2 for x in result["latest"]):
+        html('<div class="gs-h4">기간마다 어떻게 바뀌었나요?</div>')
+        trend_small_multiples(result["latest"], key=f"ratio_trend_{slot}")
     # 재무비율 읽는 법 — 좋은 방향 · 뜻 · 산식(재무비율 엑셀 '읽는 방법과 산식' 시트)
     html('<div class="gs-h4">재무비율 읽는 법</div><div class="gs-ratio-table"><table><thead><tr>'
          '<th>재무비율</th><th>일반적으로 좋은 방향</th><th>의미</th><th>어떻게 계산했나요?</th></tr></thead><tbody>'

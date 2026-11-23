@@ -327,6 +327,31 @@ def _add_overall(result: Answer, data: Dataset, group: str, subtype, window: str
     _t("규칙", f"기업 사례 {n_own}건 < {MIN_CASES} → 전체 기업 같은 유형 {stat['n']}건 함께")
 
 
+PATH_WINDOWS = (("공시 날~다음 날", "[0,+1]"), ("1주 뒤", "[0,+5]"), ("1달 뒤", "[0,+20]"))
+
+
+def _reaction_path(rows: pd.DataFrame) -> list[dict]:
+    """시간이 지나며 — 같은 유형 공시의 이틀·1주·1달 코스피 대비 값(엑셀 CAR)의 가운데와 25~75% 범위.
+    출발점(공시 전날까지 0)은 그림용 기준선이다. 기간마다 값이 있는 공시 수가 달라 n을 같이 준다."""
+    out = [{"label": "공시 전", "median": 0.0, "q25": 0.0, "q75": 0.0, "n": None}]
+    for name, w in PATH_WINDOWS:
+        v = rows[f"same_{w}"].dropna()
+        if len(v) >= MIN_CASES:
+            out.append({"label": name, "median": float(v.median()), "q25": float(v.quantile(.25)),
+                        "q75": float(v.quantile(.75)), "n": int(len(v)), "positive": float(v.gt(0).mean())})
+    return out if len(out) > 1 else []
+
+
+def _by_year(rows: pd.DataFrame, col: str) -> list[dict]:
+    """연도별 — 같은 유형 공시의 가운데 값과 코스피보다 앞선 비율. 사례 10건 미만인 해는 뺀다."""
+    out = []
+    for year, g in rows.dropna(subset=[col]).groupby(rows["date"].dt.year):
+        if len(g) >= 10:
+            out.append({"year": int(year), "n": int(len(g)), "median": float(g[col].median()),
+                        "positive": float(g[col].gt(0).mean())})
+    return out if len(out) >= 2 else []
+
+
 def _distribution(rows: pd.DataFrame, title: str, window: str) -> Answer:
     if rows.empty:
         return Answer("확인불가", f"{title}에 해당하는 선별 공시를 찾지 못했어요.")
@@ -342,6 +367,7 @@ def _distribution(rows: pd.DataFrame, title: str, window: str) -> Answer:
         msg += f" 유효 사례가 {MIN_CASES}건 미만이라 개별 공시를 참고해 주세요."
     sample = rows.sort_values(["date", "receipt"], ascending=False).head(5)
     result = {"kind": "distribution", "window": window, "label": title, "stat": stat,
+              "path": _reaction_path(rows), "by_year": _by_year(rows, same),
               "total": len(rows), "cars": values.tolist(), "paired": [_metrics(paired[col]) for col in (same, nxt)],
               "dates": (rows["date"].min().date().isoformat(), rows["date"].max().date().isoformat()),
               "rows": _display_rows(sample)}
@@ -402,13 +428,19 @@ def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.Da
         msg = (f"{recent['name']} 공시의 당일 기준 CAR는 {value:+.2f}%p였어요." if value is not None
                else f"{recent['name']} 공시를 찾았어요. 해당 구간의 CAR는 {display[0]['상태']} 상태예요.")
     focus = details.loc[recent["receipt"]] if recent["receipt"] in details.index else {}
+    timeline = []
+    if order == "최근순" and selected["stock"].nunique() == 1:
+        # 이 기업 선별 공시 전체의 반응 — 타임라인 점 그림용(최근 200건까지, 같은 날 묶음은 대표 한 건)
+        t = selected.dropna(subset=[same]).sort_values(["date", "receipt"]).drop_duplicates(["date"], keep="first").tail(200)
+        timeline = [{"date": r.date.date().isoformat(), "title": str(r.title).strip(), "label": str(r.label),
+                     "car": float(r[same])} for _, r in t.iterrows()]
     focus_windows = []
     for w in WINDOWS:
         same_value, next_value = focus.get(f"same_{w}"), focus.get(f"next_{w}")
         if pd.notna(same_value) or pd.notna(next_value):
             focus_windows.append({"window": w, "same": float(same_value) if pd.notna(same_value) else None,
                                   "next": float(next_value) if pd.notna(next_value) else None})
-    result = {"kind": "filings", "window": window, "label": title, "rows": display, "focus": focus_windows,
+    result = {"kind": "filings", "window": window, "label": title, "rows": display, "focus": focus_windows, "timeline": timeline,
               "focus_source": _evidence(rows.head(1))[0], "order": order}
     if scaled is not None:
         result["normalized_rank"] = True
@@ -859,7 +891,8 @@ def _ratio_answer(data, stock: str | None, label: str | None, q: str, period=Non
               "위험 높은 순": None if s.rank is None else f"{s.rank}위/{s.peers or 200}",
               "공개일": s.available} for s in reversed(snaps)]
     latest_view = [{"col": x.col, "name": x.col, "meaning": x.meaning, "formula": x.formula, "better": x.better,
-                    "value": latest.values[x.col], "level": financial_ratios.level(latest.risk[x.col])}
+                    "value": latest.values[x.col], "level": financial_ratios.level(latest.risk[x.col]),
+                    "risk": latest.risk[x.col], "trend": [(s.label, s.values[x.col]) for s in snaps]}
                    for x in financial_ratios.RATIOS]
     return Answer("사실조회", msg, _evidence(_ratio_source(data.catalog, latest)), summary=msg,
                   note=financial_ratios.SCORE_NOTE,
