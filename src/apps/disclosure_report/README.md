@@ -14,6 +14,8 @@
 > - **답변 종류별**: 유형 반응 = 앞선 비율·뒤처진 비율·보통 + 빨강/파랑 막대 / 한 공시 = 기간별 카드 4개 + 같은 날 다른 공시 수 안내 /
 >   규모 비교 = 큰 계약·작은 계약 두 칸 / 건수 = 연도별 막대 / 거절 = 안내 + 대신 물어볼 질문 버튼
 
+데이터 수집부터 분석·답변·평가까지의 흐름은 [공시그널 기술제안서](../../../docs/공시그널-기술제안서.md)를 참고하세요.
+
 ## 실행
 
 리포 루트에서 실행합니다. PowerShell에서 가상환경을 활성화한 경우에도 명령은 같습니다.
@@ -21,6 +23,7 @@
 ```powershell
 python -m pip install -r src/apps/disclosure_report/requirements.txt
 python src/pipeline/fetch_final_data.py
+python src/pipeline/check_gongsignal_data.py
 python -m streamlit run src/apps/disclosure_report/app.py
 ```
 
@@ -43,7 +46,7 @@ python src/agent/final_agent.py "한화시스템 2026-04-20 공급계약 금액�
 | `OpenDART_CAR_EDA_Real_Final.html` | 엑셀 CAR의 출처 보고서. 보고서도 보려면 다운로드에 `--with-report` 추가 |
 | [GitHub 11개 유형 파싱 자료](../../../opendart_11groups/results/) | 공시 10,392건의 검증된 항목과 원문 근거. 공시 목록과 접수번호·기업코드·종목코드·공시일을 확인해 연결 |
 
-HTML에서 공시 목록 JSON을 읽습니다. 다운로드 여부는 `python src/pipeline/fetch_final_data.py --check`로 확인합니다. 파싱 자료는 GitHub 체크아웃에 포함되어 있습니다.
+HTML에서 공시 목록 JSON을 읽습니다. 다운로드 여부는 `python src/pipeline/fetch_final_data.py --check`로 확인합니다. `check_gongsignal_data.py`는 최종 공시·CAR와 GitHub 파싱 자료의 연결 및 근거 표를 대조하고 파일의 SHA-256을 출력합니다. 파싱 자료는 GitHub 체크아웃에 포함되어 있습니다.
 
 ## 공시 내용 조회
 
