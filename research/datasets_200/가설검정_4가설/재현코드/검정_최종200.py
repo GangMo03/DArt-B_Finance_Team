@@ -158,7 +158,7 @@ def main(ratios: Path, OUT: Path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="최종200 연구의 4가설을 재현합니다.")
-    parser.add_argument("--ratios", required=True, type=Path, help="재무비율 엑셀 경로(v2: 200개기업_재무비율_위험점수_최종.xlsx)")
+    parser.add_argument("--ratios", required=True, type=Path, help="195개기업_재무비율.xlsx 경로")
     parser.add_argument("--out", required=True, type=Path, help="결과를 저장할 새 폴더")
     args = parser.parse_args()
     if not args.ratios.is_file():
