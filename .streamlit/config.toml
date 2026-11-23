@@ -3,3 +3,11 @@
 # PC가 다크 모드면 Streamlit 기본 글자색이 흰색이 되어 흰 배경 위에서 안 보였다(2026-11-22).
 [theme]
 base = "light"
+# 강조색을 잉크로(공시그널 tokens.css의 --gs-ink). Streamlit 기본 강조색은 빨강이라
+# 화면의 "상승=빨강" 규칙과 겹쳐 입력창·선택칸이 '오른 것'처럼 보였다(2026-11-22).
+primaryColor = "#0B1020"
+textColor = "#0B1020"
+
+[client]
+# 소비자 화면에 개발용 Deploy·Stop 메뉴를 내보이지 않는다
+toolbarMode = "minimal"

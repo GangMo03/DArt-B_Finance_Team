@@ -40,8 +40,20 @@ def load_terms() -> dict[str, str]:
 
 @lru_cache(maxsize=1)
 def _names() -> dict[str, str]:
-    return {_compact(name): term for name, term in {**{t: t for t in load_terms()}, **ALIASES}.items()
-            if term in load_terms()}
+    """찾을 이름 → 용어집 제목. 제목이 '전환사채(CB)'처럼 괄호 별칭을 달면 본명(전환사채)과 별칭(CB)도 이름으로 쓴다.
+    (2026-11-22: 본명이 빠져 '전환사채가 뭐야?'가 '사채' 설명으로, 'CB가 뭐야?'가 무응답으로 갔다.)"""
+    terms = load_terms()
+    names = {t: t for t in terms}
+    for t in terms:
+        m = re.fullmatch(r"\s*(.+?)\s*\(\s*([^)]+?)\s*\)\s*", t)
+        if m:
+            names.setdefault(m.group(1), t)
+            names.setdefault(m.group(2), t)
+    for alias, term in ALIASES.items():
+        target = term if term in terms else names.get(term)
+        if target in terms:
+            names[alias] = target
+    return {_compact(name): term for name, term in names.items()}
 
 
 def referenced_terms(text: str) -> list[str]:
@@ -60,7 +72,8 @@ def definitions(question: str) -> list[tuple[str, str]]:
         term = _names()[query]
         return [(term, terms[term])]
     # 사실이나 주가를 묻는 말과 정의를 묻는 말을 구분한다.
-    if re.search(r"얼마|수치|몇(?:원|주|퍼센트)|공시일|주가|호재|악재|계약금액|최근|(?:20\d{2})", query):
+    # '자사주가'의 '주가'는 주가 질문이 아니다
+    if re.search(r"얼마|수치|몇(?:원|주|퍼센트)|공시일|(?<!자사)주가|호재|악재|계약금액|최근|(?:20\d{2})", query):
         return []
     found = referenced_terms(query)
     if len(found) >= 2 and _COMPARE.search(query):
@@ -76,3 +89,13 @@ def definitions(question: str) -> list[tuple[str, str]]:
 
 def examples(term: str) -> str:
     return next((p for p in _entries().get(term, ())[1:] if re.match(r"(?:예를 들어|예를 들면|가령)", p)), "")
+
+
+def term_for(label: str | None):
+    """공시 유형 이름(예: '유상증자', '자기주식 취득(직접) · …') 안의 가장 긴 용어집 용어 → (용어, 첫 문단 설명).
+
+    유형 답 맨 위에 '이 공시가 무엇인지' 한 줄을 붙이려고 쓴다(2026-11-22). 맞는 용어가 없으면 None."""
+    found = referenced_terms(label or "")
+    if not found:
+        return None
+    return found[0], load_terms()[found[0]]

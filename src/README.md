@@ -13,7 +13,7 @@
 | `analysis/` | **계산의 정본.** 이벤트 스터디(`event_study.py`), 재무위험 지표(`risk_metrics.py`), 패널 로더·키 복구·경로 해석(`panel.py`·`keys.py`·`paths.py`), 실행 스크립트 3개 |
 | `analysis/advanced/` | 통계 고도화 21개 모듈 — 깔때기·결정요인·비선형·예측력(e*), 세부조건·재검정(f*), 하위유형·경제정보(g*), 표본독립성(h*), 계층모형(i*), 진단·식별력·보고(j*), 거래량·꼬리위험(k*). 사전계획은 ADR-020·021·023~028 |
 | `agent/` | 공시 질의응답 에이전트 — 검색(`retrieve.py`), 도구(`tools.py`), 답변 조립(`answer.py`), 항목 사전(`items.py`), 수치 추출(`values.py`), 근거 적합성 판정(`verify.py`) |
-| `apps/` | 띄워서 쓰는 앱 — `car_dashboard`(CAR 진단·시연, 병익), `dart_eda`(공시 EDA, 병익), `disclosure_report`(공시 리포트 화면). **계산은 `analysis/`가 정본이고 앱은 그 산출물을 읽어 보여 준다** |
+| `apps/` | 띄워서 쓰는 앱 — `car_dashboard`(CAR 진단·시연, 병익), `dart_eda`(공시 EDA, 병익), `disclosure_report`(공시그널 — 200개 기업 공시 에이전트 화면). **계산은 `analysis/`가 정본이고 앱은 그 산출물을 읽어 보여 준다** |
 
 **계산을 LLM에 맡기지 않는다**(철칙 2). 비정상수익률·재무비율·검정은 전부 `analysis/`의 파이썬 함수가 하고, 에이전트는 그 값을 읽어 문장으로 조립한다.
 
