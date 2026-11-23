@@ -184,3 +184,9 @@ a { color: var(--brand) !important; }
 .gs-sum-raw ul { margin: .3rem 0 0 1.1rem; }
 .gs-sum-raw li { font-size: .85rem; color: var(--sub); line-height: 1.55; }
 .gs-sum-raw summary { margin-top: .15rem; }
+.gs-ratio-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .25rem .9rem; margin: .4rem 0 .5rem;
+  font-size: .82rem; color: var(--sub); line-height: 1.5; }
+.gs-ratio-help b { color: var(--ink); margin-right: .25rem; }
+.gs-ratio-help span { color: var(--muted); font-size: .74rem; }
+.gs-ratio-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .gs-ratio-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -319,6 +319,40 @@ def _templates(group: str, rows: list[dict], title: str, who: str) -> tuple[str,
     return "", []
 
 
+# 회사가 원문에 쓰는 사업부 약칭 → 쉬운 말(자주 나오는 것만, 모르는 약칭은 그대로 둔다)
+SEGMENTS = {"DS": "반도체", "DX": "TV·스마트폰 등 완제품", "SDC": "삼성디스플레이", "Harman": "하만(전장·오디오)",
+            "MX": "스마트폰", "VD": "TV", "CE": "가전", "VS": "자동차 전장", "HE": "TV·영상", "BS": "B2B 솔루션",
+            "ES": "냉난방공조", "H&A": "가전", "MS": "TV·모니터", "LCD": "LCD 디스플레이", "OLED": "OLED 디스플레이"}
+AMOUNT = re.compile(r"(?:약\s*)?[\d,.]+\s*(?:조|억|만)?\s*(?:원|달러|불|USD|KRW)|(?:약\s*)?[\d,.]+\s*(?:조|억)")
+
+
+def key_result(texts: list[dict]) -> dict | None:
+    """서술형 금액 원문 → 핵심 결과. 예: '□ 2026년 시설투자 예상 금액: 약 84.4조원 - DS: 76.8조원 - SDC: 3.9조원'
+    → {"label": "2026년 시설투자 예상 금액", "value": "약 84.4조원", "parts": [{"name": "DS", "plain": "반도체", "value": "76.8조원"}, …]}
+    글자를 나누기만 하고 숫자는 바꾸지 않는다. 금액 나눔이 아닌 나머지 문장은 rest로(※ 뒤 유의 문구는 뺀다)."""
+    for t in texts or []:
+        text = re.split(r"\s*※", t["값"])[0]                     # ※ 뒤는 '변동될 수 있습니다' 같은 유의 문구
+        segs = [x.strip(" -·,") for x in re.split(r"\s+-\s+|\s*[□■ㅇ○]\s+|\s+\.\s+|^[□■ㅇ○]\s*", text)]
+        segs = [x for x in segs if x]
+        if not segs:
+            continue
+        head, parts, rest = segs[0], [], []
+        label, _, value = head.rpartition(":") if ":" in head else ("", "", head)
+        for seg in segs[1:]:
+            name, sep, val = seg.partition(":")
+            if not sep:                                            # '토지 683억원' 처럼 이름 뒤 금액
+                m = re.fullmatch(r"(.{1,20}?)\s+((?:약\s*)?[\d,.]+\s*(?:조|억|만)?\s*원?)", seg)
+                name, val = (m[1], m[2]) if m else ("", "")
+            if name and AMOUNT.search(val) and len(name.strip()) <= 20:
+                name = name.strip()
+                parts.append({"name": name, "plain": SEGMENTS.get(name, ""), "value": val.strip()})
+            else:
+                rest.append(seg)
+        return {"label": label.strip() or "계획 투자 금액", "value": value.strip(), "parts": parts, "rest": rest,
+                "source": t["항목"] or "예상투자금액"}
+    return None
+
+
 def summarize(case: dict | None, *, title: str, corp: str) -> dict:
     """대표 공시 하나의 쉬운 요약. case가 없으면(파싱 안 된 공시) 용어 뜻만."""
     terms = load_terms()
@@ -338,6 +372,11 @@ def summarize(case: dict | None, *, title: str, corp: str) -> dict:
     if case.get("label_review"):
         note = (note + " " if note else "") + "이 공시는 종류 분류를 다시 확인하고 있어요."
     facts = []
+    key = key_result((case or {}).get("original_text") or [])
+    if key:                                     # 원문에서 숫자로 못 바꾼 핵심 금액 — 맨 앞에, 원문 글자 그대로
+        facts.append({"label": key["label"], "value": key["value"]})
+        facts += [{"label": f"그중 {p['name']}" + (f" ({p['plain']})" if p["plain"] else ""), "value": p["value"]}
+                  for p in key["parts"]]
     for pt in points[:5]:
         label, _, value = pt.partition(": ")
         facts.append({"label": label, "value": value} if value else {"label": "", "value": pt})
@@ -346,7 +385,9 @@ def summarize(case: dict | None, *, title: str, corp: str) -> dict:
     why = next((by[f]["value"] for f in ("purpose", "change_reason") if f in by), "")
     reply = by.get("company_response", {}).get("value", "")
     return {"lead": lead, "points": points[:5], "details": text, "words": words, "note": note.strip(),
-            "facts": facts, "groups": tree(body), "why": details(why, 4), "reply": details(reply, 4),
+            "facts": facts, "key_result": key, "key_line": (f"{josa(key['label'], '은는')} {key['value']}이에요."
+                                                              if key and AMOUNT.search(key["value"]) and len(key["value"]) <= 40 else ""),
+            "groups": tree(body), "why": details(why, 4), "reply": details(reply, 4),
             "source": "원문 표에서 읽은 값" if (points or text) else "없음"}
 
 
@@ -382,7 +423,7 @@ def explain(summary: dict) -> dict | None:
     import plain_answer as PA
     if not PA.enabled():
         return None
-    pack_lines = [summary["lead"], *summary["points"]]
+    pack_lines = [summary["lead"], *summary["points"], *(f"{f['label']}: {f['value']}" for f in summary.get("facts") or [])]
     for g in summary.get("groups") or []:
         pack_lines += [f"[{g['title']}]" if g["title"] else "[내용]", *g["items"]]
     pack_lines += [f"목적·사유: {x}" for x in summary.get("why") or []] + [f"회사 답변: {x}" for x in summary.get("reply") or []]
@@ -486,6 +527,10 @@ def sections(summary: dict, impact: dict | None, *, group: str = "") -> dict:
         background.append(f"이 회사의 같은 공시는 이번이 {h['nth']}번째예요" + (f" (직전 {h['last']})" if h.get("last") else " (처음)"))
     if summary.get("note") and "자회사" in summary["note"]:
         background.append("본사가 아니라 자회사의 일이에요.")
+    finance = (impact or {}).get("finance")
+    if finance:
+        background.append(finance["line"])
+        background_more += [f"재무비율({finance['period']}): {x}" for x in finance["more"]]
     if impact and impact.get("sector"):
         background_more.append(f"업종: {impact['sector']}")
     background_more += [f"회사가 밝힌 이유: {x}" for x in (summary.get("why") or [])[len(why):]]

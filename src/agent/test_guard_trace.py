@@ -143,6 +143,19 @@ class WithData(unittest.TestCase):
         a = A.answer("삼성전자 2026년 10월 자기주식 공시 언제 나왔어?", use_llm=False)
         self.assertIn("2026년 10월 모두", a.text)
 
+    def test_재무비율_질문과_요약_카드(self):
+        a = A.answer("삼성전자 재무비율 알려줘", use_llm=False)
+        self.assertEqual(a.stats["final_result"]["kind"], "ratios")
+        self.assertIn("2026년 상반기", a.text)
+        self.assertEqual(a.evidence[0]["report_nm"].strip(), "반기보고서 (2026.06)")     # 근거는 그 보고서
+        rank = A.answer("재무위험 높은 기업은?", use_llm=False).stats["final_result"]
+        self.assertEqual(rank["kind"], "ratio_rank")
+        s = A.answer("삼성전자 2026-10-29 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
+        self.assertIn("2026년 상반기 기준", " ".join(s["background"]))                    # 공시일(10/29)까지 나온 반기보고서
+        self.assertEqual(s["key_line"], "2026년 시설투자 예상 금액은 약 84.4조원이에요.")
+        old = A.answer("삼성전자 2025-10-30 장래사업 경영계획 공시 내용 요약해줘", use_llm=False).stats["filing_summary"]
+        self.assertIn("2024년 연간 기준", " ".join(old["background"]))                    # 2025-10-30엔 2025 연간 보고서가 아직 없음(엑셀에 2025 반기는 없음)
+
     def test_기업_이어_쓰기_판정(self):
         self.assertTrue(A.needs_company("반기보고서는?"))
         self.assertTrue(A.needs_company("배당 공시 언제 나왔어?"))

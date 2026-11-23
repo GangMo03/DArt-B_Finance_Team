@@ -134,6 +134,27 @@ class Summary(unittest.TestCase):
         self.assertEqual(S.finish("끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속", 10),
                          "끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속")           # 끝이 없으면 자르지 않음
 
+    def test_서술형_투자금액은_원문_글자_그대로_핵심_결과로(self):
+        texts = [{"field_id": "plan_investment", "항목": "예상투자금액",
+                  "값": "□ 2026년 시설투자 예상 금액: 약 84.4조원 - DS: 76.8조원 - SDC: 3.9조원"}]
+        k = S.key_result(texts)
+        self.assertEqual((k["label"], k["value"]), ("2026년 시설투자 예상 금액", "약 84.4조원"))
+        self.assertEqual([(p["name"], p["plain"], p["value"]) for p in k["parts"]],
+                         [("DS", "반도체", "76.8조원"), ("SDC", "삼성디스플레이", "3.9조원")])
+        k = S.key_result([{"field_id": "plan_investment", "항목": "", "값": "□ 약 4,600억원 - 토지 683억원 - 건물 2,797억"}])
+        self.assertEqual([(p["name"], p["value"]) for p in k["parts"]], [("토지", "683억원"), ("건물", "2,797억")])
+        k = S.key_result([{"field_id": "plan_investment", "항목": "",
+                           "값": "ㅇ 3년간 IT 구축 4조원 ㅇ 향후 5년 AX 인프라 6조원 ※ 상기 금액은 변동될 수 있습니다."}])
+        self.assertEqual([(p["name"], p["value"]) for p in k["parts"]], [("향후 5년 AX 인프라", "6조원")])
+        self.assertEqual(k["rest"], [])                                                  # ※ 뒤 유의 문구는 뺌
+        case = {"group": "실적전망·사업계획", "rows": [row("plan_title", "2026년 시설투자 계획", "2026년 시설투자 계획")],
+                "original_text": texts}
+        s = S.summarize(case, title="장래사업ㆍ경영계획(공정공시)", corp="삼성전자")
+        self.assertEqual(s["facts"][:3], [{"label": "2026년 시설투자 예상 금액", "value": "약 84.4조원"},
+                                          {"label": "그중 DS (반도체)", "value": "76.8조원"},
+                                          {"label": "그중 SDC (삼성디스플레이)", "value": "3.9조원"}])
+        self.assertEqual(s["key_line"], "2026년 시설투자 예상 금액은 약 84.4조원이에요.")
+
     def test_원문_항목_쪼개기와_상투문구_제외(self):
         got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
                         "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")

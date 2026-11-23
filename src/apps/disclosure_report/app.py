@@ -319,7 +319,7 @@ def summary_card(stats: dict) -> None:
     if not s or not (s.get("lead") or s.get("details") or s.get("words") or s.get("note") or s.get("impact_lines")):
         return
     ex = s.get("explained") or {}
-    one = ex.get("one") or s.get("polished") or _first_sentence(s.get("lead") or "")
+    one = ex.get("one") or s.get("polished") or " ".join(filter(None, (_first_sentence(s.get("lead") or ""), s.get("key_line"))))
     top = f'<div class="gs-sum-one">{escape(one)}</div>' if one else ""
     if ex or s.get("polished"):
         top += '<span class="gs-badge">AI가 원문을 쉬운 말로 정리 · 숫자는 원문과 대조 통과</span>'
@@ -333,7 +333,7 @@ def summary_card(stats: dict) -> None:
     if facts:
         meaning += '<div class="gs-sum-facts">' + "".join(
             f'<div class="gs-fact"><span>{escape(f["label"] or "내용")}</span><b>{escape(f["value"])}</b></div>'
-            for f in facts[:3]) + "</div>"
+            for f in facts[:4]) + "</div>"
     groups = s.get("groups") or []
     if ex.get("items"):
         meaning += '<div class="gs-sum-grid">' + "".join(
@@ -351,8 +351,10 @@ def summary_card(stats: dict) -> None:
     for g in groups:
         full += ([f"[{g['title']}]"] if g["title"] else []) + g["items"]
     full = full or (s.get("details") or [])
+    full = list((s.get("key_result") or {}).get("rest") or []) + full
     hidden = (len(groups) > 3 or any(len(g["items"]) > SHOW for g in groups[:3])
-              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items")))
+              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items"))
+              or bool((s.get("key_result") or {}).get("rest")))
     if hidden:
         meaning += _more(full, "원문 내용 전체 보기")
 
@@ -489,6 +491,30 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
               extra=lambda: st.dataframe(table, hide_index=True, width="stretch", key=f"counts_{slot}"))
 
 
+def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
+    """재무비율 — 쉬운 이름 6칸(값 + 200개 기업 안 위치) · 상대점수 · 기간별 표. 값은 재무비율 엑셀 그대로.
+    빨강/파랑은 '코스피 대비' 전용이라 여기서는 쓰지 않는다."""
+    headline(a.summary or a.text)
+    if result["kind"] == "ratio_rank":
+        subject(result.get("label", ""))
+        st.dataframe(result["rows"], hide_index=True, width="stretch", key=f"ratio_rank_{slot}")
+        note(a.note)
+        return
+    subject(result.get("label", ""), f"{result.get('period', '')} 기준")
+    html('<div class="gs-stats gs-ratio-stats">' + "".join(
+        stat(x["name"], "—" if x["value"] is None else f"{x['value']:,.1f}%", x["level"]) for x in result["latest"]) + "</div>")
+    html('<div class="gs-ratio-help">' + "".join(
+        f'<div><b>{escape(x["name"])}</b> {escape(x["meaning"])} <span>({escape(x["col"])})</span></div>'
+        for x in result["latest"]) + "</div>")
+    if result.get("score") is not None:
+        note(f"재무위험 상대점수 {result['score']:.1f}점 · 위험 높은 순 {result['rank']}위/{result.get('peers') or 200}곳. "
+             + (a.note or ""))
+    html('<div class="gs-h4">기간별로 보면</div>')
+    st.dataframe(result["rows"], hide_index=True, width="stretch", key=f"ratios_{slot}")
+    for e in a.evidence[:1]:
+        dart_link(e["rcept_no"], e.get("report_nm") or "근거 보고서", str(e.get("rcept_dt") or "")[:10])
+
+
 def _refusal(a, stats: dict, slot: int) -> None:
     html('<div class="gs-refuse"><b>이 질문에는 답하지 않아요</b>'
          f'<div>{escape(a.text or "주가를 예측하거나 사고팔 시점을 말하지 않아요.")}</div></div>')
@@ -531,6 +557,8 @@ def render(a, slot: int, *, detailed: bool) -> None:
                 st.caption("연구용: " + " · ".join(f"{lab} {reaction[m] * 100:+.2f}%p" for lab, m in
                                                   (("당일 기준", "same"), ("다음 거래일 기준", "next")) if reaction[m] is not None)
                            + f" (시장모형 CAR {reaction['window']}). " + A.METHOD_NOTE)
+    elif result and result.get("kind") in ("ratios", "ratio_rank"):
+        _ratios(a, result, slot, detailed=detailed)
     elif result and result.get("kind") == "filings":
         _filings(a, result, stats, slot, detailed=detailed)
     elif result:

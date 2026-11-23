@@ -191,6 +191,35 @@ def eligible_groups(parsed: Parsed, fields: set[str]) -> set[str]:
     return {group for group, config in parsed.definitions.items() if fields.intersection(config["fields"])}
 
 
+# 파서가 숫자로 바꾸지 못해 에이전트 입력에서 빠진 서술형 금액(field_status=format_unresolved).
+# 예: 삼성전자 시설투자 공정공시의 '예상투자금액' 칸 "□ 2026년 시설투자 예상 금액: 약 84.4조원 - DS: 76.8조원 - SDC: 3.9조원".
+# 계획 공시의 핵심 결과라 원문 글자 그대로(계산·변환 없이) 요약에 쓴다. 지금은 계획 투자금액만.
+TEXT_AMOUNT_FIELDS = {"plan_investment"}
+_XML_NOISE = re.compile(r"\?javax\.xml\.transform\.[a-z\-]+\?")
+
+
+@lru_cache(maxsize=2)
+def _original_texts(path: Path, version: tuple) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    cols = ["rcept_no", "field_id", "field_status", "label", "raw_value"]
+    for chunk in pd.read_csv(path, dtype=str, keep_default_na=False, usecols=cols, chunksize=100_000):
+        hit = chunk[chunk["field_status"].eq("format_unresolved") & chunk["field_id"].isin(TEXT_AMOUNT_FIELDS)]
+        for r in hit.itertuples():
+            text = re.sub(r"\s+", " ", _XML_NOISE.sub(" ", r.raw_value)).strip()
+            if text:
+                out.setdefault(r.rcept_no, []).append({"field_id": r.field_id, "항목": r.label, "값": text})
+    return out
+
+
+def original_texts(receipt: str) -> list[dict]:
+    """접수번호의 서술형 금액 원문(파서가 숫자로 못 바꾼 칸). 파일이 없으면 빈 목록."""
+    path = RESULTS / "fields.csv.gz"
+    try:
+        return _original_texts(path, _version(path)).get(str(receipt), [])
+    except (OSError, EOFError, ValueError, KeyError):
+        return []
+
+
 def evidence_case(parsed: Parsed, filing, query: str = "", fields: set[str] | None = None,
                   *, report_period: str | None = None) -> dict | None:
     record = parsed.records.get(filing.receipt)
@@ -218,7 +247,8 @@ def evidence_case(parsed: Parsed, filing, query: str = "", fields: set[str] | No
             "date": filing.date.date().isoformat(), "group": record["group_name"],
             "stage": record.get("filing_stage"), "status": record["parse_status"],
             "review": record.get("review_code"), "label_review": record.get("has_label_review"),
-            "rows": rows, "core": core, "contract": contract, "termination": terminated}
+            "rows": rows, "core": core, "contract": contract, "termination": terminated,
+            "original_text": original_texts(filing.receipt)}
 
 
 def display_value(value: str, unit: str | None) -> str:
