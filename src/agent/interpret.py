@@ -108,13 +108,14 @@ def parse(raw: str) -> dict | None:
     return d if isinstance(d, dict) else None
 
 
-def validate(d: dict) -> dict | None:
+def validate(d: dict, *, resolve_company=None) -> dict | None:
     """목록 밖 값은 버린다. 의도가 목록 밖이면 전체를 버린다(None)."""
     A, types, fields, topics = _options()
     intent = d.get("intent")
     if not isinstance(intent, str) or intent not in INTENTS:
         return None
-    out = {"intent": intent, "corp": _resolve_company(A, d.get("company")), "company_raw": d.get("company"),
+    company = resolve_company(d.get("company")) if resolve_company else _resolve_company(A, d.get("company"))
+    out = {"intent": intent, "corp": company, "company_raw": d.get("company"),
            "type": d.get("type") if d.get("type") in types else None,
            "detail": str(d.get("detail") or "")[:40],
            "field": d.get("field") if d.get("field") in fields else None,
@@ -129,7 +130,7 @@ def validate(d: dict) -> dict | None:
     return out
 
 
-def interpret(question: str, *, provider: str | None = None, model: str | None = None) -> dict | None:
+def interpret(question: str, *, provider: str | None = None, model: str | None = None, resolve_company=None) -> dict | None:
     """질문 → 검증된 해석 dict. 모델을 못 부르거나 형식이 틀리면 None."""
     if len(question) > 700:
         return None
@@ -140,7 +141,7 @@ def interpret(question: str, *, provider: str | None = None, model: str | None =
     except Exception:                                    # noqa: BLE001 — 키·네트워크 문제는 규칙으로
         return None
     d = parse(r.text)
-    return validate(d) if d else None
+    return validate(d, resolve_company=resolve_company) if d else None
 
 
 def describe(p: dict, corp_name: str | None) -> str:

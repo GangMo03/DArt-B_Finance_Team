@@ -12,7 +12,9 @@
 
 ## 데이터 범위
 
-> **공시 에이전트는 2026-11-22부터 200개 기업 데이터만 쓴다(ADR-031).** 범위 = 코스피 비금융 시총 상위 **200개**(선정 규칙은 아래와 같고 개수만 200). **기존 50개 기업 데이터(드라이브 `parsed/`·`meta/`·`analysis*/`·`market/`)는 에이전트에서 쓰지 않는다.** 반응 숫자 정본 = 승문 겹침 분리(`research/datasets_200/공시유형_주가반응분리/`, 결론은 보고 단계 ①만), 재무비율 정본 = `research/datasets_200/재무비율/재무비율_200.csv`(195개), 공시 메타·항목값 = 드라이브 `data_parsed/`. **에이전트 기준일은 2026-10-30**이고 2026-07~08 잠금은 해제됐다. 진입점: `src/agent/agent200.py`.
+> **공시그널 운영 데이터**는 [최종자료들](https://drive.google.com/drive/folders/1sBXbkYODZ0zD1np26gt05UqnjHd4atQy)이다. `python src/pipeline/fetch_final_data.py`로 받고 `src/agent/final_agent.py`가 `data/gongsignal_final/`에서 읽는다. 전체 목록과 선별 공시 CAR 기준은 [화면 문서](src/apps/disclosure_report/README.md)에 있다.
+>
+> **ADR-031 연구 재현용 에이전트는 2026-11-22부터 200개 기업 데이터만 쓴다(ADR-031).** 범위 = 코스피 비금융 시총 상위 **200개**(선정 규칙은 아래와 같고 개수만 200). **기존 50개 기업 데이터(드라이브 `parsed/`·`meta/`·`analysis*/`·`market/`)는 에이전트에서 쓰지 않는다.** 반응 숫자 정본 = 승문 겹침 분리(`research/datasets_200/공시유형_주가반응분리/`, 결론은 보고 단계 ①만), 재무비율 정본 = `research/datasets_200/재무비율/재무비율_200.csv`(195개), 공시 메타·항목값 = 드라이브 `data_parsed/`. **에이전트 기준일은 2026-10-30**이고 2026-07~08 잠금은 해제됐다. 진입점: `src/agent/agent200.py`.
 >
 > 아래 표는 **팀 이벤트 스터디(ADR-015~029, 50개 기업)** 의 범위다. 그 결과를 인용할 때만 이 기준을 쓴다.
 
@@ -27,14 +29,14 @@
 
 수집·파싱 코드: `src/pipeline/` (dart_collect.py, dart_parse.py). 데이터 설명서: `src/pipeline/데이터_설명.md`.
 
-### 데이터 위치 — 세션에서 바로 읽기
+### 이전 분석 재현용 데이터 위치
 
 - **어떤 파일에 무엇이 들었는지는 `docs/데이터-구조.md`를 먼저 본다.** 파일별 열 설명·실제 예시값·조인 방법·자주 하는 실수가 한 곳에 있다.
 
-- **원본은 구글 드라이브 'DArtB 200' 폴더다**(2026-11-22 변경, ADR-031): <https://drive.google.com/drive/folders/1uBrhc5wYBAtITdng5s4NdmDFLbwPciOg> — `2022`~`2026/{회사}({corp_code}) - {업종}/MMDD_{공시명} ({rcept_no}).zip`(원문 ZIP 약 1.8만 개) + `data_parsed/`. 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
+- **ADR-031 원본은 구글 드라이브 'DArtB 200' 폴더다**(2026-11-22 변경, ADR-031): <https://drive.google.com/drive/folders/1uBrhc5wYBAtITdng5s4NdmDFLbwPciOg> — `2022`~`2026/{회사}({corp_code}) - {업종}/MMDD_{공시명} ({rcept_no}).zip`(원문 ZIP 약 1.8만 개) + `data_parsed/`. 리포에는 파일 ID 목록(`src/pipeline/drive_files.json`)만 있다.
   - 받기: `fetch_data.py`(data_parsed) → `drive_zips.py --index`(원문 ZIP 목록) → `build_chunks_200.py --drive`(원문 → 본문 청크 `parsed_200/`)
   - **옛 50개 기업 폴더(`DArtB_공시데이터`)는 기본에서 뺐다.** 아래 50개 파일 설명은 50개 분석(ADR-001~030)을 재현할 때만 해당하고, 받으려면 `fetch_data.py --legacy50`.
-- **클라우드 세션**: 세션 시작 훅(`.claude/hooks/session_start.sh`)이 `data/DArtB_공시데이터/`에 자동으로 준비한다. 작은 파일은 시작 시, 큰 jsonl(sections·chunks·tables)은 백그라운드로. 훅이 출력한 상태를 먼저 보고, 큰 파일을 쓰기 전에 `python3 src/pipeline/fetch_data.py --check`로 있는지 확인한다. 설정 방법: ADR-009.
+- **클라우드 세션**: 세션 시작 훅은 공시그널 최종 자료를 준비한다. 이전 분석의 자료는 재현할 때 아래 명령으로 받는다.
 - **로컬**: `python src/pipeline/fetch_data.py --set core` (data_parsed small 60MB / core 220MB). 50개 데이터는 `--legacy50 --set core`(1.7GB).
 - (50개 분석용, `--legacy50`) 주요 파일: `meta/universe.csv`(50개 기업), `meta/filings_selected.csv`(수집 공시), `meta/financials_api.csv`(재무 API), `parsed/docs_index.csv`(공시별 파싱 요약), `parsed/chunks.jsonl`(검색용 청크, 정책 v3), `parsed/tables.jsonl`(공시 속 표), `parsed/validation.csv`(파싱 수치 대조, **같은 공시 기준 일치율 99.9%**(3,566건 중 3,563) / 전체 99.2%(4,006건 기준)). **parsed/는 2026-11-12 재파싱분**(파서 버그 14종 수정, 수정 전 95.0%)이고 **`validation.csv`만 2026-11-19 재검증분**이다 — 재무 계정 선택 기준이 `account_id`로 바뀌었다(ADR-019). 일치율을 말할 때는 분모와 `대조기준`을 같이 말한다: `docs/데이터-구조.md`.
 - **주가·지수 패널은 `market/`에 있다** (2026-11-08 승문 추가, ADR-011 표준 형식): `prices.csv`(종가·거래량), `indices.csv`, `market_of.csv`, `calendar.csv` + 품질 점검(`quality_report.md`·`price_issues.csv`·`price_coverage.csv`). `fetch_data.py --set small`에 포함된다. 유니버스 50개가 `universe.csv`와 정확히 일치함을 확인했다(2026-11-10).

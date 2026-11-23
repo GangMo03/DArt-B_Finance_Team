@@ -99,21 +99,14 @@ python -m streamlit run app.py
 
 ## disclosure_report/ — 공시그널 화면 (200개 기업 공시 에이전트)
 
-말로 물으면 과거 비슷한 공시 뒤 주가 반응·재무비율·공시 원문을 근거와 함께 보여 줍니다. **발표 시연용**입니다.
+공시그널은 최종 Drive 자료에서 기업별 공시와 시장모형 CAR를 찾아 보여 줍니다. [공시그널 데이터·실행 안내](disclosure_report/README.md)를 참고하세요.
 
 ```bash
 pip install -r src/apps/disclosure_report/requirements.txt
+python src/pipeline/fetch_final_data.py
 streamlit run src/apps/disclosure_report/app.py
 ```
 
-| 파일 | 역할 |
-|---|---|
-| `app.py` | 화면 한 장 — `src/agent/agent200.py`가 돌려준 값을 배치만 한다(계산 없음) |
-| `tests/test_app.py` | 화면 15개 — **리포의 200개 기업 자료만으로 돌아 드라이브 데이터가 필요 없습니다** |
-| `README.md` | 화면 구성·말과 숫자 규칙(사전 고정)·아직 못 하는 것 |
-
-**2026-11-22**: 50개 기업 데이터를 쓰던 공시 리포트 화면(옛 `app.py`·`plain.py`)을 지우고 이 화면 하나로
-합쳤습니다(ADR-031 이후 같은 앱 안에서 숫자가 갈렸습니다). 근거: `docs/에이전트-보완점검-20261122.md`
 ---
 
 ## 옮기면서 하지 않은 것 — 리뷰할 때 보세요
