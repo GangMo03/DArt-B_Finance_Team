@@ -22,7 +22,7 @@ from statsmodels.stats.diagnostic import acorr_ljungbox
 
 HERE = Path(__file__).resolve().parent
 DESK = HERE.parent
-V1DIR = DESK / "가설검정_주제1_공시영향크기"
+V1DIR = HERE
 OUT = HERE / "결과"
 OUT.mkdir(exist_ok=True)
 TB = HERE / "트랙B_겹침분리_2023"

@@ -37,8 +37,8 @@ def _imp(name, path):
     return m
 
 
-v1 = _imp("v1", DESK / "가설검정_주제1_공시영향크기" / "검정_주제1.py")
-v2 = _imp("v2", DESK / "가설검정_주제1_v2" / "검정_주제1_v2.py")
+v1 = _imp("v1", HERE / "검정_주제1.py")
+v2 = _imp("v2", HERE / "검정_주제1_v2.py")
 
 
 def log(*a):

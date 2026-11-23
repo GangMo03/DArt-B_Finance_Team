@@ -12,7 +12,8 @@ O = Path(sys.argv[1])
 
 def rd(n):
     p = O / n
-    return pd.read_csv(p) if p.exists() else pd.DataFrame()
+    # 키는 문자열로 읽는다(stock_code 앞자리 0 보존 — 2026-11-23 수정)
+    return pd.read_csv(p, dtype={"stock_code": str, "corp_code": str, "rcept_nos": str}) if p.exists() else pd.DataFrame()
 
 
 def pct(v, sign=True):

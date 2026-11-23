@@ -71,7 +71,12 @@ def load():
     cls["date"] = pd.to_datetime(cls["date"])
     mo = pd.read_csv(PANEL / "market_of_200.csv", dtype=str)
     cls["stock_code"] = cls["corp_code"].map(dict(zip(mo["corp_code"], mo["stock_code"])))
-    assert cls["stock_code"].notna().all(), "주가 코드 못 붙인 공시"
+    # [최종200 수정] 유니버스에서 빠진 기업(교체 5개)의 공시는 주가가 없다 → 빼고 건수를 알린다.
+    #   겹침은 같은 기업 안에서만 판정하므로 남은 200개 기업의 결과에는 영향이 없다(분리 파이프라인과 같은 처리).
+    _miss = cls["stock_code"].isna()
+    if _miss.any():
+        print(f"[주의] 유니버스 밖 기업 공시 {int(_miss.sum()):,}건(기업 {cls.loc[_miss, 'corp_code'].nunique()}곳) 제외", flush=True)
+    cls = cls[~_miss].copy()
     pos = np.searchsorted(days.values, cls["date"].values)      # 공시일 → 그날 또는 다음 거래일
     cls["t"] = np.where(pos < len(days), pos, -1)
     cls = cls[cls["t"] >= 0]

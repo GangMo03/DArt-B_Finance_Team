@@ -61,10 +61,10 @@ print("라우팅·금지어 OK")
 eff = A.effects().set_index("셀코드")
 a = A.answer("유상증자 공시가 나오면 주가가 어떻게 반응했어?")
 assert "일반공모" not in a.summary, a.summary              # 8건 — 보고 대상 아님
-assert "-1.75%p" in a.text and "주주배정" in a.text, a.text
+assert "-1.69%p" in a.text and "주주배정" in a.text, a.text
 st_ = a.stats
 assert f"{st_['n_calc']:,}건" in a.summary and f"{st_['median_car'] * 100:+.2f}%p" in a.summary, a.summary
-assert "-1.75%p" not in a.summary and "'주주배정'" in a.summary and "대체로" in a.summary, a.summary
+assert "-1.69%p" not in a.summary and "'주주배정'" in a.summary and "대체로" in a.summary, a.summary
 assert int(eff.loc["SEO_RIGHTS", "보고단계_번호"]) == 1
 print("결론 ①만 OK")
 
