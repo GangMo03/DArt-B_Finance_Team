@@ -21,7 +21,7 @@ from html import escape
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-st.set_page_config(page_title="공시그널", page_icon="📡", layout="centered")
+st.set_page_config(page_title="공시그널", page_icon="📡", layout="wide")
 for d in (REPO / "src" / "agent", REPO / "src" / "analysis"):
     if str(d) not in sys.path:
         sys.path.insert(0, str(d))
@@ -33,15 +33,17 @@ DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
 
 # 첫 화면 예시 — 버튼 글자가 곧 실제 질문이다(무엇을 물을 수 있는지 문장째 보여 준다)
 STARTERS = (
+    ("최근 공시 분석", "삼성전자 최근 공시는 긍정적이야?"),
     ("용어", "자사주가 뭐예요?"),
-    ("주가 반응", "유상증자 공시가 나오면 주가가 어땠어?"),
+    ("주가 반응", "공급계약 규모가 다르면 주가 반응도 달라?"),
     ("기업 + 주가 반응", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
     ("재무 상태", "아시아나항공 재무 상태 어때?"),
-    ("공시 내용", "한화시스템 2026-04-20 공급계약 공시의 계약 내용 알려줘"),
-    ("공시 금액", "한국카본 계약금액 알려줘"),
+    ("공시 내용", "한화시스템 2026-04-20 공급계약 내용은?"),
 )
-TAGLINE = ("공시가 나왔을 때, **과거 비슷한 공시 뒤 주가가 어땠는지**를 근거 공시와 함께 보여 드려요. "
-           "앞으로 오를지 내릴지는 말하지 않아요.")
+HERO = """<div class="gs-hero"><div><h1>공시그널</h1>
+<p>기업 공시를 읽고, 시장 반응이 평소와 얼마나 달랐는지 살펴보세요.</p>
+<div class="gs-period">코스피 비금융 200개 기업 · 2026년 10월 30일 기준</div></div>
+<div class="gs-map"><div>공시가 공개한 내용</div><div>당시 주가와 코스피</div><div>앞선 사례와 비교</div></div></div>"""
 DISCLAIMER = "과거 사례를 정리한 것이에요 · 미래 수익을 보장하지 않아요 · 투자 권유가 아니에요"
 REACTION_NOTE = (
     "코스피는 코스피 시장의 주가 흐름을 보여주는 지수예요. "
@@ -58,50 +60,8 @@ RATIO_HELP = {
     "현금성자산/총자산": "자산 100원당 현금과 현금으로 쉽게 바꿀 수 있는 자산",
 }
 
-# ── 디자인 토큰 — docs/design/gongsignal-ui/tokens.css (민주, PR #63 · v3) ─────────────
-# 예외 하나: 상승 빨강·하락 파랑. 토큰 문서는 "빨강·파랑을 쓰지 않는다"지만 2026-11-22 사용자 피드백
-# (숫자 대비가 없어 일일이 읽어야 한다)으로 경모가 결정했다. 색만으로 말하지 않게 ▲▼ 기호를 같이 붙인다.
-INK, SLATE, LINE, LIME = "#0B1020", "#4A5163", "#E8E8E4", "#8BCB28"
-UP, DOWN, NEUTRAL = "#D93025", "#1A73E8", "#9A9A96"      # 흰 배경 대비 4.6:1 · 4.5:1 (글자로 써도 된다)
-
-CSS = f"""
-<style>
-html, body, .stApp, .stMarkdown, button, input, textarea {{
-  font-family: "Pretendard", "Pretendard Variable", "Noto Sans KR", -apple-system, BlinkMacSystemFont,
-               "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }}
-.stApp {{ background:
-  radial-gradient(38% 200px at 12% 0, rgba(139,203,40,.30), transparent 70%),
-  radial-gradient(34% 190px at 55% 0, rgba(92,120,255,.20), transparent 70%),
-  radial-gradient(30% 170px at 92% 0, rgba(86,214,200,.22), transparent 70%), #FFFFFF;
-  background-repeat: no-repeat; color: {INK}; }}
-.gs-label {{ font-size: 12px; font-weight: 700; letter-spacing: .02em; color: #4B7110; margin: 12px 0 0; }}
-.gs-title, .stMarkdown h3.gs-title {{ padding: 0; font-size: 19px; font-weight: 900; color: {INK}; margin: 0 0 2px; }}
-.gs-meta {{ font-size: 11.5px; color: {SLATE}; margin: 0 0 6px; }}
-.gs-excerpt {{ white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin-bottom: .5rem; }}
-.gs-summary {{ white-space: pre-line; font-size: 15.5px; line-height: 1.55; color: {INK}; border-left: 3px solid {LIME};
-  padding: 0 0 0 12px; margin: 0 0 4px; }}
-.gs-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr)); gap: 8px; margin: 4px 0 6px; }}
-.gs-card {{ background: #FFFFFF; border: 1px solid {LINE}; border-radius: 13px;
-  box-shadow: 0 6px 18px rgba(11,16,32,.06); padding: 8px 12px; }}
-.gs-card .lab {{ font-size: 12px; color: {SLATE}; }}
-.gs-card .val {{ overflow-wrap: anywhere; font-size: clamp(18px, 3vw, 24px); font-weight: 900; line-height: 1.2; }}
-.gs-card .sub {{ font-size: 11px; color: {SLATE}; }}
-.gs-bar {{ position: relative; height: 6px; margin: 8px 0 2px; border-radius: 3px;
-  background: linear-gradient(90deg, #EDEDEA 0 75%, #F6D9D6 75% 100%); }}
-.gs-bar span {{ position: absolute; top: -3px; width: 10px; height: 12px; border-radius: 3px; background: {INK}; }}
-.gs-bar-lab {{ display: flex; justify-content: space-between; font-size: 10px; color: {SLATE}; }}
-.gs-term {{ font-size: 13px; color: {SLATE}; background: #F7F8F4; border-radius: 10px; padding: 8px 12px; margin: 6px 0 2px; }}
-.gs-term b {{ color: {INK}; }}
-.gs-foot {{ font-size: 11.5px; color: {SLATE}; text-align: center; margin: 2px 0 0; }}
-/* 후속 질문 버튼 글자가 '…'로 잘리지 않게 줄바꿈 허용 */
-.stButton button p {{ white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }}
-[data-testid="stMainBlockContainer"] {{ padding-top: 4rem; }}
-@media (max-width: 580px) {{
-  [data-testid="stMainBlockContainer"] {{ padding-top: 3.5rem; }}
-  .gs-card {{ padding: 7px 10px; }}
-}}
-</style>
-"""
+INK, UP, DOWN, NEUTRAL = "#112826", "#a63c2d", "#215ca8", "#84948e"
+CSS = (HERE / "workspace.css").read_text(encoding="utf-8")
 
 
 def tone_of(x) -> str | None:
@@ -161,6 +121,7 @@ def ask(question: str) -> dict:
         "cell_rows": s.get("cell_rows") or [],
         "plain_explanation": s.get("plain_explanation"),
         "interpreted_question": s.get("interpreted_question"),
+        "case_context": s.get("case_context") or {}, "type_context": s.get("type_context") or [],
         "firm_reactions": s.get("firm_reactions") or [], "order": s.get("order"),
         "table": s.get("table") or [], "table_title": s.get("table_title") or "",
         "glossary_examples": s.get("glossary_examples") or [],
@@ -306,6 +267,116 @@ def show_followups(questions: list[str], slot: int) -> None:
         st.button(q, key=f"next_{slot}_{i}", width="stretch", on_click=queue_question, args=(q,))
 
 
+def context_chart(context: dict, corp_name: str, slot: int) -> None:
+    import plotly.graph_objects as go
+
+    path = context["path"]
+    if not path:
+        return
+    dates = [r["date"] for r in path]
+    figure = go.Figure()
+    for key, label, color in (("stock", corp_name, "#18745f"), ("market", "코스피", "#5f7087")):
+        figure.add_scatter(x=dates, y=[r[key] for r in path], mode="lines+markers", name=label,
+                           line=dict(color=color, width=3, dash="solid" if key == "stock" else "dot"),
+                           marker=dict(size=6), hovertemplate="%{x}<br>%{y:.2f}<extra>%{fullData.name}</extra>")
+    figure.add_vrect(x0=context["day"], x1=context["end"], fillcolor="#b0dcce", opacity=.35,
+                     line_width=0, layer="below")
+    figure.add_hline(y=100, line_color="#94a8a1", line_dash="dot")
+    figure.update_layout(height=240, margin=dict(l=4, r=8, t=24, b=8),
+                         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#f4f9f7",
+                         xaxis=dict(tickformat="%m-%d", gridcolor="#e1ebe7"),
+                         yaxis=dict(title="직전 거래일 = 100", gridcolor="#e1ebe7"),
+                         legend=dict(orientation="h", x=0, y=1.14), hovermode="x unified")
+    st.plotly_chart(figure, config={"displayModeBar": False}, width="stretch", key=f"context_path_{slot}",
+                    alt=f"{corp_name}과 코스피의 공시 전후 종가. 음영은 반응을 계산한 두 거래일.")
+
+
+def render_case_context(context: dict, name: str, slot: int) -> None:
+    case = context["case"]
+    with st.container(border=True):
+        section("공시 전후", case["title"], (f"공시 접수 {case['filing_date'] or context['day']}",
+                f"반응 관측 {context['day']} ~ {context['end']}"))
+        if context["facts"]:
+            st.markdown("**공시에서 확인한 내용**")
+            st.markdown("<div class=\"gs-facts\">" + "".join(
+                f"<div><b>{escape(label)}</b> {escape(value)}</div>" for label, value in context["facts"]
+            ) + "</div>", unsafe_allow_html=True)
+        moves = context["moves"]
+        if moves:
+            cards(card(f"{name} 주가", f"{moves['stock']:+.2%}", "이틀 동안의 실제 등락"),
+                  card("코스피", f"{moves['market']:+.2%}", "같은 이틀 동안의 등락"),
+                  card("코스피 대비 반응", _pc(context["observed"]), "관측값 · 겹친 공시 포함", tone_of(context["observed"])))
+        else:
+            cards(card("코스피 대비 반응", _pc(context["observed"]), "이틀 관측값", tone_of(context["observed"])))
+        chart, comparison = st.columns([1.65, 1])
+        with chart:
+            if context["path"]:
+                context_chart(context, name, slot)
+                st.caption("음영은 관측한 이틀입니다. 주가·코스피 등락은 누적값, 시장 대비 반응은 일별 차이의 합입니다.")
+            else:
+                st.caption("직전 거래일과 관측 기간의 종가가 모두 확인되면 경로를 표시합니다.")
+        history, peers = context["history"], context["same_type"]
+        with comparison:
+            section("평소 주가와 비교", "이 움직임은 평소보다 컸나요?")
+            if history:
+                st.write(f"앞선 이틀 구간 {history['n']}개의 움직임을 작게부터 줄 세우면, 이번은 **{history['percentile']:.0%} 지점**이에요.")
+                st.progress(history["percentile"])
+                st.caption(f"{history['from']} ~ {history['to']} · 가운데 80% {_pc(history['lo'])} ~ {_pc(history['hi'])}")
+            else:
+                st.caption("비교할 사전 거래 구간이 부족해요.")
+            section("이전 단독 공시와 비교", "같은 유형은 과거에 어땠나요?")
+            if peers:
+                st.write(f"같은 세부 유형 {peers['n']:,}건 중 **{peers['positive']:.0%}**에서 코스피 대비 반응이 플러스였어요. "
+                         f"가운데 값은 **{_pc(peers['median'])}**예요.")
+                st.caption(f"{peers['from']} ~ {peers['to']} · 가운데 80% {_pc(peers['lo'])} ~ {_pc(peers['hi'])}")
+                if peers["percentile"] is not None:
+                    st.caption(f"이번 반응의 크기는 같은 유형에서 {peers['percentile']:.0%} 위치예요.")
+            else:
+                st.caption("이 공시보다 앞선 같은 세부 유형의 단독 사례가 30건 미만이에요.")
+        if case["rcept_no"]:
+            _source_link(case["rcept_no"], {"report_nm": case["title"], "rcept_dt": case["filing_date"]})
+
+    if context["overlap"] or context["other_count"]:
+        day_info = (f"같은 접수일에 이 회사의 다른 공시가 {context['other_count']}건 있었어요. "
+                    if context["other_count"] else "이틀 관측 구간에 다른 공시가 겹쳤어요. ")
+        estimate = f"선택 공시의 모형 보정값은 {_pc(case['car'])}예요." if case["car"] is not None else ""
+        st.info(day_info + "관측값은 당시 전체 움직임이고, 공시별 보정값은 겹친 영향을 모형으로 나눈 추정치예요. " + estimate,
+                icon=":material/info:")
+        if context["other_filings"]:
+            with st.expander("같은 날 접수된 다른 공시"):
+                for filing in context["other_filings"]:
+                    _source_link(filing["receipt"], {"report_nm": filing["title"], "rcept_dt": case["filing_date"]})
+
+
+def render_type_context(rows: list[dict], slot: int) -> None:
+    if not rows:
+        return
+    section("별도 검증", "많이 움직이는 것과 자주 오르는 것은 달라요",
+            ("겹치지 않은 같은 유형 공시", "2023년 1월 ~ 2026년 8월"))
+    import plotly.graph_objects as go
+
+    for col, key, title, metric, color in zip(st.columns(2), ("magnitude_pp", "positive"),
+            ("보통 얼마나 크게 움직였나", "얼마나 자주 플러스였나"), ("%p", "%"), ("#267560", "#655a8e")):
+        with col:
+            st.markdown(f"**{title}**")
+            values = [r[key] * (100 if key == "positive" else 1) for r in rows]
+            names = [r["label"] for r in rows]
+            figure = go.Figure(go.Bar(x=values, y=names, orientation="h", marker_color=color,
+                                      text=[f"{v:.1f}{metric}" for v in values], textposition="inside",
+                                      customdata=[r["n"] for r in rows],
+                                      hovertemplate="%{y}<br>%{text} · %{customdata}건<extra></extra>"))
+            figure.update_layout(height=max(145, 64 + 40 * len(rows)), margin=dict(l=8, r=8, b=8, t=4),
+                                 xaxis=dict(gridcolor="#e1ebe7", rangemode="tozero",
+                                            range=[0, 100] if key == "positive" else None),
+                                 yaxis=dict(autorange="reversed", automargin=True, tickfont=dict(size=11)),
+                                 paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#f4f9f7")
+            st.plotly_chart(figure, config={"displayModeBar": False}, width="stretch", key=f"study_{key}_{slot}",
+                            alt=title + " · " + ", ".join(f"{name} {v:.1f}{metric}" for name, v in zip(names, values)))
+    st.caption(" · ".join(f"{r['label']} {r['n']}건" for r in rows))
+    st.caption("크기는 위아래 방향을 빼고 잰 값입니다. 플러스 비율은 표본에서 관측한 비율입니다.")
+    st.markdown("[4가설 검정의 표본과 방법 보기](https://github.com/GangMo03/DArt-B_Finance_Team/tree/main/research/datasets_200/가설검정_4가설)")
+
+
 def render(a: dict, slot: int, *, detailed: bool) -> None:
     """근거 숫자와 질문 범위를 먼저 배치하고, 설명과 연구용 자료는 펼쳐 볼 수 있게 한다."""
     import pandas as pd
@@ -323,10 +394,14 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
         st.markdown(f'<div class="gs-summary">{escape(a["summary"])}</div>', unsafe_allow_html=True)
     elif not a["refused"] and a["text"]:
         st.write(a["text"])
-    if a["event_case"] and a["adjusted_pp"]:
+    if a["event_case"] and a["adjusted_pp"] and not a["case_context"]:
         st.caption(f"같은 시기의 다른 공시를 감안한 추정치는 {a['adjusted_pp']}예요.")
     if a["note"]:
         st.caption(a["note"])
+
+    if a["case_context"]:
+        render_case_context(a["case_context"], a["corp_name"], slot)
+    render_type_context(a["type_context"], slot)
 
     # 기업의 공시별 주가 반응 (agent200._firm_reactions) — 최근 순 / 많이 오른·내린 순
     if a.get("firm_reactions"):
@@ -335,23 +410,19 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
                       "하락큰순": "많이 내린 순"}.get(a.get("order"), "")
         section("공시별 주가 반응", f"{a['corp_name']} 공시 {len(fr)}건",
                 ("공시 당일~다음 날", "코스피 대비", order_word))
-        if len(fr) == 1:
-            c = fr[0]
-            cards(card("공시", c["event_date"], c["title"]),
-                  card("코스피 대비 반응", _pc(c["car_shown"]),
-                       "같은 날 다른 공시 영향 포함" if c["mixed"] else "같은 날 다른 공시 영향 뺌",
-                       tone_of(c["car_shown"])))
         fdf = pd.DataFrame([{"공시일": c["event_date"], "공시": c["title"],
                              "주가 반응(%p)": None if c["car_shown"] is None else round(c["car_shown"] * 100, 2),
-                             "같은 날 다른 공시": ("있음 · 섞인 값" if c["mixed"] else "있음 · 영향 뺀 값" if c.get("overlap") else ""),
+                             "같은 날 다른 공시": ("있음 · 섞인 값" if c["mixed"] else "있음 · 모형 보정값" if c.get("overlap") else ""),
                              "원문": c["url"]} for c in fr])
-        st.dataframe(color_pct(fdf, ["주가 반응(%p)"]), hide_index=True, width="stretch", key=f"firm_react_{slot}",
-                     column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
-                                    "주가 반응(%p)": st.column_config.NumberColumn(
-                                        format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비")},
-                     alt=f"{a['corp_name']} 공시별 주가 반응 표")
-        st.caption("같은 날 공시가 여러 건이면 한 줄씩 따로 보여요. 그날 주가는 하나라서, 공시별 값은 다른 공시 영향을 "
-                   "통계로 뺀 추정치예요. 크게 움직였다고 그 공시가 원인이라는 뜻은 아니에요.")
+        with st.expander("조회된 공시 목록과 원문", expanded=detailed or not a["case_context"]):
+            st.dataframe(color_pct(fdf, ["주가 반응(%p)"]), hide_index=True, width="stretch", key=f"firm_react_{slot}",
+                         column_config={"원문": st.column_config.LinkColumn("원문", display_text="DART에서 보기"),
+                                        "주가 반응(%p)": st.column_config.NumberColumn(
+                                            format="%+.2f", help="공시 당일과 다음 날 이틀 동안 코스피 대비")},
+                         alt=f"{a['corp_name']} 공시별 주가 반응 표")
+            st.caption("같은 날 공시가 여러 건이면 한 줄씩 따로 보여요. 그날 주가는 하나라서, 공시별 값은 다른 공시 영향을 "
+                       "통계로 뺀 추정치예요. 크게 움직였다고 그 공시가 원인이라는 뜻은 아니에요.")
+
 
     # 공시 건수 (agent200._count_answer)
     if a.get("table"):
@@ -409,7 +480,7 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
                   card("사례의 가운데 값", _pc(fs["median"]), "코스피 대비 · 다른 공시 영향을 감안한 값",
                        None if few else tone_of(fs["median"])))
             if fs["n"] > 1:
-                st.caption("점 하나는 공시 한 건이에요. 점선은 0%, 굵은 선은 사례의 가운데 값이에요.")
+                st.caption("점 하나는 공시 한 건이에요. 점선은 0%p, 굵은 선은 사례의 가운데 값이에요.")
                 pattern_chart(cases, fs, name=name, key=f"pattern_{slot}")
             has_earn = any(c.get("earn_short") for c in cases)
             df = pd.DataFrame([{"접수일": c.get("filing_date") or None, "반응 기준 거래일": c["event_date"],
@@ -523,13 +594,11 @@ def render(a: dict, slot: int, *, detailed: bool) -> None:
 
 
 # ── 화면 ────────────────────────────────────────────────────────────────────
-st.markdown(CSS, unsafe_allow_html=True)
+st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
 # 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
 # (2026-11-22 실사용: "앞일은 말하지 않아요" → "앞일은 보호합니다"). 페이지 html에 lang=ko·translate=no를 단다.
 st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
         "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
-st.title("공시그널", anchor=False)
-st.markdown(TAGLINE)
 st.session_state.setdefault("messages", [])
 st.session_state.setdefault("pending", None)
 with st.sidebar:
@@ -542,6 +611,10 @@ with (st.bottom if hasattr(st, "bottom") else st.container()):
 
 prompt = typed or st.session_state.pending
 st.session_state.pending = None
+if prompt or st.session_state.messages:
+    st.markdown('<h1 class="gs-brand">공시그널</h1>', unsafe_allow_html=True)
+else:
+    st.markdown(HERO, unsafe_allow_html=True)
 if prompt:
     last = st.session_state.messages[-1] if st.session_state.messages else {}
     last_answer = last.get("answer") or {}
@@ -582,8 +655,8 @@ with st.sidebar:
                     "- 재무비율은 그중 195개 기업의 연간·상반기 보고서")
 
 if not st.session_state.messages:
-    st.markdown("##### 이렇게 물어보세요")
-    for column, pair in zip(st.columns(2), (STARTERS[::2], STARTERS[1::2])):
+    st.subheader("질문으로 시작하기", anchor=False)
+    for column, pair in zip(st.columns(3), (STARTERS[::3], STARTERS[1::3], STARTERS[2::3])):
         for label, question in pair:
             column.button(question, width="stretch", help=label, key=f"start_{label}",
                           on_click=queue_question, args=(question,))
