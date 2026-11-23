@@ -14,6 +14,7 @@ import pandas as pd
 
 import agent200 as language
 import aliases
+import filing_summary
 import guard
 import interpret
 import parsed_evidence as parsed_source
@@ -404,7 +405,9 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
                                         else None for mode in ("same", "next")}}
     if reaction and reaction["same"] is not None and language.PRICE_REACTION.search(question):
         msg += f" 같은 공시의 {window} 구간 CAR는 {reaction['same'] * 100:+.2f}%p였어요."
-    result = {"kind": "parsed", "case": case, "reaction": reaction}
+    # 쉬운 요약은 물어본 항목만이 아니라 그 공시의 전체 항목으로 쓴다(누가·누구와·얼마·언제)
+    result = {"kind": "parsed", "case": case, "reaction": reaction,
+              "full_case": parsed_source.evidence_case(parsed, filing)}
     review = ("일부 항목은 자료의 검토 목록에도 올라 있어요. 표에 표시된 범위와 DART 원문을 확인해 주세요."
               if case["review"] or case["label_review"] else "")
     subsidiary = not joined.empty and "자회사" in str(joined.iloc[0]["filer"])
@@ -446,6 +449,7 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
             else:
                 _t("입력 방어", "통과")
             a = _answer(g.question, use_llm=use_llm, root=root)
+            _attach_summary(a, g.question, use_llm)
             if g.pii:
                 a.note = guard.PII_NOTE + (f" {a.note}" if a.note else "")
             if MULTI_ASK.search(g.question) and a.kind not in ("거절", "되묻기"):
@@ -458,6 +462,31 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
         return a
     finally:
         _TRACE.reset(token)
+
+
+SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
+
+
+def _attach_summary(a: Answer, question: str, use_llm: bool | None) -> None:
+    """답의 대표 공시 하나에 쉬운 요약(filing_summary)을 붙인다 — 원문 표에서 읽은 값만, 규칙 문장.
+    질문이 요약·내용을 물으면 AI 해설로 한 문단 다듬고(숫자 대조 통과분만), 아니면 규칙 문장만."""
+    stats = a.stats or {}
+    res = stats.get("final_result") or {}
+    case = stats.get("parsed_case") or (res.get("full_case") or res.get("case") if res.get("kind") == "parsed" else None)
+    if res.get("kind") == "filings" and res.get("focus_source"):
+        src = res["focus_source"]
+        title, corp = src.get("report_nm") or "", src.get("corp_name") or stats.get("corp_name") or ""
+    elif case:
+        title, corp = case.get("title") or "", case.get("name") or ""
+    else:
+        return
+    summary = filing_summary.summarize(case, title=str(title).strip(), corp=corp)
+    on = use_llm if use_llm is not None else plain_answer.enabled()
+    if on and SUMMARY_Q.search(question) and summary.get("lead"):
+        summary["polished"] = filing_summary.polish(summary, question)
+    _t("공시 요약", f"{summary['source']} · 문장 {len(summary['points'])}개"
+       + (" · AI로 다듬음(숫자 대조 통과)" if summary.get("polished") else ""))
+    a.stats = {**stats, "filing_summary": summary}
 
 
 def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:

@@ -284,6 +284,27 @@ def _filings_table(rows: list[dict], slot: int, *, simple: bool = False, with_fi
                                 **{c: st.column_config.NumberColumn(format="%+.2f") for c in nums}})
 
 
+def summary_card(stats: dict) -> None:
+    """이 공시는 무슨 내용인가요? — filing_summary(원문 표에서 읽은 값으로 만든 규칙 문장, AI가 다듬었으면 그 문단)."""
+    s = stats.get("filing_summary")
+    if not s or not (s.get("lead") or s.get("words") or s.get("note")):
+        return
+    body = ""
+    if s.get("polished"):
+        body = f'<p class="gs-sum-p">{escape(s["polished"])}</p><span class="gs-badge">AI가 쉬운 말로 다듬음 · 숫자는 원문과 대조 통과</span>'
+    elif s.get("lead"):
+        body = f'<p class="gs-sum-p">{escape(s["lead"])}</p>'
+    if s.get("points"):
+        body += "<ul>" + "".join(f"<li>{escape(x)}</li>" for x in s["points"]) + "</ul>"
+    if s.get("note"):
+        body += f'<div class="gs-sum-note">{escape(s["note"])}</div>'
+    if s.get("words"):
+        body += "".join(f'<div class="gs-sum-word"><b>{escape(w)}</b> {escape(m)}</div>' for w, m in s["words"])
+    src = "공시 원문의 표에서 읽은 값으로 정리했어요." if s.get("source") == "원문 표에서 읽은 값" else ""
+    html(f'<div class="gs-sum"><div class="gs-sum-h">📄 이 공시는 무슨 내용인가요?</div>{body}'
+         + (f'<div class="gs-sum-src">{src}</div>' if src else "") + "</div>")
+
+
 def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None:
     rows, focus = result.get("rows") or [], result.get("focus") or []
     first = rows[0] if rows else {}
@@ -304,6 +325,7 @@ def _filings(a, result: dict, stats: dict, slot: int, *, detailed: bool) -> None
         headline(f"{corp}의 공시 {len(rows)}건을 찾았어요." if rows else (a.summary or a.text))
     if focus:
         subject(f"{corp} · {title}", date)
+        summary_card(stats)
         order = [w for w in ("[-1,+1]", "[0,+1]", "[0,+5]", "[-5,+5]") if any(r["window"] == w for r in focus)]
         by = {r["window"]: r for r in focus}
         stats_row(*(stat(win_word(w), pct(by[w]["same"]), "코스피 대비", tone_of(by[w]["same"])) for w in order))
@@ -425,6 +447,7 @@ def render(a, slot: int, *, detailed: bool) -> None:
         _contract_comparison(a, result, slot, detailed=detailed)
     elif result and result["kind"] == "parsed":
         headline(a.summary or a.text)
+        summary_card(stats)
         _parsed_case(result["case"], slot, detailed=detailed, selected=True)
         if reaction := result["reaction"]:
             with st.expander("같은 공시의 시장 반응", expanded=True, icon=":material/show_chart:"):
