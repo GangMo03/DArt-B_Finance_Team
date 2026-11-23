@@ -573,5 +573,10 @@ def sections(summary: dict, impact: dict | None, *, group: str = "") -> dict:
     cautions_more += ["‘코스피보다 더/덜 올랐다’는 공시 전 평소 움직임(코스피와 함께 움직이는 정도)으로 예상한 주가와 실제 주가의 "
                       "차이(비정상수익률)예요. 공시 하나의 효과만 떼어 낸 값은 아니에요.",
                       "투자 판단은 공시 원문과 다른 정보를 함께 보고 직접 하세요."]
-    return {"background": background, "background_more": background_more, "impact_lines": impact_lines,
+    impact_range = None
+    if impact and impact["peers"].get("n", 0) and impact["own"].get(impact["window"]) is not None:
+        pe = impact["peers"]
+        impact_range = {"lo": pe["lo"], "hi": pe["hi"], "median": pe["median"], "own": impact["own"][impact["window"]],
+                        "n": pe["n"], "label": impact["label"]}
+    return {"impact_range": impact_range, "background": background, "background_more": background_more, "impact_lines": impact_lines,
             "impact_more": impact_more, "impact_stats": impact_stats, "cautions": cautions, "cautions_more": cautions_more}
