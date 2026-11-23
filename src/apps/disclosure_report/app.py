@@ -53,9 +53,41 @@ STARTERS = (
 )
 STEPS = ("공시 찾기", "그 뒤 주가를 코스피와 비교", "과거 비슷한 공시와 견주기")
 
-# 색 — workspace.css의 변수와 같은 값
-INK, SUB, UP, DOWN, BRAND_C, LINE = "#191F28", "#4E5968", "#E5383B", "#2563EB", "#4F46E5", "#E5E8EB"
+# 색 — 라이트·다크 두 벌(2026-11-23 시안). 화면 글자·카드는 CSS 변수, 그래프는 아래 값을 직접 쓴다.
+# 그래프 색은 **빨강(코스피보다 앞섬)·파랑(뒤처짐) 두 가지뿐** — 다른 색이 섞이면 뜻이 헷갈린다(사용자 피드백)
+PALETTES = {
+    "light": {"bg": "#F7F8FA", "surface": "#FFFFFF", "surface2": "#F3F5F8", "line": "#E5E8EC", "ink": "#111827",
+              "sub": "#4B5563", "muted": "#9AA3AF", "brand": "#2F9E6E", "brand_soft": "#E7F5EE",
+              "up": "#E5484D", "up_soft": "#FDECEC", "down": "#2F6FEB", "down_soft": "#EAF1FE",
+              "grid": "#EEF0F3", "dot": "#DDE2E8", "warn_bg": "#FFF7E6", "warn_ink": "#7A4B00"},
+    "dark": {"bg": "#0B1120", "surface": "#111A2B", "surface2": "#0F1727", "line": "#1F2A3D", "ink": "#E7ECF3",
+             "sub": "#A6B1C2", "muted": "#6B778C", "brand": "#3DBE85", "brand_soft": "rgba(61,190,133,.14)",
+             "up": "#FF6370", "up_soft": "rgba(255,99,112,.13)", "down": "#5B9BFF", "down_soft": "rgba(91,155,255,.13)",
+             "grid": "#1C2638", "dot": "#162033", "warn_bg": "rgba(255,183,77,.12)", "warn_ink": "#FFCF8A"},
+}
 CSS = (HERE / "workspace.css").read_text(encoding="utf-8")
+
+
+def mode() -> str:
+    return st.session_state.get("ui_mode") or "light"
+
+
+def P(key: str) -> str:
+    return PALETTES[mode()][key]
+
+
+def theme_vars(m: str) -> str:
+    return ":root{" + "".join(f"--{k.replace('_', '-')}:{v};" for k, v in PALETTES[m].items()) + "}"
+
+
+def style_fig(fig, **layout):
+    """그래프 공통 — 배경 투명, 글자·격자는 지금 테마 색."""
+    fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      font=dict(family="Pretendard, Noto Sans KR", color=P("sub")),
+                      margin=dict(l=8, r=8, t=18, b=8), **layout)
+    fig.update_xaxes(gridcolor=P("grid"), zerolinecolor=P("line"), linecolor=P("line"))
+    fig.update_yaxes(gridcolor=P("grid"), zerolinecolor=P("muted"), linecolor=P("line"))
+    return fig
 
 # 거래일 구간 → 쉬운 말. 연구용 표기([0,+1] 등)는 '숫자 자세히 보기'에만 둔다
 WIN_WORDS = {"[0,+1]": "공시 당일~다음 날", "[-1,+1]": "공시 전날~다음 날",
@@ -134,7 +166,7 @@ def note(text: str) -> None:
 def color_pct(df, cols):
     def f(v):
         try:
-            return f"color: {UP}" if v > 0 else f"color: {DOWN}" if v < 0 else ""
+            return f"color: {P('up')}" if v > 0 else f"color: {P('down')}" if v < 0 else ""
         except TypeError:
             return ""
     return df.style.map(f, subset=cols)
@@ -157,31 +189,31 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
     lo, hi = min(vals), max(vals)
     bins = dict(start=lo, end=hi, size=(hi - lo) / 40 or 1)
     fig = go.Figure()
-    for sel, color in (([v for v in vals if v > 0], UP), ([v for v in vals if v <= 0], DOWN)):
+    for sel, color in (([v for v in vals if v > 0], P("up")), ([v for v in vals if v <= 0], P("down"))):
         fig.add_histogram(x=sel, xbins=bins, marker_color=color, marker_line_width=0, opacity=.8,
                           hovertemplate="코스피 대비 %{x:.1f}%<br>%{y}건<extra></extra>")
-    fig.add_vline(x=0, line_dash="dot", line_width=1, line_color="#8B95A1")
+    fig.add_vline(x=0, line_dash="dot", line_width=1, line_color=P("muted"))
     if median is not None:
-        fig.add_vline(x=median * 100, line_width=2, line_color=INK,
-                      annotation_text=f"가운데 {median * 100:+.1f}%", annotation_position="top right")
-    fig.update_layout(barmode="overlay", height=260, margin=dict(l=8, r=8, t=26, b=8), showlegend=False,
-                      xaxis_title="코스피 대비 (%)", yaxis_title="공시 수", bargap=.03,
-                      plot_bgcolor="white", font=dict(family="Pretendard, Noto Sans KR", color=SUB))
+        fig.add_vline(x=median * 100, line_width=2, line_color=P("ink"),
+                      annotation_text=f"가운데 {median * 100:+.1f}%", annotation_position="top right",
+                      annotation_font_color=P("ink"))
+    style_fig(fig, barmode="overlay", height=260, showlegend=False,
+              xaxis_title="코스피 대비 (%)", yaxis_title="공시 수", bargap=.03)
     st.plotly_chart(fig, width="stretch", key=key, alt=f"{label} 과거 사례 {len(cars)}건의 분포")
 
 
 def windows_chart(rows: list[dict], key: str):
-    """같은 공시를 여러 기간으로 본 값 — 자세히 보기 안에서만."""
+    """같은 공시를 여러 기간으로 본 값 — 자세히 보기 안에서만. 막대 색 = 부호(빨강·파랑), 진하기 = 세는 시작일."""
     import plotly.graph_objects as go
     fig = go.Figure()
-    for col, name, color in (("same", "공시 당일부터 셈", BRAND_C), ("next", "다음 날부터 셈", "#A5B4FC")):
-        fig.add_bar(name=name, x=[win_word(r["window"]) for r in rows],
-                    y=[None if r[col] is None else r[col] * 100 for r in rows], marker_color=color,
-                    hovertemplate="%{y:+.2f}%<extra></extra>", texttemplate="%{y:+.1f}", textposition="outside")
-    fig.update_layout(barmode="group", height=250, margin=dict(l=8, r=8, t=8, b=8), plot_bgcolor="white",
-                      legend=dict(orientation="h", y=1.15), yaxis_title="코스피 대비 (%)",
-                      font=dict(family="Pretendard, Noto Sans KR", color=SUB))
+    for col, name, alpha in (("same", "공시 당일부터 셈", 1.0), ("next", "다음 날부터 셈", .45)):
+        ys = [None if r[col] is None else r[col] * 100 for r in rows]
+        fig.add_bar(name=name, x=[win_word(r["window"]) for r in rows], y=ys, opacity=alpha,
+                    marker_color=[P("up") if (y or 0) > 0 else P("down") for y in ys],
+                    hovertemplate=name + " %{y:+.2f}%<extra></extra>", texttemplate="%{y:+.1f}", textposition="outside")
+    style_fig(fig, barmode="group", height=250, legend=dict(orientation="h", y=1.15), yaxis_title="코스피 대비 (%)")
     st.plotly_chart(fig, width="stretch", key=key, alt="같은 공시를 기간별로 본 코스피 대비 반응")
+    st.caption("진한 막대 = 공시 당일부터 셈, 옅은 막대 = 다음 날부터 셈 · 빨강 = 코스피보다 앞섬, 파랑 = 뒤처짐")
 
 
 # ── 답변 종류별 ────────────────────────────────────────────────────────────────
@@ -343,9 +375,8 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
     if len(table) > 1 and {"접수 연도", "공시 수"} <= set(table[0]):
         import plotly.graph_objects as go
         fig = go.Figure(go.Bar(x=[str(r["접수 연도"]) for r in table], y=[r["공시 수"] for r in table],
-                               marker_color=BRAND_C, text=[f"{r['공시 수']:,}" for r in table], textposition="outside"))
-        fig.update_layout(height=230, margin=dict(l=8, r=8, t=18, b=8), plot_bgcolor="white", yaxis_title="공시 수",
-                          font=dict(family="Pretendard, Noto Sans KR", color=SUB))
+                               marker_color=P("down"), text=[f"{r['공시 수']:,}" for r in table], textposition="outside"))
+        style_fig(fig, height=230, yaxis_title="공시 수")
         st.plotly_chart(fig, width="stretch", key=f"counts_chart_{slot}")
     _research(a, detailed=detailed, slot=slot,
               extra=lambda: st.dataframe(table, hide_index=True, width="stretch", key=f"counts_{slot}"))
@@ -416,50 +447,75 @@ def render(a, slot: int, *, detailed: bool) -> None:
 
 
 # ── 화면 ──────────────────────────────────────────────────────────────────────
+LOGO = ('<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" '
+        'stroke-linecap="round"><rect x="4" y="12" width="3.2" height="7" rx="1.6"/><rect x="10.4" y="8" width="3.2" '
+        'height="11" rx="1.6"/><rect x="16.8" y="4" width="3.2" height="15" rx="1.6"/></svg>')
+STEP_CARDS = (("데이터 출처", "공시와 DART 원문"), ("비교 방법", "코스피와 비교한 주가 반응"), ("패턴 도출", "앞선 사례와 비교"))
+CHIPS = (("✦", "삼성전자 최근 공시 뒤 주가는 어땠어?"), ("?", "자사주가 뭐예요?"),
+         ("↗", "공급계약 공시 뒤 주가가 어땠어?"), ("↗", "현대차 실적 발표 뒤 주가가 어떻게 움직였어?"),
+         ("#", "2025년 전체 공시는 몇 건이야?"), ("▤", "한화시스템 2026-04-20 공급계약 금액과 종료일 알려줘"))
+
+
 def _landing() -> None:
-    steps = "".join(f'<span><i>{i}</i>{escape(s)}</span>' for i, s in enumerate(STEPS, 1))
-    html(f'<div class="gs-hero"><div class="gs-logo">{escape(BRAND)}</div>'
-         f'<h1>{escape(TAGLINE)}</h1><p>{escape(INTRO)}</p>'
-         f'<div class="gs-steps">{steps}</div><div class="gs-scope">{escape(SCOPE)}</div></div>')
+    steps = "".join(f'<div class="gs-stepcard"><i>{i:02d}</i><div><small>{escape(a)}</small><b>{escape(b)}</b></div></div>'
+                    for i, (a, b) in enumerate(STEP_CARDS, 1))
+    html(f'<div class="gs-hero"><div class="gs-pill"><span></span>{escape(SCOPE)}</div>'
+         f'<div class="gs-titlerow"><div class="gs-logo">{LOGO}</div><h1>{escape(BRAND)}</h1></div>'
+         f'<p>{escape(TAGLINE)} {escape(INTRO)}</p><div class="gs-steps">{steps}</div></div>')
 
 
 def _starters() -> None:
-    html('<div class="gs-h4">이렇게 물어보세요</div>')
-    for col, (icon, title, desc, qs) in zip(st.columns(3), STARTERS):
-        with col.container(border=True):
-            html(f'<div class="gs-cat"><span>{icon}</span><b>{escape(title)}</b><small>{escape(desc)}</small></div>')
-            for i, q in enumerate(qs):
-                st.button(q, width="stretch", key=f"start_{title}_{i}", on_click=queue_question, args=(q,))
+    html('<div class="gs-chiphead"><span>질문으로 시작하기</span><span>누르면 바로 물어봐요</span></div>')
+    with st.container(key="chips"):
+        for i, (icon, q) in enumerate(CHIPS):
+            st.button(f"{icon}  {q}", key=f"start_{i}", on_click=queue_question, args=(q,))
+
+
+def _theme_toggle() -> None:
+    """라이트·다크 전환 — 화면 맨 위 오른쪽. 처음 값은 브라우저/Streamlit 설정을 따른다."""
+    if "ui_mode" not in st.session_state:
+        try:
+            st.session_state.ui_mode = "dark" if st.context.theme.type == "dark" else "light"
+        except Exception:                                # noqa: BLE001
+            st.session_state.ui_mode = "light"
+    left, right = st.columns([3, 2], vertical_alignment="center")
+    left.markdown(f'<div class="gs-topbrand"><span class="gs-logo sm">{LOGO}</span>{escape(BRAND)}</div>',
+                  unsafe_allow_html=True)
+    with right.container(key="modebox"):
+        pick = st.segmented_control("화면 모드", ["☀️ 라이트", "🌙 다크"], key="mode_pick", label_visibility="collapsed",
+                                    default="🌙 다크" if st.session_state.ui_mode == "dark" else "☀️ 라이트")
+    if pick:
+        st.session_state.ui_mode = "dark" if "다크" in pick else "light"
 
 
 def run() -> None:
-    html(f"<style>{CSS}</style>")
+    _theme_toggle()
+    m = mode()
+    try:
+        native = st.context.theme.type or "light"
+    except Exception:                                    # noqa: BLE001
+        native = "light"
+    # 표(st.dataframe)는 캔버스라 CSS 색이 안 먹는다 — Streamlit 테마와 고른 모드가 다르면 색을 뒤집어 맞춘다
+    flip = "" if native == m else "[data-testid='stDataFrame']{filter:invert(1) hue-rotate(180deg);}"
+    html(f"<style>{theme_vars(m)}{CSS}{flip}</style>")
     # 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
     st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
             "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
     messages = st.session_state.setdefault("final_messages", [])
     st.session_state.setdefault("pending", None)
     with st.sidebar:
-        html(f'<div class="gs-side-brand">{escape(BRAND)}</div>')
         detailed = st.segmented_control("답변 보기", ["간단히", "자세히"], default="간단히", key="answer_detail",
                                         help="자세히: 표·원문 목록·연구용 숫자를 펼쳐 보여 줘요. 숫자는 같아요.") == "자세히"
 
     first_screen = not messages and not st.session_state.pending
     if first_screen:
         _landing()
-        with st.container():                     # 컨테이너 안에 두면 입력창이 맨 아래가 아니라 첫 화면 가운데에 온다
-            typed = st.chat_input("예: 삼성전자 최근 공시 뒤 주가는 어땠어?")
+    with (st.bottom if hasattr(st, "bottom") else st.container()):
         html(f'<div class="gs-foot">{DISCLAIMER}</div>')
-    else:
-        with (st.bottom if hasattr(st, "bottom") else st.container()):
-            html(f'<div class="gs-foot">{DISCLAIMER}</div>')
-            typed = st.chat_input("궁금한 기업이나 공시를 물어보세요")
+        typed = st.chat_input("기업 이름과 궁금한 공시 내용을 물어보세요")
 
     prompt = typed or st.session_state.pending
     st.session_state.pending = None
-    if prompt or messages:
-        if not first_screen:
-            html(f'<div class="gs-brand">{escape(BRAND)}<span>{escape(TAGLINE)}</span></div>')
     if prompt:
         last = messages[-1] if messages else {}
         last_answer = last.get("answer")
