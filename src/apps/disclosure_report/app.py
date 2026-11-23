@@ -254,7 +254,7 @@ def range_strip(r: dict) -> str:
             f'<span class="dot {tone}" style="left:{at(own):.1f}%"></span></div>'
             f'<div class="gs-range-lab"><span>{lo:+.1f}%</span><span class="own {tone}">이번 공시 {own:+.1f}%{clipped}</span>'
             f'<span>{hi:+.1f}%</span></div>'
-            f'<div class="gs-range-cap">회색 띠 = 같은 ‘{escape(r["label"])}’ 공시 {r["n"]:,}건 중 10건 중 8건의 범위 · '
+            f'<div class="gs-range-cap">회색 띠 = 이 공시 전에 나온 같은 ‘{escape(r["label"])}’ 공시 {r["n"]:,}건 중 10건 중 8건의 범위 · '
             f'세로 눈금 = 가운데 값 · 점선 = 코스피와 같음(0)</div></div>')
 
 
@@ -412,6 +412,12 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
         waffle(s["positive"], s["n"])
         note(f"10건 중 8건은 코스피 대비 {pct(s['lo'])} ~ {pct(s['hi'])} 사이였어요. "
              "같은 종류의 공시라도 결과가 많이 달라요.")
+        solo = result.get("solo") or {}
+        if solo.get("n", 0) >= A.MIN_CASES:
+            note(f"같은 날 다른 공시가 없던 {solo['n']:,}건만 보면 가운데 {pct(solo['median'])}, 코스피보다 앞선 공시 "
+                 f"{solo['positive'] * 100:.0f}%였어요. 다른 공시와 겹친 날이 {(1 - solo['share']) * 100:.0f}%라 이 값이 공시 자체에 더 가까워요.")
+        elif solo:
+            note(f"같은 날 다른 공시가 없던 경우는 {solo.get('n', 0)}건뿐이라 따로 보기 어려워요. 위 값에는 다른 공시의 영향이 섞여 있을 수 있어요.")
         if len(result.get("path") or []) >= 3:
             html('<div class="gs-h4">시간이 지나면서는 어땠나요?</div>')
             path_chart(result["path"], key=f"path_{slot}")

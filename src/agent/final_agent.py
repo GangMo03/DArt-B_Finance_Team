@@ -34,11 +34,11 @@ GROUPS = {
     "R01": r"잠정\s*실적|실적\s*(?:발표|공시)|영업\s*실적|실적이|분기\s*실적|실적\s*(?:내용|어때|어땠|요약)",
     "R02": r"손익\s*구조|매출액\s*또는\s*손익",
     "R03": r"실적\s*전망|가이던스", "R04": r"사업\s*계획|경영\s*계획",
-    "R05": r"공급\s*계약|공급·서비스|단일\s*판매", "R06": r"수주|우선\s*협상",
+    "R05": r"공급\s*계약|공급·서비스|단일\s*판매|계약\s*(?:을\s*)?(?:따|체결|맺)", "R06": r"수주|우선\s*협상",
     "R07": r"기술\s*계약|기술료|기술\s*이전", "R08": r"타법인|지분\s*(?:거래|취득|처분)",
     "R09": r"시설\s*투자|유형\s*자산", "R10": r"합병|회사\s*분할|영업\s*양수",
     "R43": r"피보증.{0,15}(?:부도|부실|해산)",
-    "R11": r"채무\s*보증|담보", "R12": r"차입|금전\s*대여", "R13": r"선급금",
+    "R11": r"채무\s*보증|담보", "R12": r"차입|금전\s*대여|돈\s*(?:을\s*)?빌리|빌려\s*주", "R13": r"선급금",
     "R14": r"유상\s*증자", "R15": r"채무\s*증권|사채\s*발행|전환\s*사채|교환\s*사채|\b(?:cb|eb)\b",
     "R18": r"(?<!주식)배당(?:\s*결정|금|을|이|은|이후|하면|\s|$)", "R19": r"배당\s*기준일",
     "R20": r"자사주|자기\s*주식", "R21": r"소각|분할|병합",
@@ -56,14 +56,46 @@ GROUPS = {
 RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
 FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}(?!\d)")
 SHORT_DATE = re.compile(r"(?<![\d./-])(?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\d|3[01])(?![\d./-])")
-TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
+TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|핵심만|핵심\s*정리|간단히|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
 CONTRACT_COMPARISON = re.compile(r"규모|매출.{0,3}대비|대형|소형|(?:큰|작은)\s*(?:공급\s*)?계약")
 BASELINE_Q = re.compile(r"평소.{0,10}(?:대비|보다|비교|움직|변동|컸)|이례|공시\s*없는\s*날")
-RECOVERY_Q = re.compile(r"정상화|복귀|진정|안정\s*(?:됐|되었|되기)|평소.{0,12}돌아|(?:주가|반응|영향|변동|여파).{0,16}(?:며칠|얼마나\s*오래|지속)"
-                        r"|얼마나\s*(?:오래\s*)?(?:갔|이어)|얼마\s*동안.{0,12}(?:이어|지속|갔)")
+RECOVERY_Q = re.compile(r"정상화|복귀|진정|안정\s*(?:됐|되었|되기)|평소.{0,12}돌아|(?:주가|반응|영향|변동|여파|효과|충격).{0,16}(?:며칠|얼마나\s*오래|지속)"
+                        r"|얼마나\s*(?:오래\s*)?(?:갔|이어|가\b|가\?|가요|갈|지속)|얼마\s*동안.{0,12}(?:이어|지속|갔)"
+                        r"|(?:영향|효과|충격|반응)\S*\s*(?:언제\s*)?(?:사라|없어|끝나)|회복\s*(?:기간|까지|하는\s*데)|며칠이나\s*(?:갔|이어|가)")
 CONTRACT_CONTEXT_Q = re.compile(r"매출\s*(?:대비|에\s*비해).{0,16}(?:큰|컸|작|규모|순위|수준|비교)"
                                 r"|(?:이|그)\s*계약.{0,12}(?:큰|컸|규모)")
 EVENT_FINANCE_Q = re.compile(r"(?:당시|그때|공시\s*전|기준).{0,12}재무\s*(?:상태|비율)|재무\s*(?:상태|비율).{0,12}(?:당시|그때)")
+# 소비자 화면에서만 쓰는 줄임말·영문 이름. 공유 별칭표(aliases.py)는 '근거 있는 별칭만' 원칙이라 거기 넣지 않는다.
+CONSUMER_ALIASES = {"삼전": "삼성전자", "현차": "현대차", "하닉": "SK하이닉스", "엘솔": "LG에너지솔루션",
+                    "samsung electronics": "삼성전자", "sk hynix": "SK하이닉스", "hynix": "SK하이닉스",
+                    "hyundai motor": "현대차", "lg energy solution": "LG에너지솔루션", "kakao": "카카오",
+                    "posco holdings": "POSCO홀딩스", "celltrion": "셀트리온", "kia": "기아"}
+# 영어로 물은 말 → 이 화면이 아는 한국어(질문 해석용, 숫자·이름은 바꾸지 않는다)
+ENGLISH_WORDS = ((r"\bbuy\s*backs?\b|\bshare\s+repurchases?\b", "자사주 매입"), (r"\bdividends?\b", "배당"),
+                 (r"\bearnings\b|\bresults\b", "실적"), (r"\bdisclosures?\b|\bfilings?\b|\bannouncements?\b", "공시"),
+                 (r"\bstock\s*price\b|\bshare\s*price\b", "주가"), (r"\brecent\b|\blatest\b", "최근"),
+                 (r"\bsupply\s+contracts?\b", "공급계약"), (r"\brights\s+offering\b|\bcapital\s+increase\b", "유상증자"),
+                 (r"\bwhat\s+happens\s+to\b|\bafter\b", " 뒤 "))
+# 투자 판단을 묻는 말 — 공유 규칙(agent200.ADVICE)이 놓친 소비자 말투
+CONSUMER_ADVICE = re.compile(r"사는\s*게\s*(?:좋|나아|맞)|사도\s*(?:돼|될|되나|괜찮)|살까|사야\s*(?:돼|할|하나)|팔아야|팔까|"
+                             r"매수\s*(?:해야|할까|추천|타이밍)|매도\s*(?:해야|할까|타이밍)|(?:주가|시세)\S*\s*예측|예측\s*해\s*줘|"
+                             r"(?:오를|내릴|떨어질|오를지|내릴지)\s*(?:까|것|지|거)")
+# 공시·주가와 상관없는 질문(범위 밖) — 막연한 되묻기 대신 무엇을 하는 화면인지 알려 준다
+OFF_TOPIC = re.compile(r"금리|환율|비트코인|코인|암호\s*화폐|부동산|날씨|유가|물가|ETF|펀드|채권\s*금리|미국\s*주식|나스닥|S&P", re.I)
+GREETING = re.compile(r"^\s*(?:안녕|하이|hi|hello|반가워|고마워|감사|땡큐|thanks?|thank\s*you)\S*\s*[!.?~]*\s*$", re.I)
+FAQ = (   # 방법·데이터에 대한 질문 — 짧고 정확한 고정 설명(숫자는 자료에서 그때그때 센다)
+    (r"(?:코스피\s*대비|비정상\s*수익률|시장\s*모형|car)\S*\s*(?:이|가|은|는)?\s*(?:뭐|무슨|뜻|설명|어떻게\s*계산|계산\s*방법|란)",
+     "‘코스피 대비’ 값", "공시 전 기간에 그 종목이 코스피와 함께 움직인 정도로 ‘평소대로라면 주가가 얼마나 움직였을지’를 먼저 계산하고, "
+     "실제 움직임과의 차이를 공시 날부터 정해진 날까지 더한 값이에요(시장모형 누적 비정상수익률, CAR). "
+     "플러스면 코스피만으로 설명되는 것보다 더 올랐다는 뜻이고, 공시 하나만의 효과는 아니에요."),
+    (r"왜\s*코스피(?:랑|와|하고)?\s*비교", "왜 코스피와 비교하나요?",
+     "같은 날 시장 전체가 오르거나 내린 만큼을 빼야 그 회사 공시 때문에 달라진 부분을 볼 수 있어서예요. 주가가 내려도 코스피보다 덜 내렸다면 ‘코스피 대비’는 플러스예요."),
+    (r"(?:데이터|자료)\S*\s*(?:어디|출처)|어디서\s*(?:나온|가져)", "자료 출처", None),
+    (r"(?:몇\s*개|몇\s*곳)\s*(?:기업|회사)|기업\s*(?:몇|수)|표본\S*\s*(?:몇|크기|수)|언제까지\s*(?:데이터|자료)|(?:데이터|자료)\S*\s*(?:언제까지|기간)", "자료 범위", None),
+    (r"(?:결과|숫자|답)\S*\s*(?:믿을|신뢰)|믿을\s*수\s*있", "이 결과를 어떻게 읽어야 하나요?",
+     "과거 기록을 정리한 값이라 앞으로도 그렇게 된다는 뜻은 아니에요. 같은 날 다른 공시가 함께 나온 경우가 많아 공시 하나의 효과로 단정할 수 없고, "
+     "사례가 30건 미만이면 경향을 말하지 않아요. 숫자는 모두 공시 원문·주가 자료에서 계산했고 AI가 지어내지 않아요."),
+)
 INVEST_PLAN_Q = re.compile(r"(?:시설\s*)?투자\s*(?:금액|계획|규모|얼마)|설비\s*투자\s*(?:금액|계획)|캐펙스|capex", re.I)
 FINANCIAL_FIRM = re.compile(r"[A-Za-z가-힣]{1,8}(?:금융지주|금융|은행|뱅크|생명|화재|손해보험|보험|증권|카드|캐피탈)(?=\s|의|은|는|이|가|도|$)")
 # 질문 속 업종 말 → 최종 자료 sector 칸 패턴(자료 그대로의 업종 이름에서 찾는다)
@@ -138,6 +170,23 @@ def question_period(q: str):
     if found is not None and not (month_only and re.fullmatch(r"\d{4}년", found.label)):
         return found
     base = pd.Timestamp(AS_OF)
+    half = re.search(r"(20\d{2}|(?<!\d)\d{2})\s*년?\s*(상|하)\s*반기", q)
+    if half and not re.search(r"재무|비율|보고서", q):   # '2025년 하반기 공시' — 재무 질문의 '상반기'는 보고 기간이라 제외
+        y = int(half[1]) + (2000 if len(half[1]) == 2 else 0)
+        return _month_period(y, 1, 6) if half[2] == "상" else _month_period(y, 7, 12)
+    if re.search(r"(?<!\S)(?:오늘|어제)(?!\S*\s*(?:종가|주가|시세))", q):
+        when = base - pd.Timedelta(days=1 if "어제" in q else 0)
+        iso = when.date().isoformat()
+        return language.Period(iso, iso, f"{iso}(자료 마지막 날 기준)")
+    m = re.search(r"(?<![\d.])(\d{2})\.(\d{1,2})\.(\d{1,2})(?![\d.])", q)            # '25.3.15'
+    if m:
+        iso = pd.Timestamp(year=2000 + int(m[1]), month=int(m[2]), day=int(m[3])).date().isoformat()
+        return language.Period(iso, iso, iso)
+    m = re.search(r"최근\s*(?:(일주일|한\s*주|1\s*주)|(한\s*달|1\s*달)|(\d{1,2})\s*일)", q)
+    if m:
+        days = 7 if m[1] else 30 if m[2] else int(m[3])
+        start = (base - pd.Timedelta(days=days - 1)).date().isoformat()
+        return language.Period(start, AS_OF, f"{start}~{AS_OF}")
     day = re.search(r"(?<![\d년.\-/])(\d{1,2})\s*월\s*(\d{1,2})\s*일", q)
     if day and found is None:                  # '10월30일'(연도 없음) → 기준일에서 가장 가까운 지난 그날
         month, d = int(day[1]), int(day[2])
@@ -236,7 +285,7 @@ def _company_names(data: Dataset, query: str) -> list[str]:
 def _company_spans(data: Dataset, query: str) -> list[tuple[int, int, str]]:
     names = {name.casefold(): stock for stock, name in data.companies.itertuples(index=False, name=None)
              if isinstance(name, str) and name.strip()}
-    for alias, official in {**aliases.ALIASES, "삼전": "삼성전자", "현차": "현대차"}.items():
+    for alias, official in {**aliases.ALIASES, **CONSUMER_ALIASES}.items():
         left, right = alias.casefold(), official.casefold()
         if right in names:
             names.setdefault(left, names[right])
@@ -258,8 +307,12 @@ def _company_spans(data: Dataset, query: str) -> list[tuple[int, int, str]]:
 
 
 def _group(query: str) -> str | None:
+    if re.search(r"(?:자사주|자기\s*주식)\s*(?:을\s*)?소각", query):       # '자사주 소각'은 소각 공시(R21)
+        return "R21"
     matches = [(m.start(), -len(m[0]), key) for key, pattern in GROUPS.items()
                if (m := re.search(pattern, query, re.I))]
+    if not matches and re.search(r"실적", query):     # '화장품 회사 실적', '실적 안 좋게 나오면' — 실적만 말해도 잠정실적
+        return "R01"
     return min(matches)[2] if matches else None
 
 
@@ -276,7 +329,7 @@ def _subtype(query: str, group: str | None) -> tuple[str, str] | None:
             return "신탁", r"신탁"
         if re.search(r"처분|매각", query):
             return "자기주식 처분", r"자기주식처분결정"
-        if re.search(r"취득|매입|사들", query):
+        if re.search(r"취득|매입|사들|사면|산다|사는|매수", query):
             return "자기주식 직접 취득", r"자기주식취득결정"
     return None
 
@@ -353,7 +406,18 @@ def _by_year(rows: pd.DataFrame, col: str) -> list[dict]:
     return out if len(out) >= 2 else []
 
 
-def _distribution(rows: pd.DataFrame, title: str, window: str) -> Answer:
+def _solo(rows: pd.DataFrame, catalog: pd.DataFrame | None, col: str) -> dict | None:
+    """같은 기업·같은 날 다른 공시가 없던(최종 전체 목록 기준) 공시만의 반응 — ADR-016 '유형별 결과는 단독 사건으로'.
+    선별 공시의 약 60%가 같은 날 다른 공시와 겹쳐, 전체 값만 보면 다른 공시의 영향이 섞인다."""
+    if catalog is None or rows.empty:
+        return None
+    day_count = catalog.groupby(["stock", "date"]).size().rename("n_day").reset_index()
+    marked = rows.merge(day_count, on=["stock", "date"], how="left")
+    alone = marked[marked["n_day"].fillna(1).le(1)][col].dropna()
+    return {**_metrics(alone), "share": float(len(alone) / max(rows[col].notna().sum(), 1))}
+
+
+def _distribution(rows: pd.DataFrame, title: str, window: str, catalog: pd.DataFrame | None = None) -> Answer:
     if rows.empty:
         return Answer("확인불가", f"{title}에 해당하는 선별 공시를 찾지 못했어요.")
     same, nxt = f"same_{window}", f"next_{window}"
@@ -367,7 +431,7 @@ def _distribution(rows: pd.DataFrame, title: str, window: str) -> Answer:
     elif n:
         msg += f" 유효 사례가 {MIN_CASES}건 미만이라 개별 공시를 참고해 주세요."
     sample = rows.sort_values(["date", "receipt"], ascending=False).head(5)
-    result = {"kind": "distribution", "window": window, "label": title, "stat": stat,
+    result = {"kind": "distribution", "window": window, "label": title, "stat": stat, "solo": _solo(rows, catalog, same),
               "path": _reaction_path(rows), "by_year": _by_year(rows, same),
               "total": len(rows), "cars": values.tolist(), "paired": [_metrics(paired[col]) for col in (same, nxt)],
               "dates": (rows["date"].min().date().isoformat(), rows["date"].max().date().isoformat()),
@@ -536,6 +600,14 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
                     and (not fields or f["field_id"] in fields) for f in parsed.records[r]["fields"])]
         matched = matched[matched["receipt"].isin(receipts)]
     if matched.empty:
+        if report_period:                      # 그 분기 실적 공시는 있지만 숫자를 읽어 두지 않은 경우 — 그 공시 원문을 근거로
+            year, quarter = int(report_period[:4]), int(report_period[-1])
+            q_end = pd.Timestamp(year=year, month=quarter * 3, day=1) + pd.offsets.MonthEnd()
+            near = candidates[candidates["date"].between(q_end, q_end + pd.Timedelta(days=100))
+                              & candidates["title"].fillna("").str.contains("실적", regex=False)]
+            if not near.empty:
+                return Answer("확인불가", f"{year}년 {quarter}분기 실적 공시는 있지만, 숫자를 파싱 자료에서 읽어 두지 않았어요. "
+                                         "아래 원문에서 확인할 수 있어요.", _evidence(near.head(3)))
         return Answer("확인불가", "해당 공시의 요청 항목은 11개 유형 파싱 자료에서 확인할 수 없어요.",
                       _evidence(candidates.head(3)))
     has_recent = bool(re.search(r"최근|최신|가장\s*새", question))
@@ -743,7 +815,8 @@ def split_asks(question: str) -> list[str]:
     parts = [x for x in parts if len(x) >= 4 and (ASK_VERB.search(x) or company_in(x)
                                                   or re.search(r"공시|주가|재무|비율|현금|부채", x))]
     if len(parts) < 2:
-        return _split_companies(q)
+        by_type = _split_types(q)
+        return by_type if len(by_type) > 1 else _split_companies(q)
     first = company_in(parts[0]) or company_in(q)
     out = []
     for part in parts[:3]:
@@ -754,6 +827,21 @@ def split_asks(question: str) -> list[str]:
                 rf"\s*{re.escape(other)}\s*(?:은|는|도|의\s*경우는?)?\s*(?:어때|어땠어)?\s*[?？]?\s*", part):
             part = parts[0].replace(first, other) if first in parts[0] else f"{other} {parts[0]}"   # '기아는?' → 같은 질문을 기아로
         out.append(part)
+    return out
+
+
+def _split_types(question: str) -> list[str]:
+    """'공급계약 공시 반응이랑 유상증자 공시 반응 비교해줘' — 공시 종류가 둘이면 종류마다 나눈다."""
+    pieces = [x.strip(" ,，") for x in re.split(r"(?<=[가-힣])\s*(?:이랑|랑|하고|vs\.?|와|과)\s+|\s*,\s*", question) if x.strip(" ,，")]
+    if len(pieces) < 2 or not all(_group(x) for x in pieces[:3]) or len({_group(x) for x in pieces[:3]}) < 2:
+        return [question]
+    tail = re.search(r"(비교\s*해?\s*줘?|반응|주가\S*)\s*[?？]?\s*$", pieces[-1])
+    out = []
+    for x in pieces[:3]:
+        x = re.sub(r"\s*비교\s*해?\s*줘?\s*[?？]?\s*$", "", x)
+        if not re.search(r"반응|주가|어땠|어때", x):
+            x = f"{x} 공시 뒤 주가 반응"
+        out.append(x)
     return out
 
 
@@ -773,6 +861,8 @@ def _split_companies(question: str) -> list[str]:
     rest = re.sub(r"^\s*(?:(?:이랑|랑|와|과|하고|및|,|그리고)\s*)+", "", re.sub(r"\s+(?:이랑|랑|와|과|하고|및|,)\s+", " ", rest))
     rest = re.sub(r"\s+", " ", re.sub(r"(?<=\s)(?:이랑|랑|와|과|하고|및)(?=\s)", " ", " " + rest)).strip(" ,")
     rest = re.sub(r"^(?:을|를|의|은|는|이|가)\s+", "", rest)
+    rest = re.sub(r"(?<=\s)(?:도|는|은)(?=\s|$)", "", rest).strip()   # '…알려주고 하이닉스도' → 기업을 뺀 뒤 남은 '도'
+    rest = re.sub(r"\s*(?:알려\s*주고|보여\s*주고)\s*$", " 알려줘", rest)
     labels = list(dict.fromkeys(label_of(data, stock) for _, _, stock in spans))
     if not re.sub(r"비교\s*(?:해\s*(?:줘|주세요|봐)|하면|해)?|어때|어떻게|알려\s*줘|[?？.\s]", "", rest):
         return [question]                      # 무엇을 비교할지 없으면 나누지 않고 한 번 되묻는다
@@ -810,7 +900,7 @@ def answer(question: str, *, use_llm: bool | None = None, root: Path | None = No
         _TRACE.reset(token)
 
 
-SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리")
+SUMMARY_Q = re.compile(r"요약|내용|설명|무슨|어떤\s*(?:공시|내용|일)|뭐라고|정리|핵심|간단히|한\s*줄")
 REVIEWED_Q = re.compile(r"내용|본문|요약|무슨\s*(?:공시|일)|어떤\s*공시|공시\s*(?:종류|유형)|뭐라고")
 FILING_TYPE_Q = re.compile(r"무슨\s*공시|어떤\s*공시|공시\s*(?:종류|유형)")
 
@@ -880,6 +970,19 @@ def _ratio_answer(data, stock: str | None, label: str | None, q: str, period=Non
     값은 재무비율 엑셀(김기열 정리) 그대로. 계산하지 않는다."""
     try:
         if stock is None:
+            metric = financial_ratios.asked_ratio(q)
+            if metric:                         # '부채 많은 회사' — 그 비율 자체로 순위
+                low = bool(re.search(r"적|낮|작|없", q))
+                period, rows = financial_ratios.ranking(ascending=low, metric=metric)
+                word = ("낮은" if low else "높은")
+                out = [{"순위": i + 1, "기업명": r["기업명"], metric: round(float(r[metric]), 1),
+                        "재무위험 상대점수": round(float(r["재무위험상대점수"]), 1) if pd.notna(pd.to_numeric(r["재무위험상대점수"], errors="coerce")) else None}
+                       for i, (_, r) in enumerate(rows.iterrows())]
+                note = "‘부채비율’은 이 자료에서 부채/총자산(가진 재산 중 빚의 비중)으로 봐요. " if metric == "부채/총자산" else ""
+                msg = f"{period} 기준, 200개 기업 중 {metric}이 가장 {word} 곳은 {out[0]['기업명']}({out[0][metric]:,.1f}%)이에요."
+                return Answer("사실조회", msg, summary=msg, note=note + financial_ratios.SCORE_NOTE,
+                              stats={"corp_name": None, "final_result": {"kind": "ratio_rank",
+                                                                        "label": f"{period} {metric} {word} 순", "rows": out}})
             low = bool(re.search(r"낮|안전|건전|튼튼", q))
             period, rows = financial_ratios.ranking(ascending=low)
             word = "낮은" if low else "높은"
@@ -913,6 +1016,11 @@ def _ratio_answer(data, stock: str | None, label: str | None, q: str, period=Non
         lead = f"{label}의 {', '.join(amount_lines)}이에요({end} 기준 · {latest.available} 공개 보고서). "
     else:
         lead = ""
+    metric = financial_ratios.asked_ratio(q)
+    if metric and not lead and latest.values.get(metric) is not None:
+        extra = " (이 자료의 ‘부채비율’은 부채/총자산이에요)" if metric == "부채/총자산" and "부채비율" in q.replace(" ", "") else ""
+        lead = (f"{label}의 {metric}은 {latest.values[metric]:,.1f}%예요({latest.label} · {latest.available} 공개 보고서, "
+                f"200개 기업 중 {financial_ratios.level(latest.risk.get(metric))}){extra}. ")
     msg = lead + (f"{when} 기준으로 {label}의 가장 최근 재무비율은 {latest.label}{copula}({latest.available} 공개 보고서). "
            + (f"200개 기업 중 재무위험 신호가 {financial_ratios.level(latest.score).replace('위험 신호 ', '')}이에요 "
               f"(상대점수 {latest.score:.0f}점)." if latest.score is not None else "6개 비율이 다 계산되지 않아 점수는 없어요."))
@@ -961,7 +1069,9 @@ def _impact(receipt: str, root: Path | None = None) -> dict | None:
         return None
     r = own.iloc[0]
     win = DEFAULT_WINDOW
-    peers = d.car[d.car.group.eq(r.group) & d.car.same_status.eq("계산 완료") & d.car.receipt.ne(r.receipt)]
+    # 비교 대상은 이 공시 '이전'에 나온 같은 유형만(철칙 1 — 그때 알 수 없던 나중 공시로 위치를 매기지 않는다)
+    peers = d.car[d.car.group.eq(r.group) & d.car.same_status.eq("계산 완료") & d.car.receipt.ne(r.receipt)
+                  & d.car.date.lt(r.date)]
     vals = peers[f"same_{win}"].dropna()
     mine = r[f"same_{win}"]
     same_day = int((d.catalog.stock.eq(r.stock) & d.catalog.date.eq(r.date)).sum()) - 1
@@ -1002,12 +1112,31 @@ def _attach_summary(a: Answer, question: str, use_llm: bool | None, root: Path |
     a.stats = {**stats, "filing_summary": summary}
 
 
+def _data_scope_text(root=None) -> str:
+    """자료 출처·범위 — 숫자는 지금 읽은 최종 자료에서 센다."""
+    try:
+        d = load(root) if root is not None else load()
+        firms, total, selected = d.catalog["stock"].nunique(), len(d.catalog), len(d.car)
+        start, end = d.catalog["date"].min().date(), d.catalog["date"].max().date()
+        nums = (f"코스피 시가총액 상위 {firms}개 비금융 기업의 공시 {total:,}건({start} ~ {end})이 있고, "
+                f"그중 주가 반응을 계산한 선별 공시가 {selected:,}건이에요. ")
+    except Exception:                                    # noqa: BLE001
+        nums = ""
+    return (nums + "공시 목록·원문은 금융감독원 전자공시(OpenDART), 주가와 코스피 지수는 공개 시세 자료, "
+            "재무비율은 각 회사의 사업·반기보고서 금액으로 팀이 계산했어요. 은행·보험 같은 금융사와 코스닥 기업은 빠져 있어요.")
+
+
 def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
     q = question.strip()
     # 거절·기능 밖 판정을 용어 사전보다 먼저 — '앞으로 … 공시 … 미칠 소식'이 용어 '공시' 설명으로 새던 문제(route_set R026)
     review = language.RECENT_REVIEW.search(q)
     advice_query = re.sub(r"며칠\s*안", "", q) if re.search(r"(?:복귀|정상화|진정)\s*(?:됐|되었)", q) else q
-    if language.FUTURE_Q.search(q) or language.ADVICE.search(advice_query) or (not review and language.JUDGMENT.search(q)):
+    for pattern, word in ENGLISH_WORDS:            # 영어 질문을 화면이 아는 말로(기업 영문명은 CONSUMER_ALIASES)
+        q = re.sub(pattern, word, q, flags=re.I)
+    q = re.sub(r"\b(20\d{2})\s*[ -]?\s*Q([1-4])\b", r"\1년 \2분기", q, flags=re.I)   # '2025 Q2' → '2025년 2분기'
+    q = re.sub(r"\bQ([1-4])\b", r"\1분기", q, flags=re.I)
+    if language.FUTURE_Q.search(q) or language.ADVICE.search(advice_query) or CONSUMER_ADVICE.search(q) or \
+            (not review and language.JUDGMENT.search(q)):
         _t("규칙", "투자 판단·미래 예측·호재악재 판단 질문 → 모델 호출 없이 거절")
         return Answer("거절", "투자 판단과 미래 주가는 답변하지 않아요.",
                       note="공시 뒤 시장과 비교한 과거 주가 움직임을 물어볼 수 있어요.")
@@ -1016,6 +1145,19 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if language.UNSUPPORTED_Q.search(q) or re.search(
             r"오늘\s*종가|현재\s*(?:주가|시세)|실시간|(?:주가|시세|주식)\s*(?:가\s*)?지금\s*(?:얼마|몇)|지금\s*(?:주가|시세)", q):
         return Answer("확인불가", "실시간 시세나 공시 알림은 이 화면에서 조회할 수 없어요.")
+    if GREETING.search(q):
+        return Answer("용어설명", "안녕하세요! 공시가 나온 뒤 주가가 코스피보다 어땠는지, 과거 기록으로 보여 드려요.",
+                      note="예: ‘자사주 매입 공시 뒤 주가는?’, ‘삼성전자 최근 공시 뒤 주가’, ‘SK하이닉스 2026-10-30 재무비율’",
+                      stats={"term": "공시 EZ"})
+    for pattern, title, text in FAQ:
+        if re.search(pattern, q, re.I):
+            if text is None:
+                text = _data_scope_text(root)
+            _t("규칙", f"방법·자료 질문 → 고정 설명({title})")
+            return Answer("용어설명", text, summary=text, stats={"term": title})
+    if OFF_TOPIC.search(q) and not re.search(r"공시", q):
+        return Answer("확인불가", "이 화면은 코스피 200개 기업의 공시와 그 뒤 주가 반응만 다뤄요. 금리·환율·코인 같은 시장 지표나 다른 자산은 다루지 않아요.",
+                      note="예: ‘유상증자 공시 뒤 주가는?’, ‘현대차 배당 공시 반응’")
     lookup = definitions(q)
     if lookup:
         if re.search(r"\bcar\b|시장\s*대비\s*반응", q, re.I):
@@ -1053,6 +1195,9 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
             if re.search(rf"(?:{word})\s*(?:관련\s*)?(?:회사|기업|업종|종목|주(?![가식])|섹터|업계|쪽)", q, re.I):
                 sector = (name, pattern)
                 break
+        bare = re.search(r"2차\s*전지|이차\s*전지|배터리|바이오|제약|방산|조선주", q)   # 뒤에 '기업'이 없어도 업종인 말
+        if sector is None and bare:
+            sector = next(((n_, p_) for n_, w_, p_ in SECTORS if re.search(w_, bare[0])), None)
     if sector is None and stock is None and not RECEIPT.search(q) and (hint := language._company_hint(q)):
         _t("규칙", f"'{hint}'는 200개 기업 목록에 없음 → 전체 사례로 바꿔 답하지 않고 되묻기")
         return Answer("되묻기", f"‘{hint}’에 해당하는 기업을 최종 목록(코스피 200개, 금융사 제외)에서 찾지 못했어요.",
@@ -1156,7 +1301,7 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     single_date = bool(period and period.start == period.end)
     exact = bool(receipts or single_date)
     recent = bool(language.RECENT_Q.search(q))
-    is_price = bool(language.PRICE_REACTION.search(q) or re.search(r"반응|움직|영향|올랐|내렸|지속", q)
+    is_price = bool(language.PRICE_REACTION.search(q) or re.search(r"반응|움직|영향|올랐|내렸|지속|오르|올라|떨어|빠지|빠져|빠졌|상승|하락", q)
                     or BASELINE_Q.search(q) or RECOVERY_Q.search(q))
     is_count = language.COUNT_Q.search(q) and not re.search(r"최근\s*[1-9]\d?\s*(?:개|건)", q)
     if not is_price and re.search(r"파싱\s*(?:현황|범위|건수|커버리지)|구조화\s*(?:현황|건수)", q):
@@ -1181,7 +1326,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     # 재무비율(2026-11-23 결정): 기업 + 기준일이면 그날 전에 공개된 최신값과 그때까지의 기간별 추이,
     # 기준일이 없으면 먼저 되묻는다. '○○ 공시 당시 재무상태'(접수번호로 콕 집은 공시)는 경모의 _event_finance 그대로
     asks_finance = bool(language.RATIO_Q.search(q) or intent == "재무위험" or EVENT_FINANCE_Q.search(q)
-                        or (stock and financial_ratios.asked_accounts(q)))
+                        or (stock and financial_ratios.asked_accounts(q))
+                        or (not group and financial_ratios.asked_ratio(q) and not re.search(r"공시", q)))
     if asks_finance and is_price:
         return Answer("확인불가", "재무상태별 주가 반응을 비교할 검증 결과가 아직 없어요.", stats={"corp_name": label})
     event_as_of = single_date and re.search(r"당시|그때|공시\s*전", q)
@@ -1335,12 +1481,12 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                 everyone = everyone[period.contains(everyone["date"])]
             type_label = subtype[0] if subtype else (everyone["label"].iloc[0] if not everyone.empty else group)
             _t("규칙", f"{label_of(data, stock)}에 {type_label} 선별 공시 없음 → 전체 기업 사례로")
-            result = _distribution(everyone, f"전체 기업 · {type_label}", window)
+            result = _distribution(everyone, f"전체 기업 · {type_label}", window, data.catalog)
             result.note = (f"{label_of(data, stock)}에는 최종 자료에 이 유형({type_label}) 공시가 없어요. "
                            f"대신 다른 기업들의 같은 유형 공시 반응을 보여 드려요. " + (result.note or ""))
             result.stats = {**(result.stats or {}), "corp_name": label_of(data, stock)}
             return result
-        result = _distribution(selected, title, window)
+        result = _distribution(selected, title, window, data.catalog)
         n_own = ((result.stats or {}).get("final_result") or {}).get("stat", {}).get("n", 0)
         if stock and not receipts and n_own < MIN_CASES and result.kind == "이벤트반응":
             _add_overall(result, data, group, subtype, window, n_own)
@@ -1375,10 +1521,46 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                                                                   "rows": _display_rows(rows)}})
     if period and not stock and not receipts and "공시" in q:
         return _frequency(catalog, title, selected=bool(group))
+    # 공시를 가장 많이 낸 기업·달 — 최종 공시 목록 건수
+    if not stock and re.search(r"(?:제일|가장)\s*많이\s*공시|공시\S*\s*(?:제일|가장)\s*많", q):
+        by_month = bool(re.search(r"달|월", q))
+        counts = (catalog.groupby(catalog["date"].dt.to_period("M")).size() if by_month
+                  else catalog.groupby("name").size()).sort_values(ascending=False).head(10)
+        key = "달" if by_month else "기업명"
+        rows = [{key: str(k), "공시 수": int(v)} for k, v in counts.items()]
+        msg = f"{title.replace('최종 공시 목록', '전체')}에서 공시가 가장 많았던 {'달' if by_month else '기업'}은 {rows[0][key]}({rows[0]['공시 수']:,}건)이에요."
+        return Answer("사실조회", msg, summary=msg, note="최종 공시 목록(정정 포함)에서 접수번호 단위로 셌어요.",
+                      stats={"table_title": f"공시 수 상위 10 ({'달' if by_month else '기업'}별)", "table": rows})
+    if stock and group and not receipts:       # '네이버 자사주'처럼 기업 + 공시 종류만 → 그 기업의 같은 종류 반응
+        result = _distribution(selected, title, window, data.catalog)
+        n_own = ((result.stats or {}).get("final_result") or {}).get("stat", {}).get("n", 0)
+        if result.kind == "이벤트반응" and n_own < MIN_CASES:
+            _add_overall(result, data, group, subtype, window, n_own)
+        if result.kind == "확인불가":
+            return _titled_filings(fact_catalog, q, group, label, period) or result
+        return result
+    if group and not receipts:                 # '화장품 회사 실적'처럼 동사 없이 종류만 → 같은 종류의 반응
+        return _distribution(selected, title, window, data.catalog)
+    if stock and not receipts:                 # '삼성전자 공시 알려줘' → 최근 공시
+        rows = catalog.sort_values(["date", "receipt"], ascending=False).head(limit)
+        if not rows.empty:
+            return Answer("사실조회", f"{title}에서 최근 공시 {len(rows)}건을 찾았어요.", _evidence(rows),
+                          stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
+                                                                      "rows": _display_rows(rows)}})
+    word = re.fullmatch(r"\s*([가-힣A-Za-z]{2,6})\s*[?？.]?\s*", q)
+    if word and not stock:                     # '삼성', 'SK', '현대'처럼 여러 기업이 걸리는 이름
+        cands = [n for n in data.companies["name"].dropna().unique() if str(n).casefold().startswith(word[1].casefold())]
+        if len(cands) > 1:
+            shown = ", ".join(sorted(cands, key=len)[:8])
+            return Answer("되묻기", f"‘{word[1]}’로 시작하는 기업이 {len(cands)}곳이에요. 어느 기업인가요?",
+                          note=f"예: {shown}" + (" 등" if len(cands) > 8 else ""))
     unknown = re.match(r"^\s*([가-힣A-Za-z][가-힣A-Za-z0-9&.]{1,14}?)(?:의|은|는|이|가|에서)?\s+(?:최근\s*)?(?:공시|주가|실적|재무|자사주|배당)", q)
     if (unknown and not stock and not group and not sector
             and not re.search(r"전체|모든|최근|공시|주가|기업|회사|코스피|올해|작년|지난|이번|요즘|과거", unknown[1])):
-        return Answer("되묻기", f"‘{unknown[1]}’에 해당하는 기업을 최종 목록(코스피 200개, 금융사 제외)에서 찾지 못했어요.",
+        near = [n for n in data.companies["name"].dropna().unique()
+                if len(unknown[1]) >= 3 and str(n).casefold().startswith(unknown[1].casefold())]
+        return Answer("되묻기", f"‘{unknown[1]}’에 해당하는 기업을 최종 목록(코스피 200개, 금융사 제외)에서 찾지 못했어요."
+                      + (f" 혹시 {', '.join(near[:3])}인가요?" if near else ""),
                       note="기업의 정식 이름을 알려 주세요. 해외 기업·코스닥 기업·금융사는 이 자료에 없어요.")
     return Answer("되묻기", "기업명이나 공시 유형을 조금 더 구체적으로 알려 주세요.",
                   note="예를 들어 ‘삼성전자 최근 공시 반응’이나 ‘공급계약 공시 뒤 주가가 어땠어?’를 물어볼 수 있어요.")
