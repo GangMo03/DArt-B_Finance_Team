@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "catalog_sha256": "584ef9ba4e0ce6fd6811991d2b69e18c0bb7fa919074f5f70e81a106624f3486",
+  "raw_zip_attempts": 601,
+  "records": 10392,
+  "source_receipts": {
+    "prior_evidence": 9791,
+    "direct_zip_this_pipeline": 595,
+    "no_evidence": 6
+  },
+  "result_totals": {
+    "total": 10392,
+    "structured": 9544,
+    "review_queue": 854,
+    "type_review": 255,
+    "read_from_zip_this_pipeline": 595,
+    "partial": 842,
+    "no_evidence": 6
+  },
+  "agent_rows_with_fields": 10386
+}
