@@ -42,11 +42,13 @@ python src/agent/final_agent.py "한화시스템 2026-04-20 공급계약 금액�
 | 출처 | 화면에 사용하는 내용 |
 |---|---|
 | `OpenDART_CAR_EDA_FULL_FINAL.html` | 기업과 공시 목록. 접수일 2026-10-30까지 적용 |
-| `공시유형_최종정리_Final.xlsx`의 ④ CAR 공시별 | 선별 공시 17,528건의 그룹, 접수번호, 시장모형 CAR. 전체 목록과 접수번호·접수일·종목코드를 대조 |
-| `OpenDART_CAR_EDA_Real_Final.html` | 엑셀 CAR의 출처 보고서. 보고서도 보려면 다운로드에 `--with-report` 추가 |
+| `공시유형_최종정리_Final.xlsx`의 ④ CAR 공시별 | R9 선별 공시 19,229건의 그룹, 접수번호, 시장모형 CAR. 기본 창 CAR가 있는 공시는 17,902건이며 전체 목록과 접수번호·접수일·종목코드를 대조 |
+| `OpenDART_CAR_EDA_Real_Final.html` | 엑셀과 접수번호가 일치하는 R9 선별 보고서. 보고서도 보려면 다운로드에 `--with-report` 추가 |
 | [GitHub 11개 유형 파싱 자료](../../../opendart_11groups/results/) | 공시 10,392건의 검증된 항목과 원문 근거. 공시 목록과 접수번호·기업코드·종목코드·공시일을 확인해 연결 |
 
 HTML에서 공시 목록 JSON을 읽습니다. 다운로드 여부는 `python src/pipeline/fetch_final_data.py --check`로 확인합니다. `check_gongsignal_data.py`는 최종 공시·CAR와 GitHub 파싱 자료의 연결 및 근거 표를 대조하고 파일의 SHA-256을 출력합니다. 파싱 자료는 GitHub 체크아웃에 포함되어 있습니다.
+
+기존 자료를 내려받은 PC에서도 `python src/pipeline/fetch_final_data.py --with-report`를 한 번 실행하면 R9 파일로 갱신됩니다. [R9 자료 연결 및 검증](../../../docs/analysis/R9-최종자료-연결.md)
 
 ## 공시 내용 조회
 

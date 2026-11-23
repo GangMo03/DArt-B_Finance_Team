@@ -13,11 +13,12 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "gongsignal_final"
 WORKBOOK = "공시유형_최종정리_Final.xlsx"
 FULL_REPORT = "OpenDART_CAR_EDA_FULL_FINAL.html"
 SELECTED_REPORT = "OpenDART_CAR_EDA_Real_Final.html"
-REPORT_TITLE = "<title>OpenDART 공시 EDA · CAR</title>"
 FILES = (
-    {"path": WORKBOOK, "id": "1Z8yrc3w6dWpL7EZqXi0I9SWw-OuIXprJ"},
-    {"path": FULL_REPORT, "id": "1n01LT9bgItYSa7nyT2i-s7d2UoFiP0FP", "html_title": REPORT_TITLE},
-    {"path": SELECTED_REPORT, "id": "1lNbcjAeDsMj5LqdVinWrwnHLZGIBXNck", "html_title": REPORT_TITLE},
+    {"path": WORKBOOK, "id": "1Rs_K3_FQjr5BlK2nPfkLStPE0sEVjRlJ"},
+    {"path": FULL_REPORT, "id": "1FugE4jNbZMhj4pAxvhnjWP-Igcjm7sgK",
+     "html_title": "<title>OpenDART 전체 공시 · EDA · CAR</title>"},
+    {"path": SELECTED_REPORT, "id": "1vV5p2MwYdg1S4F1oCkOH56wbNF0hOmzB",
+     "html_title": "<title>OpenDART R9 선별 공시 · EDA · CAR</title>"},
 )
 COMMAND = "python src/pipeline/fetch_final_data.py"
 
