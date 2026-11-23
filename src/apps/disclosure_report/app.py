@@ -492,7 +492,7 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
 
 
 def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
-    """재무비율 — 쉬운 이름 6칸(값 + 200개 기업 안 위치) · 상대점수 · 기간별 표. 값은 재무비율 엑셀 그대로.
+    """재무비율 — 6칸(원래 비율 이름 · 값 · 200개 기업 안 위치) · 상대점수 · 기간별 표. 값은 재무비율 엑셀 그대로.
     빨강/파랑은 '코스피 대비' 전용이라 여기서는 쓰지 않는다."""
     headline(a.summary or a.text)
     if result["kind"] == "ratio_rank":
@@ -504,7 +504,7 @@ def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
     html('<div class="gs-stats gs-ratio-stats">' + "".join(
         stat(x["name"], "—" if x["value"] is None else f"{x['value']:,.1f}%", x["level"]) for x in result["latest"]) + "</div>")
     html('<div class="gs-ratio-help">' + "".join(
-        f'<div><b>{escape(x["name"])}</b> {escape(x["meaning"])} <span>({escape(x["col"])})</span></div>'
+        f'<div><b>{escape(x["name"])}</b> {escape(x["meaning"])}</div>'
         for x in result["latest"]) + "</div>")
     if result.get("score") is not None:
         note(f"재무위험 상대점수 {result['score']:.1f}점 · 위험 높은 순 {result['rank']}위/{result.get('peers') or 200}곳. "

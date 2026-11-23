@@ -25,14 +25,14 @@ REPO = Path(__file__).resolve().parents[2]
 SOURCE_GLOB = "_workspace/*재무비율_위험점수*.xlsx"
 SHEET, HEADER = "전체 연도 상세", 5
 
-# (엑셀 열, 쉬운 이름, 무엇을 뜻하나, 위험 백분위 열)
+# (엑셀 열 = 화면 이름, 무엇을 뜻하나, 위험 백분위 열) — 이름은 원래 재무비율 이름 그대로 쓴다(2026-11-23 팀 결정)
 RATIOS = (
-    ("영업이익률", "남는 이익", "매출 100원 중 본업으로 남긴 이익", "영업이익률_위험백분위"),
-    ("매출성장률", "매출 성장", "매출이 1년 전 같은 기간보다 늘어난 정도", "매출성장률_위험백분위"),
-    ("부채/총자산", "빚 비중", "가진 재산 중 빚이 차지하는 비중", "부채/총자산_위험백분위"),
-    ("유동비율", "단기 지급 여력", "1년 안에 갚을 빚 대비 금방 현금으로 바꿀 수 있는 자산", "유동비율_위험백분위"),
-    ("영업현금흐름/총자산", "현금 버는 힘", "장사로 실제 들어온 현금이 재산 대비 얼마인지", "영업현금흐름/총자산_위험백분위"),
-    ("현금성자산/총자산", "현금 여유", "바로 쓸 수 있는 현금이 재산 중 얼마인지", "현금성자산/총자산_위험백분위"),
+    ("영업이익률", "매출 100원 중 본업으로 남긴 이익", "영업이익률_위험백분위"),
+    ("매출성장률", "매출이 1년 전 같은 기간보다 늘어난 정도", "매출성장률_위험백분위"),
+    ("부채/총자산", "가진 재산 중 빚이 차지하는 비중", "부채/총자산_위험백분위"),
+    ("유동비율", "1년 안에 갚을 빚 대비 금방 현금으로 바꿀 수 있는 자산", "유동비율_위험백분위"),
+    ("영업현금흐름/총자산", "장사로 실제 들어온 현금이 재산 대비 얼마인지", "영업현금흐름/총자산_위험백분위"),
+    ("현금성자산/총자산", "바로 쓸 수 있는 현금이 재산 중 얼마인지", "현금성자산/총자산_위험백분위"),
 )
 SCORE_NOTE = ("재무위험 상대점수는 200개 기업 안에서 6개 비율의 위험 순위를 평균한 값(0~100)이에요. "
               "실제 부도 확률이 아니고, 업종 차이도 조정하지 않았어요.")
@@ -114,7 +114,7 @@ def _snapshot(row, catalog) -> Snapshot:
         stock=row["종목코드"], name=row["기업명"], year=int(row["분석연도"]), period=str(row["기간"]),
         basis=str(row["재무제표기준"]),
         values={c: _num(row[c]) for c, *_ in RATIOS},
-        risk={c: _num(row[r]) for c, _, _, r in RATIOS},
+        risk={c: _num(row[r]) for c, _, r in RATIOS},
         score=_num(row["재무위험상대점수"]),
         rank=int(_num(row["위험순위"])) if _num(row["위험순위"]) is not None else None,
         peers=int(_num(row["비교표본수"])) if _num(row["비교표본수"]) is not None else None,
@@ -156,8 +156,8 @@ def one_line(s: Snapshot) -> str:
 
 
 def lines(s: Snapshot) -> list[str]:
-    """비율 6개를 쉬운 이름 + 값 + 위치로."""
-    out = [f"{plain}({col}) {fmt(s.values[col])} — {level(s.risk[col])}" for col, plain, _, _ in RATIOS]
+    """비율 6개를 이름 + 값 + 200개 기업 안 위치로."""
+    out = [f"{col} {fmt(s.values[col])} — {level(s.risk[col])}" for col, _, _ in RATIOS]
     if s.score is not None and s.rank is not None:
         out.append(f"재무위험 상대점수 {s.score:.1f}점 · 위험 높은 순 {s.rank}위/{s.peers or 200}곳")
     out.append(f"{'연결' if s.basis == 'CFS' else '별도'} 재무제표 · {s.available}에 공개된 보고서 기준")
