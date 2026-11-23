@@ -100,9 +100,17 @@ def _now(rows, field):
     return _pick(rows, field, scope="이번 기간") or _pick(rows, field, avoid=PRIOR)
 
 
-def _short(text: str, n: int = 90) -> str:
+def finish(text: str, n: int = 90) -> str:
+    """길면 n자 안의 마지막 문장 끝(다. 요. . ! ?)에서 끊는다. 끊을 문장 끝이 없으면 자르지 않고 그대로 둔다 —
+    화면에 '…'로 끝나는 미완성 문장을 내보내지 않는다."""
     text = re.sub(r"\s+", " ", str(text)).strip(" '\"-·")
-    return text if len(text) <= n else text[:n].rstrip() + "…"
+    if len(text) <= n:
+        return text
+    ends = [m.end() for m in re.finditer(r"(?:다|요|함|음|됨)\.|[.!?](?=\s|$)", text[:n])]
+    return text[:ends[-1]].strip() if ends and ends[-1] >= n // 3 else text
+
+
+_short = finish
 
 
 # ── 원문 본문 칸을 항목으로 ─────────────────────────────────────────────────────────
@@ -129,9 +137,9 @@ def details(text: str, limit: int = 8) -> list[str]:
 MARK = re.compile(r"\s*([■□●◆▶]|(?<![\d.])\d{1,2}[.)]\s|(?<!\S)[가-하]\.\s|\(\d{1,2}\)\s|[①-⑩]|(?<!\S)-\s|○|※)\s*")
 
 
-def _clean(x: str, n: int = 140) -> str:
-    x = re.sub(r"\s+", " ", x).strip(" -·,;'\"‘’“”")
-    return x if len(x) <= n else x[:n].rstrip() + "…"
+def _clean(x: str) -> str:
+    """원문 항목 문장 그대로(공백·앞뒤 기호만 정리). 길어도 자르지 않는다 — 보이는 개수는 화면이 줄인다."""
+    return re.sub(r"\s+", " ", x).strip(" -·,;'\"‘’“”")
 
 
 def tree(text: str, *, max_groups: int = 6, max_items: int = 5) -> list[dict]:
@@ -392,9 +400,9 @@ def explain(summary: dict) -> dict | None:
         return None
     if not isinstance(obj, dict) or not isinstance(obj.get("한줄"), str) or not isinstance(obj.get("핵심"), list):
         return None
-    items = [{"title": str(x.get("제목", ""))[:20], "text": str(x.get("설명", ""))[:160]}
+    items = [{"title": finish(str(x.get("제목", "")), 24), "text": finish(str(x.get("설명", "")), 160)}
              for x in obj["핵심"][:3] if isinstance(x, dict) and x.get("설명")]
-    one = obj["한줄"][:80]
+    one = finish(obj["한줄"], 80)
     if not items or PA.check(" ".join([one, *(i["title"] + " " + i["text"] for i in items)]), "[근거]\n" + pack):
         return None
     return {"one": one, "items": items}
@@ -459,8 +467,7 @@ def _first(sentence: str) -> str:
 
 
 def _cut(x: str, n: int = 60) -> str:
-    x = re.sub(r"\s+", " ", x).strip()
-    return x if len(x) <= n else x[:n].rstrip() + "…"
+    return finish(x, n)
 
 
 def sections(summary: dict, impact: dict | None, *, group: str = "") -> dict:

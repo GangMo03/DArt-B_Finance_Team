@@ -66,6 +66,21 @@ class Trace(unittest.TestCase):
         self.assertEqual(A.answer("삼성전자 주가 지금 얼마야?", use_llm=False).kind, "확인불가")   # R036
 
 
+class Period(unittest.TestCase):
+    """연도 없는 달·짧은 연도·점 표기·상대 표현을 읽는다 — 못 읽으면 최근 공시(7월)로 새던 문제."""
+    def test_소비자_말투_기간(self):
+        cases = {"10월 공시": ("2026-10-01", "2026-10-31"), "26년 10월": ("2026-10-01", "2026-10-31"),
+                 "2026.10 공시": ("2026-10-01", "2026-10-31"), "지난달 공시": ("2026-09-01", "2026-09-30"),
+                 "이번 달": ("2026-10-01", "2026-10-31"), "8월~10월": ("2026-08-01", "2026-10-31"),
+                 "2025년 3월~5월": ("2025-03-01", "2025-05-31"), "11월 공시": ("2025-11-01", "2025-11-30"),
+                 "2026년 10월": ("2026-10-01", "2026-10-31"), "2026-10-29 공시": ("2026-10-29", "2026-10-29")}
+        for q, (start, end) in cases.items():
+            got = A.question_period(q)
+            self.assertEqual((got.start, got.end), (start, end), q)
+        self.assertIsNone(A.question_period("12월 결산 법인 공시"))
+        self.assertIsNone(A.question_period("최근 공시"))
+
+
 @unittest.skipUnless(HAS_DATA, "최종 자료 없음 — python src/pipeline/fetch_final_data.py")
 class WithData(unittest.TestCase):
     def test_목록에_없는_기업은_전체로_바꿔_답하지_않는다(self):
@@ -119,6 +134,14 @@ class WithData(unittest.TestCase):
             self.assertEqual(a.kind, "사실조회", q)
             self.assertIn(word, a.text)
             self.assertTrue(all(word in e["report_nm"] or word == "자기주식" for e in a.evidence), q)
+
+    def test_달을_물으면_그_달_공시만(self):
+        for q in ("삼성전기 10월 공시 보여줘", "삼성전자 2026년 10월 공시 뭐 나왔어?", "삼성전기 10월 공시 뒤 주가 어땠어?"):
+            a = A.answer(q, use_llm=False)
+            dates = [r["접수일"] for r in a.stats["final_result"]["rows"]]
+            self.assertTrue(dates and all(d.startswith("2026-10") for d in dates), (q, dates))
+        a = A.answer("삼성전자 2026년 10월 자기주식 공시 언제 나왔어?", use_llm=False)
+        self.assertIn("2026년 10월 모두", a.text)
 
     def test_기업_이어_쓰기_판정(self):
         self.assertTrue(A.needs_company("반기보고서는?"))

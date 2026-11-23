@@ -304,12 +304,7 @@ def _more(xs, label: str = "자세히 보기") -> str:
     return f'<details class="gs-sum-raw"><summary>{label}</summary>{_bullets(xs)}</details>' if xs else ""
 
 
-def _short(x: str, n: int = 60) -> str:
-    x = re.sub(r"\s+", " ", x).strip()
-    if len(x) <= n:
-        return x
-    cut = x[:n]
-    return (cut.rsplit(" ", 1)[0] if " " in cut[n // 2:] else cut).rstrip(" ,·") + "…"
+SHOW = 2   # 원문 카드마다 바로 보이는 항목 수 — 문장은 자르지 않고(끝까지 보여 줌) 개수로 줄인다
 
 
 def _first_sentence(x: str) -> str:
@@ -348,17 +343,16 @@ def summary_card(stats: dict) -> None:
         meaning += '<div class="gs-sum-grid">'
         for g in groups[:3]:
             head = f'<div class="gs-sum-bt">{escape(g["title"])}</div>' if g["title"] else ""
-            meaning += f'<div class="gs-sum-block">{head}{_bullets([_short(x) for x in g["items"][:3]])}</div>'
+            meaning += f'<div class="gs-sum-block">{head}{_bullets(g["items"][:SHOW])}</div>'
         meaning += "</div>"
     elif s.get("details"):
-        meaning += _bullets([_short(x) for x in s["details"][:3]])
+        meaning += _bullets(s["details"][:SHOW])
     full = []
     for g in groups:
         full += ([f"[{g['title']}]"] if g["title"] else []) + g["items"]
     full = full or (s.get("details") or [])
-    hidden = (len(groups) > 3 or any(len(g["items"]) > 3 or any(_short(x) != x for x in g["items"][:3]) for g in groups[:3])
-              or (not groups and any(_short(x) != x for x in (s.get("details") or [])[:3]))
-              or len(s.get("details") or []) > 3 or bool(ex.get("items")))
+    hidden = (len(groups) > 3 or any(len(g["items"]) > SHOW for g in groups[:3])
+              or (not groups and len(s.get("details") or []) > SHOW) or bool(ex.get("items")))
     if hidden:
         meaning += _more(full, "원문 내용 전체 보기")
 
@@ -528,7 +522,7 @@ def render(a, slot: int, *, detailed: bool) -> None:
         _parsed_case(result["case"], slot, detailed=detailed, selected=True)
         if reaction := result["reaction"]:
             card = bool((stats.get("filing_summary") or {}).get("impact_stats"))
-            with st.expander("같은 공시의 시장 반응 · 당일/다음 날 기준 비교", expanded=not card, icon=":material/show_chart:"):
+            with st.expander("같은 공시의 시장 반응", expanded=not card, icon=":material/show_chart:"):
                 main = reaction.get("same")
                 html(f'<div class="gs-h4">이 공시 뒤 주가: {escape(versus(main))}</div>')
                 stats_row(*(stat(lab, pct(reaction[m]) if reaction[m] is not None else "자료 없음",

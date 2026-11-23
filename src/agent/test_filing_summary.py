@@ -125,6 +125,15 @@ class Summary(unittest.TestCase):
         self.assertTrue(any("투자 판단" in x for x in out["cautions_more"]))
         self.assertIn("지난 기록이에요. 앞으로의 주가는 알려 주지 않아요.", out["cautions"])
 
+    def test_문장은_말줄임표로_끊지_않는다(self):
+        long = "국가대표 핵심자원 공급자로서 산업자원, 전략자원, 에너지자원 'Triple-Core' 체제 구축으로 안정성과 성장성을 확보 " * 3
+        g = S.tree("□ 사업계획 - " + long + " - 짧은 항목")
+        self.assertEqual(g[0]["items"][0], long.strip())                         # 원문 항목은 끝까지
+        self.assertFalse(any(x.endswith("…") for x in g[0]["items"]))
+        self.assertEqual(S.finish("첫 문장이에요. 둘째 문장은 아주 길어서 잘려야 하는 문장이에요.", 20), "첫 문장이에요.")
+        self.assertEqual(S.finish("끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속", 10),
+                         "끊을 문장 끝이 없는 아주 긴 명사형 항목 계속 계속 계속")           # 끝이 없으면 자르지 않음
+
     def test_원문_항목_쪼개기와_상투문구_제외(self):
         got = S.details("■ 사업 현황 - 2024년 목표 매출: 3.5조원 가. 대주주 : A사 나. 투자자 : B사 "
                         "※ 투자유의사항 투자자는 신중히 투자하시기 바랍니다.")
