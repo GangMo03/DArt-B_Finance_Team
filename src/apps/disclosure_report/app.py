@@ -122,7 +122,11 @@ def win_word(w: str | None) -> str:
 
 # ── 화면 조각 ──────────────────────────────────────────────────────────────────
 def html(s: str) -> None:
-    st.markdown(s, unsafe_allow_html=True)
+    # translate="no" — 브라우저 자동 번역이 한국어 문장을 망가뜨리지 않게(예: '나온 뒤 주가가' → '고장난 뒤에가')
+    if s.lstrip().startswith("<style"):
+        st.markdown(s, unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div translate="no" class="notranslate">{s}</div>', unsafe_allow_html=True)
 
 
 def headline(text: str) -> None:
@@ -584,9 +588,15 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
               extra=lambda: st.dataframe(table, hide_index=True, width="stretch", key=f"counts_{slot}"))
 
 
+def _direction(better: str, suffix: str = " 좋음") -> str:
+    """좋은 방향 표시 — 높을수록 ▲ 빨강, 낮을수록 ▼ 파랑(사용자 요청)."""
+    up = better == "높을수록"
+    return f'<b class="gs-dir {"up" if up else "down"}">{"▲" if up else "▼"} {escape(better)}{suffix}</b>'
+
+
 def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
     """재무비율 — 6칸(원래 비율 이름 · 값 · 200개 기업 안 위치) · 상대점수 · 기간별 표. 값은 재무비율 엑셀 그대로.
-    빨강/파랑은 '코스피 대비' 전용이라 여기서는 쓰지 않는다."""
+    좋은 방향은 높을수록=빨강 ▲, 낮을수록=파랑 ▼(2026-11-23 사용자 요청)."""
     headline(a.summary or a.text)
     if result["kind"] == "ratio_rank":
         subject(result.get("label", ""))
@@ -595,12 +605,14 @@ def _ratios(a, result: dict, slot: int, *, detailed: bool) -> None:
         return
     subject(result.get("label", ""), f"{result.get('period', '')} 기준")
     html('<div class="gs-stats gs-ratio-stats">' + "".join(
-        stat(x["name"], "—" if x["value"] is None else f"{x['value']:,.1f}%",
-             f"{x['better']} 좋음 · {x['level']}") for x in result["latest"]) + "</div>")
+        f'<div class="gs-stat"><div class="lab">{escape(x["name"])}</div>'
+        f'<div class="val">{"—" if x["value"] is None else f"{x['value']:,.1f}%"}</div>'
+        f'<div class="sub">{_direction(x["better"])} · {escape(x["level"])}</div></div>'
+        for x in result["latest"]) + "</div>")
     # 재무비율 읽는 법 — 좋은 방향 · 뜻 · 산식(재무비율 엑셀 '읽는 방법과 산식' 시트)
     html('<div class="gs-h4">재무비율 읽는 법</div><div class="gs-ratio-table"><table><thead><tr>'
          '<th>재무비율</th><th>일반적으로 좋은 방향</th><th>의미</th><th>어떻게 계산했나요?</th></tr></thead><tbody>'
-         + "".join(f'<tr><td>{escape(x["name"])}</td><td><b class="gs-dir">{escape(x["better"])}</b></td>'
+         + "".join(f'<tr><td>{escape(x["name"])}</td><td>{_direction(x["better"], suffix="")}</td>'
                    f'<td>{escape(x["meaning"])}</td><td class="gs-formula">{escape(x["formula"])}</td></tr>'
                    for x in result["latest"])
          + "</tbody></table></div>")
@@ -743,8 +755,13 @@ def run() -> None:
     flip = "" if native == m else "[data-testid='stDataFrame']{filter:invert(1) hue-rotate(180deg);}"
     html(f"<style>{theme_vars(m)}{CSS}{flip}</style>")
     # 브라우저 자동 번역 막기 — Streamlit 페이지는 lang="en"이라 Chrome이 한국어를 '번역'해 문장을 망가뜨렸다
+    # 첫 HTML이 lang="en"이라 '항상 번역' 설정이면 화면이 그려지기 전에 번역이 걸린다 — 문서·head·body 모두에 번역 금지 표시
     st.html("<script>const d=document.documentElement;d.lang='ko';d.setAttribute('translate','no');"
-            "d.classList.add('notranslate');</script>", unsafe_allow_javascript=True)
+            "d.classList.add('notranslate');document.body.setAttribute('translate','no');"
+            "document.body.classList.add('notranslate');"
+            "if(!document.querySelector('meta[name=google]')){const m=document.createElement('meta');"
+            "m.name='google';m.content='notranslate';document.head.appendChild(m);}</script>",
+            unsafe_allow_javascript=True)
     messages = st.session_state.setdefault("final_messages", [])
     st.session_state.setdefault("pending", None)
     with st.sidebar:
