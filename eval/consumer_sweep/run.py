@@ -133,9 +133,33 @@ def labeled(verbose: bool = False) -> int:
     return wrong
 
 
+def _check(ans, exp: dict, names: dict) -> list[str]:
+    """답 하나를 기대(답 종류·기업·공시 종류·꼭 들어갈 말·사건창)와 맞춘다. 어긋난 이유 목록(비면 통과)."""
+    text = " ".join([ans.text, ans.note or ""])
+    why = []
+    if GENERIC in ans.text:
+        why.append("막연한 되묻기")
+    if ans.kind not in exp["kinds"]:
+        why.append(f"답 종류 {ans.kind}")
+    if (c := exp.get("corp")) and c not in text and not any(e.get("stock_code") == names.get(c) for e in ans.evidence):
+        why.append(f"기업 {c} 없음")
+    if (t := exp.get("type")) and ans.kind != "거절" and not any(x and x in text for x in t + ["없어요", "찾지 못"]):
+        why.append(f"종류 {t[0]} 없음")
+    want = exp.get("text") or []
+    for w in [want] if isinstance(want, str) else want:
+        if ans.kind in ("사실조회", "기업공시반응") and w not in text:
+            why.append(f"'{w}' 없음")
+    for w in exp.get("say") or []:
+        if w and ans.kind not in ("되묻기", "거절") and w not in text:
+            why.append(f"'{w}' 없음")
+    if (w := exp.get("window")) and w not in text and A.WINDOW_WORDS.get(w, w) not in text:
+        why.append(f"창 {w} 없음")
+    return why
+
+
 def generated(verbose: bool = False, path: Path | None = None) -> int:
     """생성 질문(generated.tsv, generate.py) — 기대 답 종류·기업·공시 종류·기간 말과 실제 답을 맞춘다. 어긋난 개수를 돌려준다.
-    한 질문이 여러 요구로 나뉘면 하나라도 맞으면 통과."""
+    한 요구 질문은 나뉜 답 중 하나라도 맞으면 통과. 여러 요구 질문(asks)은 요구마다 맞는 답이 따로 있어야 통과."""
     import json
     path = path or Path(__file__).parent / "generated.tsv"
     if not path.exists():
@@ -150,36 +174,35 @@ def generated(verbose: bool = False, path: Path | None = None) -> int:
         exp = json.loads(exp)
         n += 1
         by_cat[cat] += 1
-        why = []
-        for part in A.split_asks(q):
+        parts = A.split_asks(q)
+        answers, why = [], []
+        for part in parts:
             try:
-                ans = A.answer(part, use_llm=False)
+                answers.append(A.answer(part, use_llm=False))
             except Exception as exc:  # noqa: BLE001
-                why = [f"EXC {type(exc).__name__}: {exc}"]
-                break
-            text = " ".join([ans.text, ans.note or ""])
-            why = []
-            if GENERIC in ans.text:
-                why.append("막연한 되묻기")
-            if ans.kind not in exp["kinds"]:
-                why.append(f"답 종류 {ans.kind}")
-            if (c := exp.get("corp")) and c not in text and not any(
-                    e.get("stock_code") == names.get(c) for e in ans.evidence):
-                why.append(f"기업 {c} 없음")
-            if (t := exp.get("type")) and ans.kind != "거절" and not any(x and x in text for x in t + ["없어요", "찾지 못"]):
-                why.append(f"종류 {t[0]} 없음")
-            want = exp.get("text") or []
-            for w in [want] if isinstance(want, str) else want:
-                if ans.kind in ("사실조회", "기업공시반응") and w not in text:
-                    why.append(f"'{w}' 없음")
-            if (w := exp.get("window")) and w not in text and A.WINDOW_WORDS.get(w, w) not in text:
-                why.append(f"창 {w} 없음")
-            if not why:
-                break
+                why.append(f"EXC {type(exc).__name__}: {exc}")
+        if not why:
+            if "asks" in exp:                    # 여러 요구: 요구마다 맞는 답이 따로 있어야 한다
+                if len(parts) < len(exp["asks"]):
+                    why.append(f"요구 {len(exp['asks'])}개인데 {len(parts)}개로 나눔")
+                import itertools
+                asks = exp["asks"]
+                ok = any(all(not _check(answers[k], sub, names) for k, sub in zip(order, asks))
+                         for order in itertools.permutations(range(len(answers)), min(len(asks), len(answers))))
+                if not ok or len(answers) < len(asks):   # 요구와 답을 어떤 순서로 짝지어도 맞지 않음
+                    for i, sub in enumerate(asks):
+                        if all(_check(x, sub, names) for x in answers):
+                            why.append(f"요구{i + 1}: {'; '.join(_check(answers[min(i, len(answers) - 1)], sub, names))}")
+                    why = why or ["요구와 답이 짝지어지지 않음"]
+            else:                                # 하나라도 맞으면 통과
+                checks = [_check(x, exp, names) for x in answers]
+                why = [] if any(not c for c in checks) else checks[0]
+        ans = answers[0] if answers else None
         if why:
             off[cat] += 1
         if verbose or why:
-            print(f"{'XX ' if why else 'OK '}[{cat}] {q}\n     {ans.kind} | {ans.text[:130]}" + (f"\n     >>> {'; '.join(why)}" if why else ""))
+            shown = "\n     ".join(f"{p} → {x.kind} | {x.text[:110]}" for p, x in zip(parts, answers))
+            print(f"{'XX ' if why else 'OK '}[{cat}] {q}\n     {shown}" + (f"\n     >>> {'; '.join(why)}" if why else ""))
     print(f"생성 질문 {n}문항 · 어긋남 {sum(off.values())} · " +
           " · ".join(f"{c} {by_cat[c] - off[c]}/{by_cat[c]}" for c in by_cat))
     return sum(off.values())

@@ -296,6 +296,30 @@ class WithData(unittest.TestCase):
         self.assertIn("약 2조", ask("한국가스공사 최근 공급계약 금액").text)
         self.assertEqual(ask("넷마블 시설투자 계획").kind, "사실조회")
 
+    def test_여러_요구_나누기(self):
+        """2026-11-24 생성 질문 3차(여러 요구 1,021문항)에서 나온 나누기 오류"""
+        S = A.split_asks
+        self.assertEqual(S("삼성바이오로직스 실적 발표 반응하고 재무 상태도 알려줘"),
+                         ["삼성바이오로직스 실적 발표 반응", "삼성바이오로직스 재무 상태도 알려줘"])
+        self.assertEqual(len(S("POSCO홀딩스 자사주 처분 반응 알려주고, 최근 공시도 보여주고, 2026-10-30 기준 부채비율도 알려줘")), 3)
+        self.assertEqual(S("합병이 뭐야? 그리고 공시 뒤 주가는?"), ["합병이 뭐야?", "합병 공시 뒤 주가는?"])
+        self.assertEqual(S("유증이 뭔지 설명해주고 주가 반응도 알려줘")[1], "유증 주가 반응도 알려줘")
+        self.assertEqual(S("LX인터내셔널 유형자산 취득 반응은? 그리고 파라다이스 경우는?")[1], "파라다이스 유형자산 취득 반응은?")
+        self.assertEqual(S("종근당 배당 공시 뒤 주가 알려줘. 보령도")[1], "보령 배당 공시 뒤 주가 알려줘")
+        self.assertEqual(S("대웅제약 그리고 유한양행 임상 공시 뒤 주가 비교해줘"),
+                         ["대웅제약 임상 공시 뒤 주가 비교해줘", "유한양행 임상 공시 뒤 주가 비교해줘"])
+        self.assertTrue(S("GS리테일 시설투자 공시하고 소송 공시 중 주가 반응 어느 쪽이 컸어?")[1].startswith("GS리테일"))
+        self.assertEqual(S("삼성중공업 유상증자 반응 그리고 분기 실적 공시 반응")[1], "삼성중공업 분기 실적 공시 반응")
+        self.assertEqual(len(S("SK바이오사이언스 2024년이랑 2025년 임상 반응 비교")), 2)   # '사이언스'의 '사이'
+        self.assertEqual(len(S("유상증자 공시 반응 알려주고 유상증자가 뭔지도")), 2)
+        self.assertEqual(A.answer("포스코인터내셔널 공급계약 반응", use_llm=False).kind, "이벤트반응")   # '코인'
+        self.assertEqual(A.answer("횡령 공시 몇 번 나왔어?", use_llm=False).kind, "사실조회")
+        self.assertEqual(A.answer("유상증자 최근 공시 보여줘", use_llm=False).kind, "기업공시반응")
+        self.assertNotIn("R18", A.answer("동원산업 2026년 9월 배당 반응", use_llm=False).text)
+        self.assertIn("쪼개", A.answer("액면분할이 뭐야?", use_llm=False).text)
+        short = A.answer("삼성전자 2026-10-30 부채비율", use_llm=False).text
+        self.assertEqual(short.count("공개"), 1)                                   # 기준 보고서를 한 번만
+
     def test_자료_버전_고정(self):
         import fetch_final_data as F
         self.assertTrue(all(state == "일치" for _, state in F.verify()), F.verify())
