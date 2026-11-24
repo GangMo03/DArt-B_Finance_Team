@@ -49,4 +49,4 @@
 ## 5. 확인 방법
 
 - `src/agent/test_guard_trace.py` — 단독 공시 값·연구 연결·이전 공시만 비교
-- `python eval/consumer_sweep/run.py` — 소비자 질문 1,084문항(손 325 + 생성 759) 점검(실패 0)
+- `python eval/consumer_sweep/run.py` — 소비자 질문 2,105문항(손 325 + 생성 1,780) 점검(실패 0)

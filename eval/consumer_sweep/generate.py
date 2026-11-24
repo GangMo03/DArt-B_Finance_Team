@@ -206,6 +206,129 @@ def main() -> int:
         q = rng.choice(["{a}와 {b} {t} 반응 비교", "{a}랑 {b} {t} 공시 뒤 주가 비교해줘", "{a} vs {b} {t}"]).format(
             a=c1, b=c2, t=rng.choice(words))
         add("두 기업 비교", q, kinds=["이벤트반응", "기업공시반응", "사실조회", "되묻기"], corp=c1, type=labs)
+    # ── 2차(2026-11-24): 여러 요구를 한 번에 묻는 질문 — 요구마다 기대 답(asks)을 따로 적는다 ──
+    def pick(code):
+        words, labs = type_exp(code)
+        return rng.choice(words), labs
+
+    def firm(code=None):
+        return names[rng.choice(sorted(have.get(code) or names) if code else stocks)]
+
+    react = ["이벤트반응", "기업공시반응", "사실조회"]
+    joins = ["와", "랑", "하고", ",", " vs", "이랑", " 그리고"]
+    common = ["R01", "R05", "R14", "R18", "R20", "R29", "R09", "R08", "R06", "R37", "R15", "R21"]
+    for _ in range(120):                                   # 기업 둘·셋 × 같은 종류
+        code = rng.choice(common)
+        t, labs = pick(code)
+        firms = list(dict.fromkeys(firm(code) for _ in range(rng.choice([2, 2, 3]))))
+        if len(firms) < 2:
+            continue
+        j = rng.choice(joins)
+        lead = (f"{josa(firms[0], '와과')} " if j == "와" else f"{firms[0]}{j} ") if len(firms) == 2 else ", ".join(firms[:-1]) + ", "
+        q = lead + firms[-1] + " " + rng.choice([f"{t} 반응 비교", f"{t} 공시 뒤 주가 비교해줘", f"{t} 하면 주가 어땠어?", f"{t} 반응 각각 알려줘"])
+        add("여러 요구·기업", q, asks=[{"kinds": react, "corp": c, "type": labs} for c in firms])
+    for _ in range(90):                                    # 종류 둘(기업 없음 / 기업 하나)
+        c1, c2 = rng.sample(common, 2)
+        (t1, l1), (t2, l2) = pick(c1), pick(c2)
+        c = firm() if rng.random() < 0.5 else None
+        q = (f"{c} " if c else "") + rng.choice([f"{t1}이랑 {t2} 공시 반응 비교", f"{t1}, {t2} 공시 뒤 주가 각각",
+                                                  f"{t1} 공시하고 {t2} 공시 중 주가 반응 어느 쪽이 컸어?", f"{t1} 반응 그리고 {t2} 반응"])
+        sub = {"kinds": react + ["확인불가"]}
+        add("여러 요구·종류", q, asks=[{**sub, "type": l1 + ["없어요"], **({"corp": c} if c else {})},
+                                     {**sub, "type": l2 + ["없어요"], **({"corp": c} if c else {})}])
+    for _ in range(60):                                    # 연도 둘
+        code = rng.choice(common)
+        t, labs = pick(code)
+        y1, y2 = sorted(rng.sample([2022, 2023, 2024, 2025, 2026], 2))
+        c = firm(code) if rng.random() < 0.4 else None
+        q = (f"{c} " if c else "") + rng.choice([f"{y1}년이랑 {y2}년 {t} 반응 비교", f"{y1}년, {y2}년 {t} 공시 뒤 주가",
+                                                  f"{t} 공시 {y1}년하고 {y2}년 반응 차이"])
+        add("여러 요구·연도", q, asks=[{"kinds": react + ["확인불가"], "type": labs + ["없어요"], "say": [f"{y}년"]} for y in (y1, y2)])
+    fin_tail = ["{d} 기준 재무비율도 알려줘", "{d} 부채비율도", "{d} 기준 현금은 얼마야?", "재무 상태도 알려줘"]
+    for _ in range(90):                                    # 반응 + 재무
+        code = rng.choice(common)
+        t, labs = pick(code)
+        c = firm(code)
+        tail = rng.choice(fin_tail).format(d=rng.choice(DATES))
+        glue = rng.choice([", 그리고 ", " 그리고 ", "? ", " 알려주고 ", "하고 "])
+        q = f"{c} {t} 반응" + glue + tail
+        fin = {"kinds": ["되묻기"] if "재무 상태" in tail else ["사실조회", "확인불가"], "corp": c, "say": [] if "재무 상태" in tail else ["재무" if "재무비율" in tail else ""]}
+        add("여러 요구·반응+재무", q, asks=[{"kinds": react, "corp": c, "type": labs}, fin])
+    for _ in range(70):                                    # 반응 + 용어
+        code = rng.choice(["R14", "R15", "R18", "R20", "R21", "R22", "R10", "R08"])
+        t, labs = pick(code)
+        q = rng.choice([f"{t}가 뭐야? 그리고 공시 뒤 주가는?", f"{t} 뜻이랑 공시 뒤 주가 반응 알려줘",
+                        f"{t}이 뭔지 설명해주고 주가 반응도 알려줘", f"{t} 공시 반응 알려주고 {t}가 뭔지도"])
+        add("여러 요구·용어+반응", q.replace(f"{t}가 뭐", josa(t, "이가") + " 뭐").replace(f"{t}이 뭔", josa(t, "이가") + " 뭔"),
+            asks=[{"kinds": ["용어설명", "이벤트반응"]}, {"kinds": ["이벤트반응", "기업공시반응"], "type": labs}])
+    for _ in range(70):                                    # 목록 + 반응, 건수 + 순위
+        code = rng.choice(common)
+        t, labs = pick(code)
+        c = firm(code)
+        pword, plabel = rng.choice(PERIODS[:4] + PERIODS[6:8])
+        form = rng.randrange(3)
+        if form == 0:
+            q, asks = f"{c} {pword} 공시 보여주고 {t} 반응도 알려줘", [{"kinds": ["사실조회", "확인불가"], "corp": c},
+                                                                {"kinds": react + ["확인불가"], "corp": c, "type": labs + ["없어요"]}]
+        elif form == 1:
+            q, asks = f"{c} {pword} 공시 몇 건이고 가장 많이 오른 건 뭐야?", [{"kinds": ["사실조회", "확인불가"], "corp": c},
+                                                                       {"kinds": ["기업공시반응", "확인불가"], "corp": c, "say": ["앞선"]}]
+        else:
+            q, asks = f"{c} 최근 공시 알려줘. 그리고 {t} 공시 뒤 주가도", [{"kinds": ["사실조회", "기업공시반응"], "corp": c},
+                                                                    {"kinds": react + ["확인불가"], "corp": c, "type": labs + ["없어요"]}]
+        add("여러 요구·목록+반응", q, asks=asks)
+    for _ in range(60):                                    # 반응 + 투자 판단(뒤는 거절)
+        code = rng.choice(common)
+        t, labs = pick(code)
+        c = firm(code)
+        q = f"{c} {t} 반응 알려줘" + rng.choice([". 그리고 지금 사도 돼?", ", 그리고 앞으로 오를까?", "? 매수 타이밍도 알려줘", " 그리고 목표주가는?"])
+        add("여러 요구·반응+예측", q, asks=[{"kinds": react, "corp": c, "type": labs}, {"kinds": ["거절"]}])
+    for _ in range(70):                                    # 기업 바꿔 다시 묻기 · '~도'
+        code = rng.choice(common)
+        t, labs = pick(code)
+        a, b = rng.sample(sorted(have.get(code) or names), 2)
+        a, b = names[a], names[b]
+        q = rng.choice([f"{a} {t} 반응은? {b}는?", f"{a} {t} 공시 뒤 주가 알려줘. {b}도", f"{a} {t} 반응 알려주고 {b}도 알려줘",
+                        f"{a} {t} 반응은? 그리고 {b} 경우는?"])
+        add("여러 요구·기업 이어묻기", q, asks=[{"kinds": react, "corp": a, "type": labs}, {"kinds": react, "corp": b, "type": labs}])
+    for _ in range(50):                                    # 서로 다른 기업 × 서로 다른 종류
+        c1, c2 = rng.sample(common, 2)
+        (t1, l1), (t2, l2) = pick(c1), pick(c2)
+        a, b = firm(c1), firm(c2)
+        if a == b:
+            continue
+        q = rng.choice([f"{a} {t1} 반응이랑 {b} {t2} 반응", f"{a} {t1} 반응 알려주고 {b} {t2} 반응도",
+                        f"{a} {t1} 공시 뒤 주가는? {b} {t2} 공시 뒤 주가는?"])
+        add("여러 요구·기업×종류", q, asks=[{"kinds": react, "corp": a, "type": l1}, {"kinds": react, "corp": b, "type": l2}])
+    for _ in range(40):                                    # 세 가지 요구
+        code = rng.choice(common)
+        t, labs = pick(code)
+        c = firm(code)
+        q = f"{c} {t} 반응 알려주고, 최근 공시도 보여주고, 2026-10-30 기준 부채비율도 알려줘"
+        add("여러 요구·셋", q, asks=[{"kinds": react, "corp": c, "type": labs}, {"kinds": ["사실조회", "기업공시반응"], "corp": c},
+                                    {"kinds": ["사실조회", "확인불가"], "corp": c}])
+    # ── 2차 단일 질문: 말투를 더 넓힌다 ──
+    casual = ["{c} {t} 공시 떴을 때 주가 어케 됐음?", "{c}는 {t} 하고 나서 주가 올랐어?", "{c} {t} 소식 나오면 주가 보통 어때",
+              "{t} 공시 낸 {c} 주가 반응 좀", "{c} 과거 {t} 공시 사례 보여줘", "{c} {t} 공시 직후 코스피랑 비교하면?",
+              "{c}에서 {t} 공시 나왔을 때 시장이 어떻게 반응했나요?", "{c} {t} 공시 이후 일주일 주가"]
+    for _ in range(170):
+        code = rng.choice(list(TYPES))
+        t, labs = pick(code)
+        c = firm(code)
+        add("말투 넓힘·기업×종류", rng.choice(casual).format(c=c, t=t), kinds=react, corp=c, type=labs + [t])   # 사례 목록은 질문 말 그대로 제목을 찾는다
+    plain = ["{t} 공시 뜨면 주가 보통 어떻게 돼요?", "{t} 공시는 호재인가요?", "{t} 공시 이후 주가 평균",
+             "{t} 공시 나온 회사들 주가 어땠어", "{t} 공시 몇 번 나왔어?", "{t} 공시 가장 최근 거 보여줘"]
+    for _ in range(110):
+        code = rng.choice(list(TYPES))
+        t, labs = pick(code)
+        tmpl = rng.choice(plain)
+        kinds = (["사실조회", "기업공시반응"] if ("몇 번" in tmpl or "최근 거" in tmpl) else ["이벤트반응", "기업공시반응", "거절"])
+        add("말투 넓힘·종류", tmpl.format(t=t), kinds=kinds, **({} if "호재" in tmpl else {"type": labs}))
+    for _ in range(60):
+        c = firm()
+        d = rng.choice(["2026년 6월 30일", "작년 말", "2025년 9월 기준", "2024년 3분기 말", "지난달 기준", "2026-09-30"])
+        add("말투 넓힘·재무 날짜", f"{c} {d} " + rng.choice(["재무비율", "부채비율 어때", "영업이익률", "유동비율"]),
+            kinds=["사실조회", "확인불가", "되묻기"], corp=c)
     hand = Path(__file__).parent / "questions.tsv"   # 손으로 쓴 질문과 겹치는 것은 뺀다
     seen = {line.split("\t", 1)[-1] for line in hand.read_text(encoding="utf-8").splitlines() if line.strip()}
     out = []

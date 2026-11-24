@@ -293,33 +293,29 @@ def position_bars(latest: list[dict]) -> str:
 
 
 def trend_small_multiples(latest: list[dict], key: str) -> None:
-    """비율마다 작은 선 그림 — 기간이 지나며 오르내렸는지. 선은 중립색, 마지막 점만 크게."""
+    """비율마다 작은 선 그림 — 기간이 지나며 오르내렸는지. 선은 중립색, 마지막 점만 크게.
+    그림을 비율마다 따로 그려 st.columns에 넣는다 — 휴대폰(QR 시연)에서는 칸이 세로로 쌓여 제목·기간 글자가 겹치지 않는다."""
     import plotly.graph_objects as go
-    from plotly.subplots import make_subplots
     items = [x for x in latest if len([v for _, v in x.get("trend") or [] if v is not None]) >= 2]
-    if not items:
-        return
-    cols = 3
-    rows_n = (len(items) + cols - 1) // cols
-    fig = make_subplots(rows=rows_n, cols=cols, subplot_titles=[f"{x['name']} ({x['better']} 좋음)" for x in items],
-                        vertical_spacing=.22, horizontal_spacing=.08)
-    for i, x in enumerate(items):
-        labels = [re.sub(r"^20(\d\d)년\s*", r"'\1 ", lab) for lab, _ in x["trend"]]     # '2026년 상반기' → "'26 상반기"
-        vals = [v for _, v in x["trend"]]
-        known = [v for v in vals if v is not None]
-        pad = (max(known) - min(known)) * .25 or 1
-        fig.update_yaxes(range=[min(known) - pad, max(known) + pad * 1.6], row=i // cols + 1, col=i % cols + 1)
-        fig.add_scatter(x=labels, y=vals, mode="lines+markers+text", row=i // cols + 1, col=i % cols + 1,
-                        line=dict(color=P("sub"), width=2), showlegend=False,
-                        marker=dict(size=[6] * (len(vals) - 1) + [11], color=[P("muted")] * (len(vals) - 1) + [P("ink")]),
-                        text=[""] * (len(vals) - 1) + [f"{vals[-1]:,.1f}%"], textposition="top center",
-                        textfont=dict(color=P("ink"), size=11),
-                        hovertemplate="%{x} · %{y:,.1f}%<extra>" + x["name"] + "</extra>")
-    style_fig(fig, height=210 * rows_n)
-    fig.update_annotations(font=dict(size=12, color=P("ink")))
-    fig.update_xaxes(tickfont=dict(size=10), showgrid=False, tickangle=0)
-    fig.update_yaxes(tickfont=dict(size=10), ticksuffix="%")
-    st.plotly_chart(fig, width="stretch", key=key, alt="재무비율 6개의 기간별 추이")
+    for start in range(0, len(items), 3):
+        for col, x in zip(st.columns(3), items[start:start + 3]):
+            labels = [re.sub(r"^20(\d\d)년\s*", r"'\1 ", lab) for lab, _ in x["trend"]]     # '2026년 상반기' → "'26 상반기"
+            vals = [v for _, v in x["trend"]]
+            known = [v for v in vals if v is not None]
+            pad = (max(known) - min(known)) * .25 or 1
+            fig = go.Figure(go.Scatter(
+                x=labels, y=vals, mode="lines+markers+text", line=dict(color=P("sub"), width=2), showlegend=False,
+                marker=dict(size=[6] * (len(vals) - 1) + [11], color=[P("muted")] * (len(vals) - 1) + [P("ink")]),
+                text=[""] * (len(vals) - 1) + [f"{vals[-1]:,.1f}%"], textposition="top center",
+                textfont=dict(color=P("ink"), size=11), hovertemplate="%{x} · %{y:,.1f}%<extra>" + x["name"] + "</extra>"))
+            style_fig(fig, height=200)
+            fig.update_layout(title=dict(text=f"{x['name']} ({x['better']} 좋음)", font=dict(size=13, color=P("ink")), x=0, y=.97),
+                              margin=dict(t=34, l=4, r=4, b=4))
+            fig.update_xaxes(tickfont=dict(size=10), showgrid=False, tickangle=0)
+            fig.update_yaxes(tickfont=dict(size=10), ticksuffix="%", range=[min(known) - pad, max(known) + pad * 1.6])
+            with col:
+                st.plotly_chart(fig, width="stretch", key=f"{key}_{start}_{x['name']}", config={"displayModeBar": False},
+                                alt=f"{x['name']}의 기간별 추이")
 
 
 def subject(title: str, meta: str = "") -> None:

@@ -197,6 +197,15 @@ a { color: var(--brand) !important; }
 .gs-ratio-table tr:last-child td { border-bottom: none; }
 .gs-ratio-table td:first-child { color: var(--ink); font-weight: 650; white-space: nowrap; }
 .gs-ratio-table .gs-formula { font-size: .8rem; color: var(--muted); }
+/* 휴대폰(QR 시연): 4칸 표가 잘려 '의미' 칸이 글자 하나씩 꺾였다 → 비율마다 카드처럼 위아래로 */
+@media (max-width: 640px) {
+  .gs-ratio-table thead { display: none; }
+  .gs-ratio-table tr { display: block; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+  .gs-ratio-table tr:last-child { border-bottom: none; }
+  .gs-ratio-table td { display: block; border: none !important; padding: .1rem 0; white-space: normal !important; }
+  .gs-ratio-table td:first-child { display: inline-block; margin-right: .5rem; }
+  .gs-ratio-table td:nth-child(2) { display: inline-block; }
+}
 .gs-dir { font-weight: 700; white-space: nowrap; }
 .gs-dir.up { color: var(--up); }
 .gs-dir.down { color: var(--down); }
