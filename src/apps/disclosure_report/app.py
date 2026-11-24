@@ -33,6 +33,33 @@ for d in (REPO / "src" / "agent", REPO / "src" / "analysis"):
 
 import final_agent as A  # noqa: E402
 
+
+def _fresh_modules() -> None:
+    """배포 서버가 새 코드를 받아도 app.py만 다시 읽고 이미 올라간 에이전트 모듈(final_agent 등)은 옛 버전을 쓰는 일이 있다
+    (2026-11-24: 'final_agent has no attribute continue_query'). 파일이 메모리의 모듈보다 새로우면 다시 읽는다."""
+    import importlib
+    agent_dir = REPO / "src" / "agent"
+    stale = []
+    for name, mod in list(sys.modules.items()):
+        path = getattr(mod, "__file__", None)
+        if not path or Path(path).parent != agent_dir:
+            continue
+        loaded = getattr(mod, "_loaded_mtime", None)
+        mtime = Path(path).stat().st_mtime
+        if loaded is None:
+            mod._loaded_mtime = mtime
+        elif mtime > loaded:
+            stale.append(name)
+    if stale or not hasattr(A, "continue_query"):
+        for name in [n for n in stale if n != "final_agent"] + ["final_agent"]:
+            if name in sys.modules:
+                fresh = importlib.reload(sys.modules[name])
+                fresh._loaded_mtime = Path(fresh.__file__).stat().st_mtime
+        globals()["A"] = sys.modules["final_agent"]
+
+
+_fresh_modules()
+
 LOG = logging.getLogger(__name__)
 DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={rcept_no}"
 
