@@ -33,7 +33,7 @@ from fetch_final_data import COMMAND, FOLDER_URL
 GROUPS = {
     "R01": r"잠정\s*실적|실적\s*(?:발표|공시)|영업\s*실적|실적이|분기\s*실적|실적\s*(?:내용|어때|어땠|요약)",
     "R02": r"손익\s*구조|매출액\s*또는\s*손익",
-    "R03": r"실적\s*전망|가이던스", "R04": r"사업\s*계획|경영\s*계획|밸류\s*업|기업\s*가치\s*제고",
+    "R03": r"(?:영업\s*)?실적\s*(?:등\s*에\s*대한\s*)?전망|가이던스", "R04": r"사업\s*계획|경영\s*계획|밸류\s*업|기업\s*가치\s*제고",
     "R05": r"공급\s*계약|공급·서비스|단일\s*판매|계약\s*(?:을\s*)?(?:따|체결|맺)", "R06": r"수주|우선\s*협상",
     "R07": r"기술\s*계약|기술료|기술\s*이전", "R08": r"타법인|지분\s*(?:거래|취득|처분)",
     "R09": r"시설\s*투자|유형\s*자산", "R10": r"합병|회사\s*분할|영업\s*양수",
@@ -54,6 +54,10 @@ GROUPS = {
     "R44": r"(?i:대표\s*이사|대표집행임원|ceo|사장).{0,16}(?:변경|교체|선임|사임|바뀌|바꾸|새로)",
 }
 RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
+# 이어 묻는 말머리 — '그러면 …', '근데 …'의 앞말을 기업 이름으로 읽어 되묻던 문제(2026-11-24 화면 점검)
+LEAD_WORDS = re.compile(r"^\s*(?:(?:그럼|그러면|그러면은|그렇다면|그러니까|그리고|그래서|그런데|근데|그럼에도|아니면|아니|또는|또|또한|혹시|참|아|음|그냥|"
+                        r"그\s*다음|다음으로|이번엔|이번에는|마지막으로|추가로)(?:요)?\s*[,，.…]*\s+)+")
+CORRECTION_Q = re.compile(r"정정")
 FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}(?!\d)")
 SHORT_DATE = re.compile(r"(?<![\d./-])(?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\d|3[01])(?![\d./-])")
 TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|핵심만|핵심\s*정리|간단히|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
@@ -130,6 +134,29 @@ DART_URL = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo={}"
 GLOBAL_SCOPE = re.compile(r"전체|모든|전\s*기업|200\s*개|다른\s*(?:기업|회사)|업종|시장\s*전체|기업들|회사들|어느\s*(?:기업|회사)")
 
 
+TYPE_DEF_Q = re.compile(r"(?:이|가|은|는|란|이란)?\s*(?:뭐야|뭔가요|뭐예요|뭐에요|뭐지|뭔데|무엇인가요|무슨\s*뜻이야|무슨\s*뜻|뜻\s*(?:이\s*)?(?:뭐야|알려\s*줘))\s*[?？]*\s*$")
+
+
+def type_definition(question: str) -> tuple[str, str] | None:
+    """'공급계약이 뭐야?'처럼 용어 사전에 없는 공시 종류의 뜻 — (종류 이름, 한 문장). 기업·접수번호가 있으면 None.
+    용어 사전에 없어서 주가 반응 통계로 답하던 문제(2026-11-24 연속 질문 점검)."""
+    q = strip_lead(question)
+    if not TYPE_DEF_Q.search(q) or RECEIPT.search(q) or company_in(q) or not (group := _group(q)):
+        return None
+    try:
+        label = _group_label(load(), group)
+    except FinalDataError:
+        return None
+    text = filing_summary.LABEL_MEANING.get(label)
+    return (label, text) if text else None
+
+
+def strip_lead(question: str) -> str:
+    """'그러면 삼성전자 배당은?' → '삼성전자 배당은?' — 말머리만 떼고 나머지는 그대로."""
+    out = LEAD_WORDS.sub("", question or "")
+    return out if out.strip() else question
+
+
 def company_in(question: str) -> str | None:
     """질문에 적힌 기업 하나(최종 목록 이름). 없거나 둘 이상이면 None."""
     try:
@@ -142,12 +169,12 @@ def company_in(question: str) -> str | None:
 
 def needs_company(question: str) -> bool:
     """앞 질문의 기업을 이어 붙여도 되는 질문인가 — 기업이 없고, 범위를 넓히지 않고, 용어·거절 질문이 아닐 때."""
-    q = question.strip()
+    q = strip_lead(question).strip()
     hint = language._company_hint(q)
     if hint and (NOT_COMPANY.search(hint) or _group(hint)):   # '분기 실적', '주식 소각'의 앞말은 기업 이름이 아니다
         hint = None
     if (company_in(q) or RECEIPT.search(q) or GLOBAL_SCOPE.search(q) or hint
-            or definitions(q) or guard.check(q).injection):
+            or definitions(q) or type_definition(q) or guard.check(q).injection):
         return False
     return True
 
@@ -266,6 +293,50 @@ def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str 
     shown = rows.head(10)
     return Answer("사실조회", msg, _evidence(shown), summary=msg,
                   stats={"corp_name": name, "final_result": {"kind": "list", "label": f"{name} · {keyword} 공시",
+                                                             "rows": _display_rows(shown)}})
+
+
+def _corrections(data, q: str, stock: str | None, period, group: str | None) -> Answer:
+    """'… 공시에서 어떤 게 기재정정 됐어?' — 그 기업·종류의 정정 공시 목록. 정정 전후 값은 비교하지 않고
+    원문의 '정정사항' 표(정정 전·후)를 보라고 안내한다."""
+    catalog = data.catalog
+    titles = catalog["title"].fillna("")
+    rows = catalog[titles.str.contains(r"^\[[^\]]*정정[^\]]*\]", regex=True)]
+    name = label_of(data, stock)
+    if stock:
+        rows = rows[rows["stock"].eq(stock)]
+    if period:
+        rows = rows[rows["date"].between(pd.Timestamp(period.start), pd.Timestamp(period.end))]
+    kind = None
+    rows = rows.assign(title=rows["title"].str.strip())
+    core = rows["title"].str.replace(r"^\[[^\]]*\]\s*", "", regex=True)
+    compact = re.sub(r"\s+", "", q)
+    # 끝의 괄호(공정공시 등)만 뗀다 — '영업(잠정)실적'의 속 괄호를 떼면 '영업실적'이 되어 전망 질문에 잘못 걸렸다
+    words = core.str.replace(r"(?:\([^()]*\)\s*)+$|\s+", "", regex=True).str.replace(r"^연결재무제표기준|^연결", "", regex=True)
+    hit = words.map(lambda w: len(w) >= 4 and w in compact)
+    if hit.any():                                           # 질문에 공시 제목이 그대로 있으면 그 제목으로
+        kind = max(words[hit], key=len)
+        rows = rows[hit]
+    elif group:
+        mask = core.str.contains(GROUPS[group], regex=True, case=False)
+        if group == "R01":                                  # '영업실적등에대한전망'은 실적 전망(R03)
+            mask &= ~core.str.contains(GROUPS["R03"], regex=True)
+        kind = _group_label(data, group)
+        rows = rows[mask]
+    scope = (f"{period.label} " if period else "") + (f"{name}의 " if name else "200개 기업의 ")
+    subject = f"{scope}{f'‘{kind}’ ' if kind else ''}정정 공시"
+    _t("규칙", f"정정 공시 질문 → {subject} {len(rows)}건")
+    if rows.empty:
+        return Answer("확인불가", f"{subject}는 최종 공시 목록에 없어요.", stats={"corp_name": name},
+                      note="정정 공시는 제목 앞에 [기재정정]·[첨부정정]이 붙은 공시예요.")
+    rows = rows.sort_values(["date", "receipt"], ascending=False)
+    first = rows.iloc[0]
+    msg = (f"{subject}는 {len(rows):,}건이에요. 가장 최근은 {first['date'].date().isoformat()} ‘{first['title']}’이에요."
+           " 무엇이 바뀌었는지는 정정 공시 원문 맨 앞 ‘정정사항’ 표(정정 전·정정 후)에 적혀 있어요.")
+    shown = rows.head(10)
+    return Answer("사실조회", msg, _evidence(shown), summary=msg,
+                  note="이 화면은 정정 전·후 값을 직접 비교하지 않아요. 아래 원문 링크에서 정정사항을 확인해 주세요.",
+                  stats={"corp_name": name, "final_result": {"kind": "list", "label": subject,
                                                              "rows": _display_rows(shown)}})
 
 
@@ -550,7 +621,8 @@ def _distribution(rows: pd.DataFrame, title: str, window: str, catalog: pd.DataF
 def _filing_reactions(selected: pd.DataFrame, catalog: pd.DataFrame, full: pd.DataFrame, title: str,
                       window: str, *, order: str, limit: int, exact: bool, scaled: pd.Series | None = None) -> Answer:
     if catalog.empty:
-        return Answer("확인불가", "조건에 맞는 공시를 최종 목록에서 찾지 못했어요.")
+        return Answer("확인불가", f"{title}에 해당하는 공시를 최종 목록에서 찾지 못했어요.",
+                      stats={"corp_name": title.split(" · ")[0] if " · " in title else None})
     rows = (catalog if exact and order == "최근순" else selected).sort_values(["date", "receipt"], ascending=False)
     same = f"same_{window}"
     if order != "최근순":
@@ -982,6 +1054,8 @@ def continue_query(prev_query: str | None, previous, prompt: str) -> str | None:
     core = re.sub(r"\s*(?:은|는|도|만|의\s*경우는?)?\s*(?:보면|봐|보여\s*줘|알려\s*줘|어때|어땠어|요)?\s*[?？.!]*\s*$", "", p).strip()
     if len(core) > 20 or not core:
         return None
+    if getattr(previous, "kind", None) == "용어설명":                 # 뜻을 물은 뒤의 '삼성전자는?'·'1달 기준으로는?'은 새 질문
+        return None
     stats = getattr(previous, "stats", None) or {}
     final = stats.get("final_result") or {}
     if re.search(r"비슷한|같은\s*(?:종류|유형)", core):           # 공시 하나를 본 뒤 → 그 종류 전체
@@ -1013,6 +1087,8 @@ def continue_query(prev_query: str | None, previous, prompt: str) -> str | None:
                 return f"{base[:base.index('재무비율') + 4]} {core}"
             prev_firm = company_in(prev_query)
             return f"{prev_firm} {core}" if prev_firm else None
+        if re.search(r"재무|비율|현금|부채", base) and re.search(r"달|주일|거래일|기준|동안|뒤", core):
+            return None                                               # 재무비율 질문에 '1달 기준'을 붙이면 뜻이 없다
         if re.search(r"신탁|처분|매입|취득|소각|주주\s*배정|제\s*3자|일반\s*공모", core) and not _group(prev_query):
             return None                                               # 세부 종류는 앞 질문에 공시 종류가 있을 때만
         return f"{base} {core}"
@@ -1170,6 +1246,47 @@ def follow_up(previous, prompt: str) -> str | None:
     if period is None or language.RATIO_Q.search(prompt):
         return None
     return f"{stats['corp_name']} {prompt.strip()} 재무비율"
+
+
+def resolve_turn(prompt: str, last_query: str | None, last_answer, active: str | None,
+                 global_prefix: str = "") -> tuple[str, str | None]:
+    """화면 대화의 이어 묻기 해석 — (실제로 물을 질문, 화면에 적을 '앞 질문의 … 기준') 을 돌려준다.
+    순서: 말머리 떼기 → '그 회사 …' → 날짜만 답함(follow_up) → 앞 주제 이어받기(continue_query)
+          → 앞 기업 붙이기(needs_company) → '그 공시/계약 …'(앞 답의 근거 공시가 하나일 때)."""
+    last_stats = (getattr(last_answer, "stats", None) or {}) if last_answer else {}
+    asked = strip_lead(prompt)
+    # 앞 답이 주가 반응이면 '현금배당 했을 때는?', '합병 공시는 어땠어?'도 주가 반응을 묻는 말 — 공시 날짜 목록으로 새던 문제
+    if getattr(last_answer, "kind", None) in ("이벤트반응", "기업공시반응") and _group(asked) \
+            and not re.search(r"주가|반응|car|언제|몇|목록|보여|내용|요약|금액|얼마|상대방|정정|뭐야|뜻|비율|재무|날짜|최근|있어", asked, re.I):
+        core = re.sub(r"\s*(?:공시)?\s*(?:는|은|도)?\s*(?:했을\s*때|할\s*때|하면|나왔을\s*때|어땠어|어때)?\s*(?:는|요)?\s*[?？.!]*\s*$",
+                      "", asked)
+        asked = f"{core} 공시 뒤 주가는?"
+    previous = last_stats.get("corp_name")
+    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    if not target:
+        target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
+    query = f"{previous} {target[1]}" if previous and target else asked
+    context = previous if query != asked else None
+    if query == asked and (ratio_q := follow_up(last_answer, asked)):
+        query, context = ratio_q, company_in(ratio_q)
+    if query == asked and (cont := continue_query(last_query, last_answer, asked)):
+        query, context = cont, "주제"
+    if query == asked and active and not (global_prefix and asked.startswith(global_prefix)) and needs_company(asked):
+        query, context = f"{active} {asked}", active
+    ref = re.match(r"^(?:그|이)\s*(?:공시|계약|건)(?:에서|의|는|은|에)?\s*(.+)$", asked)
+    sources = getattr(last_answer, "evidence", None) or []
+    if len(sources) == 1:
+        source = sources[0]
+        receipt = source["rcept_no"]
+        title = source.get("report_nm") or ""
+        contract_end = re.fullmatch(r"(?:언제|며칠에)\s*끝(?:나|나요|났어)\s*[?？.!]?", asked)
+        if "계약" in title and contract_end:
+            query = f"{receipt} 계약 종료일 알려줘"
+        elif ref:
+            query = f"{receipt} {f'이 계약 {ref[1]}' if '계약' in title else ref[1]}"
+        if ref or ("계약" in title and contract_end):
+            context = title or receipt
+    return query, context
 
 
 def _ratio_base(period) -> str:
@@ -1344,12 +1461,16 @@ def _data_scope_text(root=None) -> str:
 
 
 def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = None) -> Answer:
-    q = question.strip()
+    q = strip_lead(question).strip()
     # 거절·기능 밖 판정을 용어 사전보다 먼저 — '앞으로 … 공시 … 미칠 소식'이 용어 '공시' 설명으로 새던 문제(route_set R026)
     review = language.RECENT_REVIEW.search(q)
     advice_query = re.sub(r"며칠\s*안", "", q) if re.search(r"(?:복귀|정상화|진정)\s*(?:됐|되었)", q) else q
     for pattern, word in ENGLISH_WORDS:            # 영어 질문을 화면이 아는 말로(기업 영문명은 CONSUMER_ALIASES)
         q = re.sub(pattern, word, q, flags=re.I)
+    # '자사주 신탁 했을 때는?' — 공시 뒤에 어땠는지(주가 반응)를 묻는 말. 공시 날짜 목록·항목값으로 새던 문제(2026-11-24 연속 질문 점검)
+    if (when := re.search(r"\s*(?:공시\s*)?(?:를|을)?\s*(?:했을|하였을|나왔을|났을)\s*때(?:는|요|는요)?\s*[?？.!]*\s*$", q)) \
+            and _group(q) and not re.search(r"주가|반응|car|언제|몇|금액|얼마|내용|요약|정정", q[:when.start()], re.I):
+        q = q[:when.start()] + " 공시 뒤 주가는?"
     q = re.sub(r"\b(20\d{2})\s*[ -]?\s*Q([1-4])\b", r"\1년 \2분기", q, flags=re.I)   # '2025 Q2' → '2025년 2분기'
     q = re.sub(r"\bQ([1-4])\b", r"\1분기", q, flags=re.I)
     q = re.sub(r"[ㅋㅎㅠㅜ]{2,}|[!?？]{2,}|[^\w\s.,?!%~·&()\[\]/+:'’‘\-]", lambda m: "?" if "?" in m[0] or "？" in m[0] else " ", q).strip()
@@ -1393,6 +1514,11 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         return Answer("용어설명", msg, summary=msg, stats={"term": " · ".join(term for term, _ in lookup),
                       "glossary_examples": [(t, example) for t, _ in lookup
                                             if t != "시장 대비 반응" and (example := examples(t))]})
+    if (typedef := type_definition(q)):
+        _t("규칙", f"용어 사전에 없는 공시 종류의 뜻 → ‘{typedef[0]}’ 공시 설명")
+        msg = f"‘{typedef[0]}’ 공시: {typedef[1]}"
+        return Answer("용어설명", msg, summary=msg, stats={"term": typedef[0]},
+                      note=f"이 공시 뒤 주가가 궁금하면 ‘{typedef[0]} 공시 뒤 주가는?’처럼 물어보세요.")
     if FULL_DATE.search(q) and SHORT_DATE.search(FULL_DATE.sub(" ", q)):
         return Answer("되묻기", "연도가 생략된 공시 날짜가 있어요. 각 날짜의 연도를 포함해서 알려 주세요.")
     try:
@@ -1432,6 +1558,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if stock is None and language.OUT_OF_SCOPE.search(q):
         return Answer("확인불가", "이 자료에는 코스피 200개 비금융 기업만 있어요. 은행·보험·증권 같은 금융사와 코스닥 기업은 빠져 있어요.")
     group = _group(q)
+    if CORRECTION_Q.search(q) and not RECEIPT.search(q):
+        return _corrections(data, q, stock, period, group)
     parsed_group = parsed_source.group_for(q)
     requested_fields = parsed_source.requested_fields(q)
     receipts = list(dict.fromkeys(RECEIPT.findall(q)))

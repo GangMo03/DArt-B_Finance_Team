@@ -42,10 +42,13 @@ def main(argv=None) -> int:
         pass
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--all", action="store_true", help="질문별 답을 모두 출력")
+    ap.add_argument("--dialogs-only", action="store_true", help="이어지는 대화(손 + 생성)만 점검")
     a = ap.parse_args(argv)
     if A.readiness():
         print(A.readiness(), "→", A.COMMAND)
         return 2
+    if a.dialogs_only:
+        return 1 if dialogs(verbose=a.all) + generated_dialogs(verbose=a.all) else 0
     flags, n = collections.Counter(), 0
     for line in (Path(__file__).parent / "questions.tsv").read_text(encoding="utf-8").splitlines():
         if not line.strip():
@@ -72,48 +75,88 @@ def main(argv=None) -> int:
     wrong = labeled(verbose=a.all)
     broken = dialogs(verbose=a.all)
     off = generated(verbose=a.all)
-    return 1 if failed or wrong or broken or off else 0
+    off_dialogs = generated_dialogs(verbose=a.all)
+    return 1 if failed or wrong or broken or off or off_dialogs else 0
+
+
+BROKEN = ("에 해당하는 기업을 최종 목록", "기업을 특정하지 못했어요", GENERIC)
+
+
+def _turns(dialog: list[str]):
+    """화면(app.py)과 같은 순서로 대화를 돈다 — 해석은 final_agent.resolve_turn 하나. (prompt, query, part, 답 또는 예외) 를 낸다."""
+    last = active = prev_query = None
+    for prompt in dialog:
+        query, _ = A.resolve_turn(prompt, prev_query, last, active, global_prefix="전체 기업 기준")
+        parts = A.split_asks(query)
+        out = []
+        for part in parts:
+            try:
+                ans = A.answer(part, use_llm=False)
+            except Exception as exc:  # noqa: BLE001
+                ans = exc
+            out.append((part, ans))
+            if not isinstance(ans, Exception):
+                last = ans
+        prev_query = parts[-1]
+        active = A.company_in(parts[-1]) or A.company_in(query) or active
+        yield prompt, query, out
 
 
 def dialogs(verbose: bool = False) -> int:
-    """이어지는 대화(dialogs.json) — 화면(app.py)의 이어 쓰기 순서를 그대로 따른다:
-    날짜만 답함(follow_up) → 앞 주제 이어받기(continue_query) → 기업 이어 붙이기(needs_company) → '그 공시/계약' → 요구 나누기.
-    막연한 되묻기·예외가 나오면 깨진 턴으로 센다."""
+    """이어지는 대화(dialogs.json, 손으로 쓴 8개) — 막연한 되묻기·모르는 기업 되묻기·예외가 나오면 깨진 턴으로 센다."""
     import json
-    import re
     broken = turns = 0
     for dialog in json.loads((Path(__file__).parent / "dialogs.json").read_text(encoding="utf-8")):
-        last = active = prev_query = None
-        for prompt in dialog:
+        for prompt, query, out in _turns(dialog):
             turns += 1
-            query = prompt
-            if (fq := A.follow_up(last, prompt)):
-                query = fq
-            elif (cq := A.continue_query(prev_query, last, prompt)):
-                query = cq
-            elif active and A.needs_company(prompt):
-                query = f"{active} {prompt}"
-            ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|계약|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
-            if ref and last is not None and len(last.evidence) == 1:
-                src = last.evidence[0]
-                query = f"{src['rcept_no']} {'이 계약 ' + ref[1] if '계약' in (src.get('report_nm') or '') else ref[1]}"
-            parts = A.split_asks(query)
-            for part in parts:
-                try:
-                    ans = A.answer(part, use_llm=False)
-                except Exception as exc:  # noqa: BLE001
-                    broken += 1
-                    print(f"XX  {prompt!r} → {part!r}: {type(exc).__name__}")
-                    continue
-                bad = GENERIC in ans.text
+            for part, ans in out:
+                bad = isinstance(ans, Exception) or any(b in ans.text for b in BROKEN)
                 broken += bad
                 if verbose or bad:
-                    print(f"{'XX ' if bad else 'OK '} {prompt!r} → {part!r}\n     {ans.kind} | {ans.text[:110]}")
-                last = ans
-            prev_query = parts[-1]
-            active = A.company_in(parts[-1]) or A.company_in(query) or active
+                    shown = f"{type(ans).__name__}" if isinstance(ans, Exception) else f"{ans.kind} | {ans.text[:110]}"
+                    print(f"{'XX ' if bad else 'OK '} {prompt!r} → {part!r}\n     {shown}")
     print(f"이어지는 대화 {turns}턴 · 깨진 턴 {broken}")
     return broken
+
+
+def generated_dialogs(verbose: bool = False) -> int:
+    """생성 대화(dialogs_generated.json, generate_dialogs.py) — 턴마다 기대(답 종류·기업·공시 종류·꼭 들어갈 말)와 맞춘다.
+    예외·막연한 되묻기·'‘그러면’에 해당하는 기업…' 같은 되묻기는 기대와 상관없이 어긋남. 어긋난 턴 수를 돌려준다."""
+    import json
+    path = Path(__file__).parent / "dialogs_generated.json"
+    if not path.exists():
+        print("생성 대화 없음 — python eval/consumer_sweep/generate_dialogs.py")
+        return 0
+    names = dict(A.load().companies[["name", "stock"]].itertuples(index=False, name=None))
+    off = n = 0
+    for dialog in json.loads(path.read_text(encoding="utf-8")):
+        for turn, (prompt, query, out) in zip(dialog, _turns([t["q"] for t in dialog])):
+            n += 1
+            exp = {"kinds": turn.get("kinds") or [x for x in ("이벤트반응", "기업공시반응", "사실조회", "확인불가", "되묻기", "용어설명")],
+                   **{k: turn[k] for k in ("corp", "type", "say") if k in turn}}
+            if "text" in turn:
+                exp["say"] = [turn["text"]]
+            why = []
+            for part, ans in out:
+                if isinstance(ans, Exception):
+                    why.append(f"EXC {type(ans).__name__}: {ans}")
+                elif hit := next((b for b in BROKEN if b in ans.text), None):
+                    why.append(f"깨진 되묻기({hit[:12]}…)")
+            if not why:
+                checks = []
+                for _, ans in out:
+                    c = _check(ans, exp, names)
+                    corp = (ans.stats or {}).get("corp_name")
+                    c = [x for x in c if not (x.startswith("기업 ") and corp == exp.get("corp"))]
+                    checks.append(c)
+                why = [] if any(not c for c in checks) else checks[0]
+            off += bool(why)
+            if verbose or why:
+                shown = "\n     ".join(f"{p} → " + (type(x).__name__ if isinstance(x, Exception) else f"{x.kind} | {x.text[:110]}")
+                                       for p, x in out)
+                print(f"{'XX ' if why else 'OK '} {prompt}\n     {shown}" + (f"\n     >>> {'; '.join(why)}" if why else ""))
+    print(f"생성 대화 {n}턴 · 어긋남 {off}")
+    return off
 
 
 def labeled(verbose: bool = False) -> int:

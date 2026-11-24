@@ -803,6 +803,9 @@ def _reviewed_filing(a, result: dict, slot: int, *, detailed: bool) -> None:
     dart_link(case["receipt"], case["title"], case["date"])
 
 
+FACTS_SHOWN = 6                 # 공시 항목값을 처음에 몇 줄 보일지 — 나머지는 접는다
+
+
 def _parsed_case(case: dict, slot: int, *, detailed: bool, selected: bool) -> None:
     subject(case["title"], " · ".join(x for x in (case["date"], case["group"]) if x))
     dart_link(case["receipt"], case["title"], case["date"])
@@ -810,10 +813,20 @@ def _parsed_case(case: dict, slot: int, *, detailed: bool, selected: bool) -> No
         note("이 공시는 종류 분류를 다시 확인하고 있어요.")
     rows = case["rows"] if selected or detailed else (case["core"] or case["rows"])[:6]
     short = [r for r in rows if r["unit"] or len(r["값"]) <= 80]
-    if short:
+
+    def facts(items):
         html('<div class="gs-facts">' + "".join(
             f'<div><b>{escape(r["항목"])}</b>{escape(r["값"])}'
-            + (f' <span>({escape(r["범위"])})</span>' if r["범위"] else "") + "</div>" for r in short) + "</div>")
+            + (f' <span>({escape(r["범위"])})</span>' if r["범위"] else "") + "</div>" for r in items) + "</div>")
+
+    if short:
+        # 실적처럼 항목 × 비교 기준(이번·직전 분기·전년 동기 × 해당 기간·누계)이 20줄 넘게 나오면 화면이 길어진다(2026-11-24) —
+        # 이번 기간 값을 앞에 두고 FACTS_SHOWN줄만 보인 뒤 나머지는 접는다
+        first = sorted(short, key=lambda r: 0 if "이번 기간" in (r["범위"] or "") and "누계" not in (r["범위"] or "") else 1)
+        facts(first[:FACTS_SHOWN])
+        if len(first) > FACTS_SHOWN:
+            with st.expander(f"나머지 항목 {len(first) - FACTS_SHOWN}개 더 보기 (직전 분기·전년 동기·누계 등)", expanded=False):
+                facts(first[FACTS_SHOWN:])
     elif not rows:
         note("이 공시에서 읽어 낸 항목이 없어요. 원문에서 확인해 주세요.")
     long = [r for r in rows if not r["unit"] and len(r["값"]) > 80]
@@ -1073,35 +1086,10 @@ def run() -> None:
         last = messages[-1] if messages else {}
         last_answer = last.get("answer")
         last_stats = (last_answer.stats or {}) if last_answer else {}
-        previous = last_stats.get("corp_name")
-        target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
-        if not target:
-            target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
-        query = f"{previous} {target[1]}" if previous and target else prompt
-        context = previous if query != prompt else None
-        # 같은 대화의 기업 이어 쓰기 — "삼성전자 자기주식 공시 언제 나왔어?" 다음 "반기보고서는?"이면 삼성전자로 답한다.
-        # 기업이 적힌 질문을 하면 그 기업으로 바뀐다. '전체·모든·업종' 같은 말이 있으면 이어 쓰지 않는다
-        if query == prompt and (ratio_q := A.follow_up(last_answer, prompt)):   # '어느 날짜 기준?' → 날짜만 답한 경우
-            query, context = ratio_q, A.company_in(ratio_q)
-        if query == prompt and (cont := A.continue_query(last.get("query"), last_answer, prompt)):
-            query, context = cont, "주제"                                 # '그럼 SK하이닉스는?', '1달 기준으로는?'처럼 앞 주제를 이어받음
-        active = st.session_state.get("active_corp")
-        if query == prompt and active and not prompt.startswith(GLOBAL_PREFIX) and A.needs_company(prompt):
-            query, context = f"{active} {prompt}", active
-        ref = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:공시|계약|건)(?:에서|의|는|은|에)?\s*(.+)$", prompt)
-        sources = last_answer.evidence if last_answer else []
-        if len(sources) == 1:
-            source = sources[0]
-            receipt = source["rcept_no"]
-            title = source.get("report_nm") or ""
-            contract_end = re.fullmatch(r"(?:(?:그럼|그러면)\s+)?(?:언제|며칠에)\s*끝(?:나|나요|났어)\s*[?？.!]?", prompt)
-            if "계약" in title and contract_end:
-                query = f"{receipt} 계약 종료일 알려줘"
-            elif ref:
-                tail = f"이 계약 {ref[1]}" if "계약" in title else ref[1]
-                query = f"{receipt} {tail}"
-            if ref or ("계약" in title and contract_end):
-                context = title or receipt
+        # 이어 묻기 해석(말머리 떼기 · 그 회사 · 날짜만 답함 · 앞 주제 · 앞 기업 · 그 공시)은 A.resolve_turn 한 곳에서 —
+        # eval/consumer_sweep/run.py의 연속 질문 점검도 같은 함수를 쓴다
+        query, context = A.resolve_turn(prompt, last.get("query"), last_answer, st.session_state.get("active_corp"),
+                                        global_prefix=GLOBAL_PREFIX)
         messages.append({"role": "user", "content": prompt})
         # 요구가 둘 이상이면 나눠서 각각 답한다(뒤 요구에 기업이 없으면 앞 기업을 붙임) — "하나만 답했어요"로 끝내지 않는다
         parts = A.split_asks(query)

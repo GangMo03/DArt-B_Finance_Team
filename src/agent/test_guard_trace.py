@@ -330,6 +330,37 @@ class WithData(unittest.TestCase):
         for q in ("전체 공시중 가장 큰 건?", "자사주가 뭐예요?", "현대차 실적은?", "다른 기업은 어때?", "테슬라 공급계약은?"):
             self.assertFalse(A.needs_company(q), q)
 
+    def test_연속_질문_점검_2026_11_24(self):
+        """화면에서 '그러면 …' 연속 질문이 '‘그러면’에 해당하는 기업'으로 되묻던 문제와 생성 대화 1,000턴 점검의 오답
+        — eval/consumer_sweep/generate_dialogs.py"""
+        def ask(q):
+            return A.answer(q, use_llm=False)
+        self.assertEqual(A.strip_lead("그러면 삼성전자 배당은?"), "삼성전자 배당은?")
+        self.assertEqual(A.strip_lead("그럼, 혹시 1달 기준으로는?"), "1달 기준으로는?")
+        self.assertEqual(A.strip_lead("그러면"), "그러면")                                   # 말머리뿐이면 그대로
+        for q in ("그러면 영업실적등에대한 전망 공시에서 어떤게 기재정정 된거야?", "근데 자사주 매입 공시 반응은?"):
+            self.assertNotIn("에 해당하는 기업을", ask(q).text, q)
+        self.assertTrue(A.needs_company("그러면 영업실적등에대한 전망 공시에서 어떤게 기재정정 된거야?"))
+        fix = ask("현대차 영업실적등에대한 전망 공시에서 어떤게 기재정정 된거야?")           # 잠정실적 반응으로 새던 문제
+        self.assertEqual(fix.kind, "사실조회")
+        self.assertIn("정정", fix.text)
+        self.assertTrue(all("정정" in e["report_nm"] for e in fix.evidence))
+        self.assertEqual(A._group("영업실적등에대한 전망"), "R03")
+        self.assertIn("없어요", ask("삼성전자 영업실적등에대한 전망 공시에서 어떤게 기재정정 된거야?").text)
+        self.assertEqual(ask("공급계약이 뭐야?").kind, "용어설명")                              # 사전에 없는 종류 → 주가 통계로 답하던 문제
+        self.assertFalse(A.needs_company("또 공급계약이 뭐야?"))
+        self.assertEqual(ask("한올바이오파마 자사주 신탁 했을 때는?").kind, "이벤트반응")       # 공시 날짜 목록으로 새던 문제
+        self.assertEqual(ask("두산에너빌리티 배당기준일 했을 때는?").kind, "이벤트반응")
+        self.assertIn("제일기획", ask("제일기획 인증 획득 공시 뒤 주가는?").text)              # 기업 이름 없이 '조건에 맞는 공시 없음'
+        prev = ask("LX인터내셔널 공급계약 공시 뒤 주가")
+        q, _ = A.resolve_turn("그래서 현금배당 했을 때는?", "LX인터내셔널 공급계약 공시 뒤 주가", prev, "LX인터내셔널")
+        self.assertEqual(ask(q).kind, "이벤트반응")
+        q, _ = A.resolve_turn("음 매출액 또는 손익구조 변경 공시는 어땠어?", "LX인터내셔널 공급계약 공시 뒤 주가", prev, "LX인터내셔널")
+        self.assertIn("공시 뒤 주가", q)
+        term = ask("유상증자가 뭐야?")
+        self.assertIsNone(A.continue_query("유상증자가 뭐야?", term, "1달 기준으로는?"))      # 용어 질문에 창을 붙이던 문제
+        self.assertIsNone(A.continue_query("삼성전자 부채비율은?", ask("삼성전자 부채비율은?"), "1달 기준으로는?"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
