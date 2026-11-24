@@ -47,7 +47,7 @@ GROUPS = {
     "R27": r"공개\s*매수", "R28": r"이사회|주주총회|정관",
     "R29": r"소송|가처분|판결", "R30": r"거래\s*정지|거래소\s*조치|불성실\s*공시",
     "R31": r"횡령|배임|벌금", "R32": r"회생|파산|해산",
-    "R33": r"생산\s*중단|영업\s*정지|거래처\s*중단", "R34": r"재해|산업\s*안전",
+    "R33": r"생산\s*중단|영업\s*정지|거래처\s*(?:와의\s*)?(?:거래\s*)?중단", "R34": r"재해|산업\s*안전",
     "R35": r"파생상품\s*손실", "R36": r"풍문|조회\s*공시|보도\s*해명",
     "R37": r"임상|연구\s*개발", "R38": r"인허가|인증|(?:품목|제품|판매)\s*허가|허가\s*(?:받|획득|취득)", "R39": r"특허|지식\s*재산",
     "R40": r"상장\s*폐지|해외\s*상장", "R41": r"출연|기부",
@@ -58,6 +58,24 @@ RECEIPT = re.compile(r"(?<!\d)\d{14}(?!\d)")
 LEAD_WORDS = re.compile(r"^\s*(?:(?:그럼|그러면|그러면은|그렇다면|그러니까|그리고|그래서|그런데|근데|그럼에도|아니면|아니|또는|또|또한|혹시|참|아|음|그냥|"
                         r"그\s*다음|다음으로|이번엔|이번에는|마지막으로|추가로)(?:요)?\s*[,，.…]*\s+)+")
 CORRECTION_Q = re.compile(r"정정")
+# 앞 답을 탓하는 말(요구 아님) — '5건만 가져온거잖아', '이거 틀렸는데', '왜 이렇게 적어'
+COMPLAINT = re.compile(r"(?:잖아|잖아요|거든|거든요|는데|던데|네|네요|군요)\s*[.!…~]*\s*$|틀렸|이상해|이상한데|왜\s*(?:이렇게|이것만|이거|\d+\s*(?:건|개))"
+                       r"|^\s*(?:이게|이거|그게|이것)\s*(?:다|전부|끝)\s*(?:야|예요|에요|임|냐|인가요)?\s*[?？.!]*\s*$|^\s*(?:너무|왜\s*이렇게)\s*(?:적|짧)")
+
+
+def drop_complaints(text: str) -> str:
+    """'이게 다야? 3주치로 가져와줘' → '3주치로 가져와줘' — 앞 답을 탓하는 문장·말을 뗀다(남는 게 없으면 그대로)."""
+    pieces = [x for x in re.split(r"(?<=[?？.!])\s+", text) if x.strip()]
+    kept = [x for x in pieces if not COMPLAINT.search(x.strip())]
+    out = " ".join(kept).strip() if kept else text
+    out = re.sub(r"^\s*(?:이거|이게)?\s*너무\s*(?:적은데|짧은데|적네)\s*", "", out)
+    return out or text
+# 목록을 다 보여 달라는 말 — '전부·모두·다 보여줘·나머지·빠짐없이'
+ALL_Q = re.compile(r"더\s*(?:보여|가져|알려|줘)|전부|모두|모든\s*공시|다\s*(?:보여|가져|알려|줘|뽑)|싹\s*다|빠짐\s*없이|모조리|나머지|전체\s*(?:목록|다|보여|리스트)")
+ORDINAL_WORDS = {"첫": 1, "두": 2, "세": 3, "네": 4, "다섯": 5, "여섯": 6, "일곱": 7, "여덟": 8, "아홉": 9, "열": 10}
+ORDINAL = re.compile(r"^\s*(?:그\s*중\s*(?:에)?\s*)?(?:(첫|두|세|네|다섯|여섯|일곱|여덟|아홉|열|\d{1,2})\s*(?:번\s*)?째|맨\s*(?:위|처음)|제일\s*위|가장\s*위)"
+                     r"\s*(?:꺼|거|것|공시|건)?\s*(?:의|는|은|에서|가|이)?\s*(.*)$")
+LIST_ALL = 100                       # 목록을 한 번에 보여 줄 최대 줄 수
 FULL_DATE = re.compile(r"(?<!\d)20\d{2}\s*[-./년]\s*\d{1,2}\s*[-./월]\s*\d{1,2}(?!\d)")
 SHORT_DATE = re.compile(r"(?<![\d./-])(?:0?[1-9]|1[0-2])[-/](?:0?[1-9]|[12]\d|3[01])(?![\d./-])")
 TITLE_FIELDS = re.compile(r"내용|본문|원문|항목|요약|핵심만|핵심\s*정리|간단히|얼마|상대방|금액|목적|사유|언제.*(?:끝|종료)|영업이익|주요\s*사업|계약\s*(?:시작|종료|개시|일자|기간)|배당금")
@@ -188,10 +206,62 @@ def _month_period(year: int, month: int, end_month: int | None = None):
     return language.Period(start.date().isoformat(), end.date().isoformat(), label)
 
 
+_DAY = r"(?:(20\d{2}|\d{2})\s*(?:년|[.\-/])\s*)?(\d{1,2})\s*(?:월|[.\-/])\s*(\d{1,2})\s*일?"
+_RANGE_SEP = r"\s*(?:부터|에서|~|∼|-|–)\s*(?:~\s*)?"
+# '3개월치·한 달 치·2주어치·3개월간 공시' — '공시 후 한 달 동안 주가'(사건창)는 기간이 아니다
+_REL = re.compile(r"(\d{1,2}|한|두|세|네|다섯|여섯)\s*(개월|달|주|일|년)\s*(?:치|어치|분량|간(?=\s*(?:공시|나온|올라온|목록)))")
+_REL_LEAD = re.compile(r"(?:최근|지난|직전)\s*(\d{1,2}|한|두|세|네|다섯|여섯)\s*(개월|달|주일?|일|년)(?!\s*(?:뒤|후|전\s*주가|기준으로\s*(?:주가|반응)))")
+_KNUM = {"한": 1, "두": 2, "세": 3, "네": 4, "다섯": 5, "여섯": 6}
+
+
+def _date_range(q: str):
+    """기간 범위·상대 기간 — '7월 29일부터 10월 30일까지'(연도 없음), '2025-11-01~2026-01-31', '3개월치', '지난 2주',
+    '최근 1년'. 첫 날만 읽어 하루치로 답하던 문제(2026-11-24 화면 점검)."""
+    base = pd.Timestamp(AS_OF)
+    m = re.search(_DAY + _RANGE_SEP + _DAY + r"\s*(?:까지)?", q)
+    if m:
+        def year(y):
+            return None if y is None else int(y) + (2000 if len(y) == 2 else 0)
+        y1, y2 = year(m[1]), year(m[4])
+        mo1, d1, mo2, d2 = int(m[2]), int(m[3]), int(m[5]), int(m[6])
+        try:
+            if y2 is None:
+                y2 = y1 if y1 is not None and (mo2, d2) >= (mo1, d1) else (
+                    y1 + 1 if y1 is not None else
+                    base.year if pd.Timestamp(year=base.year, month=mo2, day=d2) <= base else base.year - 1)
+            end = pd.Timestamp(year=y2, month=mo2, day=d2)
+            if y1 is None:
+                y1 = y2 if (mo1, d1) <= (mo2, d2) else y2 - 1
+            start = pd.Timestamp(year=y1, month=mo1, day=d1)
+        except ValueError:
+            raise ValueError("날짜를 확인해 주세요.")
+        if start > end:
+            raise ValueError("시작 날짜가 끝 날짜보다 늦어요.")
+        a, b = start.date().isoformat(), end.date().isoformat()
+        return language.Period(a, b, f"{a}~{b}")
+    m = _REL.search(q) or _REL_LEAD.search(q)
+    if m:
+        n = _KNUM.get(m[1]) or int(m[1])
+        unit = m[2]
+        if unit in ("개월", "달"):
+            start = base - pd.DateOffset(months=n) + pd.Timedelta(days=0)
+        elif unit.startswith("주"):
+            start = base - pd.Timedelta(days=7 * n - 1)
+        elif unit == "년":
+            start = base - pd.DateOffset(years=n)
+        else:
+            start = base - pd.Timedelta(days=n - 1)
+        a = start.date().isoformat()
+        return language.Period(a, AS_OF, f"{a}~{AS_OF}")
+    return None
+
+
 def question_period(q: str):
     """기간 읽기 — 연구용 규칙(agent200.question_period)에 소비자 말투를 더한다.
     '10월'(연도 없음 → 기준일 {AS_OF} 기준 가장 가까운 지난 10월), '26년 10월', '2026.10', '이번 달', '지난달', '8월~10월'.
     연도 없는 날짜를 못 읽으면 최근 공시로 바꿔 답하던 문제(10월을 물었는데 7월 공시가 나옴)를 막는다."""
+    if (ranged := _date_range(q)) is not None:
+        return ranged
     span = re.search(r"(20\d{2}|(?<!\d)\d{2})\s*년\s*(\d{1,2})\s*월\s*(?:~|부터|-)\s*(\d{1,2})\s*월", q)
     if span:
         y = int(span[1]) + (2000 if len(span[1]) == 2 else 0)
@@ -261,7 +331,8 @@ _STOP = {"공시", "언제", "나왔어", "나왔나요", "나왔지", "알려�
          "날짜", "며칠", "찾아줘", "냈어", "관련", "내용"}
 
 
-def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str | None, period=None) -> Answer | None:
+def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str | None, period=None,
+                    strict: bool = False) -> Answer | None:
     """질문 속 공시 이름(유형 말 또는 제목 단어)으로 기업의 전체 공시 목록을 거른다. 찾을 말이 없으면 None."""
     titles = catalog["title"].fillna("")
     keyword, hit = None, None
@@ -270,6 +341,12 @@ def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str 
         if mask.any():
             keyword, hit = re.search(GROUPS[group], q, re.I), catalog[mask]
             keyword = keyword[0].strip() if keyword else group
+            try:
+                keyword = _group_label(load(), group)          # '차입' → '차입·금전대여'처럼 화면의 종류 이름으로
+            except FinalDataError:
+                pass
+    if hit is None and strict and group:       # 종류로 거르라고 했는데 그 종류가 없으면 다른 낱말('기간')로 찾지 않는다
+        return None
     if hit is None:
         names = set((name or "").split())
         tokens = sorted({re.sub(r"(?:은|는|이|가|을|를|의|도|만|요)$", "", t) for t in re.findall(r"[가-힣A-Za-z0-9]{2,}", q)},
@@ -288,9 +365,9 @@ def _titled_filings(catalog: pd.DataFrame, q: str, group: str | None, name: str 
     when = pd.Timestamp(first["date"]).date().isoformat()
     scope = period.label if period else "2022년 이후"
     msg = (f"{name}의 '{keyword}' 공시는 {scope + ' 중 ' if period else ''}가장 최근 {when}에 나왔어요"
-           + (f"({scope} 모두 {len(rows)}건)." if len(rows) > 1 else "."))
+           + f"({scope} 모두 {len(rows)}건).")
     _t("규칙", f"기업의 특정 공시 시점 → 제목에 '{keyword}'가 든 공시 {len(rows)}건")
-    shown = rows.head(10)
+    shown = rows.head(LIST_ALL if ALL_Q.search(q) or re.search(r"만\s*(?:보여|골라|알려|뽑)|관련만|만\s*$", q) else 10)
     return Answer("사실조회", msg, _evidence(shown), summary=msg,
                   stats={"corp_name": name, "final_result": {"kind": "list", "label": f"{name} · {keyword} 공시",
                                                              "rows": _display_rows(shown)}})
@@ -787,6 +864,11 @@ def _parsed_answer(catalog: pd.DataFrame, car: pd.DataFrame, question: str, fiel
             if not near.empty:
                 return Answer("확인불가", f"{year}년 {quarter}분기 실적 공시는 있지만, 숫자를 파싱 자료에서 읽어 두지 않았어요. "
                                          "아래 원문에서 확인할 수 있어요.", _evidence(near.head(3)))
+        if len(candidates) == 1:               # 접수번호 하나를 물었는데 읽어 둔 항목이 없음 — 어떤 공시인지는 말해 준다
+            one = candidates.iloc[0]
+            return Answer("확인불가", f"{one['name']}의 {one['date'].date().isoformat()} ‘{str(one['title']).strip()}’ 공시는 "
+                                     "항목을 읽어 둔 자료가 없어요. 아래 원문에서 내용을 확인할 수 있어요.",
+                          _evidence(candidates.head(1)), stats={"corp_name": one["name"]})
         return Answer("확인불가", "해당 공시의 요청 항목은 11개 유형 파싱 자료에서 확인할 수 없어요.",
                       _evidence(candidates.head(3)))
     has_recent = bool(re.search(r"최근|최신|가장\s*새", question))
@@ -999,6 +1081,9 @@ def split_asks(question: str) -> list[str]:
     parts = [x.strip(" ,，") for x in ASK_SPLIT.split(glued) if x and x.strip(" ,，")]
     parts = [x for x in parts if len(x) >= 2 and (ASK_VERB.search(x) or company_in(x)
                                                   or re.search(r"공시|주가|재무|비율|현금|부채|반응", x))]
+    if len(parts) >= 2:      # '이거는 5건만 가져온거잖아. 기간을 …로 가져와줘' — 앞 답을 탓하는 말은 요구가 아니다
+        kept = [x for x in parts if not COMPLAINT.search(x)]
+        parts = kept or parts
     if len(parts) >= 2 and _bare_company(parts[0]) and company_in(parts[1]):   # '대웅제약 그리고 유한양행 임상 반응'
         return _split_companies(f"{parts[0]}와 {' '.join(parts[1:])}")
     if len(parts) < 2:
@@ -1056,6 +1141,8 @@ def continue_query(prev_query: str | None, previous, prompt: str) -> str | None:
         return None
     if getattr(previous, "kind", None) == "용어설명":                 # 뜻을 물은 뒤의 '삼성전자는?'·'1달 기준으로는?'은 새 질문
         return None
+    if RECEIPT.search(prev_query) and not re.search(r"비슷한|같은\s*(?:종류|유형)", prompt):
+        return None                                                   # 공시 하나(접수번호)에 '2025년만'을 붙이면 뜻이 없다
     stats = getattr(previous, "stats", None) or {}
     final = stats.get("final_result") or {}
     if re.search(r"비슷한|같은\s*(?:종류|유형)", core):           # 공시 하나를 본 뒤 → 그 종류 전체
@@ -1249,22 +1336,67 @@ def follow_up(previous, prompt: str) -> str | None:
 
 
 def resolve_turn(prompt: str, last_query: str | None, last_answer, active: str | None,
-                 global_prefix: str = "") -> tuple[str, str | None]:
+                 global_prefix: str = "", last_list=None) -> tuple[str, str | None]:
     """화면 대화의 이어 묻기 해석 — (실제로 물을 질문, 화면에 적을 '앞 질문의 … 기준') 을 돌려준다.
     순서: 말머리 떼기 → '그 회사 …' → 날짜만 답함(follow_up) → 앞 주제 이어받기(continue_query)
           → 앞 기업 붙이기(needs_company) → '그 공시/계약 …'(앞 답의 근거 공시가 하나일 때)."""
     last_stats = (getattr(last_answer, "stats", None) or {}) if last_answer else {}
-    asked = strip_lead(prompt)
+    asked = drop_complaints(strip_lead(prompt))
     # 앞 답이 주가 반응이면 '현금배당 했을 때는?', '합병 공시는 어땠어?'도 주가 반응을 묻는 말 — 공시 날짜 목록으로 새던 문제
     if getattr(last_answer, "kind", None) in ("이벤트반응", "기업공시반응") and _group(asked) \
             and not re.search(r"주가|반응|car|언제|몇|목록|보여|내용|요약|금액|얼마|상대방|정정|뭐야|뜻|비율|재무|날짜|최근|있어", asked, re.I):
         core = re.sub(r"\s*(?:공시)?\s*(?:는|은|도)?\s*(?:했을\s*때|할\s*때|하면|나왔을\s*때|어땠어|어때)?\s*(?:는|요)?\s*[?？.!]*\s*$",
                       "", asked)
         asked = f"{core} 공시 뒤 주가는?"
+    final = last_stats.get("final_result") or {}
+    sources = getattr(last_answer, "evidence", None) or []
+    nth = ORDINAL.match(asked)
+    if nth and len(sources) < 2 and last_list is not None:      # 앞 답이 공시 하나였으면 그 전에 본 목록에서 고른다
+        sources = getattr(last_list, "evidence", None) or sources
+    if nth and not sources:
+        return asked, None
+    if nth and sources:
+        # 목록을 본 뒤 '첫 번째 공시 내용 알려줘', '맨 위 거 주가는?' → 그 공시 접수번호로 묻는다
+        k = 1 if nth[1] is None else ORDINAL_WORDS.get(nth[1]) or int(re.sub(r"\D", "", nth[1]) or 1)
+        if k <= len(sources):
+            source = sources[k - 1]
+            rest = nth[2].strip() or "공시 내용 알려줘"
+            if not re.search(r"공시", rest):
+                rest = "공시 " + rest
+            return f"{source['rcept_no']} {rest}", source.get("report_nm") or source["rcept_no"]
+    firm = last_stats.get("corp_name") or active
+    listy = final.get("kind") == "list" and not RECEIPT.search(last_query or "")
+    if not listy and firm and last_query and not company_in(asked) and not _group(asked) and not RECEIPT.search(asked) \
+            and re.search(r"보여|가져|목록|뽑|(?<=\d)\s*(?:주|개월|달|일)\s*치|달\s*치|(?<!\d)[1-9]\d?\s*(?:건|개)(?!월)", asked) \
+            and not re.search(r"주가|반응|뒤|후", asked):
+        # 공시 하나·반응을 본 뒤 '10건 보여줘'·'1주치로 보여줘'·'전체 목록' → 그 기업 공시 목록으로
+        last_query, listy = f"{firm} 공시 목록", True
+    if listy and last_query and not company_in(asked) and not _group(asked) \
+            and not RECEIPT.search(asked):
+        # 목록을 본 뒤 '전부 보여줘'·'10건만'·'3개월치로'·'7월 29일부터 10월 30일까지' → 앞 목록 질문에 그 조건만 더한다
+        more = ALL_Q.search(asked) or re.search(r"(?<!\d)[1-9]\d?\s*(?:건|개)(?!월)|더\s*(?:보여|가져|알려)", asked)
+        try:
+            new_period = question_period(asked)
+        except (ValueError, OverflowError):
+            new_period = None
+        if more or new_period:
+            base = re.sub(r"[?？!.]+", " ", last_query)
+            if re.search(r"(?<!\d)[1-9]\d?\s*(?:건|개)(?!월)|더\s*(?:보여|가져|알려)", asked) or ALL_Q.search(asked):
+                # 새 개수·'전부'를 물으면 앞 질문의 개수·'전부'·'더 보여줘'는 뺀다('공시 5개만' + '15건 보여줘' → 15건)
+                base = re.sub(r"(?<!\d)[1-9]\d?\s*(?:건|개)\s*(?:만|보여\s*줘)?|전부|더\s*보여\s*줘|(?:다|모두)\s*보여\s*줘", " ", base)
+            try:
+                if new_period and question_period(base):          # 앞 질문의 기간은 새 기간으로 바꾼다
+                    base = (company_in(base) or "") + (" " + _group_label(load(), _group(base)) if _group(base) else "")
+            except (ValueError, OverflowError, FinalDataError):
+                pass
+            extra = " 전부" if more and not ALL_Q.search(asked) and not re.search(r"\d\s*(?:건|개)", asked) else ""
+            return f"{base.strip()} {asked}{extra}".strip(), "주제"
     previous = last_stats.get("corp_name")
-    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$", prompt)
+    target = re.match(r"^(?:그럼\s+|그러면\s+)?(?:아까|방금|앞에서|위에서|앞의)?\s*(?:그|이)\s*(?:회사|기업)(?:의|는|은|이|가)?\s*(.+)$",
+                      asked)
     if not target:
         target = re.fullmatch(r"(?:그럼|그러면)\s+((?:재무 상태|재무비율|유동비율|부채비율|최근 공시).*)", prompt)
+    previous = previous or active
     query = f"{previous} {target[1]}" if previous and target else asked
     context = previous if query != asked else None
     if query == asked and (ratio_q := follow_up(last_answer, asked)):
@@ -1607,6 +1739,16 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if period:
         catalog = catalog[period.contains(catalog["date"])]
         selected = selected[period.contains(selected["date"])]
+    if stock and group and not receipts and re.search(
+            r"공시\s*만\s*(?:보여|골라|뽑|알려|가져)|관련\s*만|공시\s*만\s*[?？]?\s*$|공시\s*목록", q):
+        # '그 중에 손익구조 변경 공시만 골라줘' — 목록을 거르는 말. 항목값('매출액')·주가 반응으로 새던 문제
+        listed = _titled_filings(catalog if period else stock_catalog, q, group, label_of(data, stock), period, strict=True)
+        if listed is not None:
+            return listed
+        if period:
+            word = _group_label(data, group)
+            return Answer("확인불가", f"{label_of(data, stock)}의 ‘{word}’ 공시는 {period.label}에 없어요.",
+                          stats={"corp_name": label_of(data, stock)})
     if excluded:
         selected = selected[selected["group"].ne(excluded)]
         catalog = catalog[catalog["receipt"].isin(selected["receipt"]) | ~catalog["receipt"].isin(data.car["receipt"])]
@@ -1640,7 +1782,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
         label = f"{sector[0]} 업종" + (f" · {label}" if label else "")
     title = label or "최종 공시 목록"
     if receipts and not catalog.empty:
-        title = catalog.iloc[0]["title"]
+        first = catalog.iloc[0]
+        title = f"{first['name']} {first['date'].date().isoformat()} ‘{str(first['title']).strip()}’"
     if period:
         title = f"{title} · {period.label}"
     window = next((w for w in WINDOWS if w in re.sub(r"\s+", "", q)), None)
@@ -1669,7 +1812,9 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if "공시" in q and (is_count or intent == "데이터현황") and not is_price:
         return _frequency(catalog, title, selected=bool(group))
     limit_match = re.search(r"(?<!\d)([1-9]\d?)\s*(?:건|개)(?!월)", q)
-    limit = min(20, int(limit_match[1])) if limit_match else (plan.get("n") if plan else None) or 5
+    limit = min(LIST_ALL, int(limit_match[1])) if limit_match else (plan.get("n") if plan else None) or 5
+    if ALL_Q.search(q):
+        limit = LIST_ALL
     # 재무: '그 공시 당시 재무상태'(기준일 전 공개 보고서)는 경모의 _event_finance, 주가 반응을 재무상태별로 비교하는 건
     # 검증 결과가 없어 확인불가, 그냥 '재무비율 알려줘'는 기준일({AS_OF})까지 공개된 최신값과 기간별 추이(_ratio_answer)
     if stock and not receipts and re.search(r"배당금|주당\s*배당|배당\s*(?:얼마|금액)", q) and not is_price:
@@ -1897,7 +2042,8 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
                           stats={"corp_name": label_of(data, stock)})
     if receipts or (stock and (language.RECENT_Q.search(q) or intent == "최근공시" or period)):
         # 기간을 물었으면 그 기간 안에서만 — 비어 있으면 다른 달로 바꿔 보여 주지 않고 없다고 말한다
-        rows = catalog.sort_values(["date", "receipt"], ascending=False).head(max(limit, 10) if period else limit)
+        # 기간을 물었으면 그 기간 공시를 다(최대 LIST_ALL) — 10건만 보여 주던 문제(2026-11-24 화면 점검)
+        rows = catalog.sort_values(["date", "receipt"], ascending=False).head(LIST_ALL if period else limit)
         if rows.empty:
             return Answer("확인불가", f"{title}에 해당하는 공시를 최종 목록에서 찾지 못했어요."
                           if period else "조건에 맞는 공시를 최종 목록에서 찾지 못했어요.",
@@ -1907,7 +2053,12 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
             return Answer("사실조회", msg, _evidence(rows), summary=msg,
                           stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
                                                                       "rows": _display_rows(rows)}})
-        return Answer("사실조회", f"{title}에서 공시 {len(rows)}건을 찾았어요.", _evidence(rows),
+        found = (f"{title}의 공시는 모두 {len(catalog):,}건이에요"
+                 + (f". 최근 {len(rows)}건을 보여드려요." if len(catalog) > len(rows) else ".")) if ALL_Q.search(q) \
+            else f"{title}에서 공시 {len(rows)}건을 찾았어요."
+        if receipts and len(rows) == 1:
+            found = f"{title} 공시예요. 아래 원문에서 내용을 볼 수 있어요."
+        return Answer("사실조회", found, _evidence(rows),
                       stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
                                                                   "rows": _display_rows(rows)}})
     if period and not stock and not receipts and "공시" in q:
@@ -1935,7 +2086,10 @@ def _answer(question: str, *, use_llm: bool | None = None, root: Path | None = N
     if stock and not receipts:                 # '삼성전자 공시 알려줘' → 최근 공시
         rows = catalog.sort_values(["date", "receipt"], ascending=False).head(limit)
         if not rows.empty:
-            return Answer("사실조회", f"{title}에서 최근 공시 {len(rows)}건을 찾았어요.", _evidence(rows),
+            head = (f"{title}의 공시는 모두 {len(catalog):,}건이에요"
+                    + (f". 최근 {len(rows)}건을 보여드려요." if len(catalog) > len(rows) else ".")) if ALL_Q.search(q) \
+                else f"{title}에서 최근 공시 {len(rows)}건을 찾았어요."
+            return Answer("사실조회", head, _evidence(rows),
                           stats={"corp_name": label, "final_result": {"kind": "list", "label": title,
                                                                       "rows": _display_rows(rows)}})
     word = re.fullmatch(r"\s*([가-힣A-Za-z]{2,6})\s*[?？.]?\s*", q)

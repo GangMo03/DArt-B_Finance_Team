@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import sys
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -360,6 +361,39 @@ class WithData(unittest.TestCase):
         term = ask("유상증자가 뭐야?")
         self.assertIsNone(A.continue_query("유상증자가 뭐야?", term, "1달 기준으로는?"))      # 용어 질문에 창을 붙이던 문제
         self.assertIsNone(A.continue_query("삼성전자 부채비율은?", ask("삼성전자 부채비율은?"), "1달 기준으로는?"))
+
+    def test_목록_이어_묻기_2026_11_24(self):
+        """'3개월치로 보여줘'가 5건, '7월 29일부터 10월 30일까지'가 하루치로 나오던 문제와 2차 생성 대화(2,310턴) 점검의 오답"""
+        P = A.question_period
+        self.assertEqual(P("3개월치로 보여줘").label, "2026-07-30~2026-10-30")
+        self.assertEqual(P("7월 29일부터 10월 30일까지").label, "2026-07-29~2026-10-30")
+        self.assertEqual(P("11월 3일부터 2월 5일까지").label, "2025-11-03~2026-02-05")       # 해를 넘는 범위
+        self.assertEqual(P("7/29~10/30").label, "2026-07-29~2026-10-30")
+        self.assertIsNone(P("공시 후 한 달 동안 주가"))                                       # 사건창은 기간이 아니다
+        self.assertEqual(A.drop_complaints("이게 다야? 3주치로 가져와줘"), "3주치로 가져와줘")
+        prev, pq = A.answer("현대차 최근 공시", use_llm=False), "현대차 최근 공시"
+
+        def turn(p, last=prev, query=pq, last_list=None):
+            q, _ = A.resolve_turn(p, query, last, "현대차", last_list=last_list)
+            parts = A.split_asks(q)
+            self.assertEqual(len(parts), 1, parts)
+            return A.answer(parts[0], use_llm=False)
+
+        def rows(a):
+            return len(((a.stats or {}).get("final_result") or {}).get("rows") or [])
+        a = turn("이거는 5건만 가져온거잖아. 기간을 7월 29일부터 10월 30일까지로 가져와줘")
+        self.assertIn("2026-07-29~2026-10-30", a.text)
+        self.assertEqual(rows(a), int(re.search(r"모두 (\d+)건", a.text)[1]))               # 기간 안 공시를 다
+        self.assertIn("모두", turn("전부 보여줘").text)
+        self.assertEqual(rows(turn("15건 보여줘", query="현대차 공시 5개만")), 15)
+        second = turn("두 번째 공시는 뭐야?")
+        self.assertEqual(second.evidence[0]["rcept_no"], prev.evidence[1]["rcept_no"])
+        self.assertEqual(turn("두 번째 공시 뒤 주가는?", last=second, query="x", last_list=prev).evidence[0]["rcept_no"],
+                         prev.evidence[1]["rcept_no"])                                       # 공시 하나를 본 뒤에도 앞 목록에서
+        self.assertIn("2026-10-24~2026-10-30", turn("1주치로 보여줘", last=second, query=second.evidence[0]["rcept_no"] + " 공시 뭐야").text)
+        self.assertIn("현대차", turn("아까 그 회사 배당은?").text)
+        self.assertIn("생산·영업·거래처 중단", A.answer("효성 생산 중단 공시만 보여줘", use_llm=False).text)
+        self.assertIn("없어요", A.answer("두산 배당기준일 공시만 골라줘 기간을 12/8~1/22로 해줘", use_llm=False).text)
 
 
 if __name__ == "__main__":
