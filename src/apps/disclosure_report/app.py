@@ -109,6 +109,10 @@ def theme_vars(m: str) -> str:
     return ":root{" + "".join(f"--{k.replace('_', '-')}:{v};" for k, v in PALETTES[m].items()) + "}"
 
 
+# 휴대폰(QR 시연)에서 Plotly 도구 막대(사진·확대 아이콘)가 범례·글자를 덮었다(2026-11-24) — 모든 그래프에서 끈다
+PLOT_CONFIG = {"displayModeBar": False}
+
+
 def style_fig(fig, **layout):
     """그래프 공통 — 배경 투명, 글자·격자는 지금 테마 색."""
     fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -216,9 +220,10 @@ def path_chart(path: list[dict], key: str) -> None:
                     hovertemplate="%{x}<br>가운데 %{y:+.1f}% · 범위 %{customdata[2]:+.1f}~%{customdata[3]:+.1f}%"
                                   "<br>앞선 비율 %{customdata[1]:.0f}% · %{customdata[0]}건<extra></extra>")
     fig.add_hline(y=0, line_dash="dot", line_width=1, line_color=P("muted"))
-    style_fig(fig, height=250, showlegend=True, legend=dict(orientation="h", y=1.18, x=0),
+    style_fig(fig, height=270, showlegend=True, legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
               yaxis_title="코스피 대비 (%)", hovermode="x unified")
-    st.plotly_chart(fig, width="stretch", key=key, alt="공시 뒤 시간이 지나며 코스피 대비 반응의 가운데 값과 범위")
+    fig.update_layout(margin=dict(t=44))
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=key, alt="공시 뒤 시간이 지나며 코스피 대비 반응의 가운데 값과 범위")
 
 
 def year_chart(by_year: list[dict], key: str) -> None:
@@ -232,15 +237,17 @@ def year_chart(by_year: list[dict], key: str) -> None:
         fig.add_scatter(x=[y, y], y=[0, v], mode="lines", line=dict(color=c, width=3), hoverinfo="skip", showlegend=False)
     fig.add_scatter(x=years, y=vals, mode="markers+text", showlegend=False,
                     marker=dict(size=14, color=colors, line=dict(color=P("surface"), width=2)),
-                    text=[f"{(0.0 if abs(v) < .05 else v):+.1f}%<br><span style='font-size:10px'>앞섬 {r['positive'] * 100:.0f}% · {r['n']}건</span>"
-                          for v, r in zip(vals, by_year)],
+                    text=[f"{(0.0 if abs(v) < .05 else v):+.1f}%" for v in vals], cliponaxis=False,
                     textposition=["top center" if v >= 0 else "bottom center" for v in vals], textfont=dict(color=P("ink")),
                     customdata=[[r["n"], r["positive"] * 100] for r in by_year],
                     hovertemplate="%{x}년 · 가운데 %{y:+.2f}%<br>앞선 비율 %{customdata[1]:.0f}% · %{customdata[0]}건<extra></extra>")
     fig.add_hline(y=0, line_width=1, line_color=P("muted"))
     span = max(abs(v) for v in vals) or 1
-    style_fig(fig, height=250, yaxis_title="가운데 값 (%)", yaxis_range=[-span * 1.9, span * 1.9])
-    st.plotly_chart(fig, width="stretch", key=key, alt="연도별 같은 공시의 코스피 대비 가운데 값")
+    style_fig(fig, height=270, yaxis_title="가운데 값 (%)", yaxis_range=[-span * 1.6, span * 1.6])
+    # 앞선 비율·건수는 점 옆이 아니라 연도 아래에 — 휴대폰에서 이웃 연도 글자와 겹치지 않는다
+    fig.update_xaxes(tickmode="array", tickvals=years, tickfont=dict(size=11),
+                     ticktext=[f"<b>{y}</b><br>앞섬 {r['positive'] * 100:.0f}%<br>{r['n']:,}건" for y, r in zip(years, by_year)])
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=key, alt="연도별 같은 공시의 코스피 대비 가운데 값")
 
 
 def timeline_chart(points: list[dict], corp: str, key: str) -> None:
@@ -258,7 +265,7 @@ def timeline_chart(points: list[dict], corp: str, key: str) -> None:
     fig.add_annotation(x=last["date"], y=last["car"] * 100, text="가장 최근", showarrow=True, arrowhead=0, ax=0, ay=-28,
                        font=dict(color=P("ink"), size=11), arrowcolor=P("muted"))
     style_fig(fig, height=240, yaxis_title="코스피 대비 (%)", showlegend=False)
-    st.plotly_chart(fig, width="stretch", key=key, alt=f"{corp} 공시 뒤 이틀 반응 타임라인")
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=key, alt=f"{corp} 공시 뒤 이틀 반응 타임라인")
 
 
 def research_box(r: dict | None) -> None:
@@ -341,7 +348,7 @@ def trend_small_multiples(latest: list[dict], key: str) -> None:
             fig.update_xaxes(tickfont=dict(size=10), showgrid=False, tickangle=0)
             fig.update_yaxes(tickfont=dict(size=10), ticksuffix="%", range=[min(known) - pad, max(known) + pad * 1.6])
             with col:
-                st.plotly_chart(fig, width="stretch", key=f"{key}_{start}_{x['name']}", config={"displayModeBar": False},
+                st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=f"{key}_{start}_{x['name']}",
                                 alt=f"{x['name']}의 기간별 추이")
 
 
@@ -404,7 +411,7 @@ def histogram(cars: list, *, median: float | None, label: str, key: str):
     style_fig(fig, barmode="overlay", height=270, showlegend=False,
               xaxis_title="코스피 대비 (%)", yaxis_title="공시 수", bargap=.03)
     fig.update_layout(margin=dict(t=34))
-    st.plotly_chart(fig, width="stretch", key=key, alt=f"{label} 과거 사례 {len(cars)}건의 분포")
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=key, alt=f"{label} 과거 사례 {len(cars)}건의 분포")
 
 
 def windows_chart(rows: list[dict], key: str):
@@ -415,13 +422,16 @@ def windows_chart(rows: list[dict], key: str):
     for col, name, pattern in (("same", "공시 당일부터 셈", ""), ("next", "다음 날부터 셈", "/")):
         ys = [None if r[col] is None else r[col] * 100 for r in rows]
         colors = [P("up") if (y or 0) > 0 else P("down") for y in ys]
-        fig.add_bar(name=name, x=[win_word(r["window"]) for r in rows], y=ys,
+        fig.add_bar(name=name, x=[win_word(r["window"]).replace(" ", "<br>", 1).replace("~", "~<br>") for r in rows], y=ys,
                     marker=dict(color=colors if not pattern else [P("up_soft") if (y or 0) > 0 else P("down_soft") for y in ys],
                                 line=dict(color=colors, width=1.5),
                                 pattern=dict(shape=pattern, fgcolor=colors, size=6, solidity=.45)),
-                    hovertemplate=name + " %{y:+.2f}%<extra></extra>", texttemplate="%{y:+.1f}", textposition="outside")
-    style_fig(fig, barmode="group", height=250, legend=dict(orientation="h", y=1.15), yaxis_title="코스피 대비 (%)")
-    st.plotly_chart(fig, width="stretch", key=key, alt="같은 공시를 기간별로 본 코스피 대비 반응")
+                    hovertemplate=name + " %{y:+.2f}%<extra></extra>", texttemplate="%{y:+.1f}", textposition="outside", textfont=dict(size=10), cliponaxis=False)
+    style_fig(fig, barmode="group", height=290, legend=dict(orientation="h", yanchor="bottom", y=1.04, x=0),
+              yaxis_title="코스피 대비 (%)")
+    fig.update_layout(margin=dict(t=48))
+    fig.update_xaxes(tickangle=0, tickfont=dict(size=10))
+    st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=key, alt="같은 공시를 기간별로 본 코스피 대비 반응")
     st.caption("꽉 찬 막대 = 공시 당일부터 셈, 빗금 막대 = 다음 날부터 셈 · 빨강 = 코스피보다 앞섬, 파랑 = 뒤처짐")
 
 
@@ -476,7 +486,7 @@ def _distribution(a, result: dict, slot: int, *, detailed: bool) -> None:
         if result.get("by_year"):
             html('<div class="gs-h4">해마다 비슷했나요?</div>')
             year_chart(result["by_year"], key=f"year_{slot}")
-            st.caption("점 = 그해 같은 공시들의 가운데 값(위 빨강 = 코스피보다 앞섬, 아래 파랑 = 뒤처짐). 사례 10건 미만인 해는 뺐어요.")
+            st.caption("점 = 그해 같은 공시들의 가운데 값(위 빨강 = 코스피보다 앞섬, 아래 파랑 = 뒤처짐). 연도 아래 = 코스피보다 앞선 공시 비율과 사례 수. 사례 10건 미만인 해는 뺐어요.")
 
     def extra():
         if s["n"] >= A.MIN_CASES:
@@ -664,7 +674,7 @@ def _event_context(result: dict, slot: int) -> None:
                     st.caption("거래량은 공시 전 평소 거래량을 1배로 두고 비교했어요.")
                 fig.update_xaxes(title_text="공시 후 거래일", dtick=1, row=panels, col=1)
                 style_fig(fig, height=335 if show_volume else 235, showlegend=False)
-                st.plotly_chart(fig, width="stretch", key=f"recovery_path_{slot}",
+                st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=f"recovery_path_{slot}",
                                 alt="공시 후 일별 코스피 대비 움직임과 평소 범위" + ("와 상대 거래량" if show_volume else ""))
     if finance := result.get("financial_context"):
         with st.expander("공시 전에 공개된 재무비율", expanded=result["kind"] == "financial_context"):
@@ -839,7 +849,7 @@ def _counts(a, table: list[dict], slot: int, *, detailed: bool) -> None:
         fig = go.Figure(go.Bar(x=[str(r["접수 연도"]) for r in table], y=[r["공시 수"] for r in table],
                                marker_color=P("down"), text=[f"{r['공시 수']:,}" for r in table], textposition="outside"))
         style_fig(fig, height=230, yaxis_title="공시 수")
-        st.plotly_chart(fig, width="stretch", key=f"counts_chart_{slot}")
+        st.plotly_chart(fig, width="stretch", config=PLOT_CONFIG, key=f"counts_chart_{slot}")
     _research(a, detailed=detailed, slot=slot,
               extra=lambda: st.dataframe(table, hide_index=True, width="stretch", key=f"counts_{slot}"))
 
