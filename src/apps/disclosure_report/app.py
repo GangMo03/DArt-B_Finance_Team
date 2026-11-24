@@ -1088,8 +1088,10 @@ def run() -> None:
         last_stats = (last_answer.stats or {}) if last_answer else {}
         # 이어 묻기 해석(말머리 떼기 · 그 회사 · 날짜만 답함 · 앞 주제 · 앞 기업 · 그 공시)은 A.resolve_turn 한 곳에서 —
         # eval/consumer_sweep/run.py의 연속 질문 점검도 같은 함수를 쓴다
+        last_list = next((m["answer"] for m in reversed(messages)          # '두 번째 공시'가 가리킬 가장 최근 목록
+                          if m.get("answer") is not None and len(m["answer"].evidence) > 1), None)
         query, context = A.resolve_turn(prompt, last.get("query"), last_answer, st.session_state.get("active_corp"),
-                                        global_prefix=GLOBAL_PREFIX)
+                                        global_prefix=GLOBAL_PREFIX, last_list=last_list)
         messages.append({"role": "user", "content": prompt})
         # 요구가 둘 이상이면 나눠서 각각 답한다(뒤 요구에 기업이 없으면 앞 기업을 붙임) — "하나만 답했어요"로 끝내지 않는다
         parts = A.split_asks(query)

@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import collections
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -84,9 +85,9 @@ BROKEN = ("에 해당하는 기업을 최종 목록", "기업을 특정하지 �
 
 def _turns(dialog: list[str]):
     """화면(app.py)과 같은 순서로 대화를 돈다 — 해석은 final_agent.resolve_turn 하나. (prompt, query, part, 답 또는 예외) 를 낸다."""
-    last = active = prev_query = None
+    last = active = prev_query = last_list = None
     for prompt in dialog:
-        query, _ = A.resolve_turn(prompt, prev_query, last, active, global_prefix="전체 기업 기준")
+        query, _ = A.resolve_turn(prompt, prev_query, last, active, global_prefix="전체 기업 기준", last_list=last_list)
         parts = A.split_asks(query)
         out = []
         for part in parts:
@@ -97,6 +98,8 @@ def _turns(dialog: list[str]):
             out.append((part, ans))
             if not isinstance(ans, Exception):
                 last = ans
+                if len(ans.evidence) > 1:
+                    last_list = ans
         prev_query = parts[-1]
         active = A.company_in(parts[-1]) or A.company_in(query) or active
         yield prompt, query, out
@@ -130,6 +133,7 @@ def generated_dialogs(verbose: bool = False) -> int:
     names = dict(A.load().companies[["name", "stock"]].itertuples(index=False, name=None))
     off = n = 0
     for dialog in json.loads(path.read_text(encoding="utf-8")):
+        before = before_list = None                       # 앞 턴의 마지막 답·마지막 목록 — 'n번째 공시' 판정용
         for turn, (prompt, query, out) in zip(dialog, _turns([t["q"] for t in dialog])):
             n += 1
             exp = {"kinds": turn.get("kinds") or [x for x in ("이벤트반응", "기업공시반응", "사실조회", "확인불가", "되묻기", "용어설명")],
@@ -150,6 +154,30 @@ def generated_dialogs(verbose: bool = False) -> int:
                     c = [x for x in c if not (x.startswith("기업 ") and corp == exp.get("corp"))]
                     checks.append(c)
                 why = [] if any(not c for c in checks) else checks[0]
+            answers = [a for _, a in out if not isinstance(a, Exception)]
+            last = answers[-1] if answers else None
+            if not why and last is not None:
+                rows = len(((last.stats or {}).get("final_result") or {}).get("rows") or [])
+                text = " ".join([last.text, last.note or ""])
+                if turn.get("any") and not any(w in text for w in turn["any"]):
+                    why.append(f"기간 {turn['any'][0]} 없음")
+                if turn.get("rows") and last.kind == "사실조회" and rows not in (turn["rows"], 0) and \
+                        not re.search(r"모두\s*[\d,]+건", last.text):
+                    why.append(f"{turn['rows']}건을 물었는데 {rows}건")
+                total = re.search(r"모두\s*([\d,]+)건", last.text)
+                if turn.get("min_rows") and rows < turn["min_rows"] and not (total and int(total[1].replace(",", "")) == rows):
+                    why.append(f"전부를 물었는데 {rows}건")
+                if turn.get("parts") and len(out) != turn["parts"]:
+                    why.append(f"요구 {turn['parts']}개인데 {len(out)}개로 나눔")
+                if (k := turn.get("nth")) and before is not None:
+                    ref = before if len(before.evidence) > 1 or before_list is None else before_list
+                    want = [e["rcept_no"] for e in ref.evidence]
+                    got = {e["rcept_no"] for e in last.evidence}
+                    if len(want) >= k and want[k - 1] not in got:
+                        why.append(f"{k}번째 공시({want[k - 1]})가 아님")
+            before = last or before
+            if last is not None and len(last.evidence) > 1:
+                before_list = last
             off += bool(why)
             if verbose or why:
                 shown = "\n     ".join(f"{p} → " + (type(x).__name__ if isinstance(x, Exception) else f"{x.kind} | {x.text[:110]}")
